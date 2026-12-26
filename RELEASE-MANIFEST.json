@@ -37,7 +37,7 @@
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
   "file_count": 394,
-  "total_bytes": 25705098,
+  "total_bytes": 25705201,
   "files": [
     {
       "path": ".gitattributes",
@@ -671,8 +671,8 @@
     },
     {
       "path": "report/r4/implementation/ab-ticket/TASKS.tsv",
-      "bytes": 7526,
-      "sha256": "3d5e1c9209a41880e7e17c502e6f36de5ed30e74986d3cd4172a0172b669d026"
+      "bytes": 7629,
+      "sha256": "e906a4015be49a600412fc7b8dbea02f547d5a9a78acf2853343d2439475d858"
     },
     {
       "path": "report/r4/implementation/ab-ticket/toolchain-receipt.json",
