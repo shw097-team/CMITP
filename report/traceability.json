@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "CMITPTraceabilityMatrix",
   "mission_id": "cmitp-v0.1.0-ambp-research",
-  "revision": "2026.12.26-cmitp-v010-r2-direct",
+  "revision": "2026.12.26-cmitp-v010-r3-admitted",
   "note": "Each requirement maps to one or more acceptance criteria, work orders, executable tests, and expected receipts. Mapping is design-level; no receipt exists until execution.",
   "counts": {
     "requirements": 46,

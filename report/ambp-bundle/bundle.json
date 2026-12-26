@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "mission_id": "cmitp-v0.1.0-ambp-research",
-  "revision": "2026.12.26-cmitp-v010-r2-direct",
-  "base_ref": "e0260ac7e018e3429f46991f24ce49994ad2d0c09846e9ee93acd76a2043bc15",
+  "revision": "2026.12.26-cmitp-v010-r3-admitted",
+  "base_ref": "581331f2c5f30a55bff863740de62927736b8c7a419241249f29bc5b03dd961d",
   "target_ref": "github:shw097-team/CMITP@main",
-  "acceptance_ref": "run/research-report.md",
-  "scope_ref": "CMITP-MVP-BP-001/R2-DIRECT-ROUTE-DRAFT-HOLD",
+  "acceptance_ref": "AMBP/ADMISSION.json",
+  "scope_ref": "CMITP-MVP-BP-001/R3-ADMITTED-AMBP-EXECUTION-HOLD",
   "source_refs": [
     {
       "turn": "OWNER-01",
@@ -33,6 +33,10 @@
     },
     {
       "turn": "OWNER-07",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-08",
       "role": "explicit"
     },
     {
@@ -69,7 +73,7 @@
     {
       "path": "packs/01-intent-outcomes.md",
       "role": "pack01",
-      "sha256": "434cbc7f368cc4c450926d794f4def8ef0bbafe31133e571080d707fc3101127"
+      "sha256": "c8ec78413e5794c013fb955fbb4891564c2d53b04c41c50eb199e0674246619d"
     },
     {
       "path": "packs/02-domain-requirements.md",
@@ -94,10 +98,10 @@
     {
       "path": "discovery.json",
       "role": "discovery",
-      "sha256": "f03ed25bd6ff4b1ff9b2eebb822e511787cb1573fc61f7e6d50c8d857300b3bd"
+      "sha256": "06e93e71b91060811a666d343a3a6926af574a9061e856514131144ee2e7317f"
     }
   ],
-  "created_at": "2026-12-26T19:52:32+0800",
-  "content_digest": "e3a8f03135f9fa78f33c233c062c74319ee2ae4706ca6c5c4299f2d6a4922c2c",
-  "bundle_digest": "581331f2c5f30a55bff863740de62927736b8c7a419241249f29bc5b03dd961d"
+  "created_at": "2026-12-26T20:06:15+0800",
+  "content_digest": "9644422ce79bdcfdbb5a2268ce66fe7de091e2659162d9aaadf69f4e9a41e016",
+  "bundle_digest": "8baeb7beaf59fe8b2a1c0419e81a1c9576968bc2d02ea404896caa06cb38d5fe"
 }

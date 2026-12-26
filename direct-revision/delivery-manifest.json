@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "kind": "DeliveryManifest",
-  "created_at": "2026-12-26T11:52:52.206778+00:00",
+  "created_at": "2026-12-26T12:09:50.382110+00:00",
   "root_ref": ".",
   "canonical_report": "research-report.md",
   "file_count": 38,
-  "total_bytes": 486384,
+  "total_bytes": 486631,
   "files": [
     {
       "path": "brief.json",
@@ -176,12 +176,6 @@
       "sha256": "5e49d0c55edb4d1257d77311b0425ce2b7ef9122c1009d1e84a3515d628543c0"
     },
     {
-      "path": "fresh-review-r2.md",
-      "role": "artifact",
-      "bytes": 10934,
-      "sha256": "5d9a0c16c000fc25a5afc9b68263f442e60a331c64ce782298885d5ad4cd0956"
-    },
-    {
       "path": "go-models-urls.txt",
       "role": "artifact",
       "bytes": 43,
@@ -191,7 +185,7 @@
       "path": "jit-state.json",
       "role": "artifact",
       "bytes": 18584,
-      "sha256": "1778ceb6751c67261fc1ad656a6adefb682adfa854b86b787e8c27abf0112814"
+      "sha256": "df7a3fdf8dc504ad23b920881ff1678ebbf3ca0eab5bda9ac65ac1236c32cee3"
     },
     {
       "path": "official-go-urls.txt",
@@ -209,19 +203,19 @@
       "path": "query-summary.json",
       "role": "artifact",
       "bytes": 306,
-      "sha256": "c8f0bc702105c9b59511d2298e57a513b4ba8af5e5895da38c215ac974391cb3"
+      "sha256": "f5c510ecff6b12fcc4bb4a2a5ce1fca1b3235281bc77bc74fc6ae53a2b736adc"
     },
     {
       "path": "report-audit.json",
       "role": "artifact",
       "bytes": 2251,
-      "sha256": "8b32c70a3f320d2b83b44cbabeea4ba09f0634a6bacc56c5711f0c8916b8329b"
+      "sha256": "ef8ddd3ec2d7d95830b100a44bd60e75ac7764d431b171a5f4d1d84baac8dba5"
     },
     {
       "path": "research-report.md",
       "role": "canonical_report",
-      "bytes": 15100,
-      "sha256": "5165b026aae72610e2d65eebfa801f35cb2ff37c9e345e6f8436ad7ac161976f"
+      "bytes": 15347,
+      "sha256": "245c16a4dadc00369a412fb40f45be701075dfbd418ce002dba9b8027a488bd0"
     },
     {
       "path": "verification/challenge/challenge-query-0dd5fde5532f822f.json",
@@ -234,6 +228,12 @@
       "role": "artifact",
       "bytes": 3275,
       "sha256": "0c3fa6a977bd9fda46112f996a950b93ebaa9304c469431bc885bee2dc921ea2"
+    },
+    {
+      "path": "verification/reviews/fresh-review-r2.md",
+      "role": "artifact",
+      "bytes": 10934,
+      "sha256": "5d9a0c16c000fc25a5afc9b68263f442e60a331c64ce782298885d5ad4cd0956"
     }
   ],
   "issues": [],

@@ -67,6 +67,15 @@
       ]
     },
     {
+      "turn": "OWNER-08",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "授權把新版研究報告升格為准入 AMBP 編制並發布、上推相關測試證據，重構 README 與 AGENTS，檢查過審項目是否晉升並併入主 manifest 與本地指定資料夾，完成工程衛生與 CLOSEOUT/HANDOFF。",
+      "refs": [
+        "user:2026-12-26-r3-admission-hygiene-closeout-authorization"
+      ]
+    },
+    {
       "turn": "AI-PLAN",
       "speaker": "assistant",
       "role": "inferred",

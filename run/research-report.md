@@ -1,17 +1,18 @@
 # CMITP v0.1.0 — DeepSeek 1214 Native Tuning MVP
-## AMBP 編制研究報告（R2：OpenCode Go 官方 Responses 直連修正版）
+## AMBP 編制研究報告（R3：准入 AMBP 編制／OpenCode Go 官方 Responses 直連）
 
 | 項目 | 內容 |
 |---|---|
 | 產品識別 | **CMITP — Codex Model Integration & Tuning Pack**／Codex 模型接入與協作調校包 |
-| 版本／研究修訂 | v0.1.0；**R2 2026-12-26 — Official Go Responses Direct Correction** |
+| 版本／研究修訂 | v0.1.0；**研究修訂 R2 — Official Go Responses Direct Correction；AMBP 准入修訂 R3** |
+| AMBP 准入 | **ADMITTED_FOR_AMBP_COMPILATION（Owner explicit，`AMBP/ADMISSION.json`）；execution scope_state = HOLD** |
 | 正式接入主線 | **Codex → OpenCode Go 官方 Responses 直連 → DeepSeek V4.1 Flash 1214** |
 | Legacy Loopback 定位 | 僅既成 baseline A／Owner 手動 fallback；**不是 v0.1 正式目標、預設路由或自動 fallback** |
 | 修正依據 | Owner 明確指出：Legacy 已在用，另外建立非閹割版 OpenCode Go 官方 Responses 直連才符合原始意圖；要求只補必要研究、不重做既有研究 |
 | 主方案來源 | `source/CMITP v0.1.0_方案.md`（1,652 行）為主文件；`source/CMITP v0.1.0_討論.md`（6,410 行）為設計史；**Owner 原意與 R2 更正優先於 AI-blueprint 的舊基線** |
 | R1 處置 | R1 報告把 Legacy Loopback 當主路線的基線已 **superseded**；R1 的資料盤點、官方/公開研究與證據保留重用，不再作決策基線 |
 | 研究狀態 | **RESEARCH_AND_AMBP_CORRECTED / OFFICIAL RESPONSES TEXT+2-TOOL SMOKE VERIFIED / FULL NATIVE E2E & A-B NOT_RUN** |
-| 藍圖狀態 | **R2 `DRAFT / HOLD`**；bundle revision `2026.12.26-cmitp-v010-r2-direct` |
+| 藍圖狀態 | **R3 `ADMITTED_FOR_AMBP_COMPILATION / EXECUTION-HOLD`**；bundle revision `2026.12.26-cmitp-v010-r3-admitted` |
 | 實作／資格化 | CMITP 尚未實作；已跑 Owner 授權最小計費 `/responses` 文字 smoke 與雙 function-call emission smoke；尚未 Desktop/Hermes native E2E、完整 tool-result loop/CodeMode/Subagent/Compaction、A/B gain、Release Grant |
 
 > **R2 核心裁決：** v0.1 的正式技術路線必須是 **OpenCode Go 官方 Responses 直連**。Legacy Loopback 已經是現有可用資產，不需要再被當成研究/施工的主角；保留它只是為了 zero-risk baseline A 與 Owner 手動退回。官方 endpoint、模型 metadata、非計費 auth/usage，以及 Owner 授權的最小計費 `/responses`（high 文字回 OK；low 同 response 回兩個 function_call）均已實測；仍未跑的是 Desktop/Hermes native activation、完整 tool-result loop/CodeMode/Subagent/Compaction、A/B 增益與正式 Assurance。
@@ -62,7 +63,7 @@ R2 新增且只針對 direct-route 缺口：
 4. **憑證走環境引用，不落 config：** `OPENCODE_API_KEY` 由 Owner 受控 launcher 注入 child process env（或等效安全引用）。本地非計費 GET 已證 key 可用；一般 shell/user/machine env 目前未設，因此 v0.1 必須把 launch binding 做對，缺少即 fail-closed。
 5. **以官方 Go model metadata 為主供體：** `deepseek-v4.1-flash` 官方 ly 對應 `DeepSeek V4.1 Flash 1214`，context 1,000,000、output 384,000、tools、reasoning low/high/max、image input metadata、system_updates=true、effort_updates=false。不要再用 Legacy catalog 當正式 catalog 基線。
 6. **但不要虛構 Responses 原生或未證工具能力：** Go model metadata 的 recommended/native API 是 `chat-completions`，未列 `responses`；官方 Codex harness 文件說明 Codex 以 Responses 指向 Go base URL，由 OpenCode 官方 Gateway 做轉換。這是合法官方 direct route，但仍需一次授權 `/responses` smoke 與真工具 trace。
-7. **R2 HOLD 條件更具體：** 需補 (a) Owner 對 R2 Blueprint 逐項核定，(b) Hermes/Desktop 實機 direct activation 與 env binding，(c) 完整 tool-result loop/CodeMode/Subagent/Compaction、雙宿主 E2E、A/B gain；官方 endpoint contract、`/models`、`/usage`、最小 `/responses` 文字與雙工具 emission smoke 已通過。
+7. **R3 准入與執行分離：** Owner 已授權將 R2 研究報告／官方證據升格為 **ADMITTED_FOR_AMBP_COMPILATION**（`AMBP/ADMISSION.json`）；但 execution HOLD 仍須補 (a) Hermes/Desktop 實機 direct activation 與 env binding，(b) 完整 tool-result loop/CodeMode/Subagent/Compaction、雙宿主 E2E、A/B gain，(c) 正式 Assurance/Release grant。官方 endpoint contract、`/models`、`/usage`、最小 `/responses` 文字與雙工具 emission smoke 已通過。
 
 ---
 
@@ -288,14 +289,15 @@ OpenCode 官方 `codex.mdx`（D01/D02）明確給出：
 
 # 7. AMBP R2 編制與追溯
 
-## 7.1 R2 計數與 bundle
+## 7.1 R3 准入與計數
 
-- `report/ambp-sources.json`：14 turns（含 Owner R2 更正與 direct conflict）、2 input attachments hash、**46 REQ**（35 + D-REQ-01..11）、**61 AC**（AC-001..049 + D-AC-01..12）、**24 WorkOrders**、15 contracts、2 hosts。
+- `report/ambp-sources.json`：15 turns（含 Owner R2 direct 更正、Owner R3 准入授權與 direct conflict）、2 input attachments hash、**46 REQ**（35 + D-REQ-01..11）、**61 AC**（AC-001..049 + D-AC-01..12）、**24 WorkOrders**、15 contracts、2 hosts。
 - `report/traceability.json`：**46 rows**，就緒 assert 每個 REQ、每個 AC mapped、每個 WO 合法、tests/receipts 非空。
-- `report/ambp-bundle/`：由 PA-ASES Blueprint Compiler generate，`revision=2026.12.26-cmitp-v010-r2-direct`、`scope_state=HOLD`、`bundle_digest=581331f2…3dd961d`。
-- 缺件不阻斷編譯但阻斷執行/發布：Owner 對 R2 Blueprint 逐項核定、Hermes Host Binding、官方 direct `/responses` 計費 smoke＋工具 E2E/A-B。
+- `report/ambp-bundle/`：由 PA-ASES Blueprint Compiler generate，`revision=2026.12.26-cmitp-v010-r3-admitted`、`scope_state=HOLD`、`bundle_digest=8baeb7be…cb38d5fe`。
+- **准入裁決：** Owner 已明確授權把 R2 研究報告、官方 direct 證據與已過測項目升格為 **ADMITTED_FOR_AMBP_COMPILATION**（可作為後續 AMBP 編制／施工輸入基線）；`AMBP/ADMISSION.json` 為正式准入記錄。
+- **執行 HOLD：** Owner 對 R3 Blueprint 的准入不等於執行驗收；Hermes/Desktop direct native activation、完整 tool-result loop/CodeMode/Subagent/Compaction、A/B gain、正式 Assurance 未完成前，bundle 的 `scope_state` 保持 `HOLD`，不得宣告產品 RELEASED。
 
-## 7.2 新增／修正需求
+## 7.2 新增／修正需求（R2/R3）
 
 | ID | R2 要求 |
 |---|---|
@@ -390,7 +392,7 @@ OpenCode 官方 `codex.mdx`（D01/D02）明確給出：
 4. **Hermes 未驗。** binary/version/CODEX_HOME/profile/credential inheritance、native receipt 仍缺。
 5. **工具能力只有部分證據。** HTTP smoke 已回兩個 function_call items；但完整 tool-result loop、Code Mode、Native Subagent、Compaction/Resume、Apply Patch、image direct 仍未跑；metadata tools/reasoning 不是完整工具 oracle。
 6. **A/B 增益未跑。** 比較 A=Legacy baseline vs B=official direct 是下一步；不承諾固定百分比。
-7. **Owner 尚未逐項核定 R2 Blueprint 46 REQ/61 AC/24 WO。** Owner 已給定 direct 路線，但不代表整份 blueprint 正式 ACCEPTED。
+7. **Owner 准入不等於 execution release。** Owner 已授權 R3 **AMBP 編制准入**與 direct 路線；但 execution scope 仍為 `HOLD`，不代表 46 REQ/61 AC/24 WO 全數驗收或產品已 ACCEPTED/RELEASED。
 8. **部分公開頁無日期、issues/benchmark 非普遍共識**：沿用 R1 限制，不作新發布證據以外推。
 9. **本輪不修改真實 config/augment 執行**：只修正研究/Blueprint；本機實際 effective provider 仍是 Legacy baseline（待 Owner 實作/授權）。
 

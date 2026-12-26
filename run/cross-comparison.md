@@ -24,7 +24,7 @@
 | Legacy 風險 | R1 把 loopback listener/auth 信任列 v0.1 P0 主線 | desktop_router requires_openai_auth=true，手動 script 啟動 | 改為 fallback-only guard：direct profile 禁止 127.0.0.1:10102；只有 Owner 手動 fallback 才驗 listener PID/path/hash/user/commandline；取消 direct 主線以此阻擋官方遷移 |
 | 憑證管理 | R1 v0.1 不碰 credential 管理 | 現有 key 由 Legacy start script 注入 env；一般 env 無 `OPENCODE_API_KEY` | v0.1 不建 vault，但必須完成 direct 的最小 env binding：Owner 受控 launcher 在 child process env 注入 `OPENCODE_API_KEY`，不入 config/argv/log/repo；缺 env/401/403 fail-closed |
 | Rollback | R1 LKG rollback = 回 Legacy baseline | Legacy 已可用 | 保留為 direct rollback 目標；只 Owner 明確 rollback/fallback，不 auto fallback；備份 root/profile/provider/catalog 並偵測外部修改 |
-| AMBP | R1 43 REQ/57 AC/22 WO；主線錯置 | — | R2 **46 REQ/61 AC/24 WO**；新增 D-REQ-09..11、D-AC-09..12、WO-023..024；修改 D-REQ-01/08、AC-043/049、D-AC-08；bundle r2 `HOLD` |
+| AMBP | R1 43 REQ/57 AC/22 WO；主線錯置 | — | R3 **46 REQ/61 AC/24 WO**；Owner admitted for AMBP compilation (`AMBP/ADMISSION.json`)，execution `scope_state=HOLD`；bundle revision r3 |
 
 ## 3. 新證據鏈（只補 direct 缺口）
 
@@ -39,7 +39,7 @@
 
 ## 4. 仍需補的 HOLD 證據
 
-1. Owner 對 R2 Blueprint 46 REQ/61 AC/24 WO 正式核定。
+1. Owner R3 AMBP 編制准入已取得；若要把 execution HOLD 提升，仍須另行取得執行授權與 E2E/A-B 證據。
 2. Hermes 實機 Host Binding：binary/version/CODEX_HOME/profile/credential env/native task receipt。
 3. Desktop 實機 direct activation：root switch 是否生效、process env 可否取得、native task receipt、無 Legacy loopback。
 4. 完整工具 oracle：tool-result loop、Apply Patch/freeform、Code Mode、Subagents、Context/Compaction、Resume/error/cancel（同 response 兩 function_call emission 已由 D07 證）。

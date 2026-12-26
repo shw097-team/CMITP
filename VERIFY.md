@@ -1,70 +1,68 @@
-# CMITP v0.1.0 — R2 官方 Responses 直連修正 Verification
+# CMITP v0.1.0 — R3 AMBP Admission & Hygiene Verification
 
 > 日期：2026-12-26（Asia/Taipei）  
-> 本檔只陳述已實跑/讀回證據。R2 Blueprint 仍 `DRAFT / scope_state=HOLD`；direct HTTP smoke 已證，但 Desktop/Hermes native E2E、完整工具 loop、A/B gain、正式 Assurance 未跑。
+> 本檔只陳述已實跑/readback 證據。R3 是 **Owner-authorized AMBP compilation admission**；execution scope 仍 `HOLD`。
 
-## 1. R2 裁決
-
-- **路線修正：PASS。** 唯一正式目標為 **OpenCode Go 官方 Responses 直連**（`https://opencode.ai/inference/go/openai/v1`、`wire_api=responses`、`env_key=OPENCODE_API_KEY`、model `deepseek-v4.1-flash`）。Legacy `desktop_router`/OpenCodeX 僅 baseline A／Owner 手動 fallback，不作正式目標/預設/自動 fallback。
-- **官方證據：PASS。** 官方 Codex harness、Go guide、Model list API、公開 Go `/models` metadata 已直接讀回；未重複 R1 已完成之研究。
-- **本地 auth/usage：PASS（非計費 GET）。** 既有 key 只在記憶體使用、不輸出/不落盤；`/models` 200/42 models/DeepSeek 存在，`/usage` 200/rolling-weekly-monthly ok。
-- **官方 `/responses` smoke：PASS（Owner 明確授權最小計費）。**
-  - high 文字：HTTP 200/completed、`model=deepseek-v4.1-flash`、輸出 `OK`、input 38/output 12(reasoning 10)/total 50、`billing_source=go`、list_cost `$0.0000129`、allowance `$0.00000774`。
-  - low 雙工具：HTTP 200/completed、`model=deepseek-v4.1-flash`、同一 response 回 `ping {}`、`echo {"value":"a"}` 兩個 `function_call`、input 354/output 70(reasoning 22)/total 424、`billing_source=go`、list_cost `$0.0000951`、allowance `$0.00005706`。
-  - response hash/headers allowlist/usage 與 sanitized output 存於 `direct-revision/evidence/official-responses-smoke.json`；無 Authorization 字串。
-- **尚未跑的完整 E2E：** Desktop/Hermes native direct activation、完整 tool-result loop、Apply Patch/Code Mode/Native Subagent/Compaction/Resume、A/B 對 Legacy baseline 的增益、正式 AES Assurance/Release Grant。
-
-## 2. Evidence checks
-
-| 檢查 | 結果 | SHA / 位置 |
-|---|---|---|
-| Canonical R2 report | strict report-audit `ok=true`、missing dimensions=[]、locator_count=23、distinct=22、source coverage=1.0 | `run/research-report.md`，`da6b2a6f…19de253` |
-| Main report audit | 4 dimensions 全覆蓋；無 invalid explicit locator | `run/report-audit.json`，`4d93e846…fde3c89` |
-| Delta direct report | strict report-audit `ok=true`、locator_count=21、distinct=19、source coverage=1.0 | `direct-revision/research-report.md`，`5165b026…61976f`；`direct-revision/report-audit.json`，`8b32c70a…b8329b` |
-| Delta JIT | `COMPLETE`；O0–O8 + O1b/O3b 全 DONE；O4 gaps=2 → targeted reread；O6 challenge `REVISED`（Legacy-primary 反例） | `direct-revision/jit-state.json`，`1778ceb6…0112814` |
-| Delta JIT artifact integrity | 17 artifact entries 全部 current SHA-256 相符；移除 manifest 自參照（避免 hash 循環） | `direct-revision/jit-state.json` |
-| Delta manifest | `ok=true`、file_count=38、486,384 bytes；missing/unlisted/mismatch 全空 | `direct-revision/delivery-manifest.json`，`9b7e968d…46e0b18` |
-| Main R2 manifest | `ok=true`、file_count=229、23,277,563 bytes；missing/unlisted/mismatch 全空 | `run/delivery-manifest.json`，`d95dba57…d3144c9` |
-| Secret scan | exact GitHub token 0 hits；authored artifacts 無 `ghp_/github_pat_/oc_sk_/private-key` token pattern；probe/smoke 無 Authorization 內容 | 最終 commit 前實跑 |
-
-## 3. AMBP R2
+## 1. Admission outcome
 
 | 項目 | 結果 |
 |---|---|
-| Revision / scope | `2026.12.26-cmitp-v010-r2-direct`；`scope_state=HOLD`；`scope_ref=CMITP-MVP-BP-001/R2-DIRECT-ROUTE-DRAFT-HOLD` |
-| Bundle | `report/ambp-bundle/`；`bundle_digest=581331f2c5f30a55bff863740de62927736b8c7a419241249f29bc5b03dd961d`；6 files（4 PACK + dag.tsv + discovery.json）hash 全符 |
-| Candidate import | `run/verification/ambp-import-root-r2/imports/581331f2c5f30a55/` 成功（結構 smoke；不執行、不授權） |
-| Sources | 14 turns（含 R2 Owner direct 更正/conflict）、2 input attachments hash、**46 REQ**（35 + D-REQ-01..11）、**61 AC**（49 + D-AC-01..12）、**24 WO**、15 contracts、2 hosts |
-| Traceability | `report/traceability.json` 46 rows；集合 assert：每個 REQ mapped、全部 61 AC mapped、WO 存在、tests/receipts 非空；`sha256=a22133cb…948701c` |
-| R2 修正內容 | 正式 binding=official Go Responses direct；AC-042 不再以 Legacy listener 為 direct 前置；D-AC-09 只檢查 resolved/effective selection/request trace，允許無效 Legacy blocks 留存；CMITP backup/journal 全不含 secret、rollback 只還原 managed fields；WO-024 加 WO-013 依賴；契約數=15 |
-| HOLD | Owner 對 R2 Blueprint 逐項核定、Desktop/Hermes direct native activation + env inheritance、完整工具 loop/CodeMode/Subagent/Compaction、A/B gain 未完成。最小 `/responses` 文字與雙 function-call emission smoke 已完成 |
+| Admission record | `AMBP/ADMISSION.json`，SHA-256 `2a594da544eb87178dd37d7e3cb5752af602f9ca5b3e4b28609aa901244c59b6` |
+| Status | `ADMITTED_FOR_AMBP_COMPILATION`（Owner explicit）；`execution_scope_state=HOLD` |
+| AMBP revision | `2026.12.26-cmitp-v010-r3-admitted`；scope `CMITP-MVP-BP-001/R3-ADMITTED-AMBP-EXECUTION-HOLD` |
+| Bundle | `report/ambp-bundle/`；digest `8baeb7beaf59fe8b2a1c0419e81a1c9576968bc2d02ea404896caa06cb38d5fe`；6 files（4 PACK + dag.tsv + discovery.json）hash 全符 |
+| Candidate import | `run/verification/ambp-import-root-r3/imports/8baeb7beaf59fe8b/`；revision `...r3-admitted`、scope_state `HOLD`、formal=false |
+| Counts | 15 turns / **46 REQ** / **61 AC** / **24 WO** / 15 contracts / 46 trace rows |
+| Transition rule | 准入不等於 execution release；Desktop/Hermes native activation、完整工具 loop/CodeMode/Subagent/Compaction、A/B gain、正式 Assurance 未驗前不得解除 execution HOLD |
+| Formal PA OIRP claim | **None** — `ADMISSION.json` records `formal_pa_oirp_admission_claimed=false`; this is project-level Owner admission for AMBP compilation based on the completed research and evidence |
 
-## 4. 修正後的 Fresh-Context Review 處理
+## 2. Verified evidence carried into admission
 
-`direct-revision/fresh-review-r2.md` 初始裁決 BLOCKED；7 項均已處理：
+- Official Codex harness / Go guide / Model list API + public Go `/models` metadata (D01–D05).
+- Local nonbillable auth probe: `GET /inference/go/v1/models` 200 / 42 models / `deepseek-v4.1-flash` present; `/usage` 200; secret not recorded.
+- Owner-authorized billed `/responses` smoke:
+  - high text: HTTP 200 completed, model `deepseek-v4.1-flash`, output `OK`, 50 tokens, `billing_source=go`;
+  - low two-tool: HTTP 200 completed, same response returned `ping {}` + `echo {"value":"a"}` two `function_call` items, 424 tokens, `billing_source=go`.
+- Still NOT RUN / HOLD: Desktop/Hermes native direct activation, env inheritance on real hosts, full tool-result loop, Code Mode, Native Subagent, Compaction/Resume, A/B gain, formal release gate.
 
-- **B-01** README/VERIFY/TASKS 的 R1 入口 → 本檔已重寫為 R2；main manifest 已重建為 229 files 並 verify；TASKS/PLAN 狀態將與 final commit 同步。
-- **B-02** AC-042 無條件 Legacy listener → 改為 direct preflight 不依賴 Legacy；只有 Owner 明確 baseline/fallback 才驗。
-- **B-03** D-AC-09 與保留 Legacy blocks 矛盾 → 改為檢查 resolved effective selection/request trace，允許未選用 Legacy definitions 留存。
-- **B-04** 備份秘密衝突 → 統一 CMITP backup/journal/receipt 絕不含 secret；rollback 只還原 managed fields；不建立 raw secret backup。
-- **B-05** WO-024 缺 WO-013 → 已加 `WO-013` dependency。
-- **B-06** 契約數 14 vs 15 → canonical 報告改 15，與 PACK/source 一致。
-- **B-07** delta JIT manifest hash 循環/stale → 移除 JIT artifact 自參照 manifest；定稿後刷新其餘 artifact hashes；重建/verify delta manifest，mismatch=0。
+## 3. Current toolchain (v112 cache) and plumb results
 
-## 5. GitHub 發布
+| Check | Result |
+|---|---|
+| AES version/doctor | `1.1.2` / AMBP `2026.12.26-r20-ckrs-0.9.0-fullstack-promotion`; doctor `ok=true`; CKRS live binding `VERIFIED_READBACK` tree `7ed12f86…e2236aa` |
+| CKRS | `0.9.0` (formal release / `TEST_ENV_ONLY` claim ceiling) |
+| PA Blueprint Compiler / FDE | `0.6.1` / `0.5.1` |
+| Main strict report-audit | `ok=true`, missing dimensions=[], locator_count=23, distinct=22, coverage=1.0, explicit 18/18 valid, invalid=[]; SHA `2ba27afd…c275634` |
+| Delta strict report-audit | `ok=true`, missing dimensions=[], locator_count=21, distinct=19, coverage=1.0, explicit 21/21 valid, invalid=[]; SHA `ef8ddd3e…ac8dba5` |
+| Delta JIT | `COMPLETE`; O0–O8 + O1b/O3b all DONE; artifact mismatch=[]; SHA `df7a3fdf…c32cee3` |
+| Main run manifest | `run/delivery-manifest.json`: ok=true, **211 files**, 23,226,525 bytes, SHA `7058369f…d89f6ac4` |
+| Delta manifest | `direct-revision/delivery-manifest.json`: ok=true, **38 files**, 486,631 bytes, SHA `7f227c2b…9b5d14` |
+| Repo release manifest | `RELEASE-MANIFEST.json`: ok=true, **272 files**, 24,237,509 bytes, SHA `40da2dd0…ad6e31ad` |
+| Admission hashes | canonical report `36d8f121…c13a5cc`; delta report `245c16a4…488bd0`; bundle digest `8baeb7be…cb38d5fe` |
 
-- Repository：https://github.com/shw097-team/CMITP （public，main）
-- R1 initial commits 已在遠端：`15ae907` → `ceca9e3` → `5f3869c` → `a87dd3c`。
-- R2 內容 commit：`6ad5ef2cc61327d1a4941fdb2386112c648daa45`（`Correct CMITP v0.1.0 to official OpenCode Go Responses direct`）已推送。
-- 推送後以公開 clone 再驗：local/remote/clone commit 三者一致；clone 288 files、working tree clean；visibility=public/private=false。
-- Remote `manifest-verify`：main exit=0、delta exit=0。
-- Remote strict `report-audit`：main exit=0、delta exit=0。
-- Remote `bundle-info`：revision `2026.12.26-cmitp-v010-r2-direct`、digest `581331f2…dd961d`、file_count=6。
-- 本 VERIFY/PLAN/TASKS 狀態更新是後續 metadata-only status commit；它不改 `run/` 或 `direct-revision/` manifests。
+`RELEASE-MANIFEST.json` scope covers `AMBP/`, `report/`, `direct-revision/`, `run/`, `source/`, `scripts/`, `README.md`, `AGENTS.md`; it excludes `.git`, `archive/`, status/governance docs (`PLAN.md`, `TASKS.md`, `VERIFY.md`, `CLOSEOUT.md`, `HANDOFF.md`) and itself. This avoids circular hashes and lets final remote-readback status updates stay outside the technical manifest.
 
-## 6. 不可宣稱
+## 4. Engineering hygiene actions
 
-- 不可把 direct HTTP smoke 說成 Desktop/Hermes native E2E、完整工具 loop 或 A/B 增益。
-- 不可宣稱 CMITP 已實作、正式 ACCEPTED/RELEASED、或遠端權重 digest 已固定（仍 `DOCUMENTED_ALIAS`）。
-- 不可把官方 Go metadata 的 `recommended_api=chat-completions` 誤說成 DeepSeek 原生 Responses；Responses 是官方 Go Gateway translation contract，已由 HTTP smoke 支持。
-- 不可把 `/models` `/usage` 200 當成模型品質或工具執行全通過。
+- Moved superseded R1 review/import/challenge/readback artifacts to `archive/r1/`; R2 import snapshot to `archive/r2/`; R2 fresh review to `direct-revision/verification/reviews/`.
+- Deleted six failed scratch artifacts: 4 CKRS web-fetch `HOST_NOT_ALLOWED` folders + 2 exploratory OIRP outputs that were not admitted evidence.
+- Added `archive/README.md` + `archive/SHA256SUMS.txt` (23 entries); archive is read-only history and excluded from active manifests.
+- Active R3 import proof is `run/verification/ambp-import-root-r3/`; active direct evidence is under `direct-revision/evidence/`; active AMBP entry is `AMBP/`.
+
+## 5. Secret scan
+
+- Exact GitHub token and OpenCode Go key values: 0 hits in workspace (excluding `.git` scan); authored-artifact token/private-key regex: 0 hits.
+- `openai-go-auth-probe.json` and `official-responses-smoke.json` contain no Authorization header/key value.
+- Credential files were read only into process memory; no secret was copied to repo, logs, manifest or docs.
+
+## 6. GitHub publication
+
+- Repository: https://github.com/shw097-team/CMITP — public, main.
+- Prior R2 content/status commits: `6ad5ef2` → `700b57c`.
+- R3 technical commit: pending at the time of this draft; after push, remote verification will run public clone + both run/delta manifests + repo `RELEASE-MANIFEST.json` verify + both report-audits + bundle-info. Final commit and readback results are recorded in the delivery response/status update.
+
+## 7. Non-claims
+
+- No CMITP application/runtime implementation.
+- No Desktop/Hermes native E2E, no full tool-result loop, no Code Mode/Subagent/Compaction validation, no A/B gain, no formal J5/host attestation or RELEASED claim.
+- No remote weight digest; `deepseek-v4.1-flash` remains documented alias to 1214 with official Go metadata evidence.

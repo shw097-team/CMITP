@@ -8,6 +8,7 @@
 - `OWNER-05` [explicit] 評估更正命名避免 AI/Agent 誤解，並先做 Codex 接入 DeepSeek 1214 的最小 MVP，實作驗收後再升級完整意圖。
 - `OWNER-06` [explicit] 目前 Legacy 本機 Loopback 轉接路由已經在用；另外建立非閹割版 OpenCode Go 官方 Responses 直連路由，才符合用戶原始意圖。
 - `OWNER-07` [explicit] 必須以「OpenCode Go 官方 Responses 直連路由」路線，對本地 Codex 與 DeepSeek 1214 模型接入修正研究報告，並只補充相關所需研究，不重複已做研究。
+- `OWNER-08` [explicit] 授權把新版研究報告升格為准入 AMBP 編制並發布、上推相關測試證據，重構 README 與 AGENTS，檢查過審項目是否晉升並併入主 manifest 與本地指定資料夾，完成工程衛生與 CLOSEOUT/HANDOFF。
 - `AI-PLAN` [inferred] CMITP-MVP-BP-001 是 AI 提案：Codex Model Integration & Tuning Pack v0.1.0、Native-first、薄配置管理包、MVP-first；仍為 DRAFT，REQ/AC/WO 未經 Owner 正式核定。
 - `CONFLICT-NAMING` [conflict] 先前將 AES Tuned 作正式名稱的提案被取代：正式候選名為 CMITP，AES Tuned 僅保留歷史 alias。
 - `CONFLICT-SCOPE` [conflict] 先前 v0.1 一次包含完整 provider 收斂與 API Key 更換的提案被 MVP 切割取代：credential 與完整接入移到 v0.2/v0.3，v0.1 只保留認證引用。

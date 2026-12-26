@@ -3,6 +3,7 @@
 > 研究日期：2026-12-26（Asia/Taipei）  
 > 本檔是 R2 修正研究的 canonical delta report；完整整合版仍以 `run/research-report.md` 為唯一主報告。  
 > 修正來源：Owner 明確否決把 Legacy Loopback 當正式目標；v0.1 必須以 **OpenCode Go 官方 Responses 直連** 為主線，Legacy 只作 baseline A／手動 fallback。
+> **R3 狀態註記：** 本 delta 報告及已通過的官方 direct 證據已由 Owner 授權升格為 `ADMITTED_FOR_AMBP_COMPILATION`，正式准入記錄見 `AMBP/ADMISSION.json`；execution scope 仍 `HOLD`，未跑項目見 `HANDOFF.md`。
 
 ## 1. 修正裁決與不重複研究範圍
 

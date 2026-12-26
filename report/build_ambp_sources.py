@@ -71,6 +71,13 @@ turns = [
         "refs": ["user:2026-12-26-direct-route-revision-request"],
     },
     {
+        "id": "OWNER-08",
+        "role": "explicit",
+        "speaker": "Owner",
+        "text": "授權把新版研究報告升格為准入 AMBP 編制並發布、上推相關測試證據，重構 README 與 AGENTS，檢查過審項目是否晉升並併入主 manifest 與本地指定資料夾，完成工程衛生與 CLOSEOUT/HANDOFF。",
+        "refs": ["user:2026-12-26-r3-admission-hygiene-closeout-authorization"],
+    },
+    {
         "id": "AI-PLAN",
         "role": "inferred",
         "speaker": "assistant",
@@ -384,11 +391,11 @@ for row in traceability:
 
 sources = {
     "mission_id": "cmitp-v0.1.0-ambp-research",
-    "revision": "2026.12.26-cmitp-v010-r2-direct",
-    "base_ref": "e0260ac7e018e3429f46991f24ce49994ad2d0c09846e9ee93acd76a2043bc15",
+    "revision": "2026.12.26-cmitp-v010-r3-admitted",
+    "base_ref": "581331f2c5f30a55bff863740de62927736b8c7a419241249f29bc5b03dd961d",
     "target_ref": "github:shw097-team/CMITP@main",
-    "acceptance_ref": "run/research-report.md",
-    "scope_ref": "CMITP-MVP-BP-001/R2-DIRECT-ROUTE-DRAFT-HOLD",
+    "acceptance_ref": "AMBP/ADMISSION.json",
+    "scope_ref": "CMITP-MVP-BP-001/R3-ADMITTED-AMBP-EXECUTION-HOLD",
     "turns": turns,
     "attachments": [
         file_meta("CMITP v0.1.0_方案.md", "primary_plan"),

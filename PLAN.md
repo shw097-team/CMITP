@@ -1,7 +1,7 @@
 # CMITP v0.1.0 Research PLAN
 
 mission_id: `cmitp-v010-ambp-research-loop`
-status: `R2_RESEARCH_AND_PUBLICATION_COMPLETE`; Blueprint remains `DRAFT/HOLD`
+status: `R3_ADMISSION_IMPLEMENTATION_IN_PROGRESS`; Blueprint admitted for AMBP compilation, execution HOLD
 canonical_writer: Main agent only
 source_policy: `CMITP v0.1.0_方案.md` is primary; `CMITP v0.1.0_討論.md` is corroborating design history. User instructions and quoted Owner intent outrank AI-authored proposals inside either document.
 
@@ -46,3 +46,17 @@ Goal: supersede R1's Legacy-Loopback-primary baseline with **OpenCode Go officia
 | R2-3 | Rewrite canonical report + delta report + cross-comparison; direct config/profile/Desktop/Hermes/credential-env/rollback contract | `run/research-report.md`, `direct-revision/research-report.md`, `run/cross-comparison.md` | No R1 legacy-primary contradiction remains |
 | R2-4 | Recompile AMBP R2: 46 REQ / 61 AC / 24 WO, trace 46 rows, preserve HOLD | `report/ambp-bundle`, `report/traceability.json` | Bundle hashes/digest + trace assert |
 | R2-5 | Strict report audits, delta CKRS JIT, manifest/remote readback, public GitHub commit | `run/report-audit.json`, `direct-revision/`, `VERIFY.md`, GitHub | All checks pass; full Desktop/Hermes native E2E & A/B remain NOT_RUN |
+
+## Revision 3 — Owner-Authorized AMBP Admission, Hygiene, README/AGENTS and Closeout
+
+Goal: promote the reviewed R2 report and verified direct-route evidence into an Owner-authorized **AMBP compilation baseline** (without claiming execution release), reorganize active vs archived artifacts, build a repo-level release manifest, rebuild README/AGENTS, and produce CLOSEOUT/HANDOFF.
+
+| ID | Work | Evidence | Gate |
+|---|---|---|---|
+| R3-1 | Bind Owner R3 authorization; compile R3 admitted bundle and admission record | `AMBP/ADMISSION.json`, `report/ambp-bundle/` | 15 turns / 46 REQ / 61 AC / 24 WO |
+| R3-2 | Engineering hygiene: archive superseded R1/R2 artifacts; delete failed scratch/OIRP outputs; retain active R3 import | `archive/README.md`, `archive/SHA256SUMS.txt`, active tree | Active vs archive separated |
+| R3-3 | Repo-level release manifest covering AMBP, reports, evidence, manifests, README/AGENTS | `RELEASE-MANIFEST.json`, `scripts/build_release_manifest.py` | verify exit 0 |
+| R3-4 | Full README and AGENTS rebuild matching R3 state and future-session rules | `README.md`, `AGENTS.md` | No stale R1/R2 route claims |
+| R3-5 | Re-verify with current AES 1.1.2 / CKRS 0.9.0 / PA toolchains; update admission hashes | `VERIFY.md`, `AMBP/ADMISSION.json` | all audits/manifests/imports pass |
+| R3-6 | Publish R3 via Owner-authorized GitHub credential; verify fresh public clone/readbacks | public repo commit, `VERIFY.md` | 0 manifests errors |
+| R3-7 | Closeout and handoff for a fresh session | `CLOSEOUT.md`, `HANDOFF.md` | Remaining work and commands explicit |
