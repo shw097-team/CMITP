@@ -36,7 +36,7 @@
 | CKRS strict report-audit | `ok=true`；missing dimensions=[]；locators=15、distinct=15；source coverage=1.0；explicit file locators 6/6 valid、0 invalid、0 unresolved | receipt `run/report-audit.json`，`e52cf6a8…d074c6` |
 | Query coverage | 6 exact lexical queries / 258 hits / 6 ledgers；沒有將 fallback/平台提取冒充 U1 直接 | `run/query-summary.json` |
 | Canonical report | 唯一、自足、位於 run dir | `run/research-report.md`，`2beb8c46…610d0e` |
-| Delivery manifest | `ok=true`；file_count=221；23,296,366 bytes；missing/unlisted/hash/bytes/unsafe/duplicate 全空 | `run/delivery-manifest.json`，`b0428cbb…6e9afd` |
+| Delivery manifest | `ok=true`；file_count=221；23,296,366 bytes；missing/unlisted/hash/bytes/unsafe/duplicate 全空 | `run/delivery-manifest.json`，`76c7a6a3…b754bf` |
 | Public evidence index | 25 sources；with raw bytes/SHA-256/status；分級 official/primary/community/video/benchmark/paper；Reddit 直讀 failed→UNAVAILABLE | `run/evidence/public-evidence.json` |
 
 > Manifest hash 是「最後一次 O8 完成後重新 build + verify」的值；O8 之後不得再修改 `run/` 內檔案，除非重跑 manifest。Root `VERIFY.md`、`TASKS.md` 於最終 commit 推送，不屬 `run/` manifest。
@@ -67,7 +67,7 @@
 
 - B1 **PASS**（43/57/22 與 bundle hash/digest 一致）。
 - B2 **PASS**（loopback trust 已進報告、契約、AC/D-REQ/D-AC/trace，未冒充已驗收）。
-- B3 **有條件 PASS**：初始公開讀回經獨立核實為真；尚有兩項流程阻斷：manifest 因後續修正過期、`VERIFY.md` 尚未存在。→ 本檔已建立；manifest 已於 O8 完成後重建/verify 為 221 files `b0428cbb…`，狀態與本 commit 同步。最終 commit 推送後再做一次 `git ls-remote` + 公開 clone 讀回。
+- B3 **有條件 PASS**：初始公開讀回經獨立核實為真；尚有兩項流程阻斷：manifest 因後續修正過期、`VERIFY.md` 尚未存在。→ 本檔已建立；manifest 已於 LF 位元組對齊後重建/verify 為 221 files `76c7a6a3…`，狀態與本 commit 同步。最終 commit 推送後再做一次 `git ls-remote` + 公開 clone 讀回。
 - Advisory 已處理：`remote-readback-initial.json` 改記 UTF-8 bytes 與 chars；報告 claim ceiling 改為來源 origin 未證（不與 repo 公開讀回混淆）；6.2 增加 Assurance/Release 投影；PACK01 缺件措辭註明；cross-comparison 更新 D-REQ-01..08 與風險 R-11。
 - 秘密檢查：PASS。
 
