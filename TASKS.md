@@ -39,7 +39,7 @@ Status legend: `TODO`, `DOING`, `DONE`, `BLOCKED`, `SKIPPED`.
 | T23 | T22 | R3 | Publish R3 through Owner-authorized GitHub credential; public clone readback | remote commit `a71cc88` + `VERIFY.md` | DONE |
 | T24 | T23 | R3 | Produce complete CLOSEOUT and HANDOFF for new session | `CLOSEOUT.md`, `HANDOFF.md` | DONE |
 
-## Revision 4 — Full Executable AMBP, Executable Construction Admission (PASSED / pending publish)
+## Revision 4 — Full Executable AMBP, Executable Construction Admission (COMPLETE)
 
 Legend for R4: `DOING`, `DONE`, `BLOCKED`, `NOT_RUN`. No row is `DONE` without its actual artifact/command receipt.
 
@@ -55,4 +55,4 @@ Legend for R4: `DOING`, `DONE`, `BLOCKED`, `NOT_RUN`. No row is `DONE` without i
 | R4-08 | R4-05,R4-06,R4-07 | M2 | Internal audit/repair loop: intent/source-reverse/regression/drift/coverage/destructive/feasibility/automation/conflicts/governance | `report/r4/audits/*`, `acceptance/findings-and-resolution.tsv`, `evidence/self-audit.json` | DONE |
 | R4-09 | R4-08 | Reviewer | Independent fresh-context read-only review; repair blocking findings; re-review until PASS | `report/r4/reviews/independent-review.md`, `acceptance/findings-and-resolution.tsv` | DONE |
 | R4-10 | R4-09 | M3 | Build active R4 admission record, report audits/manifests, repo manifest; run secret scan and full regression | `AMBP/ADMISSION.json`, `report/r4/research-report.md`, `report/r4/report-audit.json`, `RELEASE-MANIFEST.json` | DONE |
-| R4-11 | R4-10 | M3 | Publish through Owner-authorized GitHub credential; fresh public clone readback; update closeout/handoff/verify | `VERIFY.md`, `CLOSEOUT.md`, `HANDOFF.md`, remote commit + clone receipts | DOING |
+| R4-11 | R4-10 | M3 | Publish through Owner-authorized GitHub credential; fresh public clone readback; update closeout/handoff/verify | `VERIFY.md`, `CLOSEOUT.md`, `HANDOFF.md`, remote commit `5ba1408` + fresh clone readback | DONE |

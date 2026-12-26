@@ -1,4 +1,72 @@
-# CMITP v0.1.0 R3 — New Session HANDOFF
+# CMITP v0.1.0 R4 — New Session HANDOFF (CURRENT)
+
+> 你正在接手 **CMITP v0.1.0 AMBP R4**。先讀 `AGENTS.md`、`AMBP/ADMISSION.json`、`report/r4/MASTER-BLUEPRINT.md`、`report/r4/research-report.md`、`VERIFY.md`、`CLOSEOUT.md` 與本檔。不要重做已完成的 R1/R2/R3 研究；R4 已通過獨立審查並發布。
+
+## 1. 目前狀態（一句話）
+
+- **產品版本：** CMITP `v0.1.0`
+- **AMBP revision：** `R4`（`2026.12.26-cmitp-v010-r4-full-executable`）
+- **Admission：** `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION`；execution/construction `OPEN`；product `NOT_RELEASED`
+- **唯一正式 route：** OpenCode Go 官方 Responses direct `https://opencode.ai/inference/go/openai/v1` → `deepseek-v4.1-flash`
+- **Legacy：** baseline A／Owner 手動 fallback only；禁止自動 fallback
+- **Bundle digest：** `05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747`（6 members，scope_state OPEN）
+- **R4 technical commit：** `5ba14087d432c8d5b9f59c4bf90aaa0506e6cd43`（已推 main；fresh public clone readback PASS）
+- **Root manifest：** 355 files / 25,080,808 bytes / `bdf727c15accc4d0d1a37f9ef5039bc1170d4eb0c231c0394fb265e6eb360856`
+
+## 2. 權威入口
+
+1. `AGENTS.md`
+2. `AMBP/ADMISSION.json`、`AMBP/README.md`
+3. `report/r4/MASTER-BLUEPRINT.md`、`report/r4/research-report.md`
+4. `report/r4/sources.json`、`report/r4/traceability.json`
+5. `report/r4/construction-lease.json`、`report/r4/OWNER-REQUEST.md`、`report/r4/OWNER-AUTHORIZATION.json`
+6. `report/r4/acceptance/`（requirements/AC/WO/oracles/tools/risks/future-intents/findings）
+7. `report/r4/reviews/independent-review.md`、`report/r4/evidence/self-audit.json`
+8. `report/r4/bundle/`、`report/r4/verification/`、`RELEASE-MANIFEST.json`
+9. R3 history: `AMBP/history/r3-ADMISSION.json`、`run/research-report.md`、`direct-revision/`、`archive/`（唯讀）
+
+## 3. 已完成（不要重做）
+
+- R3 研究與官方 direct HTTP smoke、R4 direct HTTP probe（含 `previous_response_id` 400 與完整 conversation tool-result 200）
+- 隔離 Native Codex CLI 單回合 direct route 實測（exit 0、回 OK）；policy-blocked tool loop 與 sandbox network failure 原樣保留
+- R4 AMBP four-PACK、MASTER、acceptance/trace/tool/risk/oracle ledgers
+- PA Blueprint Compiler 0.6.1 compile preflight、bundle 驗證、bundle-info、candidate import
+- 8 份 audits、findings-and-resolution、self-audit、3 輪 fresh-context independent review（最終 PASS）
+- CKRS strict report audits（R4/R3 main/R3 delta）、R3 manifests、R4 ledger validator、secret/PII scan、root manifest verify
+- GitHub push `main` 與 fresh public clone readback；CURRENT status docs 已更新
+
+## 4. 尚未執行（下游產品施工／Release HOLD）
+
+順序依 R4 DAG（spike/oracle/minimal LOOP 在 install 前）：
+
+1. **先驗 portable Responses Native Codex feasibility**（R4-WO-04）：若原生 config/flag 無法完成 full-conversation continuation，而需自建 adapter/proxy，立即 STOP/HOLD 回 Owner；不得新增 gateway。
+2. **Host binding / credential launcher / independent thin controller**：隔離 CODEX_HOME、lock、quiesce、readback；Hermes install-state lock 需 install-owner remediation。
+3. **Capability spike + native tool-loop oracle + minimal LOOP**，然後才 install/rollout；未證能力保持 `UNVERIFIED_PENDING`，confirmed unsupported 需 HOLD/Owner 新 revision。
+4. **實際 CMITP 軟體實作**：`CMITP/` thin management pack、`cmitp.ps1`、config/profile/catalog、CLI interface/receipt v2、transaction/rollback/LKG、Desktop/Hermes native E2E。
+5. **A/B gain**：封存 protocol、Legacy listener trust、per-arm 隔離、全嘗試與成本、品質非劣。
+6. **獨立 AES/FDE Assurance 與 Owner release**：全部必要 AC PASS 前 product 永久不是 `RELEASED`；formal J5/host attestation 若不可得需明示限制。
+
+## 5. 驗證／變更順序
+
+1. 先讀 `AGENTS.md` §5。
+2. 更新 `report/r4` canonical sources/ledgers → `python -B report/r4/build_r4.py`
+3. `python -B scripts/build_r4_bundle.py` → PA `bundle-info` → PA `import --candidate`
+4. `python -B scripts/validate_r4_ledgers.py` → `python -B scripts/scan_r4_secrets.py --opencode-key-file <path> --github-cred-file <path>`（不把值寫入任何文件）
+5. CKRS report-audit（R4 與 R3 main/delta）→ self-audit → `scripts/build_admission.py` → `scripts/build_release_manifest.py build/verify`
+6. 更新 active technical content 後需新的 fresh-context independent review PASS；不得覆寫 R3/archive 歷史。
+7. 若改動 admission/findings，需同步維持 owner/lease/self-audit/bundle/manifest hash 鏈；任何 stale hash 都是 blocker。
+
+## 6. 安全與邊界
+
+- 憑證只由 Owner-controlled child-process env 注入；不寫 config/repo/argv/log/backup/receipt；`OPENCODE_API_KEY` 缺失或 401/403/429 fail-closed。
+- Direct profile 不得解析至 `/zen/go/v1`、`desktop_router`、`127.0.0.1:10102`；Legacy blocks 可保留但不選用。
+- R4 `CONSTRUCTION_OPEN` 不是 `RELEASED`；HTTP/native CLI smoke 不是 Desktop/Hermes E2E。
+- 3 個 R3 immutable public-raw YouTube HTML 的 vendor public-client 常數由 `RISK-22/F-26` 揭露，不輸出值；R3 bytes 不改寫。
+- 任何未證能力不得用 metadata/boolean 升格；任何核心 `CONFIRMED_UNSUPPORTED` 必須 HOLD + Owner 新 revision/waiver。
+
+---
+
+# CMITP v0.1.0 R3 — New Session HANDOFF (HISTORICAL)
 
 > 你正在接手 **CMITP v0.1.0 R3**。  
 > 請先讀 `AGENTS.md`，再讀 `AMBP/ADMISSION.json`、`VERIFY.md`、`CLOSEOUT.md` 與本檔。不要重跑已完成的 R1/R2/R3 研究或已通過的 smoke，除非發現版本/證據漂移。

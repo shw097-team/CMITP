@@ -1,4 +1,32 @@
-# CMITP v0.1.0 R3 — Session CLOSEOUT
+# CMITP v0.1.0 R4 — Session CLOSEOUT (CURRENT)
+
+日期：2026-12-26（Asia/Taipei）
+
+## R4 outcome
+
+本次 session 完成 CMITP v0.1.0 的 R4 完整可執行 AMBP 編制、修補、實測、獨立審查與發布：
+
+1. **Scope 修正**：本次只有 CMITP v0.1.0／AMBP R4；移除污染命名與誤植版本，來源長期延展只保存在 non-normative `future-intents.tsv`，不建立未來版本或 v0.1 gate。
+2. **AMBP package**：72 REQ、91 AC、42 WO、59 named tools、22 risks、33 contracts、34 oracles、72 trace rows；四 PACK、MASTER、acceptance ledgers、bundle、audits、verification 全落盤。
+3. **獨立審查**：經 3 輪 fresh-context read-only 審查；前兩輪 blocker 已逐項修補，第三輪無 blocker 並回 `VERDICT: PASS`；記錄於 `report/r4/reviews/independent-review.md`。
+4. **實測與證據**：HTTP direct probe（text low/high/max、two function_call、previous_response_id 400、full-conversation tool-result 200）；隔離 Native Codex CLI 單回合 direct 成功；policy-blocked tool loop 與沙箱網路失敗原樣保留，不升格 Native E2E。
+5. **工具鏈**：AES 1.1.2 / AMBP r20、CKRS 0.9.0、PA Blueprint Compiler 0.6.1、PA FDE Stack 0.5.1；PA compile preflight、bundle validate/bundle-info、candidate import、CKRS audit/manifests、root manifest 全通過。
+6. **安全/隱私**：Owner exact credential 0 命中；active/authored secret 0；PII 0；credential path literal 已移除；3 個 R3 immutable YouTube vendor public-client 常數以 RISK-22/F-26 明示揭露，不輸出值。
+7. **公開交付**：R4 技術 commit `5ba14087d432c8d5b9f59c4bf90aaa0506e6cd43` 已推 `main`；fresh public clone readback 全數通過。
+
+## R4 admission state
+
+- `AMBP/ADMISSION.json`：`ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION`；execution/construction `OPEN`；product `NOT_RELEASED`。
+- R4 bundle digest：`05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747`；candidate import `formal=false`、`scope_state=OPEN`。
+- Root manifest：355 files / 25,080,808 bytes / `bdf727c15accc4d0d1a37f9ef5039bc1170d4eb0c231c0394fb265e6eb360856`。
+
+## R4 non-claims / remaining HOLD
+
+CMITP 軟體尚未實作；Desktop/Hermes native E2E、成功 native tool-result loop／Apply Patch／Code Mode／parallel／Native Subagent／Compaction／Resume、credential canary、A/B gain、formal J5、product `RELEASED` 皆保持 `NOT_RUN/HOLD`。下一步為依 R4 AMBP 與 `construction-lease.json` 在授權 envelope 內開始下游產品施工；不得把 R4 construction admission 當作產品發布。
+
+---
+
+# CMITP v0.1.0 R3 — Session CLOSEOUT (HISTORICAL)
 
 日期：2026-12-26（Asia/Taipei）
 

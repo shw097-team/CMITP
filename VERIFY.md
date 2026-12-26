@@ -1,4 +1,44 @@
-# CMITP v0.1.0 — R3 AMBP Admission & Hygiene Verification
+# CMITP v0.1.0 — R4 Executable AMBP Verification (CURRENT)
+
+> 日期：2026-12-26（Asia/Taipei）  
+> 本節只陳述已實跑／readback 證據。R4 是 Owner-authorized executable-construction AMBP；product state 為 `NOT_RELEASED`。
+
+## R4 admission and bundle
+
+| 項目 | 結果 |
+|---|---|
+| Admission record | `AMBP/ADMISSION.json`，SHA-256 `5420a3adf74f40e99c6bf9842bd871529e7d7fdfd8149c35d64237950b3136ab` |
+| Status | `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION`；execution/construction `scope_state=OPEN`；product `NOT_RELEASED` |
+| Independent review | `report/r4/reviews/independent-review.md`；fresh-context reviewer `VERDICT: PASS` |
+| R4 revision | `2026.12.26-cmitp-v010-r4-full-executable` |
+| R4 bundle | `report/r4/bundle/bundle.json`；digest `05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747`；6 files；bundle `scope_state=OPEN` |
+| Candidate import | `report/r4/verification/ambp-import-root-r4/current.json`；同一 digest、`formal=false`、`scope_state=OPEN` |
+| Counts | **72 REQ / 91 AC / 42 WO / 59 tools / 22 risks / 33 contracts / 34 oracles / 72 trace rows** |
+| Pre-open AC PASS | R4-AC-01、02、03、04、28、30；其餘 implementation/release AC 保持 `PLANNED_NOT_RUN` |
+| R4 report audit | strict report audit ok；16 locators / 16 distinct；source coverage 1.0；無 missing dimensions |
+| Ledger validator | ok=true；DAG 42 nodes acyclic；AC/WO/oracle trace 全閉合；active roots 污染字詞 0 |
+| Secret/PII scan | Owner exact hits 0；active/authored secret hits 0；active R4 PII hits 0；3 個 R3 immutable YouTube vendor public-client 常數以 `RISK-22`／`F-26` 揭露，不輸出值 |
+| Root release manifest | `RELEASE-MANIFEST.json`；355 files / 25,080,808 bytes / SHA-256 `bdf727c15accc4d0d1a37f9ef5039bc1170d4eb0c231c0394fb265e6eb360856` |
+| R3 retained manifests | run `7058369f…6ac4`（211 files）exit 0；delta `7f227c2b…b5d14`（38 files）exit 0 |
+
+## R4 native/direct evidence ceiling
+
+- `official-responses-smoke.json` / `direct-route-r4.json`：text low/high/max 200 回 `OK`；low 同回合回 `ping`／`echo` 兩個 `function_call`；`previous_response_id` 400；完整 conversation tool-result HTTP 200 completed。
+- 隔離 Native Codex CLI `native-cli-probe.json`：單回合 direct route exit 0，輸出 `OK`；`native-cli-tool-probe-write.json`：多輪 tool-call/error 回合完成但本機命令被 sandbox policy 阻擋；`native-cli-probe-sandbox-network-failure.json` 保留預設沙箱網路失敗原樣。
+- **NOT_RUN / HOLD**：CMITP 軟體實作、Desktop/Hermes native E2E、成功 native tool-result loop、Code Mode、parallel、Native Subagent、Compaction/Resume、A/B gain、formal J5、product `RELEASED`。
+
+## R4 GitHub publication and fresh public clone readback
+
+- Repository：https://github.com/shw097-team/CMITP （public / main）
+- R4 technical admission commit：`5ba14087d432c8d5b9f59c4bf90aaa0506e6cd43`（short `5ba1408`）已推送 `main`。
+- Fresh public clone：`git clone --depth 1` 成功；clone HEAD 同一 commit；clone working tree clean。
+- Remote checks all exit 0：`build_release_manifest.py verify`（355/355）；R4 `bundle-info`（digest `05993897…aceb747`）；R4 strict `report-audit`（ok, locators=16, coverage=1.0）；R4 ledger validation（ok, banned terms={}）；R3 run/delta `manifest-verify`。
+- Remote admission readback：`ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION` / execution `OPEN` / construction `OPEN` / product `NOT_RELEASED`；review_passed=true；admission SHA-256 `5420a3ad…3136ab`；root manifest SHA-256 `bdf727c1…360856`。
+- 後續 status-only commit 只更新 `VERIFY.md`／`CLOSEOUT.md`／`HANDOFF.md`／`TASKS.md`；不改變技術 manifest；最新 commit 以 `git log -1` 為準。
+
+---
+
+# CMITP v0.1.0 — R3 AMBP Admission & Hygiene Verification (HISTORICAL)
 
 > 日期：2026-12-26（Asia/Taipei）  
 > 本檔只陳述已實跑/readback 證據。R3 是 **Owner-authorized AMBP compilation admission**；execution scope 仍 `HOLD`。
