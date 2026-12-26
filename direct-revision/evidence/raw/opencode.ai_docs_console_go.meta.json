@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://opencode.ai/docs/console/go/",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html",
+    "bytes":  89513,
+    "sha256":  "3a3403fd913758180159a20547dd20b0cc4c151fc6ebfe8e9ff51558f9509f5c",
+    "body":  "opencode.ai_docs_console_go.body",
+    "fetched_at":  "2026-12-26T19:18:20.4883298+08:00",
+    "elapsed_ms":  368,
+    "error":  null
+}

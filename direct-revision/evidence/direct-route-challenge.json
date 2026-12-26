@@ -1,0 +1,20 @@
+{
+  "claim_id": "CMP-DIRECT-VS-LEGACY-PRIMARY",
+  "prior_conclusion": "Legacy Loopback must remain the v0.1 primary route because it already exists and works.",
+  "challenge_query": "唯一正式目標",
+  "sources": [
+    {
+      "source_id": "R2-MAIN-L59",
+      "id": "R2-MAIN-L59",
+      "locator": "file:research-report.md:59",
+      "digest": "7fccbfc53e2ed98989e5cff7c5d019d662dd490e4636461e13c34f77e7cf0ba6",
+      "excerpt": "把 OpenCode Go 官方 Responses 直連列為 v0.1 唯一正式目標",
+      "authority": "owner_directed_research",
+      "freshness": "2026-12-26",
+      "origin_key": "r2-canonical-report"
+    }
+  ],
+  "experiment": {
+    "status": "NOT_RUN"
+  }
+}

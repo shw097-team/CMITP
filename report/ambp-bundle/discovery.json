@@ -49,6 +49,24 @@
       ]
     },
     {
+      "turn": "OWNER-06",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "目前 Legacy 本機 Loopback 轉接路由已經在用；另外建立非閹割版 OpenCode Go 官方 Responses 直連路由，才符合用戶原始意圖。",
+      "refs": [
+        "user:2026-12-26-direct-route-corrective-clarification"
+      ]
+    },
+    {
+      "turn": "OWNER-07",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "必須以「OpenCode Go 官方 Responses 直連路由」路線，對本地 Codex 與 DeepSeek 1214 模型接入修正研究報告，並只補充相關所需研究，不重複已做研究。",
+      "refs": [
+        "user:2026-12-26-direct-route-revision-request"
+      ]
+    },
+    {
       "turn": "AI-PLAN",
       "speaker": "assistant",
       "role": "inferred",
@@ -87,10 +105,23 @@
       ]
     },
     {
+      "turn": "CONFLICT-DIRECT-ROUTE",
+      "speaker": "Owner-correction",
+      "role": "conflict",
+      "text": "Owner 明確否決先前把 Legacy Loopback 當 v0.1 正式目標的基線：v0.1 正式目標改為 OpenCode Go 官方 Responses 直連；Legacy Loopback 只保留為既有 baseline A／手動 fallback。",
+      "refs": [
+        "user:2026-12-26-direct-route-corrective-clarification",
+        "user:2026-12-26-direct-route-revision-request"
+      ],
+      "supersedes": [
+        "AI-PLAN-LEGACY-LOOPBACK-PRIMARY-BASELINE"
+      ]
+    },
+    {
       "turn": "MISSING-OWNER-RATIFICATION",
       "speaker": "Owner",
       "role": "missing",
-      "text": "尚未取得 Owner 對 CMITP-MVP-BP-001、命名、35 REQ、40 AC、22 WorkOrder 與發布條件的正式核定。",
+      "text": "Owner 已明確給定官方 Responses 直連路線；但尚未對 R2 Blueprint 的完整 REQ／AC／WO 與發布條件作正式逐項核定。",
       "refs": [
         "source/CMITP v0.1.0_方案.md:38",
         "source/CMITP v0.1.0_方案.md:1529"
@@ -109,10 +140,10 @@
       "turn": "MISSING-GO-CAPABILITY",
       "speaker": "environment",
       "role": "missing",
-      "text": "OpenCode Go 對 Standard Flash 的有效 context、reasoning levels、Code Mode、parallel tools、image 等能力尚未以授權 inference/usage 證據資格化。",
+      "text": "R2 官方 direct /responses smoke 已通過：high 文字回 OK；low 同 response 回 ping/echo 兩個 function_call；model=deepseek-v4.1-flash、billing_source=go。尚未跑完整 tool-result loop、Desktop/Hermes direct native E2E、Code Mode／Subagent／Compaction 與 A/B gain。",
       "refs": [
-        "source/CMITP v0.1.0_方案.md:558-577",
-        "source/CMITP v0.1.0_方案.md:700-702"
+        "direct-revision/evidence/official-go-evidence.json",
+        "direct-revision/evidence/official-responses-smoke.json"
       ]
     }
   ],
@@ -121,7 +152,7 @@
       "turn": "MISSING-OWNER-RATIFICATION",
       "speaker": "Owner",
       "role": "missing",
-      "text": "尚未取得 Owner 對 CMITP-MVP-BP-001、命名、35 REQ、40 AC、22 WorkOrder 與發布條件的正式核定。",
+      "text": "Owner 已明確給定官方 Responses 直連路線；但尚未對 R2 Blueprint 的完整 REQ／AC／WO 與發布條件作正式逐項核定。",
       "refs": [
         "source/CMITP v0.1.0_方案.md:38",
         "source/CMITP v0.1.0_方案.md:1529"
@@ -140,10 +171,10 @@
       "turn": "MISSING-GO-CAPABILITY",
       "speaker": "environment",
       "role": "missing",
-      "text": "OpenCode Go 對 Standard Flash 的有效 context、reasoning levels、Code Mode、parallel tools、image 等能力尚未以授權 inference/usage 證據資格化。",
+      "text": "R2 官方 direct /responses smoke 已通過：high 文字回 OK；low 同 response 回 ping/echo 兩個 function_call；model=deepseek-v4.1-flash、billing_source=go。尚未跑完整 tool-result loop、Desktop/Hermes direct native E2E、Code Mode／Subagent／Compaction 與 A/B gain。",
       "refs": [
-        "source/CMITP v0.1.0_方案.md:558-577",
-        "source/CMITP v0.1.0_方案.md:700-702"
+        "direct-revision/evidence/official-go-evidence.json",
+        "direct-revision/evidence/official-responses-smoke.json"
       ]
     }
   ],
@@ -173,6 +204,19 @@
       ],
       "supersedes": [
         "AI-PROPOSAL-V01-FULL-CREDENTIAL"
+      ]
+    },
+    {
+      "turn": "CONFLICT-DIRECT-ROUTE",
+      "speaker": "Owner-correction",
+      "role": "conflict",
+      "text": "Owner 明確否決先前把 Legacy Loopback 當 v0.1 正式目標的基線：v0.1 正式目標改為 OpenCode Go 官方 Responses 直連；Legacy Loopback 只保留為既有 baseline A／手動 fallback。",
+      "refs": [
+        "user:2026-12-26-direct-route-corrective-clarification",
+        "user:2026-12-26-direct-route-revision-request"
+      ],
+      "supersedes": [
+        "AI-PLAN-LEGACY-LOOPBACK-PRIMARY-BASELINE"
       ]
     }
   ],

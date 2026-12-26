@@ -1,7 +1,7 @@
 # CMITP v0.1.0 Research PLAN
 
 mission_id: `cmitp-v010-ambp-research-loop`
-status: `COMPLETED` (research/publication loop); Blueprint remains `DRAFT/HOLD`
+status: `R2_VERIFICATION_IN_PROGRESS`; Blueprint remains `DRAFT/HOLD`
 canonical_writer: Main agent only
 source_policy: `CMITP v0.1.0_方案.md` is primary; `CMITP v0.1.0_討論.md` is corroborating design history. User instructions and quoted Owner intent outrank AI-authored proposals inside either document.
 
@@ -33,3 +33,16 @@ source_policy: `CMITP v0.1.0_方案.md` is primary; `CMITP v0.1.0_討論.md` is 
 - Missing authorization, unavailable GitHub credentials, failed remote write, or unavailable public sources are recorded as `BLOCKED`/`LIMITED`; never fabricated.
 - Local runtime evidence is marked `TEST_ENV_ONLY`; no formal qualification or host attestation is claimed.
 - Secret material is excluded from all files, command output, commit content, and evidence receipts.
+
+## Revision 2 — Official Responses Direct Correction (Owner-directed)
+
+Goal: supersede R1's Legacy-Loopback-primary baseline with **OpenCode Go official Responses direct** as v0.1's sole formal target; retain Legacy only as baseline A / Owner manual fallback. Reuse R1 research; only fill direct-route evidence gaps.
+
+| ID | Work | Evidence | Gate |
+|---|---|---|---|
+| R2-0 | Bind Owner correction + append conflict/supersession in Blueprint; revise PLAN/TASKS | `report/build_ambp_sources.py`, updated turns | Owner explicit turns > AI/R1 baseline |
+| R2-1 | Targeted public GET only: official Codex/Go/model-list pages; public Go `/models`; no repeat of completed research | `direct-revision/evidence/raw`, `go-models`, `official-go-evidence.json` | Official exact endpoint / metadata captured |
+| R2-2 | Local auth preflight GET `/models`, `/usage`; then Owner-authorized minimal billed `/responses` text-high and two-tool-low smoke | `direct-revision/evidence/openai-go-auth-probe.json`, `official-responses-smoke.json` | auth 200/200 + Responses 200/completed, model/billing=go |
+| R2-3 | Rewrite canonical report + delta report + cross-comparison; direct config/profile/Desktop/Hermes/credential-env/rollback contract | `run/research-report.md`, `direct-revision/research-report.md`, `run/cross-comparison.md` | No R1 legacy-primary contradiction remains |
+| R2-4 | Recompile AMBP R2: 46 REQ / 61 AC / 24 WO, trace 46 rows, preserve HOLD | `report/ambp-bundle`, `report/traceability.json` | Bundle hashes/digest + trace assert |
+| R2-5 | Strict report audits, delta CKRS JIT, manifest/remote readback, public GitHub commit | `run/report-audit.json`, `direct-revision/`, `VERIFY.md`, GitHub | All checks pass; full Desktop/Hermes native E2E & A/B remain NOT_RUN |

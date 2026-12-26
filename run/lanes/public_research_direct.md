@@ -1,5 +1,7 @@
 # CMITP v0.1.0：2026-12-15 後公開資料直接研究（Main 補充 M3）
 
+> **R2 note：** 本 lane 保留 R1 完成的公開研究；R2 只在其上補充官方 OpenCode Go/Codex direct-route 證據（見 `run/direct-revision/research-report.md` 與 `official-go-evidence.json`），不重做本 lane。
+
 > 擷取日：2026-12-26（Asia/Taipei）  
 > 方法：以**無帳號、無 Cookie、無憑證的公開 HTTPS GET** 抓取原始頁面/API，保存 raw bytes、SHA-256、狀態碼與擷取時間；結構化索引見 [`../evidence/public-evidence.json`](../evidence/public-evidence.json)。這是研究讀回，不是 host attestation 或正式驗收。  
 > 與 M3 的關係：M3 初次 `web_search` 因平台額度只完成 3 個查詢，屬 `LIMITED`；本補充以直接 HTTP 讀回官方/ GitHub/ arXiv/ YouTube/獨立博客後補齊，但仍不宣稱「全網完備」。

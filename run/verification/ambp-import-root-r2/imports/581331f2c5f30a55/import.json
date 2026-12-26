@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "bundle_digest": "581331f2c5f30a55bff863740de62927736b8c7a419241249f29bc5b03dd961d",
+  "mission_id": "cmitp-v0.1.0-ambp-research",
+  "revision": "2026.12.26-cmitp-v010-r2-direct",
+  "formal": false,
+  "approval_id": null,
+  "imported_at": "2026-12-26T19:52:49+0800",
+  "readback": {
+    "packs/01-intent-outcomes.md": "434cbc7f368cc4c450926d794f4def8ef0bbafe31133e571080d707fc3101127",
+    "packs/02-domain-requirements.md": "ef83144ab19742fe36110d89f96d45ad397fb6fd327ccff792584bb3c795a5ce",
+    "packs/03-architecture-contracts.md": "143cf776bb1258f974d147fe32eafcb937cfa02d164d734d1d8a64c788638c24",
+    "packs/04-implementation-verification.md": "3795b0259d566a096c7c6302dba08063f63c9dabd8b015be4be157cb0ec5db8b",
+    "dag.tsv": "70efc3d94588dd1a3728e1fc1c916867c86cbdaf9e4c56d47d5873983cdaa491",
+    "discovery.json": "f03ed25bd6ff4b1ff9b2eebb822e511787cb1573fc61f7e6d50c8d857300b3bd"
+  }
+}

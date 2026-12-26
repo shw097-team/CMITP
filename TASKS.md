@@ -15,3 +15,14 @@ Status legend: `TODO`, `DOING`, `DONE`, `BLOCKED`, `SKIPPED`.
 | T09 | T07,T08 | M6 | Build evidence manifests and run CKRS report-audit, ledger-summary, manifest-build/verify | `run/research-report.md`, `run/report-audit.json`, `run/delivery-manifest.json`, `run/verification/` | DONE |
 | T10 | T07,T08,T09 | M7 | Create public GitHub repo `shw097-team/CMITP` using user-authorized credential without persisting it; push execution artifacts | `run/verification/remote-readback-initial.json` + final push | DONE |
 | T11 | T09,T10 | M8 | Fresh-context verification, secret scan, remote readback and goal closure | `VERIFY.md`, `run/verification/fresh-review.md`, `run/verification/fresh-review-2.md` | DONE |
+
+## Revision 2 — Official Responses Direct Correction
+
+| ID | Depends | Lane | Task | Evidence / output | Status |
+|---|---|---|---|---|---|
+| T12 | T11 | R2 | Bind Owner correction: Legacy Loopback is baseline/fallback only; official Go Responses direct is v0.1 sole formal target | `report/ambp-sources.json`, `run/research-report.md#0` | DONE |
+| T13 | T12 | R2 | Targeted public supplemental research only: official Codex/Go/model-list docs + public `/models` metadata | `direct-revision/evidence/official-go-evidence.json` | DONE |
+| T14 | T12 | R2 | Local auth/usage GET probe + Owner-authorized minimal billed official `/responses` text-high and two-tool-low smoke; secret never recorded | `openai-go-auth-probe.json`, `official-responses-smoke.json` | DONE |
+| T15 | T13,T14 | R2 | Rewrite canonical R2 report + delta report + cross-comparison; direct config/profile/env/rollback contract | `run/research-report.md`, `direct-revision/research-report.md`, `run/cross-comparison.md` | DONE |
+| T16 | T15 | R2 | Recompile AMBP R2 46 REQ/61 AC/24 WO; update traceability and HOLD gates | `report/ambp-bundle`, `report/traceability.json` | DONE |
+| T17 | T16 | R2 | Audit, delta JIT, manifest, fresh verification, public GitHub push/readback | `run/report-audit.json`, `run/delivery-manifest.json`, `direct-revision/delivery-manifest.json`, `VERIFY.md`, remote commit | DOING |

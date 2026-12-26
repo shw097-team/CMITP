@@ -1,5 +1,7 @@
 # CMITP v0.1.0 — 獨立工程評估與 AMBP 編制審查（Lane M4）
 
+> **R2 supersession note：** 此 M4 lane 是 R1 的歷史工程評審，保留作證據；其「保留 Legacy Loopback 作 v0.1 主基線」建議已被 Owner 更正與 `run/research-report.md` R2 superseded。正式路線改為 OpenCode Go 官方 Responses 直連，Legacy 僅 baseline A／手動 fallback；R2 AMBP 為 46 REQ／61 AC／24 WO。
+
 | 項目 | 內容 |
 |---|---|
 | 評審角色 | Lane M4 — independent engineering / AMBP evaluator |

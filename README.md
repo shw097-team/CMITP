@@ -1,14 +1,18 @@
 # CMITP v0.1.0 — DeepSeek 1214 Native Tuning MVP
 
-**研究與 AMBP 編制交付 repository**（研究基準日：2026-12-26）
+**R2 官方 OpenCode Go Responses 直連修正版**（研究基準日：2026-12-26）
 
-> **狀態：`RESEARCH_COMPLETE / BLUEPRINT DRAFT-HOLD / IMPLEMENTATION NOT_RUN`**  
-> 本 repo 是 CMITP v0.1.0 的研究、工程評估、可編譯 AMBP Blueprint 與可重現證據；不是已實作或已驗收的 CMITP 軟體本體。任何下游不得把 `DRAFT/HOLD` 當成 execution grant、formal acceptance 或已獲得效能增益。
+> **狀態：`RESEARCH_AND_AMBP_CORRECTED / OFFICIAL RESPONSES TEXT+2-TOOL SMOKE VERIFIED / FULL NATIVE E2E & A-B NOT_RUN / BLUEPRINT DRAFT-HOLD`**  
+> R2 已依 Owner 更正，把 **OpenCode Go 官方 Responses 直連** 列為唯一正式目標；Legacy 本機 Loopback 僅保留為既有 baseline A／Owner 手動 fallback。本 repo 是研究、工程評估、可編譯 AMBP Blueprint 與可重現證據，不是已實作或已驗收的 CMITP 軟體本體。
 
 ## 快速入口
 
-- **唯一 canonical 研究報告：** [`run/research-report.md`](run/research-report.md)
-- **AMBP Blueprint（PA-ASES Blueprint Compiler 1.0 格式）：** [`report/ambp-bundle/`](report/ambp-bundle/)
+- **唯一 canonical 研究報告（R2）：** [`run/research-report.md`](run/research-report.md)
+- **R2 Delta 官方直連補充研究：** [`direct-revision/research-report.md`](direct-revision/research-report.md)
+- **官方 direct 證據索引：** [`direct-revision/evidence/official-go-evidence.json`](direct-revision/evidence/official-go-evidence.json)
+- **本地非計費 auth probe：** [`direct-revision/evidence/openai-go-auth-probe.json`](direct-revision/evidence/openai-go-auth-probe.json)
+- **官方 Responses 直連 smoke：** [`direct-revision/evidence/official-responses-smoke.json`](direct-revision/evidence/official-responses-smoke.json)
+- **AMBP Blueprint R2：** [`report/ambp-bundle/`](report/ambp-bundle/)
   - [`bundle.json`](report/ambp-bundle/bundle.json)
   - [`packs/01-intent-outcomes.md`](report/ambp-bundle/packs/01-intent-outcomes.md)
   - [`packs/02-domain-requirements.md`](report/ambp-bundle/packs/02-domain-requirements.md)
@@ -17,54 +21,63 @@
   - [`dag.tsv`](report/ambp-bundle/dag.tsv)
 - **逐條追溯矩陣：** [`report/traceability.json`](report/traceability.json)
 - **Plan / Tasks：** [`PLAN.md`](PLAN.md) · [`TASKS.md`](TASKS.md)
-- **交叉裁決：** [`run/cross-comparison.md`](run/cross-comparison.md)
-- **公開資料證據：** [`run/evidence/public-evidence.json`](run/evidence/public-evidence.json)
-- **本機唯讀證據：** [`run/lanes/local_integration.md`](run/lanes/local_integration.md) · [`run/evidence/local-integration-evidence.json`](run/evidence/local-integration-evidence.json)
-- **驗證：** [`VERIFY.md`](VERIFY.md)
+- **交叉裁決 R2：** [`run/cross-comparison.md`](run/cross-comparison.md)
+- **驗證總表：** [`VERIFY.md`](VERIFY.md)
 
-## 核心裁決
+## R2 核心裁決
 
-1. **Native-first、薄配置管理包、MVP-first** 成立：復用 Codex 原生 config/profiles/tools/session、OpenCode Go 既有接入與 DeepSeek v1.7.0 Catalog 供體；不自建 Gateway、模型 Router、Agent Runtime、Secret Vault 或 Codex Fork。
-2. **本地現實與方案示例有重大偏差**：本機有效路由是 `desktop_router → 127.0.0.1:10102 → OpenCode Go`，不是方案示例的 `model_provider="opencode-go"` 直連；既有 36-model catalog 已含部分 DeepSeek 調校欄位，其中 `supports_parallel_tool_calls=false`、`tool_mode=null`，因此不可直接複製 DeepSeek donor 的 `true / code_mode_only / v2`。
-3. **Standard model alias 可載明，但身份只到 `DOCUMENTED_ALIAS`**：本機只看到 `opencode-go/deepseek-v4.1-flash`，沒有不可變 `1214` 權重 digest；Fast／Ultra Fast／Free 不得混用或自動 fallback。
-4. **v0.1 的真正工作是受控 delta + 真工具資格化 + 可逆生命週期**：inspect/plan/install/doctor/rollback、顧問式 catalog/profile 差異、祕密遮罩、Desktop/Hermes 各自 Native E2E、AES/CKRS/PA 回歸與預註冊 A/B。
-5. **目前有三個明示 HOLD 缺口**：Owner 正式核定、Hermes 實際 Host Binding、OpenCode Go 有效能力/上游身份。缺口未解前不得生成正式 Release Grant 或修改真實宿主配置。
+1. **正式路線唯一：** Codex → `https://opencode.ai/inference/go/openai/v1/responses` → OpenCode Go 官方 Gateway（Responses→native API translation）→ `deepseek-v4.1-flash`。
+2. **Provider contract：** `[model_providers.opencode-go]`，name `OpenCode Go`、base_url `https://opencode.ai/inference/go/openai/v1`、env_key `OPENCODE_API_KEY`、wire_api `responses`；managed provider block 寫入 user `$CODEX_HOME/config.toml`。
+3. **Legacy Loopback 角色：** 現行 `desktop_router`/OpenCodeX 已是可用 baseline A；只保留為 Owner 手動 fallback，禁止作為 direct profile 預設、正式目標或自動 fallback。
+4. **官方 Go metadata 已補證：** public `/inference/go/v1/models` 200/42 models；`deepseek-v4.1-flash` = DeepSeek V4.1 Flash 1214、canonical `deepseek/deepseek-v4.1-flash-1214`、context 1,000,000、output 384,000、text+image input、tools+reasoning low/high/max、system_updates=true、effort_updates=false、recommended_api=chat-completions、base_url `/inference/go/openai/v1`。
+5. **本地非計費 auth probe：** 以既有 key 在記憶體內做 `GET /inference/go/v1/models` 與 `/usage`，均 HTTP 200；DeepSeek 存在、usage 三窗口 status ok；secret 未記錄。
+6. **Owner 授權官方 `/responses` smoke 已通過：** high 文字回 `OK`、`model=deepseek-v4.1-flash`、`billing_source=go`（50 tokens）；low 雙工具同 response 回 `ping`+`echo` 兩個 `function_call`（424 tokens）；response hash、usage 與 headers allowlist 已存。
+7. **尚未跑的完整 E2E：** Desktop/Hermes native direct activation、完整 tool-result loop、Apply Patch/Code Mode/Subagent/Compaction/Resume、A/B gain 與正式 Assurance；在這些通過前 Blueprint 仍 `HOLD`，不得稱 direct 接入已完整驗收或「最佳」。
 
-## AMBP 辨識
+## AMBP R2 辨識
 
 ```text
 mission_id      : cmitp-v0.1.0-ambp-research
-revision        : 2026.12.26-cmitp-v010-r1
-scope_ref       : CMITP-MVP-BP-001/DRAFT-HOLD
+revision        : 2026.12.26-cmitp-v010-r2-direct
+base_ref        : R1 bundle digest e0260ac7…43bc15
+scope_ref       : CMITP-MVP-BP-001/R2-DIRECT-ROUTE-DRAFT-HOLD
 scope_state     : HOLD
-requirements    : 43  (REQ-001..035 + D-REQ-01..08)
-acceptance      : 57  (AC-001..049 + D-AC-01..08)
-work orders     : 22  (WO-001..022)
+requirements    : 46  (REQ-001..035 + D-REQ-01..11)
+acceptance      : 61  (AC-001..049 + D-AC-01..12)
+work orders     : 24  (WO-001..024)
+bundle_digest   : 581331f2…3dd961d
 ```
 
-Bundle digest 可在 [`report/ambp-bundle/bundle.json`](report/ambp-bundle/bundle.json) 讀取並以 `sha256(canonical_json)` 重算；`bundle-info` 實跑讀回見 `VERIFY.md`。
+Bundle digest 與 files hash 可在 [`report/ambp-bundle/bundle.json`](report/ambp-bundle/bundle.json) 讀取並重算；最終實跑讀回見 [`VERIFY.md`](VERIFY.md)。
 
-## 重現與驗證（需要本地 PA-ASES/CKRS 1.x 工具鏈）
+## 重現與驗證
 
 ```powershell
-# Canonical report coverage audit (4 dimensions, 5 explicit file locators, 5/5 lane sources)
+# Canonical report strict coverage audit
 python -B <ckrs-root>\scripts\ckrs.py report-audit `
   --report run\research-report.md --brief-file run\brief.json `
   --source-root run\lanes --strict-coverage --out run\report-audit.json
 
+# R2 delta report audit
+python -B <ckrs-root>\scripts\ckrs.py report-audit `
+  --report direct-revision\research-report.md --brief-file direct-revision\brief.json `
+  --source-root run\lanes --strict-coverage --out direct-revision\report-audit.json
+
 # Delivery manifest verification
 python -B <ckrs-root>\scripts\ckrs.py manifest-verify `
   --manifest run\delivery-manifest.json --run-dir run
+python -B <ckrs-root>\scripts\ckrs.py manifest-verify `
+  --manifest direct-revision\delivery-manifest.json --run-dir direct-revision
 
-# AMBP bundle readback
+# AMBP R2 bundle readback
 python -B <pa-ases-blueprint-root>\scripts\pa_ases_cli.py `
   bundle-info --bundle report\ambp-bundle
 ```
 
-完整 raw 公開網頁/腳本快照存於 `run/evidence/public-raw*/`；`public-evidence.json` 是索引與分級（25 sources）。第三方網頁、腳本與 benchmark 的著作權/條款屬原權利人；本 repo 僅保存研究時讀回之證據，不重新授權第三方內容。本機證據中的使用者 home 與 credential filename 已泛化為 `<USER_HOME>` / `<OPENCODEGO_KEY_FILE>`，未保存任何秘密值。
+`run/evidence/public-raw*/` 與 `direct-revision/evidence/raw/`、`go-models/` 保存公開網頁/API raw；第三方內容權利屬原權利人。本機證據中的使用者 home 與 credential filename 已泛化，未保存任何 secret。`.gitattributes` 使用 `* -text` 與 LF-normalized manifest，確保跨平台 clone 的 SHA-256 可重現。
 
 ## 研究邊界
 
-- 本地調查是唯讀：未讀 credential 內容、未算其 hash、未寫入 config/plugin/router、未做計費 inference。
-- 公開來源部分無法證明日期（current official pages）、部分為單一 issue/video/vendor benchmark、部分只有 arXiv abstract；報告皆保留 `LIMITED/UNAVAILABLE/UNVERIFIED`。
-- 本研究不是正式 J5、host attestation、產品驗收或已實現效能增益的證明。
+- 本地調查是唯讀；R2 auth probe 只用既有 key 做非計費 GET；Owner 明確授權後才發送兩次最小計費官方 `/responses` smoke；未輸出 secret，未修改 config/plugin/router。
+- 已完成官方 `/responses` 文字與雙 function-call emission smoke；仍沒有 CMITP 業務程式、Desktop/Hermes native E2E、完整工具 loop、A/B gain、正式 Assurance／Release Grant。
+- R1 把 Legacy Loopback 當主基線的內容已 superseded；R1 的資料盤點與公開研究證據保留，不重複執行。

@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/go.mdx",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/plain; charset=utf-8",
+    "bytes":  26250,
+    "sha256":  "4e6252f2396ba082308d9ee78096339afbc475004a4259042b3abc72a950f213",
+    "body":  "raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_go.mdx.body",
+    "fetched_at":  "2026-12-26T19:18:21.1879245+08:00",
+    "elapsed_ms":  602,
+    "error":  null
+}

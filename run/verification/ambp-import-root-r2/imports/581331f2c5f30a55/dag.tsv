@@ -1,0 +1,25 @@
+task_id	depends_on	write_scope	expected
+WO-001		run/host-inventory	雙宿主唯讀盤點：binary/version/user/CODEX_HOME/profile/override，遮罩敏感值；CLI 僅列獨立驗證路徑，不新增第三正式宿主。
+WO-002		run/provider-inventory	盤點 Legacy baseline 與官方 Go direct：現有 desktop_router/opencode_go 舊設定、官方 endpoint https://opencode.ai/inference/go/openai/v1、wire_api responses、env OPENCODE_API_KEY、/models 與 /usage 非計費探測；不重用 /zen/go/v1 作 direct。
+WO-003	WO-001,WO-002	run/baseline-receipt	凍結遮罩配置摘要與欄位 diff；CMITP backup/journal 不含 secret，rollback 只還原 managed fields。
+WO-004	WO-003	run/baseline-results	執行調校前真實工程基線與可得用量/耗時，作為 A/B 的 A。
+WO-005		run/donor-lock	隔離下載 DeepSeek v1.7.0 donor、保存 SHA-256、審查 script 與允許欄位，不執行。
+WO-006	WO-001,WO-005	run/schema-report	以目標 Codex 版本核對 catalog/profile schema、profile layer 與其他模型保留行為。
+WO-007	WO-002,WO-005	run/capability-contract	以 OpenCode Go /inference/go/v1/models metadata 與 Codex schema 建 capability contract：1M context、384K output、low/high/max、tools/image/system_updates/effort_updates；平行/CodeMode/Subagent 留待 E2E。
+WO-008	WO-006,WO-007	run/candidate-catalog	生成候選適配 Catalog；未證能力保守，不覆蓋其他模型。
+WO-009	WO-008	run/candidate-profile	生成 official direct profile：model=deepseek-v4.1-flash、model_provider=opencode-go、官方 Responses base URL、自有 catalog；另定 Desktop root activation 與 Hermes profile 映射。
+WO-010	WO-005,WO-008,WO-009	run/lock-manifest	建立版本鎖；正式發布不留必要版本/hash 空值，identity 無證據只能 DOCUMENTED_ALIAS。
+WO-011	WO-003,WO-010	run/readonly-tools	實作 inspect/plan 唯讀與遮罩差異，零寫入、零祕密；顯示 direct provider/profile/root switch diff 與 Legacy fallback 分離。
+WO-012	WO-011	run/install	實作 direct install：以不含 secret 的遮罩 diff/journal 在 user config 新增 managed [model_providers.opencode-go]、建立 profile/Desktop root switch；保留 Legacy blocks、stage/validate/readback；衝突停手。
+WO-013	WO-012	run/doctor-rollback	doctor 驗 direct endpoint/wire/env/catalog/model 與無 loopback；rollback 只還原 managed fields（遮罩 diff/journal，不建立 raw secret backup），測中斷/檔案鎖/外部修改/缺少 env。
+WO-014	WO-013,WO-024	run/static-ac	配置/安全/靜態 AC 與 sentinel secret、ACL、官方 direct 身分測試。
+WO-015	WO-014	run/cli-e2e	CLI Native E2E：真實隔離工作區的模型、工具、錯誤、取消、resume。
+WO-016	WO-014	run/desktop-e2e	Desktop 本機 Codex Native E2E 真實任務 receipt。
+WO-017	WO-015	run/hermes-e2e	Hermes 實際 Codex 接線官方 direct profile Native E2E；不得以 CLI shell 結果替代。
+WO-018	WO-015,WO-016,WO-017	run/regression	AES/CKRS/PA-ASES 必要能力回歸與其他模型回歸。
+WO-019	WO-004,WO-018	run/gain-report	預註冊分層交錯 A/B，計入全部失敗/重試/成本；至少一項可重現協作或效率增益且品質非劣。
+WO-020	WO-013,WO-019	run/lifecycle	獨立安裝/升級/中斷/rollback/LKG 可回復驗收。
+WO-021	WO-020	run/acceptance	由既有 AES Assurance 執行正式驗收，不借宿主結果。
+WO-022	WO-021	run/release-handoff	Release Grant/LKG 與 H&C handoff；未過閘門不得 RELEASED。
+WO-023	WO-002,WO-007	run/direct-auth-preflight	官方 direct 非計費 preflight：/inference/go/v1/models 200 且 deepseek-v4.1-flash 存在、/v1/usage 200、啟動 env OPENCODE_API_KEY 注入可用且不外洩；無 env/401/403 fail-closed。
+WO-024	WO-008,WO-009,WO-012,WO-013,WO-023	run/direct-activation	官方 direct 啟用與 readback：Desktop root／Hermes profile 都指向官方 provider 與 deepseek-v4.1-flash，direct session 無 127.0.0.1:10102；Legacy blocks 保留但 inactive；使用 WO-013 的一鍵 rollback 回 Legacy LKG。

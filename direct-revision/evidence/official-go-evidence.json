@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPDirectRouteEvidenceIndex",
+  "created_for": "Owner correction: v0.1 target is official OpenCode Go Responses direct route; legacy loopback is baseline A/fallback only",
+  "claim_ceiling": "OFFICIAL_DOCUMENTED + LOCAL_NONBILLABLE_AUTH_PROBE + MINIMAL_BILLED_RESPONSES_TEXT_AND_2_TOOL_SMOKE; FULL HOST/TOOL/A-B QUALIFICATION NOT_RUN",
+  "sources": [
+    {
+      "id": "D01",
+      "url": "https://opencode.ai/docs/console/harnesses/codex/",
+      "source_class": "official_primary_undated_current",
+      "status": 200,
+      "sha256": "c2b40684e65f534af21a7b5b3bae9163c4c8ba1fbf4ebf12efe8217cabc522e1",
+      "bytes": 56501,
+      "raw_file": "../../run/evidence/public-raw/opencode.ai_docs_console_harnesses_codex.body",
+      "supports": "Codex speaks Responses; Go base URL is https://opencode.ai/inference/go/openai/v1; env_key OPENCODE_API_KEY; wire_api responses; Codex appends /responses; providers only in user config; profile layering; Go is validated client with native session header",
+      "limits": "current official page; page publication date is not proven; actual DeepSeek /responses completion not executed by this research"
+    },
+    {
+      "id": "D02",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/harnesses/codex.mdx",
+      "source_class": "official_source_markdown",
+      "status": 200,
+      "sha256": "a0bf6dd5dd2e6799c671bde70254b121d6286f9ca4a183c73b0722ef9ef7dc41",
+      "bytes": 2551,
+      "raw_file": "raw/raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_harnesses_codex.mdx.body",
+      "supports": "same official Codex/Go configuration text as rendered page, preserving exact source wording and profile/provider distinction",
+      "limits": "development branch snapshot; no publication date"
+    },
+    {
+      "id": "D03",
+      "url": "https://opencode.ai/docs/console/go/",
+      "source_class": "official_primary_undated_current",
+      "status": 200,
+      "sha256": "3a3403fd913758180159a20547dd20b0cc4c151fc6ebfe8e9ff51558f9509f5c",
+      "bytes": 89513,
+      "raw_file": "raw/opencode.ai_docs_console_go.body",
+      "supports": "Go API base https://opencode.ai/inference/go; Go/Go Plus/Go Teams plans; every text model works through other APIs with Console translation; Codex validated with native session header; some proxy setups omit session header; GET /inference/go/v1/models and /v1/usage are documented",
+      "limits": "current official page; does not replace a billed end-to-end Responses qualification"
+    },
+    {
+      "id": "D04",
+      "url": "https://opencode.ai/docs/console/api/models/",
+      "source_class": "official_primary_undated_current",
+      "status": 200,
+      "sha256": "388f6fadec626311387271c9663c9c2d620c4392968862d633dbf98b3bd4ae95",
+      "bytes": 79636,
+      "raw_file": "raw/opencode.ai_docs_console_api_models.body",
+      "supports": "Inference model list returns OpenAI list shape plus models.dev metadata: context/output limits, modalities, capabilities, api base_url, release_date, go monthly_usage/training/zdr/limited_regions",
+      "limits": "current official page; metadata may be temporarily reduced if models.dev unavailable"
+    },
+    {
+      "id": "D05",
+      "url": "https://opencode.ai/inference/go/v1/models",
+      "source_class": "official_go_api_public_read",
+      "status": 200,
+      "sha256": "465e0712618560f83ffe06576a349f9b27683b49fb469c3715761669f9a82877",
+      "bytes": 58958,
+      "raw_file": "go-models/opencode.ai_inference_go_v1_models.body",
+      "supports": "Public unauthenticated GET 200: 42 Go models; deepseek-v4.1-flash name DeepSeek V4.1 Flash 1214, canonical deepseek/deepseek-v4.1-flash-1214, release/last_updated 2026-12-14, context 1,000,000, output 384,000, text+image input, tools+reasoning low/high/max, system_updates true, effort_updates false, recommended_api chat-completions, base_url /inference/go/openai/v1",
+      "limits": "model metadata lists chat-completions as native/recommended API; Codex Responses path relies on documented official Go/Console translation; does not by itself prove a Responses completion"
+    },
+    {
+      "id": "D06",
+      "url": "local existing credential -> GET https://opencode.ai/inference/go/v1/models and /v1/usage",
+      "source_class": "local_nonbillable_auth_probe",
+      "status": "200/200",
+      "sha256": null,
+      "bytes": 5071,
+      "raw_file": "openai-go-auth-probe.json",
+      "supports": "Existing local OpenCode Go key authenticated successfully; models list returned 42 and contains deepseek-v4.1-flash; usage endpoint returned rolling/weekly/monthly status ok; credential content was never recorded",
+      "limits": "GET only; no /responses completion sent; usage percentages/timestamps omitted from public copy; not a formal credential audit"
+    },
+    {
+      "id": "D07",
+      "url": "POST https://opencode.ai/inference/go/openai/v1/responses",
+      "source_class": "local_authorized_billed_responses_smoke",
+      "status": "200/200",
+      "sha256": "e703a310b24430ae2d0b4d1b85a5d9d76784c68c198c829e4fa7ae5f18e33c19",
+      "bytes": 6488,
+      "raw_file": "official-responses-smoke.json",
+      "supports": "deepseek-v4.1-flash direct /responses: high text smoke returned completed/model=deepseek-v4.1-flash/text=OK; low two-tool smoke emitted ping + echo function_call items in one response; billing_source=go in both; request/response hashes, usage tokens and sanitized output recorded",
+      "limits": "Direct HTTP smoke only; not full tool-result loop, not Desktop/Hermes native task, not Code Mode/Subagent/Compaction/A-B; Authorization token never recorded; billed only under explicit Owner authorization"
+    }
+  ],
+  "deepseek_model_metadata": {
+    "id": "deepseek-v4.1-flash",
+    "object": "model",
+    "created": 1798283947,
+    "owned_by": "opencode",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
+    "type": "chat",
+    "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+    "family": "deepseek-flash",
+    "open_weights": true,
+    "knowledge": "2025-05",
+    "release_date": "2026-12-14",
+    "last_updated": "2026-12-14",
+    "modalities": {
+      "input": [
+        "text",
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "capabilities": {
+      "tools": {
+        "supported": true
+      },
+      "reasoning": {
+        "supported": true,
+        "effort": [
+          "low",
+          "high",
+          "max"
+        ]
+      },
+      "structured_output": true,
+      "temperature": true,
+      "top_p": true,
+      "top_k": true,
+      "system_updates": true,
+      "effort_updates": false
+    },
+    "limit": {
+      "context": 1000000,
+      "output": 384000
+    },
+    "cost": {
+      "text": {
+        "input": {
+          "price": 0.15,
+          "cache": {
+            "read": 0.003
+          }
+        },
+        "output": {
+          "price": 0.6
+        }
+      },
+      "multipliers": [
+        {
+          "when": {
+            "utc_days": {
+              "in": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri"
+              ]
+            },
+            "any": [
+              {
+                "all": [
+                  {
+                    "utc_hours": {
+                      "gte": "01:00"
+                    }
+                  },
+                  {
+                    "utc_hours": {
+                      "lt": "04:00"
+                    }
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "utc_hours": {
+                      "gte": "06:00"
+                    }
+                  },
+                  {
+                    "utc_hours": {
+                      "lt": "10:00"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "factor": 2
+        }
+      ]
+    },
+    "api": {
+      "chat-completions": {
+        "base_url": "https://opencode.ai/inference/go/openai/v1",
+        "sdk": {
+          "aisdk": "@ai-sdk/openai-compatible",
+          "opencodeai": "@opencode/ai/providers/openai-compatible"
+        },
+        "compatibility": {
+          "reasoning_field": "reasoning_content"
+        },
+        "capabilities": {
+          "system_updates": true,
+          "tools": {
+            "choice": [
+              "auto",
+              "none",
+              "required",
+              "tool"
+            ],
+            "updates": [],
+            "async": false
+          }
+        }
+      }
+    },
+    "recommended_api": "chat-completions",
+    "go": {
+      "monthly_usage": {
+        "go": 100,
+        "go-plus": 200,
+        "go-teams": 105
+      },
+      "training": false,
+      "zdr": true,
+      "limited_regions": false,
+      "featured": true
+    }
+  },
+  "auth_probe": {
+    "probed_at": "2026-12-26T11:19:26.911707+00:00",
+    "credential_metadata": {
+      "exists": true,
+      "bytes": 51,
+      "content_recorded": false
+    },
+    "endpoints": {
+      "models": {
+        "url": "https://opencode.ai/inference/go/v1/models",
+        "status": 200,
+        "content_type": "application/json",
+        "bytes": 58958,
+        "model_count": 42,
+        "deepseek_v41_flash": {
+          "id": "deepseek-v4.1-flash",
+          "object": "model",
+          "created": 1798283967,
+          "owned_by": "opencode",
+          "name": "DeepSeek V4.1 Flash 1214",
+          "canonical_id": "deepseek/deepseek-v4.1-flash-1214",
+          "type": "chat",
+          "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+          "family": "deepseek-flash",
+          "open_weights": true,
+          "knowledge": "2025-05",
+          "release_date": "2026-12-14",
+          "last_updated": "2026-12-14",
+          "modalities": {
+            "input": [
+              "text",
+              "image/jpeg",
+              "image/png",
+              "image/gif",
+              "image/webp"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "capabilities": {
+            "tools": {
+              "supported": true
+            },
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "high",
+                "max"
+              ]
+            },
+            "structured_output": true,
+            "temperature": true,
+            "top_p": true,
+            "top_k": true,
+            "system_updates": true,
+            "effort_updates": false
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 384000
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 0.15,
+                "cache": {
+                  "read": 0.003
+                }
+              },
+              "output": {
+                "price": 0.6
+              }
+            },
+            "multipliers": [
+              {
+                "when": {
+                  "utc_days": {
+                    "in": [
+                      "mon",
+                      "tue",
+                      "wed",
+                      "thu",
+                      "fri"
+                    ]
+                  },
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "utc_hours": {
+                            "gte": "01:00"
+                          }
+                        },
+                        {
+                          "utc_hours": {
+                            "lt": "04:00"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "utc_hours": {
+                            "gte": "06:00"
+                          }
+                        },
+                        {
+                          "utc_hours": {
+                            "lt": "10:00"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "factor": 2
+              }
+            ]
+          },
+          "api": {
+            "chat-completions": {
+              "base_url": "https://opencode.ai/inference/go/openai/v1",
+              "sdk": {
+                "aisdk": "@ai-sdk/openai-compatible",
+                "opencodeai": "@opencode/ai/providers/openai-compatible"
+              },
+              "compatibility": {
+                "reasoning_field": "reasoning_content"
+              },
+              "capabilities": {
+                "system_updates": true,
+                "tools": {
+                  "choice": [
+                    "auto",
+                    "none",
+                    "required",
+                    "tool"
+                  ],
+                  "updates": [],
+                  "async": false
+                }
+              }
+            }
+          },
+          "recommended_api": "chat-completions",
+          "go": {
+            "monthly_usage": {
+              "go": 100,
+              "go-plus": 200,
+              "go-teams": 105
+            },
+            "training": false,
+            "zdr": true,
+            "limited_regions": false,
+            "featured": true
+          }
+        },
+        "deepseek_present": true
+      },
+      "usage": {
+        "url": "https://opencode.ai/inference/go/v1/usage",
+        "status": 200,
+        "content_type": "application/json",
+        "bytes": 240,
+        "usage": {
+          "rolling": {
+            "status": "ok"
+          },
+          "weekly": {
+            "status": "ok"
+          },
+          "monthly": {
+            "status": "ok"
+          }
+        },
+        "public_redaction": "Percentages and reset timestamps omitted from public evidence."
+      }
+    },
+    "probe_scope": "Non-billable authenticated GET /models and GET /usage only; no /responses completion request was sent."
+  },
+  "no_repeated_research_note": "Reuses prior local config/catalog/router evidence in run/evidence/local-integration-evidence.json and prior Codex/DeepSeek official evidence; this supplement only fills direct-route gaps."
+}

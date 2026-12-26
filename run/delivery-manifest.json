@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "kind": "DeliveryManifest",
-  "created_at": "2026-12-26T10:36:29.028156+00:00",
+  "created_at": "2026-12-26T11:52:53.226360+00:00",
   "root_ref": ".",
   "canonical_report": "research-report.md",
-  "file_count": 221,
-  "total_bytes": 23259903,
+  "file_count": 229,
+  "total_bytes": 23277563,
   "files": [
     {
       "path": "aes-doctor.json",
@@ -34,8 +34,8 @@
     {
       "path": "cross-comparison.md",
       "role": "artifact",
-      "bytes": 16970,
-      "sha256": "ff70ebce91ea8ca3e194bc8e5653b6271cb0bfb377a9b37dfb17df8c0c235855"
+      "bytes": 9186,
+      "sha256": "e0cf5d0270519b84067b77cca3f580bb1b50f7a824beb3ffb976ae3f26af40de"
     },
     {
       "path": "evidence/fetch-api_docs_deepseek_com_quick_start_agent_integrations_codex.json/web-fetch.json",
@@ -1108,8 +1108,8 @@
     {
       "path": "lanes/engineering_evaluation.md",
       "role": "artifact",
-      "bytes": 26782,
-      "sha256": "1380db8ba5c8907f0052f4c10740b95efbfe5beaa9be4e3edd3d57c6b2f55b71"
+      "bytes": 27131,
+      "sha256": "ea52a6679ae5aeb53f2d19c1316b454214c699ce666200d2e534573bde8dc707"
     },
     {
       "path": "lanes/local_integration.md",
@@ -1126,8 +1126,8 @@
     {
       "path": "lanes/public_research_direct.md",
       "role": "artifact",
-      "bytes": 15609,
-      "sha256": "38eb521e9f313c6710b5861c2b06d73791594e0d0647a9a7e4ed8da113983316"
+      "bytes": 15841,
+      "sha256": "9769982b1b305c6ce5c3a4ef49e9371471a1e8f7d45fa4935bbe33cc8ee1a057"
     },
     {
       "path": "lanes/source_analysis.md",
@@ -1163,19 +1163,19 @@
       "path": "query-summary.json",
       "role": "artifact",
       "bytes": 2619,
-      "sha256": "9cd059f654ef97c636c8558588977f21f3189d7755cf765fa6976bc07e4c89f0"
+      "sha256": "9c0a211a21fd1b2b67033592855bf298362a5349867231a7fa50e6c6d7b9f56a"
     },
     {
       "path": "report-audit.json",
       "role": "artifact",
-      "bytes": 2134,
-      "sha256": "e52cf6a8fba06a847ca1b1b2318e736739a36e0e1b5682e5f7a7b68ecad074c6"
+      "bytes": 2448,
+      "sha256": "4d93e846fdd1e74b7ab3a1fe1afd8d8235d025ab0b85cf968797760c0fde3c89"
     },
     {
       "path": "research-report.md",
       "role": "canonical_report",
-      "bytes": 54219,
-      "sha256": "2beb8c461b164cda8f4964d50d10bb9cd8897e6c07de4df344eecf58d9610d0e"
+      "bytes": 38036,
+      "sha256": "da6b2a6fb98fc913db9eb05b7d621992d6b0bc0468ff896f4bdc2168119de253"
     },
     {
       "path": "searches/01-intent/query-ledger.json",
@@ -1254,6 +1254,54 @@
       "role": "artifact",
       "bytes": 16960,
       "sha256": "2f15f68130f00bea18d0f3641c54d85236bb9790f8ae00e360d0797b20ffaff3"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/current.json",
+      "role": "artifact",
+      "bytes": 347,
+      "sha256": "4c71acf6648b400ce973ecafca43c555a73cb4afc1baaa6d4f30f62ba1d0ad50"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/imports/581331f2c5f30a55/dag.tsv",
+      "role": "artifact",
+      "bytes": 4042,
+      "sha256": "70efc3d94588dd1a3728e1fc1c916867c86cbdaf9e4c56d47d5873983cdaa491"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/imports/581331f2c5f30a55/discovery.json",
+      "role": "artifact",
+      "bytes": 8664,
+      "sha256": "f03ed25bd6ff4b1ff9b2eebb822e511787cb1573fc61f7e6d50c8d857300b3bd"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/imports/581331f2c5f30a55/import.json",
+      "role": "artifact",
+      "bytes": 923,
+      "sha256": "2e50fa996365a27495f903b6e021b8d6195c8b53c6b54b1e42b69a0e393e459c"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/imports/581331f2c5f30a55/packs/01-intent-outcomes.md",
+      "role": "artifact",
+      "bytes": 4800,
+      "sha256": "434cbc7f368cc4c450926d794f4def8ef0bbafe31133e571080d707fc3101127"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/imports/581331f2c5f30a55/packs/02-domain-requirements.md",
+      "role": "artifact",
+      "bytes": 6072,
+      "sha256": "ef83144ab19742fe36110d89f96d45ad397fb6fd327ccff792584bb3c795a5ce"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/imports/581331f2c5f30a55/packs/03-architecture-contracts.md",
+      "role": "artifact",
+      "bytes": 4282,
+      "sha256": "143cf776bb1258f974d147fe32eafcb937cfa02d164d734d1d8a64c788638c24"
+    },
+    {
+      "path": "verification/ambp-import-root-r2/imports/581331f2c5f30a55/packs/04-implementation-verification.md",
+      "role": "artifact",
+      "bytes": 11602,
+      "sha256": "3795b0259d566a096c7c6302dba08063f63c9dabd8b015be4be157cb0ec5db8b"
     },
     {
       "path": "verification/ambp-import-root/current.json",

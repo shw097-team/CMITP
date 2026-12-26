@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "EvidenceChallengeResult",
+  "created_at": "2026-12-26T11:27:53.161452+00:00",
+  "status": "REVISED",
+  "challenge_query": "唯一正式目標",
+  "challenge_outcome": "COUNTEREXAMPLE_FOUND",
+  "challenge_executed": true,
+  "tested_candidates": 1,
+  "claim_id": "CMP-DIRECT-VS-LEGACY-PRIMARY",
+  "claim_digest": null,
+  "vacuous": false,
+  "challenge_execution_basis": "LOCAL_SOURCE_SCAN_EXECUTED_BY_COMMAND",
+  "prior_conclusion": "Legacy Loopback must remain the v0.1 primary route because it already exists and works.",
+  "revised_conclusion": "Legacy Loopback must remain the v0.1 primary route because it already exists and works. → 1. **把 OpenCode Go 官方 Responses 直連列為 v0.1 唯一正式目標。** Provider 必須使用官方 user-config base URL `https://opencode.ai/inference/go/openai/v1`、`wire_api=\"responses\"`、`env_key=\"OPENCODE_API_KEY\"`；Codex 追加 `/responses`。",
+  "counterexamples": [
+    {
+      "source_id": "R2-MAIN-L59",
+      "locator": "file:research-report.md:59",
+      "excerpt": "1. **把 OpenCode Go 官方 Responses 直連列為 v0.1 唯一正式目標。** Provider 必須使用官方 user-config base URL `https://opencode.ai/inference/go/openai/v1`、`wire_api=\"responses\"`、`env_key=\"OPENCODE_API_KEY\"`；Codex 追加 `/responses`。",
+      "digest": "7fccbfc53e2ed98989e5cff7c5d019d662dd490e4636461e13c34f77e7cf0ba6",
+      "text_sha256": "755e28975017b9f71b13d57f4f7aaa19e800e851f02116aa4101429265d2d25e",
+      "source_provenance": {
+        "source_id": "R2-MAIN-L59",
+        "locator": "file:research-report.md:59",
+        "text_sha256": "755e28975017b9f71b13d57f4f7aaa19e800e851f02116aa4101429265d2d25e",
+        "file_sha256": "7fccbfc53e2ed98989e5cff7c5d019d662dd490e4636461e13c34f77e7cf0ba6",
+        "provenance_locator": "file:research-report.md:59",
+        "line": 59,
+        "basis": "VERIFIED_FILE_SHA256_AND_LINE"
+      }
+    }
+  ],
+  "revision_basis": "DERIVED_FROM_RAW_COUNTEREXAMPLE_EXCERPT",
+  "raw_query": {
+    "query": "唯一正式目標",
+    "matched": 1,
+    "matched_source_ids": [
+      "R2-MAIN-L59"
+    ],
+    "matched_locators": [
+      "file:research-report.md:59"
+    ],
+    "receipt_ref": "challenge-query-0dd5fde5532f822f.json",
+    "receipt_sha256": "90363695c65aa6cdbae21da12f699e979bb6eb56172853842c6610ae9fc9fa27",
+    "query_exit": 0
+  },
+  "challenge_query_receipt": {
+    "kind": "ChallengeQueryExecution",
+    "query": "唯一正式目標",
+    "query_sha256": "0dd5fde5532f822f4a4a791914e77b9252525caa0d614fe819faa51efa2521ab",
+    "executed_at": "2026-12-26T11:27:53.161452+00:00",
+    "execution_basis": "LOCAL_SOURCE_SCAN",
+    "matched_source_ids": [
+      "R2-MAIN-L59"
+    ],
+    "matched_locators": [
+      "file:research-report.md:59"
+    ],
+    "source_text_hashes": {
+      "R2-MAIN-L59": "755e28975017b9f71b13d57f4f7aaa19e800e851f02116aa4101429265d2d25e"
+    },
+    "receipt_ref": "challenge-query-0dd5fde5532f822f.json",
+    "receipt_sha256": "90363695c65aa6cdbae21da12f699e979bb6eb56172853842c6610ae9fc9fa27"
+  },
+  "experiment": {
+    "status": "NOT_RUN",
+    "claim_passed": false
+  },
+  "worker_dispute": {
+    "status": "NO_DISPUTE",
+    "resolved_by_vote": false,
+    "values": [],
+    "winner": null
+  }
+}

@@ -1,0 +1,6 @@
+https://opencode.ai/docs/console/go/
+https://opencode.ai/docs/console/go.md
+https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/go.mdx
+https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/harnesses/codex.mdx
+https://opencode.ai/docs/console/api/models/
+https://opencode.ai/docs/console/harnesses/codex.md

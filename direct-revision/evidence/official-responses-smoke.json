@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPOfficialResponsesDirectSmoke",
+  "probed_at": "2026-12-26T11:40:41.479316+00:00",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1/responses",
+  "model_requested": "deepseek-v4.1-flash",
+  "session_id": "cmitp-4a9bd3a1-cabd-4ffb-bfe9-fbc448074f6a",
+  "credential_source": {
+    "used": true,
+    "content_recorded": false,
+    "file_bytes": 51
+  },
+  "usage_before": {
+    "status": 200,
+    "response_sha256": "c2cc8883148658e5aa2963038712af4dea4216a5ae3262718b705d843b94bf77",
+    "windows": {
+      "rolling": "ok",
+      "weekly": "ok",
+      "monthly": "ok"
+    }
+  },
+  "usage_after": {
+    "status": 200,
+    "response_sha256": "c2cc8883148658e5aa2963038712af4dea4216a5ae3262718b705d843b94bf77",
+    "windows": {
+      "rolling": "ok",
+      "weekly": "ok",
+      "monthly": "ok"
+    }
+  },
+  "usage_percent_changed": {
+    "monthly": false,
+    "rolling": false,
+    "weekly": false
+  },
+  "tests": [
+    {
+      "name": "responses_text_high",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input": "Reply with exactly OK and nothing else.",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_output_tokens": 64
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 1172,
+        "bytes": 1046,
+        "response_sha256": "ba3b1526afecbf04c1b49d8aee20561558db45ff5ac864de9b71f02291f19ac3",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 11:40:39 GMT",
+          "server": "cloudflare"
+        },
+        "id": "resp_c6079abe6f5643e7ba5ae93c1f9dcb08",
+        "object": "response",
+        "status": "completed",
+        "model": "deepseek-v4.1-flash",
+        "usage": {
+          "input_tokens": 38,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 12,
+          "output_tokens_details": {
+            "reasoning_tokens": 10
+          },
+          "total_tokens": 50,
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 1.29e-05,
+            "allowance": 7.74e-06,
+            "tokens": {
+              "input": 38,
+              "output": 12,
+              "reasoning": 10,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "error": null,
+        "output_summary": [
+          {
+            "type": "reasoning",
+            "id": "rs_a65621275d034e9c9839b112db4274a8",
+            "status": null,
+            "summary_count": 1
+          },
+          {
+            "type": "message",
+            "id": "msg_bdfbfa9cd314441086bc9a188f9c7efb",
+            "status": "completed",
+            "text": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "responses_two_tools_low",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input": "You must call both tools in this same turn: ping with {} and echo with {\"value\":\"a\"}. Do not answer with prose.",
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 128,
+        "tools": [
+          {
+            "type": "function",
+            "name": "ping",
+            "description": "Return pong.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "type": "function",
+            "name": "echo",
+            "description": "Echo the given value.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 1280,
+        "bytes": 1597,
+        "response_sha256": "cb5a29bccc075a3142a67a2f7e68242e1ff5199d25052f7208806227e0886ea1",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 11:40:40 GMT",
+          "server": "cloudflare"
+        },
+        "id": "resp_002deec1591f46d89fc52339560f1d54",
+        "object": "response",
+        "status": "completed",
+        "model": "deepseek-v4.1-flash",
+        "usage": {
+          "input_tokens": 354,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 70,
+          "output_tokens_details": {
+            "reasoning_tokens": 22
+          },
+          "total_tokens": 424,
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 9.51e-05,
+            "allowance": 5.706e-05,
+            "tokens": {
+              "input": 354,
+              "output": 70,
+              "reasoning": 22,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "error": null,
+        "output_summary": [
+          {
+            "type": "reasoning",
+            "id": "rs_edf900c7d8354e82b00c760e2f92cd61",
+            "status": null,
+            "summary_count": 1
+          },
+          {
+            "type": "function_call",
+            "id": "fc_627ad5068fc44b958d129f0b5bb2f2e7",
+            "status": "completed",
+            "name": "ping",
+            "arguments": "{}",
+            "call_id": "call_1309b2490fb24ddbb008a30f"
+          },
+          {
+            "type": "function_call",
+            "id": "fc_ab1c0dda0c684d6d907355df4d3890ef",
+            "status": "completed",
+            "name": "echo",
+            "arguments": "{\"value\": \"a\"}",
+            "call_id": "call_a457ca9c31b34c5c93ac2bb7"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Billed Responses completion(s) were made only with explicit Owner authorization for direct-route validation.",
+    "Authorization header is never recorded in this artifact.",
+    "This is a direct HTTP smoke, not Desktop/Hermes native task or A/B quality qualification."
+  ]
+}

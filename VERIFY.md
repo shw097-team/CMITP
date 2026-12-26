@@ -1,92 +1,65 @@
-# CMITP v0.1.0 研究與公開交付 Verification
+# CMITP v0.1.0 — R2 官方 Responses 直連修正 Verification
 
-> 基準：2026-12-26（Asia/Taipei）  
-> 本檔只陳述已實際執行/讀回的證據；產品 Blueprint 仍為 `DRAFT / scope_state=HOLD`，不是已實作或正式驗收的 CMITP。
+> 日期：2026-12-26（Asia/Taipei）  
+> 本檔只陳述已實跑/讀回證據。R2 Blueprint 仍 `DRAFT / scope_state=HOLD`；direct HTTP smoke 已證，但 Desktop/Hermes native E2E、完整工具 loop、A/B gain、正式 Assurance 未跑。
 
-## 1. 最終裁決
+## 1. R2 裁決
 
-- **研究／AMBP 編制／公開交付：PASS（有明示限制）**。雙來源、本地唯讀盤點、2026-12-15 後公開來源、多子代理工程評審、AMBP bundle 編譯、CKRS audit、manifest verify、fresh-context 複審與 GitHub 公開讀回均完成。
-- **實作／E2E／Gain／正式發布：NOT_RUN／NO-CLAIM**。沒有 CMITP 業務程式、沒有模型 inference、沒有 Desktop/Hermes Native E2E、沒有 A/B gain、沒有 Release Grant。
-- **Blueprint：`DRAFT / HOLD`**。阻斷編譯的三個 missing 為 Owner 核定、Hermes Host Binding、OpenCode Go 有效能力/上游 identity；它們不阻斷本研究編譯，但在執行/發布前必須解除。
+- **路線修正：PASS。** 唯一正式目標為 **OpenCode Go 官方 Responses 直連**（`https://opencode.ai/inference/go/openai/v1`、`wire_api=responses`、`env_key=OPENCODE_API_KEY`、model `deepseek-v4.1-flash`）。Legacy `desktop_router`/OpenCodeX 僅 baseline A／Owner 手動 fallback，不作正式目標/預設/自動 fallback。
+- **官方證據：PASS。** 官方 Codex harness、Go guide、Model list API、公開 Go `/models` metadata 已直接讀回；未重複 R1 已完成之研究。
+- **本地 auth/usage：PASS（非計費 GET）。** 既有 key 只在記憶體使用、不輸出/不落盤；`/models` 200/42 models/DeepSeek 存在，`/usage` 200/rolling-weekly-monthly ok。
+- **官方 `/responses` smoke：PASS（Owner 明確授權最小計費）。**
+  - high 文字：HTTP 200/completed、`model=deepseek-v4.1-flash`、輸出 `OK`、input 38/output 12(reasoning 10)/total 50、`billing_source=go`、list_cost `$0.0000129`、allowance `$0.00000774`。
+  - low 雙工具：HTTP 200/completed、`model=deepseek-v4.1-flash`、同一 response 回 `ping {}`、`echo {"value":"a"}` 兩個 `function_call`、input 354/output 70(reasoning 22)/total 424、`billing_source=go`、list_cost `$0.0000951`、allowance `$0.00005706`。
+  - response hash/headers allowlist/usage 與 sanitized output 存於 `direct-revision/evidence/official-responses-smoke.json`；無 Authorization 字串。
+- **尚未跑的完整 E2E：** Desktop/Hermes native direct activation、完整 tool-result loop、Apply Patch/Code Mode/Native Subagent/Compaction/Resume、A/B 對 Legacy baseline 的增益、正式 AES Assurance/Release Grant。
 
-## 2. 本地工具鏈與來源綁定
+## 2. Evidence checks
 
-| 項目 | 讀回 | 狀態 |
+| 檢查 | 結果 | SHA / 位置 |
 |---|---|---|
-| AES | `1.1.1` / AMBP `2026.12.26-r19-fullstack-audit-remediation`；doctor profile、AMBP bundle、CKRS live binding、v1 bindings 均 ok | PASS（結構/讀回，不是 host attestation） |
-| CKRS | `0.8.1`；plugin tree hash `cd1d4a52…58aca1`；brief `READY_FOR_RESEARCH`；JIT `COMPLETE` | PASS（研究 runtime） |
-| PA Blueprint Compiler | `0.6.1` | PASS |
-| PA FDE Stack | `0.5.1` | PASS（工具鏈可用；本研究未執行 FDE 施工） |
-| 來源文件 | `方案.md` 1,652 行、`討論.md` 6,410 行，原始 SHA-256 記於 `run/toolchain.json` | PASS |
-| 本地秘密處理 | credential 僅 metadata；未讀內容/未 hash/未推論；本機證據的 `<USER_HOME>`/credential filename 已泛化；GitHub token 未出現於 commit/artifact | PASS |
+| Canonical R2 report | strict report-audit `ok=true`、missing dimensions=[]、locator_count=23、distinct=22、source coverage=1.0 | `run/research-report.md`，`da6b2a6f…19de253` |
+| Main report audit | 4 dimensions 全覆蓋；無 invalid explicit locator | `run/report-audit.json`，`4d93e846…fde3c89` |
+| Delta direct report | strict report-audit `ok=true`、locator_count=21、distinct=19、source coverage=1.0 | `direct-revision/research-report.md`，`5165b026…61976f`；`direct-revision/report-audit.json`，`8b32c70a…b8329b` |
+| Delta JIT | `COMPLETE`；O0–O8 + O1b/O3b 全 DONE；O4 gaps=2 → targeted reread；O6 challenge `REVISED`（Legacy-primary 反例） | `direct-revision/jit-state.json`，`1778ceb6…0112814` |
+| Delta JIT artifact integrity | 17 artifact entries 全部 current SHA-256 相符；移除 manifest 自參照（避免 hash 循環） | `direct-revision/jit-state.json` |
+| Delta manifest | `ok=true`、file_count=38、486,384 bytes；missing/unlisted/mismatch 全空 | `direct-revision/delivery-manifest.json`，`9b7e968d…46e0b18` |
+| Main R2 manifest | `ok=true`、file_count=229、23,277,563 bytes；missing/unlisted/mismatch 全空 | `run/delivery-manifest.json`，`d95dba57…d3144c9` |
+| Secret scan | exact GitHub token 0 hits；authored artifacts 無 `ghp_/github_pat_/oc_sk_/private-key` token pattern；probe/smoke 無 Authorization 內容 | 最終 commit 前實跑 |
 
-## 3. CKRS OutcomeContract 與動態 DAG
+## 3. AMBP R2
 
 | 項目 | 結果 |
 |---|---|
-| Brief / OutcomeContract | `run/brief.json`：`READY_FOR_RESEARCH`；dimensions=`tradeoffs, recommendation, evidence, limitations` |
-| JIT nodes | O0–O8 全 DONE；O4 發現 `Hermes host binding`、`OpenCode Go effective capability and identity` 兩個 coverage gap，動態加入 **O1b/O3b** 並完成 targeted reread/ synthesis 後 O4 recheck |
-| Triggered challenge | `run/verification/challenge/challenge-result.json`：`challenge_executed=true`、`COUNTEREXAMPLE_FOUND`、`REVISED`；挑戰「donor `supports_parallel_tool_calls=true` 可直接複製」由本地 `false` 反例推翻。工具自動改寫句較生硬，實際工程結論以本報告/交叉比對為準：在真工具證據前不得改 true |
-| Final JIT state | `COMPLETE`；SHA-256 `85c84df4f6c2301a37ff97da095642c9b402b2d1a8a2ef4ac0ebaabbc796aa41` |
+| Revision / scope | `2026.12.26-cmitp-v010-r2-direct`；`scope_state=HOLD`；`scope_ref=CMITP-MVP-BP-001/R2-DIRECT-ROUTE-DRAFT-HOLD` |
+| Bundle | `report/ambp-bundle/`；`bundle_digest=581331f2c5f30a55bff863740de62927736b8c7a419241249f29bc5b03dd961d`；6 files（4 PACK + dag.tsv + discovery.json）hash 全符 |
+| Candidate import | `run/verification/ambp-import-root-r2/imports/581331f2c5f30a55/` 成功（結構 smoke；不執行、不授權） |
+| Sources | 14 turns（含 R2 Owner direct 更正/conflict）、2 input attachments hash、**46 REQ**（35 + D-REQ-01..11）、**61 AC**（49 + D-AC-01..12）、**24 WO**、15 contracts、2 hosts |
+| Traceability | `report/traceability.json` 46 rows；集合 assert：每個 REQ mapped、全部 61 AC mapped、WO 存在、tests/receipts 非空；`sha256=a22133cb…948701c` |
+| R2 修正內容 | 正式 binding=official Go Responses direct；AC-042 不再以 Legacy listener 為 direct 前置；D-AC-09 只檢查 resolved/effective selection/request trace，允許無效 Legacy blocks 留存；CMITP backup/journal 全不含 secret、rollback 只還原 managed fields；WO-024 加 WO-013 依賴；契約數=15 |
+| HOLD | Owner 對 R2 Blueprint 逐項核定、Desktop/Hermes direct native activation + env inheritance、完整工具 loop/CodeMode/Subagent/Compaction、A/B gain 未完成。最小 `/responses` 文字與雙 function-call emission smoke 已完成 |
 
-## 4. Canonical report 與 evidence checks
+## 4. 修正後的 Fresh-Context Review 處理
 
-| 檢查 | 結果 | SHA-256 / 位置 |
-|---|---|---|
-| CKRS strict report-audit | `ok=true`；missing dimensions=[]；locators=15、distinct=15；source coverage=1.0；explicit file locators 6/6 valid、0 invalid、0 unresolved | receipt `run/report-audit.json`，`e52cf6a8…d074c6` |
-| Query coverage | 6 exact lexical queries / 258 hits / 6 ledgers；沒有將 fallback/平台提取冒充 U1 直接 | `run/query-summary.json` |
-| Canonical report | 唯一、自足、位於 run dir | `run/research-report.md`，`2beb8c46…610d0e` |
-| Delivery manifest | `ok=true`；file_count=221；23,296,366 bytes；missing/unlisted/hash/bytes/unsafe/duplicate 全空 | `run/delivery-manifest.json`，`76c7a6a3…b754bf` |
-| Public evidence index | 25 sources；with raw bytes/SHA-256/status；分級 official/primary/community/video/benchmark/paper；Reddit 直讀 failed→UNAVAILABLE | `run/evidence/public-evidence.json` |
+`direct-revision/fresh-review-r2.md` 初始裁決 BLOCKED；7 項均已處理：
 
-> Manifest hash 是「最後一次 O8 完成後重新 build + verify」的值；O8 之後不得再修改 `run/` 內檔案，除非重跑 manifest。Root `VERIFY.md`、`TASKS.md` 於最終 commit 推送，不屬 `run/` manifest。
+- **B-01** README/VERIFY/TASKS 的 R1 入口 → 本檔已重寫為 R2；main manifest 已重建為 229 files 並 verify；TASKS/PLAN 狀態將與 final commit 同步。
+- **B-02** AC-042 無條件 Legacy listener → 改為 direct preflight 不依賴 Legacy；只有 Owner 明確 baseline/fallback 才驗。
+- **B-03** D-AC-09 與保留 Legacy blocks 矛盾 → 改為檢查 resolved effective selection/request trace，允許未選用 Legacy definitions 留存。
+- **B-04** 備份秘密衝突 → 統一 CMITP backup/journal/receipt 絕不含 secret；rollback 只還原 managed fields；不建立 raw secret backup。
+- **B-05** WO-024 缺 WO-013 → 已加 `WO-013` dependency。
+- **B-06** 契約數 14 vs 15 → canonical 報告改 15，與 PACK/source 一致。
+- **B-07** delta JIT manifest hash 循環/stale → 移除 JIT artifact 自參照 manifest；定稿後刷新其餘 artifact hashes；重建/verify delta manifest，mismatch=0。
 
-## 5. AMBP Blueprint 與 Traceability
+## 5. GitHub 發布
 
-| 項目 | 結果 |
-|---|---|
-| Bundle | `report/ambp-bundle/`，由 PA-ASES Blueprint Compiler 產生；`scope_state=HOLD` |
-| Bundle digest | `e0260ac7e018e3429f46991f24ce49994ad2d0c09846e9ee93acd76a2043bc15` |
-| Bundle file verify | `bundle.json` digest 重算一致；四 PACK + `dag.tsv` + `discovery.json` 六個 members 全部 hash 相符 |
-| Candidate import | `pa-ases import --bundle report/ambp-bundle --root run/verification/ambp-import-root --candidate` 成功（只讀結構 smoke；不執行、不授權） |
-| Counts | **43 REQ**（35 原始 + D-REQ-01..08）、**57 AC**（AC-001..049 + D-AC-01..08）、**22 WO**、13 contracts、11 turns（5 Owner explicit、2 conflict/supersession、3 missing、1 AI inferred） |
-| Traceability | `report/traceability.json` 43 rows；程式 assert：每個 REQ 有 row、每個 AC 被映射、所有 mapped AC 集合=57、所有 WO 存在、tests/receipts 非空 |
-| Scope honesty | 3 個 missing 不阻斷編譯但阻斷執行/發布；未通過 AC-048（全 AC＋AES Assurance receipt＋無 OPEN HOLD）不得 RELEASED |
+- Repository：https://github.com/shw097-team/CMITP （public，main）
+- R1 initial commits 已在遠端：`15ae907` → `ceca9e3` → `5f3869c` → `a87dd3c`。
+- R2 修正報告、direct evidence、Responses smoke、AMBP R2、重建 manifests 與本檔由下一個 R2 commit 推送；推送後以 `git ls-remote`、public clone、remote `manifest-verify`、`report-audit`、`bundle-info` 再驗；最終 commit hash/readback 記於交付回覆。
 
-## 6. Fresh-context 反查與修正
+## 6. 不可宣稱
 
-### First fresh review（`run/verification/fresh-review.md`）
-
-- 初始裁決：有條件不通過；秘密掃描 PASS。
-- B1 REQ→AC 追溯缺漏 → 已新增 AC-041..049、`report/traceability.json`、43/57/22 集合 assert；Assurance/Release/loopback 等皆有直接 AC。
-- B2 loopback `requires_openai_auth=true` listener 冒用/認證外送風險未進驗收 → 已加入報告風險/限制、`D-REQ-08`、`C-LOOPBACK-TRUST`、`D-AC-08`、`AC-049`、WO-001/002/011/013/014 與 traceability。
-- B3 交付/任務狀態與公開 repo 未驗 → 已實際建立 public repo、推送 initial commit 並遠端 clone/raw GET 讀回；`TASKS.md` 更新為實際狀態；最終 status/VERIFY commit 由本次推送完成。
-- Advisory：狀態語意（不阻斷編譯但阻斷執行）、LeanZero 63 benchmark calls vs 64 recorded、PR #68939 索引、visible count 無證據、本機路徑隱私、CLI 非第三正式宿主，均已修正/明示。
-
-### Second fresh review（`run/verification/fresh-review-2.md`）
-
-- B1 **PASS**（43/57/22 與 bundle hash/digest 一致）。
-- B2 **PASS**（loopback trust 已進報告、契約、AC/D-REQ/D-AC/trace，未冒充已驗收）。
-- B3 **有條件 PASS**：初始公開讀回經獨立核實為真；尚有兩項流程阻斷：manifest 因後續修正過期、`VERIFY.md` 尚未存在。→ 本檔已建立；manifest 已於 LF 位元組對齊後重建/verify 為 221 files `76c7a6a3…`，狀態與本 commit 同步。最終 commit 推送後再做一次 `git ls-remote` + 公開 clone 讀回。
-- Advisory 已處理：`remote-readback-initial.json` 改記 UTF-8 bytes 與 chars；報告 claim ceiling 改為來源 origin 未證（不與 repo 公開讀回混淆）；6.2 增加 Assurance/Release 投影；PACK01 缺件措辭註明；cross-comparison 更新 D-REQ-01..08 與風險 R-11。
-- 秘密檢查：PASS。
-
-## 7. GitHub 公開發布與讀回
-
-| 項目 | 證據 |
-|---|---|
-| Repository | https://github.com/shw097-team/CMITP |
-| Visibility | PUBLIC（`private=false`、`visibility=public`、default branch `main`） |
-| Initial published commit | `15ae90779c01e96087a2eb3d4dbc69891ef631ce` |
-| Initial readback | `git ls-remote`、public shallow clone（237 files、dirty=0）、`raw.githubusercontent.com` README/report HTTP 200、GitHub API visibility；記於 `run/verification/remote-readback-initial.json` |
-| Final status/verify commit | 本檔/`TASKS.md` 所在後續 commit；推送後以 `git ls-remote` + public clone + raw GET 再驗，結果在最終交付回覆 |
-| Cross-platform byte fidelity | `.gitattributes` 設 `* -text`，停用 Git EOL 轉換；避免 Windows `core.autocrlf` checkout 把 LF 改 CRLF，造成 manifest/bundle hash 假不符。最終以 fresh public clone 重跑 manifest-verify、report-audit、bundle-info 驗證。 |
-| Token handling | 只由 process env 注入授權；未寫入 remote URL、git config、產物或 commit |
-
-## 8. 不可宣稱清單
-
-- 不可宣稱 CMITP 已實作、可安裝或已通過 Native E2E。
-- 不可宣稱「最佳協作調校」、固定 20/30% 增益、Go 有效能力已證或 `1214` 權重已凍結。
-- 不可把 Blueprint 可編譯/可 candidate import 說成 execution grant、正式 assurance 或 J5。
-- 不可把 loopback healthy 說成上游認證、額度、模型 identity 或 listener 信任已完整驗證；AC-049 負向測試尚未執行。
-- 不可把 fresh-review 複審 PASS 說成產品驗收；它是研究交付的獨立文字/證據反查。
+- 不可把 direct HTTP smoke 說成 Desktop/Hermes native E2E、完整工具 loop 或 A/B 增益。
+- 不可宣稱 CMITP 已實作、正式 ACCEPTED/RELEASED、或遠端權重 digest 已固定（仍 `DOCUMENTED_ALIAS`）。
+- 不可把官方 Go metadata 的 `recommended_api=chat-completions` 誤說成 DeepSeek 原生 Responses；Responses 是官方 Go Gateway translation contract，已由 HTTP smoke 支持。
+- 不可把 `/models` `/usage` 200 當成模型品質或工具執行全通過。

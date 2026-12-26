@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://opencode.ai/inference/go/v1/models",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json",
+    "bytes":  58958,
+    "sha256":  "465e0712618560f83ffe06576a349f9b27683b49fb469c3715761669f9a82877",
+    "body":  "opencode.ai_inference_go_v1_models.body",
+    "fetched_at":  "2026-12-26T19:19:08.0650442+08:00",
+    "elapsed_ms":  779,
+    "error":  null
+}

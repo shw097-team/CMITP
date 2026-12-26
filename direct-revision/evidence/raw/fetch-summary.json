@@ -1,0 +1,80 @@
+﻿[
+    {
+        "url":  "https://opencode.ai/docs/console/go/",
+        "final_url":  null,
+        "status":  200,
+        "ok":  true,
+        "content_type":  "text/html",
+        "bytes":  89513,
+        "sha256":  "3a3403fd913758180159a20547dd20b0cc4c151fc6ebfe8e9ff51558f9509f5c",
+        "body":  "opencode.ai_docs_console_go.body",
+        "fetched_at":  "2026-12-26T19:18:20.4883298+08:00",
+        "elapsed_ms":  368,
+        "error":  null
+    },
+    {
+        "url":  "https://opencode.ai/docs/console/go.md",
+        "final_url":  null,
+        "status":  200,
+        "ok":  true,
+        "content_type":  "text/markdown; charset=utf-8",
+        "bytes":  26131,
+        "sha256":  "bade7986d49716696568715d191790b23531cd0f9168b5da39cbfae8b8959f65",
+        "body":  "opencode.ai_docs_console_go.md.body",
+        "fetched_at":  "2026-12-26T19:18:20.5844734+08:00",
+        "elapsed_ms":  67,
+        "error":  null
+    },
+    {
+        "url":  "https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/go.mdx",
+        "final_url":  null,
+        "status":  200,
+        "ok":  true,
+        "content_type":  "text/plain; charset=utf-8",
+        "bytes":  26250,
+        "sha256":  "4e6252f2396ba082308d9ee78096339afbc475004a4259042b3abc72a950f213",
+        "body":  "raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_go.mdx.body",
+        "fetched_at":  "2026-12-26T19:18:21.1879245+08:00",
+        "elapsed_ms":  602,
+        "error":  null
+    },
+    {
+        "url":  "https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/harnesses/codex.mdx",
+        "final_url":  null,
+        "status":  200,
+        "ok":  true,
+        "content_type":  "text/plain; charset=utf-8",
+        "bytes":  2551,
+        "sha256":  "a0bf6dd5dd2e6799c671bde70254b121d6286f9ca4a183c73b0722ef9ef7dc41",
+        "body":  "raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_harnesses_codex.mdx.body",
+        "fetched_at":  "2026-12-26T19:18:21.6399105+08:00",
+        "elapsed_ms":  448,
+        "error":  null
+    },
+    {
+        "url":  "https://opencode.ai/docs/console/api/models/",
+        "final_url":  null,
+        "status":  200,
+        "ok":  true,
+        "content_type":  "text/html",
+        "bytes":  79636,
+        "sha256":  "388f6fadec626311387271c9663c9c2d620c4392968862d633dbf98b3bd4ae95",
+        "body":  "opencode.ai_docs_console_api_models.body",
+        "fetched_at":  "2026-12-26T19:18:21.7748669+08:00",
+        "elapsed_ms":  133,
+        "error":  null
+    },
+    {
+        "url":  "https://opencode.ai/docs/console/harnesses/codex.md",
+        "final_url":  null,
+        "status":  200,
+        "ok":  true,
+        "content_type":  "text/markdown; charset=utf-8",
+        "bytes":  2482,
+        "sha256":  "22ba311b9f387b42a5627f6f1204b023f1f0b718ccf711dfaa6b91abfe160802",
+        "body":  "opencode.ai_docs_console_harnesses_codex.md.body",
+        "fetched_at":  "2026-12-26T19:18:21.8043716+08:00",
+        "elapsed_ms":  28,
+        "error":  null
+    }
+]

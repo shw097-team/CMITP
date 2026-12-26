@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "kind": "DeliveryManifest",
+  "created_at": "2026-12-26T11:52:52.206778+00:00",
+  "root_ref": ".",
+  "canonical_report": "research-report.md",
+  "file_count": 38,
+  "total_bytes": 486384,
+  "files": [
+    {
+      "path": "brief.json",
+      "role": "artifact",
+      "bytes": 11704,
+      "sha256": "0d74c0d49e46604fef6ed664f9b8a308556e9156e4c17125970745e6b2740247"
+    },
+    {
+      "path": "build_direct_evidence.py",
+      "role": "artifact",
+      "bytes": 6655,
+      "sha256": "036d7cff996d9bce92b2936111e012a827e8228696e8d4dd47944cb38a95b754"
+    },
+    {
+      "path": "evidence/direct-route-challenge.json",
+      "role": "evidence",
+      "bytes": 687,
+      "sha256": "76ab0efa9ed97e175295a129319445235f3e89a992c5c5bd1e3959129453a36b"
+    },
+    {
+      "path": "evidence/go-models/fetch-summary.json",
+      "role": "evidence",
+      "bytes": 439,
+      "sha256": "ecabf78587224434439b365e7b25d9b4f19ec1bdb207fa017334a100b1b2e0fb"
+    },
+    {
+      "path": "evidence/go-models/opencode.ai_inference_go_v1_models.body",
+      "role": "evidence",
+      "bytes": 58958,
+      "sha256": "465e0712618560f83ffe06576a349f9b27683b49fb469c3715761669f9a82877"
+    },
+    {
+      "path": "evidence/go-models/opencode.ai_inference_go_v1_models.meta.json",
+      "role": "evidence",
+      "bytes": 439,
+      "sha256": "ecabf78587224434439b365e7b25d9b4f19ec1bdb207fa017334a100b1b2e0fb"
+    },
+    {
+      "path": "evidence/official-go-evidence.json",
+      "role": "evidence",
+      "bytes": 15030,
+      "sha256": "7d285dea934efd6de120682f8acbaca63e9778375b4cbb6a1daef06a5e1ee1f4"
+    },
+    {
+      "path": "evidence/official-responses-smoke.json",
+      "role": "evidence",
+      "bytes": 6488,
+      "sha256": "e703a310b24430ae2d0b4d1b85a5d9d76784c68c198c829e4fa7ae5f18e33c19"
+    },
+    {
+      "path": "evidence/openai-go-auth-probe.json",
+      "role": "evidence",
+      "bytes": 5071,
+      "sha256": "4d280675b43ea8afa8aa4eaf319896eb2ff8e2a856c0edff64f9a3817036ebb2"
+    },
+    {
+      "path": "evidence/raw/fetch-summary.json",
+      "role": "evidence",
+      "bytes": 3232,
+      "sha256": "4520e6890aea34f348657dc0c73c791385c3141f721e1725898d17171064015c"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_api_models.body",
+      "role": "evidence",
+      "bytes": 79636,
+      "sha256": "388f6fadec626311387271c9663c9c2d620c4392968862d633dbf98b3bd4ae95"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_api_models.meta.json",
+      "role": "evidence",
+      "bytes": 435,
+      "sha256": "be367ca0e6c9784f24d52711855beacbd242dced31a480d1a4dbf700d0f773c9"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_api_models.txt",
+      "role": "evidence",
+      "bytes": 9101,
+      "sha256": "c1307a6bb6cab82e0f354f48102e2ab0b8ac610cb9354cda29f4b7b01bca2150"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_go.body",
+      "role": "evidence",
+      "bytes": 89513,
+      "sha256": "3a3403fd913758180159a20547dd20b0cc4c151fc6ebfe8e9ff51558f9509f5c"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_go.md.body",
+      "role": "evidence",
+      "bytes": 26131,
+      "sha256": "bade7986d49716696568715d191790b23531cd0f9168b5da39cbfae8b8959f65"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_go.md.meta.json",
+      "role": "evidence",
+      "bytes": 442,
+      "sha256": "22be7d76765f5bc7d1cae70750f0cbed935f5aff00bd28b5d56253cd7b421f9e"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_go.md.txt",
+      "role": "evidence",
+      "bytes": 23279,
+      "sha256": "f4596a0c67a176bcfe01317da601c41225cf628387b57f18debfdc016d9680c8"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_go.meta.json",
+      "role": "evidence",
+      "bytes": 419,
+      "sha256": "245fe48b7022de6b5d0c6ea71c9f76ecfc6027c79bb08026eaa27ae150b04518"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_go.txt",
+      "role": "evidence",
+      "bytes": 21801,
+      "sha256": "8332c8a087a4c1a20cc6da804b689ac90623752148a4a6d5523f48a2201a4d4a"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_harnesses_codex.md.body",
+      "role": "evidence",
+      "bytes": 2482,
+      "sha256": "22ba311b9f387b42a5627f6f1204b023f1f0b718ccf711dfaa6b91abfe160802"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_harnesses_codex.md.meta.json",
+      "role": "evidence",
+      "bytes": 467,
+      "sha256": "d172e9011e251ee84edd094b975b45d9caa2d68cdea5acccd538b6c7a48dae59"
+    },
+    {
+      "path": "evidence/raw/opencode.ai_docs_console_harnesses_codex.md.txt",
+      "role": "evidence",
+      "bytes": 2520,
+      "sha256": "ce8e43eb56cd7642e845eb88ec8e3266bfcf4dc691ec6608283a5df942f35305"
+    },
+    {
+      "path": "evidence/raw/raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_go.mdx.body",
+      "role": "evidence",
+      "bytes": 26250,
+      "sha256": "4e6252f2396ba082308d9ee78096339afbc475004a4259042b3abc72a950f213"
+    },
+    {
+      "path": "evidence/raw/raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_go.mdx.meta.json",
+      "role": "evidence",
+      "bytes": 568,
+      "sha256": "34a2d736aa6a18a96f33c37ed6a92c3b5e0e248f88143714eed3bd9992876b29"
+    },
+    {
+      "path": "evidence/raw/raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_go.mdx.txt",
+      "role": "evidence",
+      "bytes": 26674,
+      "sha256": "e0b8822e982218bc7874aaa7d8098e2e408cb7c086ff98a131d6b5d97e13ce68"
+    },
+    {
+      "path": "evidence/raw/raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_harnesses_codex.mdx.body",
+      "role": "evidence",
+      "bytes": 2551,
+      "sha256": "a0bf6dd5dd2e6799c671bde70254b121d6286f9ca4a183c73b0722ef9ef7dc41"
+    },
+    {
+      "path": "evidence/raw/raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_harnesses_codex.mdx.meta.json",
+      "role": "evidence",
+      "bytes": 593,
+      "sha256": "29ae10db2b2907b8571039e023576a8bd39ef15d1e0e22772f917737af22b240"
+    },
+    {
+      "path": "evidence/raw/raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_harnesses_codex.mdx.txt",
+      "role": "evidence",
+      "bytes": 2645,
+      "sha256": "5e49d0c55edb4d1257d77311b0425ce2b7ef9122c1009d1e84a3515d628543c0"
+    },
+    {
+      "path": "fresh-review-r2.md",
+      "role": "artifact",
+      "bytes": 10934,
+      "sha256": "5d9a0c16c000fc25a5afc9b68263f442e60a331c64ce782298885d5ad4cd0956"
+    },
+    {
+      "path": "go-models-urls.txt",
+      "role": "artifact",
+      "bytes": 43,
+      "sha256": "5351ef11f7e7587dcbd682134c95a72574467900ad2f64965aa89796fc93a2c8"
+    },
+    {
+      "path": "jit-state.json",
+      "role": "artifact",
+      "bytes": 18584,
+      "sha256": "1778ceb6751c67261fc1ad656a6adefb682adfa854b86b787e8c27abf0112814"
+    },
+    {
+      "path": "official-go-urls.txt",
+      "role": "artifact",
+      "bytes": 392,
+      "sha256": "3cde5d5447235b06f56b3cc4b77355278083e30bc6cdb1d2dffde2e3ab3ddc86"
+    },
+    {
+      "path": "probe_official_responses.py",
+      "role": "artifact",
+      "bytes": 9670,
+      "sha256": "b65840aab4d5cbc67802a8650c59d986f80f81ffc1e628d11a428289d0e4d444"
+    },
+    {
+      "path": "query-summary.json",
+      "role": "artifact",
+      "bytes": 306,
+      "sha256": "c8f0bc702105c9b59511d2298e57a513b4ba8af5e5895da38c215ac974391cb3"
+    },
+    {
+      "path": "report-audit.json",
+      "role": "artifact",
+      "bytes": 2251,
+      "sha256": "8b32c70a3f320d2b83b44cbabeea4ba09f0634a6bacc56c5711f0c8916b8329b"
+    },
+    {
+      "path": "research-report.md",
+      "role": "canonical_report",
+      "bytes": 15100,
+      "sha256": "5165b026aae72610e2d65eebfa801f35cb2ff37c9e345e6f8436ad7ac161976f"
+    },
+    {
+      "path": "verification/challenge/challenge-query-0dd5fde5532f822f.json",
+      "role": "artifact",
+      "bytes": 1619,
+      "sha256": "90363695c65aa6cdbae21da12f699e979bb6eb56172853842c6610ae9fc9fa27"
+    },
+    {
+      "path": "verification/challenge/challenge-result.json",
+      "role": "artifact",
+      "bytes": 3275,
+      "sha256": "0c3fa6a977bd9fda46112f996a950b93ebaa9304c469431bc885bee2dc921ea2"
+    }
+  ],
+  "issues": [],
+  "ok": true
+}

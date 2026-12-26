@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://opencode.ai/docs/console/api/models/",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html",
+    "bytes":  79636,
+    "sha256":  "388f6fadec626311387271c9663c9c2d620c4392968862d633dbf98b3bd4ae95",
+    "body":  "opencode.ai_docs_console_api_models.body",
+    "fetched_at":  "2026-12-26T19:18:21.7748669+08:00",
+    "elapsed_ms":  133,
+    "error":  null
+}

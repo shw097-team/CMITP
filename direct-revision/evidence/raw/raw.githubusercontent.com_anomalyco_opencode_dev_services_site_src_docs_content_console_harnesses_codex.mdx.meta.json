@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://raw.githubusercontent.com/anomalyco/opencode/dev/services/site/src/docs/content/console/harnesses/codex.mdx",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/plain; charset=utf-8",
+    "bytes":  2551,
+    "sha256":  "a0bf6dd5dd2e6799c671bde70254b121d6286f9ca4a183c73b0722ef9ef7dc41",
+    "body":  "raw.githubusercontent.com_anomalyco_opencode_dev_services_site_src_docs_content_console_harnesses_codex.mdx.body",
+    "fetched_at":  "2026-12-26T19:18:21.6399105+08:00",
+    "elapsed_ms":  448,
+    "error":  null
+}

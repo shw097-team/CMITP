@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "ChallengeQueryReceipt",
+  "query": "唯一正式目標",
+  "query_sha256": "0dd5fde5532f822f4a4a791914e77b9252525caa0d614fe819faa51efa2521ab",
+  "executed_at": "2026-12-26T11:27:53.151702+00:00",
+  "query_exit": 0,
+  "execution_basis": "LOCAL_SOURCE_SCAN",
+  "claim_id": "CMP-DIRECT-VS-LEGACY-PRIMARY",
+  "claim_digest": null,
+  "tested_candidates": 1,
+  "searched_source_hashes": [
+    "755e28975017b9f71b13d57f4f7aaa19e800e851f02116aa4101429265d2d25e"
+  ],
+  "matched_source_ids": [
+    "R2-MAIN-L59"
+  ],
+  "matched_locators": [
+    "file:research-report.md:59"
+  ],
+  "counterexamples": [
+    {
+      "source_id": "R2-MAIN-L59",
+      "locator": "file:research-report.md:59",
+      "excerpt": "1. **把 OpenCode Go 官方 Responses 直連列為 v0.1 唯一正式目標。** Provider 必須使用官方 user-config base URL `https://opencode.ai/inference/go/openai/v1`、`wire_api=\"responses\"`、`env_key=\"OPENCODE_API_KEY\"`；Codex 追加 `/responses`。",
+      "digest": "7fccbfc53e2ed98989e5cff7c5d019d662dd490e4636461e13c34f77e7cf0ba6",
+      "text_sha256": "755e28975017b9f71b13d57f4f7aaa19e800e851f02116aa4101429265d2d25e",
+      "source_provenance": {
+        "source_id": "R2-MAIN-L59",
+        "locator": "file:research-report.md:59",
+        "text_sha256": "755e28975017b9f71b13d57f4f7aaa19e800e851f02116aa4101429265d2d25e",
+        "file_sha256": "7fccbfc53e2ed98989e5cff7c5d019d662dd490e4636461e13c34f77e7cf0ba6",
+        "provenance_locator": "file:research-report.md:59",
+        "line": 59,
+        "basis": "VERIFIED_FILE_SHA256_AND_LINE"
+      }
+    }
+  ]
+}

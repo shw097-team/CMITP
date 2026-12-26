@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://opencode.ai/docs/console/harnesses/codex.md",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/markdown; charset=utf-8",
+    "bytes":  2482,
+    "sha256":  "22ba311b9f387b42a5627f6f1204b023f1f0b718ccf711dfaa6b91abfe160802",
+    "body":  "opencode.ai_docs_console_harnesses_codex.md.body",
+    "fetched_at":  "2026-12-26T19:18:21.8043716+08:00",
+    "elapsed_ms":  28,
+    "error":  null
+}

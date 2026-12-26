@@ -2,12 +2,12 @@
   "schema_version": 1,
   "kind": "CMITPTraceabilityMatrix",
   "mission_id": "cmitp-v0.1.0-ambp-research",
-  "revision": "2026.12.26-cmitp-v010-r1",
+  "revision": "2026.12.26-cmitp-v010-r2-direct",
   "note": "Each requirement maps to one or more acceptance criteria, work orders, executable tests, and expected receipts. Mapping is design-level; no receipt exists until execution.",
   "counts": {
-    "requirements": 43,
-    "acceptance": 57,
-    "work_orders": 22
+    "requirements": 46,
+    "acceptance": 61,
+    "work_orders": 24
   },
   "rows": [
     {
@@ -72,9 +72,10 @@
       "work_orders": [
         "WO-001",
         "WO-011",
-        "WO-014"
+        "WO-014",
+        "WO-024"
       ],
-      "tests": "process/listener inventory; only legacy router may pre-exist",
+      "tests": "process/listener inventory; Legacy router only baseline/fallback, direct route no loopback",
       "receipts": [
         "host-inventory.json",
         "static-ac.json"
@@ -85,18 +86,22 @@
       "acceptance": [
         "AC-011",
         "AC-036",
-        "AC-043"
+        "AC-043",
+        "D-AC-09",
+        "D-AC-11"
       ],
       "work_orders": [
         "WO-001",
         "WO-002",
         "WO-003",
-        "WO-018"
+        "WO-018",
+        "WO-024"
       ],
-      "tests": "Go route/auth-reference preservation readback",
+      "tests": "official Go subscription/auth preserved while direct route replaces loopback target",
       "receipts": [
         "provider-inventory.json",
-        "model-identity-receipt.json"
+        "model-identity-receipt.json",
+        "direct-activation-receipt.json"
       ]
     },
     {
@@ -104,17 +109,20 @@
       "acceptance": [
         "AC-022",
         "AC-024",
-        "AC-025"
+        "AC-025",
+        "D-AC-11"
       ],
       "work_orders": [
         "WO-015",
         "WO-016",
-        "WO-017"
+        "WO-017",
+        "WO-024"
       ],
-      "tests": "separate Desktop and Hermes native task receipts; CLI is verification path only",
+      "tests": "separate Desktop and Hermes direct native task receipts; CLI is verification path only",
       "receipts": [
         "desktop-e2e.json",
-        "hermes-e2e.json"
+        "hermes-e2e.json",
+        "direct-activation-receipt.json"
       ]
     },
     {
@@ -605,19 +613,23 @@
         "AC-005",
         "AC-041",
         "AC-043",
-        "D-AC-01"
+        "D-AC-01",
+        "D-AC-09",
+        "D-AC-11"
       ],
       "work_orders": [
         "WO-001",
         "WO-002",
         "WO-009",
         "WO-011",
-        "WO-012"
+        "WO-012",
+        "WO-024"
       ],
-      "tests": "resolved binding completeness + unresolved fail-closed",
+      "tests": "official direct target binding; Legacy Loopback only baseline/manual fallback",
       "receipts": [
         "provider-inventory.json",
-        "profile-readback.json"
+        "profile-readback.json",
+        "direct-activation-receipt.json"
       ]
     },
     {
@@ -626,7 +638,8 @@
         "AC-005",
         "AC-036",
         "AC-046",
-        "D-AC-02"
+        "D-AC-02",
+        "D-AC-10"
       ],
       "work_orders": [
         "WO-002",
@@ -634,7 +647,7 @@
         "WO-010",
         "WO-019"
       ],
-      "tests": "alias role separation + Fast/Free rejection",
+      "tests": "official Go canonical_id/API id separation + Standard-only/Fast-Free rejection",
       "receipts": [
         "model-identity-receipt.json",
         "static-ac.json"
@@ -748,19 +761,91 @@
       "req": "D-REQ-08",
       "acceptance": [
         "AC-049",
-        "D-AC-08"
+        "D-AC-08",
+        "D-AC-12"
       ],
       "work_orders": [
         "WO-001",
         "WO-002",
         "WO-011",
         "WO-013",
-        "WO-014"
+        "WO-014",
+        "WO-024"
       ],
-      "tests": "loopback PID/path/hash/user/commandline/listener negative tests; no-auth-to-untrusted-loopback",
+      "tests": "Legacy fallback only; direct profile excludes loopback; explicit fallback trust tests and rollback",
       "receipts": [
         "loopback-trust-receipt.json",
-        "doctor-receipt.json"
+        "rollback-receipt.json"
+      ]
+    },
+    {
+      "req": "D-REQ-09",
+      "acceptance": [
+        "AC-043",
+        "D-AC-09",
+        "D-AC-11",
+        "D-AC-12"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-006",
+        "WO-009",
+        "WO-011",
+        "WO-012",
+        "WO-024"
+      ],
+      "tests": "official provider/profile/Desktop root/Hermes activation readback and rollback",
+      "receipts": [
+        "profile-readback.json",
+        "direct-activation-receipt.json",
+        "rollback-receipt.json"
+      ]
+    },
+    {
+      "req": "D-REQ-10",
+      "acceptance": [
+        "AC-006",
+        "AC-035",
+        "D-AC-09",
+        "D-AC-10",
+        "D-AC-12"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-011",
+        "WO-012",
+        "WO-014",
+        "WO-023"
+      ],
+      "tests": "OPENCODE_API_KEY child-process env bound; missing/401/403 fail-closed; no secret persisted",
+      "receipts": [
+        "direct-auth-preflight.json",
+        "secret-scan.json"
+      ]
+    },
+    {
+      "req": "D-REQ-11",
+      "acceptance": [
+        "AC-012",
+        "AC-015",
+        "AC-016",
+        "AC-021",
+        "AC-044",
+        "AC-046",
+        "D-AC-10"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-007",
+        "WO-008",
+        "WO-015",
+        "WO-023"
+      ],
+      "tests": "official Go metadata used as candidate-catalog donor; unlisted parallel/code-mode/subagent still require native tool oracle",
+      "receipts": [
+        "capability-contract.json",
+        "native-e2e.json",
+        "model-identity-receipt.json"
       ]
     }
   ]
