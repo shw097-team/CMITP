@@ -121,3 +121,15 @@ CMITP 軟體尚未實作；Desktop/Hermes native E2E、成功 native tool-result
 - **本地與 GitHub 均可取得**：R3 研究報告、R3 AMBP package、R2 direct evidence、實際 smoke 證據、歸檔歷史、README/AGENTS、release manifest、CLOSEOUT/HANDOFF。
 - **限制：** execution HOLD 不是瑕疵遺漏，而是誠實工程狀態；任何下一步執行前需 Owner 另行授權，且不得覆寫 R3 歷史收據。
 - **憑證：** 本次 GitHub/OpenCode key 只用於授權操作，不寫入 repo、manifest、log 或文件。
+
+
+---
+
+## R5 Closeout — CMITP v0.1.0 Thin Management Pack Implementation (STOP-SCALE)
+
+- **Scope executed**: R4 AMBP downstream product implementation — `CMITP/` thin management pack (`inspect|plan|install|doctor|rollback|launch`, JSON envelope, CMITPReceiptV2, candidate tree digest, per-host state/receipts, crash-recovery journal, transaction/LKG, credential launcher + secret-echo redaction, conservative catalog, lock/version floor/credential doctor), 47/47 isolated CLI qualification, non-billed official preflight, isolated native Codex text/real shell tool-result loop/real Apply Patch qualification, listener trust preflight probe correction, A/B protocol sealed + `HOLD_NO_GAIN`, assurance readback, exhaustive 91-ID disposition ledger, independent review PASS, secret/PII rescan 0 hits, manifest rebuild/verify, Owner-authorized GitHub push + fresh public clone readback.
+- **Admission vs release**: AMBP R4 remains `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION` / `CONSTRUCTION_OPEN`; **product remains `NOT_RELEASED` / `CANDIDATE_HOLD`**.
+- **Disposition (unchanged per stop-scale)**: 91 AC IDs → **44 PASS** (37 PASS_ISO + 7 PASS_AUDIT) / **47 HOLD** (25 PARTIAL_HOLD + 22 NOT_RUN_HOLD). Single authority: `report/r4/implementation/implementation-disposition.tsv`; gate: `report/r4/implementation/evidence/release-gate.json` (`required_failed_count=51`).
+- **Open HOLDs carried to next ticket**: A/B paid paired execution (listener trust preflight now PASS but 0 attempts; gain not certified), Desktop real-host activation (requires quiesce outside this process), Hermes real-host remediation (install-state lock), capability qualification (Code Mode, parallel, native subagents, Compaction/Resume, image, 1M context), credential shell-child/grandchild/MCP/hook canary (`NOT_OBSERVED` residual risk), formal independent AES exact-set assurance/J5, Owner release authorization, remaining PARTIAL_HOLD ACs (403/429 full auth matrix, full floor/drift matrix, native cancel/timeout, real kill injection, returned-model-bound identity receipt, wire-level portable Responses capture, publication readback is recorded in VERIFY).
+- **Stop-scale compliance**: no new REQ/AC/WO, no AMBP edits, no bundle recompile, no paid A/B, no host activation, no second repair round beyond blocking fixes, no product release promotion. Blocking findings all fixed; advisory findings recorded in `independent-review.md` and `HANDOFF.md` (not fixed).
+- **Final commits / readback**: see `VERIFY.md` Revision 5 publication readback section and final response.

@@ -1,0 +1,137 @@
+# CMITP v0.1.0 — R4 AMBP 下游實作施工報告
+
+> **Revision／Scope**：CMITP `v0.1.0`、AMBP `R4`（`2026.12.26-cmitp-v010-r4-full-executable`）；本報告為 additive 下游施工記錄。
+> **兩軸狀態**：AMBP 施工准入 `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION`／`CONSTRUCTION_OPEN`（`AMBP/ADMISSION.json`）；**產品發布 `product_release_state = NOT_RELEASED`**（`evidence/release-gate.json`：`CANDIDATE_HOLD`）。
+> **Claim ceiling**：本地結構、隔離 temp `CODEX_HOME`、隔離原生 Codex CLI 與非計費官方 preflight；`TEST_ENV_ONLY`；非 Desktop Store／Hermes 真宿主 Native E2E、非 A/B gain、非正式 J5／host attestation。
+> **施工結論（不誇大）**：CMITP 薄管理包主體已實作並通過隔離測試；**不是**「全部 91 條驗收已 PASS」。逐 ID 狀態以 `implementation-disposition.tsv` 為單一權威：`PASS_ISO 37 + PASS_AUDIT 7 = 44` 條通過，`PARTIAL_HOLD 25 + NOT_RUN_HOLD 22 = 47` 條仍為 HOLD（見 §4 與 `evidence/release-gate.json`）。
+
+## 1. 原始意圖對齊（FACT／DECISION 分離）
+
+| 類別 | 內容 | 落實／證據 |
+|---|---|---|
+| FACT／Owner 意圖（I-02） | 唯一正式路線 = OpenCode Go 官方 Responses 直連 `https://opencode.ai/inference/go/openai/v1`（`wire_api=responses`、`env_key=OPENCODE_API_KEY`）→ `deepseek-v4.1-flash`；Legacy Loopback 只作 baseline A／Owner 手動 fallback，無自動 fallback | `CMITP/config/deepseek-go.config.toml`、`CMITP/scripts/cmitp.ps1`、`CMITP/cmitp.lock.json`、`cli-qualification.json`（Legacy 保留／route 負向／lease）、`official-direct-preflight.json` |
+| FACT／Owner 意圖（I-03、I-08） | Native-first 薄管理包；不新增常駐 runtime／gateway／proxy／router／vault／fork；不改 AES 核心；secret 不入 config/argv/log/receipt/backup/repo；交易式 install/rollback/LKG | `CMITP/` 產品樹（PowerShell 5.1+ + JSON/TOML，無第三方 runtime 依賴）；47/47 CLI qualification |
+| FACT／Owner 意圖（I-05、I-06） | 身分與 capability 誠實；只宣告有證據的能力；未證保持 `UNVERIFIED_PENDING observe/false` | `CMITP/config/models.json` 保守 booleans；`cmitp.lock.json.capability_matrix`；`capability-matrix.json` |
+| FACT／Owner 意圖（I-07） | Desktop 與 Hermes 各自獨立 binding／state／receipt；不得互代 | per-host `state/<host>/`、`receipts/<host>/`；`cli-qualification.json` 雙宿主隔離測試；`host-binding-readonly.json`（Hermes fail-closed unavailable） |
+| FACT／Owner 意圖（I-09、I-10、I-12） | A/B 預註冊、全嘗試計入、品質非劣；獨立審查；manifest／可重播證據 | `ab-protocol.json`（已封存）、`ab-status.json`（`HOLD_NO_GAIN`）、`independent-review.md`、`assurance-readback.json`、`secret-pii-scan.json` |
+| DECISION | v0.1.0 scope 不縮小；本 session 不能安全完成的外部 gate 以機器可讀 HOLD 保留，絕不用 metadata／單次 HTTP 升格；產品維持 `NOT_RELEASED` | `implementation-disposition.tsv`、`release-gate.json` |
+
+## 2. 已落地產品（FACT）
+
+產品樹：`CMITP/{README.md,VERSION,cmitp.lock.json,config/models.json,config/deepseek-go.config.toml,scripts/cmitp.ps1,tests/qualification/*}`。
+
+- **CLI**：`inspect|plan|install|doctor|rollback|launch`；`--host <auto|desktop|hermes>`、`--json`、`--scope`（僅 plan）、`--lease`/`--dry-run`（僅 install）、`--to-lkg`（僅 rollback）、`launch -- <child-program> [args...]`；不適用選項以 exit 2 `USAGE_OPTION_NOT_APPLICABLE` 拒絕。
+- **JSON envelope**：`schema_version=1`、`kind=CMITPCLIEnvelope`，與 `report/r4/acceptance/cli-json-envelope.schema.json` 完全一致（`additionalProperties=false` 驗證通過）。
+- **Exit codes**：`0` 成功/no-op；`2` usage/input；`3` fail-closed gate／unsupported；`4` conflict／未套用；`5` recovery required／child 失敗。
+- **唯讀零寫入**：`inspect`/`plan`/`doctor` 不建立 state 目錄或 receipt；`inspect --host auto` 對真實宿主讀回亦零寫入（`state_created=false`）。
+- **交易式 install**：per-host lock（lock 後再次 quiesce 檢查）→ lease → host/version floor → asset drift → 凍結 non-secret baseline（root raw lines、digests）→ candidate TOML（拒絕既有 root `profile` 及既有非 managed `[model_providers.opencode-go]`／`[profiles.cmitp-direct]` 重複 table）→ atomic write（同目錄 temp + `File.Replace(..., NullString::Value)`）→ readback（hash、route、preserved-surface digest）→ commit state/receipt。
+- **Crash／中斷復原**：改寫 config 前先持久化 `state/<host>/lkg.json` 與 `state/<host>/journal-<run>.json`（`operation=install`；含 input/candidate SHA-256、catalog、lock digest）；rollback 先寫 `operation=rollback` journal。未完成 journal 由下一次 install／rollback 確定性處理：config==candidate → 完成 commit／還原 baseline；config==input → `ABORTED_NO_EFFECT`；未知狀態 → exit 5 `ORPHAN_TRANSACTION_*`。readback 失敗時先驗證還原後 digest 才回報 `rollback_restored`。
+- **Receipt contract**：`CMITPReceiptV2` 22 欄位；`candidate_sha256` = canonical product tree digest（所有產品檔逐檔排序路徑+SHA-256 串接後再 SHA-256），`subject_ref = CMITP:v0.1.0/tree:<digest前16碼>`；`raw_evidence` 指向獨立 journal／capture 檔，不自指 receipt；`claims=TEST_ENV_ONLY`。
+- **Rollback／LKG**：先完整驗證 readback（block 移除、restored hash、baseline root 值逐項比對）才把 state 標記 `installed=false` 並提交 journal；managed block／root key 外部修改即 conflict（exit 4）不覆寫；非管理外部編輯保留；legacy fixture 可 byte-exact 還原（608 bytes、SHA-256 `705fbce6…`）。
+- **Per-host 隔離**：`state/<host>/{current.json,lkg.json,journal-*.json,cmitp.lock}`、`receipts/<host>/{install,rollback,launch}-receipt.json`、`releases/<host>-0.1.0.json`；`backups/` 空（永不建立 raw secret backup）。Desktop 與 Hermes 狀態互不滿足。
+- **Credential launcher**：Owner 檔案／已注入 env 只在記憶體讀取；只注入 direct child 最小環境 allowlist（`PATH`,`SystemRoot`,`USERPROFILE`,`APPDATA`,`LOCALAPPDATA`,`TEMP` 等 + `CODEX_HOME` + `OPENCODE_API_KEY`），移除 ambient `OPENAI_API_KEY`、`OPENCODE_GO_API_KEY`、`ANTHROPIC_API_KEY`、`GITHUB_TOKEN`、`GH_TOKEN`。child 受 600 秒 timeout 界限。**Secret-echo 防護**：child stdout/stderr 若含實際金鑰，先替換為 `<REDACTED>` 再寫 capture／console，回 exit 5 `SECRET_ECHO_REDACTED`，不落盤原始值。
+- **Doctor**（只讀）：全域鎖／asset hashes、Codex version floor、PowerShell floor、Windows version floor、lock schema 必要 registry、UTF-8 no-BOM、line endings、managed block、root selection、root profile override、direct route 無 `/zen/go/v1|desktop_router|127.0.0.1:10102`、auth exclusivity（只 `env_key`，block 無 bearer/auth command）、root catalog digest、managed region 未篡改、外部非管理修改 warning、catalog／lock drift fail-closed、install receipt v2、Model Identity Receipt 欄位完整（缺任一 fail-closed）、**credential source 檢查**（process env 或 key file 缺失／太短／不可讀 → fail-closed）。
+- **Launch 前硬化**：config 缺失、state config path 不符、host binding 不可用、managed block 與 state hash 不符、managed root key 被改、catalog digest／product lock drift、root `profile` override、root catalog 路徑缺失或 digest 不符，全部在取用憑證前 exit 3 fail-closed。
+
+## 3. 實測結果（FACT）
+
+### 3.1 CLI qualification：47/47 PASS（`evidence/cli-qualification.json`）
+
+覆蓋原 35 項（inspect/plan/dry-run 零寫入；install 保留 legacy blocks/MCP/projects/features/service_tier/approval_policy 與 preserved-surface digest；receipt v2 且 `raw_evidence` 不自指；idempotent install；doctor pass；外部非管理編輯保留＋warning；rollback 還原 baseline 並保留外部編輯；idempotent rollback；rollback 後重裝；lock contention；managed block／root key 外部修改 conflict；既有 profile conflict；lease closed；version floor；catalog drift；Hermes 不可用與隔離 host 獨立 install/doctor；launch 缺／短憑證、sentinel canary、child exit 7（json→5／pass-through→7）、route 損壞、usage errors、inspect auto 雙宿主）**新增 12 項（總計 47）**：
+- crash-after-install-apply 後 install 自動完成 commit（journal `COMMITTED_RECOVERED`、state 復原、doctor pass）；
+- crash-after-install-apply 後 rollback 由 persisted LKG 還原 baseline；
+- crash-before-apply（journal STAGE、config==input）孤兒 journal 自動 `ABORTED_NO_EFFECT`，install 正常完成；
+- crash-after-rollback-apply（config 已還原、state 未提交）rollback 幂等完成並標記 `ROLLED_BACK_RECOVERED`；
+- launch 遇 root `profile` override fail-closed；
+- launch 遇 root catalog path/digest override fail-closed；
+- launch 遇 config 缺失 fail-closed；
+- launch child 故意回顯 sentinel key → `<REDACTED>`、exit 5 `SECRET_ECHO_REDACTED`、state/captures 0 洩漏；
+- doctor 缺憑證來源／短 key file fail-closed；既有保留 table 重複 conflict；不適用選項 exit 2。
+
+### 3.2 官方 direct 非計費 preflight：PASS（`evidence/official-direct-preflight.json`）
+
+- 公開 `GET /inference/go/v1/models` → `200`，42 模型，`deepseek-v4.1-flash` 存在；帶 Owner 金鑰（記憶體、僅 Authorization header）`GET /models` → `200`、`GET /usage` → `200`（rolling/weekly/monthly 無 rate-limited）；無憑證 `GET /usage` → `401`。
+- **範圍限制**：本 probe 只呼叫非計費 GET；未測 403／429／付費 `/responses` 錯誤路徑，也未把 `401` 擴大宣稱為完整 HTTP 錯誤矩陣。產品 launcher 對缺來源與 child 非零 exit fail-closed，但 HTTP status 由原生 Codex 處理；不得把此 probe 當 Native E2E。
+
+### 3.3 隔離原生 Codex official direct qualification（`evidence/native-direct-qualification.json`）
+
+透過產品 `cmitp.ps1 install`（isolated `CODEX_HOME` + 自有 catalog）與 `cmitp.ps1 launch`（Owner 金鑰檔記憶體讀取、direct child env 注入）執行：
+
+| Case | 結果 | 觀察 |
+|---|---|---|
+| `native_text_direct_ok` | PASS | child exit 0、回覆 `OK`、`turn.completed`、無 `Model metadata … not found` fallback warning |
+| `native_tool_result_loop_real_shell` | PASS（**核心 native tool-result loop 範圍**） | 模型發起 shell tool → 真實 PowerShell 執行 `Set-Content proof.txt` + bytes 驗證 → command `completed` exit 0 → 工具結果回送模型 → 模型收尾；`proof.txt` 精確 `hello-cmitp`。**範圍註記**：同一命令附帶的 canary 子步驟因 native shell PATH 無 `python` 而失敗，模型誠實未回 DONE；此 case 只代表核心 shell tool-result loop，不代表合併 canary 子步驟通過。 |
+| `native_apply_patch_freeform_real_edit` | PASS | `file_change` item completed；`patched.txt` 精確 `patch-ok`；回覆 `DONE`；證明 Apply Patch freeform 實際檔改（非只檢 catalog boolean）。 |
+| `native_shell_child_credential_canary` | `NOT_OBSERVED`（**HOLD／residual risk**） | run1：native shell PATH 無 `python`；run2（S3 定向）：提升沙盒拒讀 workspace 外直譯器路徑。未知 shell tool 子程序是否繼承 `OPENCODE_API_KEY`；`credential_grandchild_isolation` 保持 `UNVERIFIED_PENDING observe`，需 Owner 安全決定（R4-REQ-22）。無任何金鑰值被輸出。 |
+
+- **證據自洽**：`paid_calls_estimate = paid_calls_accounting.total_estimated_paid_calls = 13`；`portable_responses_observation.native_multi_round_tool_loop_completed_on_same_official_gateway = true`（核心範圍），並同檔標示 `native_tool_loop_combined_canary_substep=false`、`native_tool_loop_final_message_claimed_done=false`。所有數字／布林欄位已與兩次實際執行對齊，無內部矛盾。
+- **Paid calls 計數（upper-bound = tool-call rounds + final response）**：S1 pre-rollout feasibility：text 1 + combined tool loop 5 + apply_patch 2 = **8／8**；S3 targeted canary attempt：4 tool rounds + final = **5／8**。每階段均 ≤ lease 上限 8；auth/rate-limit retry 0、automatic fallback 0；S3 後停止所有付費呼叫。
+- **Portable Responses**：官方 gateway 已證 `previous_response_id` 回 400（`report/r4/evidence/direct-route-r4.json`）；本次原生 multi-round tool loop 在相同官方 gateway + 純原生 config/profile/catalog 下成功，客戶端輸出無 `previous_response_id`／400，無 adapter／proxy／gateway。屬行為證據，非 wire-level capture；長任務／Compaction／Resume 未證。
+- **Provenance**：native run 當時 lock SHA-256 `7d2d7349…`；其後產品變更為輸出遮罩、doctor Model Identity／floor／credential 診斷、launch 硬化與 secret-echo redaction、receipt candidate tree digest、crash-recovery journal；官方 route／provider/profile/catalog 語意與 install 形狀未變。非計費 CLI suite 已對最終產品重跑 47/47 PASS。
+
+### 3.4 真實宿主唯讀 binding（`evidence/host-binding-readonly.json`）
+
+Desktop：Codex CLI `0.180.0`（≥ floor `0.164.0`）；shared user `CODEX_HOME` config 存在（18,817 bytes）；仍為 Legacy baseline（`model_provider=desktop_router`、legacy `opencode_go` `/zen/go/v1`、127.0.0.1 catalog）；`effective_route=legacy_or_invalid`。**本 session 未改寫真實宿主 config**。Hermes：`HERMES_CODEX_HOME_UNAVAILABLE`（install-state lock 非本使用者擁有），無捏造 receipt。inspect 零寫入，公開輸出路徑以 `$USER_HOME`／`$WORKSPACE`／`$PRODUCT_ROOT` 遮罩。
+
+### 3.5 A/B：`HOLD_NO_GAIN`（`evidence/ab-protocol.json`、`ab-status.json`）
+
+- Protocol 已於執行前封存（protocol SHA-256 `b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed`）：paired interleaved、最少 6 pairs、6 個具體 tasks（AB-T1..T6 與 oracle）、端點（oracle 成功率、wall-clock、tokens/cost proxy、failures/retries）、品質非劣（B ≥ A）、budget（8 paid calls/attempt、512 output tokens/request、0 paid retry）、stop/exclusion、anti-post-hoc；`seal` 預設拒絕覆寫已封存 protocol（`--force` 僅允許執行前重封）。
+- **Listener trust preflight 探測修正（Owner 指示；不拆安全門）**：
+  - 根因：舊探針在沙盒內只對 `127.0.0.1:10102` 做 TCP connect，且 `Get-NetTCPConnection` 先以 `-LocalAddress 127.0.0.1` 過濾；沙盒內 loopback 被阻擋（同一探測於提權環境為 CONNECTED；沙盒內 `127.0.0.1`/`::1`/`localhost` 全為 TIMEOUT），舊探針把 TIMEOUT／空 OS 列誤判為「listener not listening」。
+  - 實際狀態（提權唯讀診斷）：`127.0.0.1:10102` LISTENING，PID `15380` `bun.exe`，command line `...@bitkyc08\opencodex\...un.exe ...\.codex\desktop-model-router
+outer.ts`；executable sha256 `9005d0d5…`、`router.ts` sha256 `3ecb99ed…`；OS user 與 current Owner user 相符；bind 僅 loopback `127.0.0.1:10102`；`::1` TIMEOUT（未綁定）；`127.0.0.1` 與 `localhost` CONNECTED；auth boundary metadata：client `desktop_router` base_url/`requires_openai_auth=true`/`wire_api=responses` 相符、`admin-api-token` 存在、preflight 未送任何憑證或 HTTP 請求。
+  - 修正：`ab_harness.py` 同時探測 `127.0.0.1`、`::1`、`localhost` 並分類 `CONNECTED/TIMEOUT/REFUSED/ERROR`；`Get-NetTCPConnection -LocalPort 10102` 不先篩 LocalAddress；TIMEOUT 不再等同 not listening；OS listener rows + PID/exe/script hash/user/commandline/bind/auth metadata 全部通過前 `trusted_listener_verified=false`。沙盒內結果如實記為 `INCONCLUSIVE_IN_PROBE_ENVIRONMENT`。
+  - 新結果：提權 preflight `listener_trust_preflight_passed=true`（`bind_status=LISTENING_CONFIRMED_BY_OS`）；`ab-status.json` 保留舊結果於 `superseded_preflight_attempts` 並註明誤判根因。
+  - **A/B 狀態不變**：`result=HOLD_NO_GAIN`、`attempts_recorded=0`、`paid_calls_used=0`、`gain_certified=false`；依 Owner stop-scale 指示，preflight 修正只用於診斷與記錄，不啟動 A/B，無任何增益宣稱。
+
+### 3.6 本地 Assurance／Release Gate（`assurance-readback.json`、`release-gate.json`）
+
+- AES 1.1.2 version/doctor `ok=true`（aes-joint；intent_fidelity 無 PA ledger 保持 `UNVERIFIED_LEGACY`）；PA bundle-info R4 bundle digest `05993897…`；CKRS manifest-verify `run/` 211 files PASS、`direct-revision/` 38 files PASS；strict report-audit recheck PASS；R4 ledger recheck PASS；`git diff` 確認 `run/`、`direct-revision/`、`AMBP/history/`、`archive/`、`source/` 無變動。
+- `implementation-disposition.tsv` 覆蓋全部 91 個 acceptance ID（id 集合與 `acceptance-cases.tsv` 完全相同）：`PASS_ISO 37`、`PASS_AUDIT 7`、`PARTIAL_HOLD 25`、`NOT_RUN_HOLD 22`。
+- Release gate 讀取 disposition 並合取所有 evidence checks：結果 **`CANDIDATE_HOLD`／`product_release_state=NOT_RELEASED`**；`required_failed` 逐項列於 `evidence/release-gate.json`。
+
+## 4. 逐 AC 施工對應（摘要；完整逐 ID 見 `implementation-disposition.tsv`）
+
+| 範圍 | 狀態 | 摘要 |
+|---|---|---|
+| AC-001..011 | PASS_ISO | 身分、獨立性、原生配置、無常駐 runtime、Legacy 保留、雙宿主模型、身分/catalog/effort 契約、direct route 隔離測試 |
+| AC-012 | PARTIAL_HOLD | 官方 metadata/probe low/high/max 有；native 全 effort 未逐一跑 |
+| AC-013、AC-014、AC-023 | PASS_ISO | 隔離 native text／real shell tool-result loop（核心範圍）／real Apply Patch；CMITP install+launch 隔離 CLI |
+| AC-015、AC-016、AC-019、AC-020、AC-021、AC-044 | NOT_RUN_HOLD | Code Mode、parallel、Resume、Compaction、Subagents、長上下文未跑；catalog 保守 observe/false |
+| AC-017、AC-018 | PARTIAL_HOLD | 命令錯誤有回傳模型觀察；CLI timeout/conflict 有實作；完整工具錯誤矩陣與 native cancel/timeout 未跑 |
+| AC-022、AC-024 | NOT_RUN_HOLD | 真 Desktop／Hermes 宿主 activation 與 native receipt 未跑；real host 未改寫 |
+| AC-025..029 | PASS_ISO | 雙宿主獨立 state、idempotent、crash-recovery journal（模擬 crash 視窗）、LKG byte-exact rollback、外部修改保留／conflict |
+| AC-030 | PARTIAL_HOLD | doctor 已補 floors／encoding／auth／credential source；完整 permission/schema matrix 仍部分 |
+| AC-031..033 | PASS_ISO | AES／CKRS／PA-ASES 本地結構 readback |
+| AC-034 | NOT_RUN_HOLD | 真實工程任務 oracle 隨 A/B HOLD |
+| AC-035、AC-036 | PASS_ISO | secret/PII 0 命中、secret-echo redaction、route/lease/no-fallback 測試 |
+| AC-037..039 | NOT_RUN_HOLD | A/B `HOLD_NO_GAIN`（0 attempts） |
+| AC-040 | PARTIAL_HOLD | manifest／evidence 一致；release gate 未全過 |
+| AC-041..043、AC-045 | PASS_ISO | 唯讀零寫入、plan/preflight、Legacy 保留與 managed rollback、preserved-surface diff |
+| AC-046 | PARTIAL_HOLD | doctor Model Identity Receipt 欄位完整且缺欄 fail-closed；`returned=UNAVAILABLE`，非 response-bound |
+| AC-047、AC-048 | PARTIAL_HOLD | 本地結構 assurance PASS；正式獨立 exact-set receipt 未跑；conjunctive gate 為 `CANDIDATE_HOLD` |
+| AC-049 | NOT_RUN_HOLD | direct 契約隔離測試有；Owner 手動 listener trust preflight 已修正並 PASS（PID 15380；0 attempts，不啟動 A/B） |
+| D-AC-01..12 | 混合（見附表） | D-AC-05/09/10 PASS_ISO；其餘 PARTIAL_HOLD／NOT_RUN_HOLD（真宿主、A/B、listener trust、完整 drift 矩陣） |
+| R4-AC-01..04、06、09、14、17、18、22、24、27、28 | PASS_ISO／PASS_AUDIT | 含 47/47 CLI、保守能力矩陣、Legacy 保留、secret scan、RACI 分離（見 §6）、future-intents 保留、兩軸分離 |
+| R4-AC-05、07、08、10、12、16、20、21、25、26、29、30 | PARTIAL_HOLD | auth 錯誤矩陣、floor 全矩陣、portable wire capture、Code Mode/parallel、真宿主 binding、real kill injection、正式 assurance、gate 未過、完整 RCA、publication readback（發布後更新）、pre-rollout 完整 spike、獨立審查（完成後更新） |
+| R4-AC-11、13、15、19、23 | NOT_RUN_HOLD | Subagent/Compaction/Resume、credential shell-child canary、Legacy manual fallback、A/B 執行、S1→S5 無人值守 dry-run |
+
+## 5. 未完成／HOLD 清單（不得視為 PASS）
+
+1. **Credential shell-tool child/grandchild/MCP/hook isolation**：`NOT_OBSERVED`；launcher direct-child 與 secret-echo redaction 已驗；原生 shell 子程序繼承未知；Owner 安全決定（R4-REQ-22）。
+2. **Desktop Store app 真實宿主 activation**：需 quiesce 宿主後在外部執行 `cmitp.ps1 install --host desktop --lease report/r4/construction-lease.json` 並取得真實 native receipt；本 session 未在自身運行宿主內改 config。
+3. **Hermes 真實宿主**：install-state lock 需 install-owner remediation；`HERMES_CODEX_HOME_UNAVAILABLE` fail-closed。
+4. **未證能力**：Code Mode、parallel tool calls、Native Subagents、Compaction/Resume、image input、長上下文（1M）實測；保持 observe/false。
+5. **A/B gain**：`HOLD_NO_GAIN`；需 listener trust 與 Owner budget 後執行。
+6. **正式 J5／外部 host attestation／Owner release authorization**：UNAVAILABLE／reserved。
+7. **其他 PARTIAL_HOLD**：auth 403/429 路徑、完整 floor/drift/schema 矩陣、native cancel/timeout、real process-kill 注入、正式獨立 exact-set Assurance、RCA 完整回歸閉環、publication readback（發布後更新）。
+
+## 6. RACI／single-writer 與 RCA（R4-AC-22／R4-AC-25）
+
+- **RACI**：Owner（意圖／授權／發布保留）→ Main agent（唯一 canonical writer，產品與證據）→ `cmitp.ps1` controller（獨立 child process，只寫 config/state/receipts）→ read-only 子代理審查 lanes（`Ampere` 資安、`Averroes` 契約覆蓋；不改檔）→ `publish_implementation.py`（Owner 授權憑證 push + fresh clone readback）。共享檔無並行 writer。
+- **RCA-R5-01**：native shell canary 無法執行。根因：(a) native shell PATH 無 `python`；(b) 提升沙盒拒讀 workspace 外直譯器路徑。處置：不改產品安全邊界、不繞過沙盒；記錄 `NOT_OBSERVED`＋residual-risk HOLD；未來可以純 PowerShell 環境變數存在性檢查（不輸出值）重測。未關閉前不得宣稱 shell-child 憑證隔離。
+- **RCA-R5-02**：獨立 review 發現 launch/rollback/install crash 窗口、secret-echo capture、receipt raw/candidate、doctor floors/credential、重複 table、選項適用性與證據不一致。處置：全部修補並新增對應 9 項 CLI 測試（總計 47/47 PASS）；native 證據欄位重新對齊；IC 未重跑付費（budget 已達上限），provenance 明確記錄。
+
+## 7. 結論
+
+CMITP v0.1.0 薄管理包主體（CLI、交易式 install/rollback/LKG、crash-recovery journal、per-host state/receipts、credential launcher＋secret-echo redaction、doctor、catalog/profile/lock）已完整實作並通過 47/47 隔離 CLI 測試與隔離原生 Codex 直連 text／real shell tool-result loop／real Apply Patch 實測。**91 個 acceptance ID 中 44 個隔離/稽核 PASS，47 個仍 PARTIAL_HOLD／NOT_RUN_HOLD；產品維持 `NOT_RELEASED`**，待 Owner 依 `evidence/release-gate.json.required_failed` 與 `implementation-disposition.tsv` 逐項關閉後才可宣告發布。

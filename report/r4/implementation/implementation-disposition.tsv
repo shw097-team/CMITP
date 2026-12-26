@@ -1,0 +1,92 @@
+id	status	release_pass	evidence	note
+AC-001	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-002	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-003	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-004	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-005	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-006	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-007	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-008	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-009	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-010	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-011	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-012	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+AC-013	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	isolated native shell tool-result loop core PASS; combined auxiliary canary substep failed and separately NOT_OBSERVED
+AC-014	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-015	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-016	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-017	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	partial: real command failure propagated to model in isolated native run; full error matrix not run
+AC-018	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	CLI lock/conflict/timeout bounds implemented; native cancel/timeout oracle not run
+AC-019	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-020	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-021	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-022	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	real Desktop Store host not mutated in-session; isolated native CLI only
+AC-023	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-024	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	Hermes real host UNAVAILABLE (install-state lock); isolated Hermes binding tests only
+AC-025	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-026	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-027	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	crash-state journal recovery tests simulated deterministic crash windows; real kill injection not run
+AC-028	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-029	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-030	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	doctor covers codex/powershell/windows floors, encoding/newlines, hashes, route, credential source; full permission/schema matrix partial
+AC-031	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-032	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-033	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-034	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-035	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-036	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-037	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-038	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-039	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+AC-040	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	local manifest/evidence consistent; release gate CANDIDATE_HOLD
+AC-041	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-042	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-043	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-044	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	conservative catalog + official metadata; native long-context/compaction oracle NOT_RUN
+AC-045	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+AC-046	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	doctor Model Identity Receipt fields complete; returned=UNAVAILABLE (not bound to a native returned model field)
+AC-047	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	local AES structural assurance readback PASS; formal independent exact-set receipt not executed
+AC-048	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	conjunctive gate implemented; result CANDIDATE_HOLD; not passed
+AC-049	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+D-AC-01	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+D-AC-02	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+D-AC-03	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+D-AC-04	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+D-AC-05	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+D-AC-06	NOT_RUN_HOLD	no	evidence/ab-status.json;evidence/ab-protocol.json;capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	protocol sealed; preflight listener trust PASS after correction; attempts=0; paid A/B not executed per Owner stop-scale scope; HOLD_NO_GAIN.
+D-AC-07	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+D-AC-08	NOT_RUN_HOLD	no	evidence/ab-status.json;evidence/ab-protocol.json;capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	listener trust identity/auth metadata preflight PASS after multi-endpoint probe correction (127.0.0.1:10102, PID 15380); A/B or manual fallback launch not executed; remains HOLD per stop-scale scope.
+D-AC-09	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+D-AC-10	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+D-AC-11	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+D-AC-12	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-01	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
+R4-AC-02	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
+R4-AC-03	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
+R4-AC-04	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
+R4-AC-05	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-06	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+R4-AC-07	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-08	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	behavioral native multi-round tool loop success on gateway rejecting previous_response_id; no raw wire capture
+R4-AC-09	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+R4-AC-10	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-11	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	
+R4-AC-12	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-13	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	launcher direct-child canary PASS; native shell-tool child inheritance NOT_OBSERVED residual HOLD; real hosts not run
+R4-AC-14	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+R4-AC-15	NOT_RUN_HOLD	no	evidence/ab-status.json;evidence/ab-protocol.json;capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	listener trust preflight corrected and PASS (PID 15380 bun.exe desktop-model-router/router.ts; bind 127.0.0.1:10102; hashes/user/commandline/auth-boundary metadata verified in ab-status.json; no credential sent). Manual Legacy fallback transaction/A-B execution not run in this session; status remains HOLD per stop-scale scope.
+R4-AC-16	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	lock/conflict/idempotent/recovery-journal tests PASS; real process-kill injection not run
+R4-AC-17	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+R4-AC-18	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	
+R4-AC-19	NOT_RUN_HOLD	no	evidence/ab-status.json;evidence/ab-protocol.json;capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	sealed protocol sha256 b5ff0aa5...; listener trust preflight PASS after probe correction but A/B execution not run (0 attempts, HOLD_NO_GAIN) under Owner stop-scale scope; no gain claimed.
+R4-AC-20	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-21	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-22	PASS_ISO	yes	cli-qualification.json;native-direct-qualification.json;official-direct-preflight.json;assurance-readback.json	main canonical writer, separate controller process, two read-only subagent reviewers, publisher script; recorded in report
+R4-AC-23	NOT_RUN_HOLD	no	capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json	no S1-S5 unattended dry-run executed; HOLD
+R4-AC-24	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
+R4-AC-25	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-26	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	local R3 immutability + manifest verify PASS; publication readback recorded in VERIFY.md (status docs excluded from manifest); R3/archive bytes untouched.
+R4-AC-27	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
+R4-AC-28	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
+R4-AC-29	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
+R4-AC-30	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	independent fresh-context review completed with final VERDICT: PASS after blocking repairs; see report/r4/implementation/independent-review.md (44 PASS_ISO/PASS_AUDIT vs 47 HOLD AC disposition unchanged; product NOT_RELEASED).

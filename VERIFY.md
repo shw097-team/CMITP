@@ -120,3 +120,31 @@
 - No CMITP application/runtime implementation.
 - No Desktop/Hermes native E2E, no full tool-result loop, no Code Mode/Subagent/Compaction validation, no A/B gain, no formal J5/host attestation or RELEASED claim.
 - No remote weight digest; `deepseek-v4.1-flash` remains documented alias to 1214 with official Go metadata evidence.
+
+
+---
+
+## Revision 5 — R5 Implementation Verification (CMITP v0.1.0 product construction)
+
+> 本節為 additive；R4 原始驗證段落保留。產品狀態維持 `NOT_RELEASED` / `CANDIDATE_HOLD`；91 個 AC disposition：44 PASS（37 PASS_ISO + 7 PASS_AUDIT）／47 HOLD（25 PARTIAL_HOLD + 22 NOT_RUN_HOLD）。
+
+### Toolchain observed
+- Windows PowerShell `5.1.26100.10248`（`powershell.exe -NoProfile -ExecutionPolicy Bypass`）、PowerShell 7.7.0 可用、Python `3.11.9`、Codex CLI `codex-cli 0.180.0`（npm）＋ Store binary `0.180.0-alpha.5.1`。
+- AES `1.1.2`（aes-joint）／CKRS `0.9.0`／PA Blueprint Compiler `0.6.1`／PA FDE Stack `0.5.1`。
+
+### Final verification commands / results（technical commit before push）
+- `python -B scripts\build_cmitp_lock.py` → lock written（files SHA-256 與 CMITP 樹一致；`files.scripts/cmitp.ps1` dccb499d… at native-provenance time then final rebuilt after CRLF dup-regex fix）。
+- `python -B CMITP\tests\qualification\test_cmitp_cli.py --out report\r4\implementation\evidence\cli-qualification.json` → **ok=true, case_count=47, passed=47, failed=0**（含 crash-recovery 4 案、launch hardening 3 案、secret-echo redaction、doctor credential 2 案、duplicate table conflict、option applicability）。
+- `python -B CMITP\tests\qualification\probe_official_preflight.py --key-file <owner-key-file> --out report\r4\implementation\evidence\official-direct-preflight.json` → ok=true：公開/auth `/models` 200（42 models, deepseek-v4.1-flash present）、auth `/usage` 200、no-auth `/usage` 401；非計費、未送 `/responses`。
+- Native paid qualification（隔離 CODEX_HOME，已於 S1/S3 執行；本次 stop-scale 未重跑付費）：`native-direct-qualification.json` — text PASS、real shell tool-result loop 核心 PASS（proof.txt 精確；同命令附帶 canary 子步驟失敗另列）、real Apply Patch edit PASS、canary `NOT_OBSERVED`；paid calls S1 8/8、S3 5/8（總 13）；證據欄位已對齊，provenance/limitation 明示。
+- `python -B CMITP\tests\qualification\ab_harness.py preflight`（escalated，修正後探測）→ `listener_trust_preflight_passed=true`：PID `15380` `bun.exe` desktop-model-router/router.ts、bind `127.0.0.1:10102` LISTENING、executable sha256 `9005d0d5…`、router.ts sha256 `3ecb99ed…`、user matches Owner、loopback-only、probes 127.0.0.1 CONNECTED / ::1 TIMEOUT / localhost CONNECTED、auth-boundary metadata ok、credential_sent=false。沙盒內結果如實為 `INCONCLUSIVE_IN_PROBE_ENVIRONMENT`。`ab-status.json` 保留 `superseded_preflight_attempts`（舊誤判根因）；**result 仍 `HOLD_NO_GAIN`、0 attempts、0 paid calls、gain_certified=false**（Owner stop-scale 不啟動 A/B）。
+- `python -B scripts\implementation_assurance.py` → ok=true：AES version/doctor、PA bundle-info digest `05993897…`、CKRS manifest-verify run/211 files PASS、direct-revision/38 files PASS、strict report-audit recheck PASS、R4 ledger recheck PASS、git diff 確認 `run/ direct-revision/ AMBP/history/ archive/ source/` 無變更。
+- `python -B CMITP\tests\qualification\release_gate.py` → **gate_result=`CANDIDATE_HOLD`, product_release_state=`NOT_RELEASED`, evidence_failed=[ab_gain_measured, desktop_real_host_native_activation, hermes_real_host_native_activation, owner_release_authorization], required_failed_count=51**（47 AC HOLD + 4 evidence gates；disposition sha256 bound）。
+- `python -B scripts\scan_implementation_secrets.py --opencode-key-file <owner-key-file> --github-cred-file <owner-github-credential>` → **ok=true；exact/pattern/PII hits = 0**（R3 公開 vendor 常數依 F-26/RISK-22 分級不輸出值）。
+- `python -B scripts\build_release_manifest.py build` + `verify` → ok=true，386 files、25,523,375 bytes、manifest sha256 `d47bac07…`（技術提交前；最終重建見提交記錄）。
+- Independent review：`report/r4/implementation/independent-review.md` → **VERDICT: PASS**（final fresh-context reviewer `Erdos`；blocking 全數修復；advisory 登記不修）。
+
+### Publication readback
+
+- Technical commit A: `__TECH_COMMIT__`
+- Remote readback / fresh public clone（publisher script）: `__PUB_READBACK__`

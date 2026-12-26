@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPOfficialDirectPreflightEvidence",
+  "captured_at": "2026-12-26T15:15:39.258993+00:00",
+  "claim_scope": "NON_BILLED OFFICIAL CONTROL/METADATA PREFLIGHT ONLY; no /responses call in this probe; paid native qualification evidence is separate",
+  "endpoint": {
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "models_url": "https://opencode.ai/inference/go/v1/models",
+    "usage_url": "https://opencode.ai/inference/go/v1/usage",
+    "model_requested": "deepseek-v4.1-flash"
+  },
+  "credential_source": {
+    "owner_controlled_file_read_in_memory": true,
+    "value_recorded": false,
+    "sent_only_as_bearer_header": true
+  },
+  "tests": {
+    "models_public": {
+      "http_status": 200,
+      "elapsed_ms": 578,
+      "response_sha256": "e29658a18b37c23af4e43bf7b266c22426ad1c4949fcab74e2a925873a513765",
+      "model_count": 42,
+      "deepseek_v41_flash_present": true,
+      "deepseek_summary": {
+        "id": "deepseek-v4.1-flash",
+        "object": "model",
+        "owned_by": "opencode",
+        "context_length": null,
+        "context_window": null,
+        "max_output_tokens": null,
+        "supported_reasoning_levels": null,
+        "capabilities": {
+          "tools": {
+            "supported": true
+          },
+          "reasoning": {
+            "supported": true,
+            "effort": [
+              "low",
+              "high",
+              "max"
+            ]
+          },
+          "structured_output": true,
+          "temperature": true,
+          "top_p": true,
+          "top_k": true,
+          "system_updates": true,
+          "effort_updates": false
+        }
+      },
+      "model_ids_sample": [
+        "beam-contributor",
+        "claude-haiku-5-5",
+        "deepseek-v4-pro",
+        "deepseek-v4.1-flash",
+        "deepseek-v4.1-flash-fast",
+        "gemini-4-argon",
+        "gemini-decision-1",
+        "gemini-decision-2",
+        "gemini-embedding-2",
+        "glm-5.3",
+        "glm-5.3-fast",
+        "glm-5.3-flash",
+        "glm-5.4",
+        "gpt-5.6-luna",
+        "gpt-6-luna",
+        "gpt-6-luna-decision",
+        "grok-4.7",
+        "hy4",
+        "hy4-flash",
+        "iceman-contributor-free",
+        "jev-1.14",
+        "jev-1.16",
+        "kimi-k3",
+        "kimi-k3.1-pro",
+        "kimi-k3.1-pro-fast",
+        "kimi-k3.2-flash",
+        "longcat-2.5",
+        "mimo-v2.6-flash",
+        "mimo-v2.6-pro",
+        "minimax-m3",
+        "minimax-m3.1-flash",
+        "minimax-m4",
+        "muse-ember-1.1",
+        "qwen3-embedding-8b",
+        "qwen3.7-plus",
+        "qwen3.8-flash",
+        "qwen3.8-max",
+        "qwen4-max",
+        "step-5",
+        "subq-savant-1.4",
+        "subq-savant-1.5",
+        "text-embedding-3-small"
+      ]
+    },
+    "models_auth": {
+      "http_status": 200,
+      "elapsed_ms": 594,
+      "response_sha256": "e29658a18b37c23af4e43bf7b266c22426ad1c4949fcab74e2a925873a513765",
+      "model_count": 42,
+      "deepseek_v41_flash_present": true
+    },
+    "usage_without_credential_negative": {
+      "http_status": 401,
+      "elapsed_ms": 483,
+      "expected_fail_closed_status": [
+        401,
+        403
+      ],
+      "fail_closed_ok": true
+    },
+    "usage_auth": {
+      "http_status": 200,
+      "elapsed_ms": 610,
+      "response_sha256": "7992c30141c3cef0449b6d234a85a50361f53d05bd3e2fd9269892e93f224866",
+      "window_statuses": {
+        "rolling": "ok",
+        "weekly": "ok",
+        "monthly": "ok"
+      },
+      "any_rate_limited": false,
+      "response_body_recorded": false
+    }
+  },
+  "limitations": [
+    "Non-billed preflight cannot substitute for a paid /responses inference qualification or native host E2E.",
+    "Usage percentages and quota windows are intentionally not recorded here; only status enums are summarized.",
+    "This probe observed only no-credential /usage 401; 403/429 and paid /responses error paths were not exercised here. The product launcher fails closed on missing credential source and on non-zero child exit, without performing its own auth/rate-limit retries."
+  ],
+  "ok": true
+}

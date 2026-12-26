@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPConjunctiveReleaseGate",
+  "captured_at": "2026-12-26T15:40:26.966902+00:00",
+  "claim_scope": "LOCAL_STRUCTURAL_AND_ISOLATED_EVIDENCE_ONLY; TEST_ENV_ONLY; no formal J5 or host attestation",
+  "product": "CMITP",
+  "product_version": "0.1.0",
+  "product_release_state": "NOT_RELEASED",
+  "gate_result": "CANDIDATE_HOLD",
+  "release_gate_satisfied": false,
+  "acceptance_disposition": {
+    "total": 91,
+    "status_counts": {
+      "PASS_ISO": 37,
+      "PARTIAL_HOLD": 25,
+      "NOT_RUN_HOLD": 22,
+      "PASS_AUDIT": 7
+    },
+    "passed_ids_count": 44,
+    "required_failed_ids": [
+      "AC-012:PARTIAL_HOLD",
+      "AC-015:NOT_RUN_HOLD",
+      "AC-016:NOT_RUN_HOLD",
+      "AC-017:PARTIAL_HOLD",
+      "AC-018:PARTIAL_HOLD",
+      "AC-019:NOT_RUN_HOLD",
+      "AC-020:NOT_RUN_HOLD",
+      "AC-021:NOT_RUN_HOLD",
+      "AC-022:NOT_RUN_HOLD",
+      "AC-024:NOT_RUN_HOLD",
+      "AC-030:PARTIAL_HOLD",
+      "AC-034:NOT_RUN_HOLD",
+      "AC-037:NOT_RUN_HOLD",
+      "AC-038:NOT_RUN_HOLD",
+      "AC-039:NOT_RUN_HOLD",
+      "AC-040:PARTIAL_HOLD",
+      "AC-044:NOT_RUN_HOLD",
+      "AC-046:PARTIAL_HOLD",
+      "AC-047:PARTIAL_HOLD",
+      "AC-048:PARTIAL_HOLD",
+      "AC-049:NOT_RUN_HOLD",
+      "D-AC-01:NOT_RUN_HOLD",
+      "D-AC-02:PARTIAL_HOLD",
+      "D-AC-03:PARTIAL_HOLD",
+      "D-AC-04:PARTIAL_HOLD",
+      "D-AC-06:NOT_RUN_HOLD",
+      "D-AC-07:PARTIAL_HOLD",
+      "D-AC-08:NOT_RUN_HOLD",
+      "D-AC-11:NOT_RUN_HOLD",
+      "D-AC-12:PARTIAL_HOLD",
+      "R4-AC-05:PARTIAL_HOLD",
+      "R4-AC-07:PARTIAL_HOLD",
+      "R4-AC-08:PARTIAL_HOLD",
+      "R4-AC-10:PARTIAL_HOLD",
+      "R4-AC-11:NOT_RUN_HOLD",
+      "R4-AC-12:PARTIAL_HOLD",
+      "R4-AC-13:NOT_RUN_HOLD",
+      "R4-AC-15:NOT_RUN_HOLD",
+      "R4-AC-16:PARTIAL_HOLD",
+      "R4-AC-19:NOT_RUN_HOLD",
+      "R4-AC-20:PARTIAL_HOLD",
+      "R4-AC-21:PARTIAL_HOLD",
+      "R4-AC-23:NOT_RUN_HOLD",
+      "R4-AC-25:PARTIAL_HOLD",
+      "R4-AC-26:PARTIAL_HOLD",
+      "R4-AC-29:PARTIAL_HOLD",
+      "R4-AC-30:PARTIAL_HOLD"
+    ],
+    "disposition_sha256": "1d006232f68e41371f2ebc01f5dd868a7bc391b9820f26765ea5dc9d0b05e5fb"
+  },
+  "checks": [
+    {
+      "id": "acceptance_disposition_exhaustive",
+      "ok": true,
+      "detail": "disposition=91 acceptance=91 missing=[] extra=[]"
+    },
+    {
+      "id": "product_lock_assets_match",
+      "ok": true,
+      "detail": "all locked product files match"
+    },
+    {
+      "id": "cli_lifecycle_qualification",
+      "ok": true,
+      "detail": "sha256=1d907915115479655301f8a95f4cebc280df9fed38ebe5d373ce66588b1c0025 ok=True passed=47/47"
+    },
+    {
+      "id": "native_isolated_direct_core_and_internal_consistency",
+      "ok": true,
+      "detail": "sha256=2155427878f63d95962b10a08bf669f20e97442eb89f31fa466c020bd0470d94 core={'native_text_direct_ok': True, 'native_tool_result_loop_real_shell': True, 'native_apply_patch_freeform_real_edit': True} internal_consistency=True"
+    },
+    {
+      "id": "official_direct_nonbilled_preflight",
+      "ok": true,
+      "detail": "sha256=f2286a45697569301ba0b1b3bb426ea9692b4d9fa44ad2798ed0cea2af8c0136"
+    },
+    {
+      "id": "local_aes_pa_ckrs_assurance_readback",
+      "ok": true,
+      "detail": "sha256=5af34b9e72aba76527b22f31079590bf446b0d89e4a64b1af1f165af01034417 claim=LOCAL_STRUCTURAL_ONLY"
+    },
+    {
+      "id": "secret_pii_scan_zero_hits",
+      "ok": true,
+      "detail": "sha256=ea184d21f5d1227f80bc7beaadf50d7363faa385c6f9bca1de17c5f6b07e2ac4"
+    },
+    {
+      "id": "capability_matrix_present_unverified_stays_observe",
+      "ok": true,
+      "detail": "sha256=da2d3c8b7a99d70c7b34fbb96d00792fd67a21c5cb4763b3d33f24ba74a15a78 counts={'total': 20, 'unverified_pending': 9, 'verified': 11, 'catalog_claim_true': 5}"
+    },
+    {
+      "id": "ab_protocol_sealed_matches_status",
+      "ok": true,
+      "detail": "protocol_sha256=b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed status_sha=b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed"
+    },
+    {
+      "id": "ab_gain_measured",
+      "ok": false,
+      "detail": "result=HOLD_NO_GAIN; attempts=0; A/B HOLD, gain NOT_RUN"
+    },
+    {
+      "id": "desktop_real_host_native_activation",
+      "ok": false,
+      "detail": "real host effective_route=legacy_or_invalid; isolated qualification only; real host config NOT mutated; sha256=68d155e2ee3d58aabe7456ac4fdf38f9216c594dd974acb10a01284045994f0d"
+    },
+    {
+      "id": "hermes_real_host_native_activation",
+      "ok": false,
+      "detail": "hermes available=False; real-host native receipt NOT_RUN; sha256=68d155e2ee3d58aabe7456ac4fdf38f9216c594dd974acb10a01284045994f0d"
+    },
+    {
+      "id": "implementation_independent_review",
+      "ok": true,
+      "detail": "path=report/r4/implementation/independent-review.md pass=True"
+    },
+    {
+      "id": "owner_release_authorization",
+      "ok": false,
+      "detail": "Owner product RELEASED declaration is reserved and has not been granted; AMBP R4 construction admission is not a product release"
+    }
+  ],
+  "evidence_failed": [
+    "ab_gain_measured",
+    "desktop_real_host_native_activation",
+    "hermes_real_host_native_activation",
+    "owner_release_authorization"
+  ],
+  "required_failed": [
+    "ab_gain_measured",
+    "desktop_real_host_native_activation",
+    "hermes_real_host_native_activation",
+    "owner_release_authorization",
+    "AC-012:PARTIAL_HOLD",
+    "AC-015:NOT_RUN_HOLD",
+    "AC-016:NOT_RUN_HOLD",
+    "AC-017:PARTIAL_HOLD",
+    "AC-018:PARTIAL_HOLD",
+    "AC-019:NOT_RUN_HOLD",
+    "AC-020:NOT_RUN_HOLD",
+    "AC-021:NOT_RUN_HOLD",
+    "AC-022:NOT_RUN_HOLD",
+    "AC-024:NOT_RUN_HOLD",
+    "AC-030:PARTIAL_HOLD",
+    "AC-034:NOT_RUN_HOLD",
+    "AC-037:NOT_RUN_HOLD",
+    "AC-038:NOT_RUN_HOLD",
+    "AC-039:NOT_RUN_HOLD",
+    "AC-040:PARTIAL_HOLD",
+    "AC-044:NOT_RUN_HOLD",
+    "AC-046:PARTIAL_HOLD",
+    "AC-047:PARTIAL_HOLD",
+    "AC-048:PARTIAL_HOLD",
+    "AC-049:NOT_RUN_HOLD",
+    "D-AC-01:NOT_RUN_HOLD",
+    "D-AC-02:PARTIAL_HOLD",
+    "D-AC-03:PARTIAL_HOLD",
+    "D-AC-04:PARTIAL_HOLD",
+    "D-AC-06:NOT_RUN_HOLD",
+    "D-AC-07:PARTIAL_HOLD",
+    "D-AC-08:NOT_RUN_HOLD",
+    "D-AC-11:NOT_RUN_HOLD",
+    "D-AC-12:PARTIAL_HOLD",
+    "R4-AC-05:PARTIAL_HOLD",
+    "R4-AC-07:PARTIAL_HOLD",
+    "R4-AC-08:PARTIAL_HOLD",
+    "R4-AC-10:PARTIAL_HOLD",
+    "R4-AC-11:NOT_RUN_HOLD",
+    "R4-AC-12:PARTIAL_HOLD",
+    "R4-AC-13:NOT_RUN_HOLD",
+    "R4-AC-15:NOT_RUN_HOLD",
+    "R4-AC-16:PARTIAL_HOLD",
+    "R4-AC-19:NOT_RUN_HOLD",
+    "R4-AC-20:PARTIAL_HOLD",
+    "R4-AC-21:PARTIAL_HOLD",
+    "R4-AC-23:NOT_RUN_HOLD",
+    "R4-AC-25:PARTIAL_HOLD",
+    "R4-AC-26:PARTIAL_HOLD",
+    "R4-AC-29:PARTIAL_HOLD",
+    "R4-AC-30:PARTIAL_HOLD"
+  ],
+  "conjunctive_rule": "RELEASED requires EVERY acceptance disposition row in {PASS, PASS_ISO, PASS_AUDIT}, every evidence check true, zero OPEN HOLD, formal AES Assurance PASS bound to subject digest and explicit Owner release authorization; otherwise CANDIDATE/HOLD and product stays NOT_RELEASED.",
+  "note": "AMBP R4 construction OPEN and the implemented CMITP thin pack are not a product release. Remaining HOLDs are itemized per AC in report/r4/implementation/implementation-disposition.tsv and require Owner actions outside this session."
+}

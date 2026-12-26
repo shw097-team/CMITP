@@ -110,3 +110,25 @@ R4 phase model (each phase is inside the same build loop; no phase may reduce th
 - An R4 acceptance case cannot be mapped to a command/oracle/receipt or depends on an unavailable host → mark `HOLD`/`UNAVAILABLE`, not silently remove.
 - Product `RELEASED`, formal J5, or full native E2E is claimed without executed evidence → fail.
 - Governance overhead would prevent unattended construction → collapse duplicate manual gates to automated machine-checkable gates, keeping safety/fail-closed gates intact.
+
+
+## Revision 5 — R4 Implementation LOOP (CMITP v0.1.0 full product construction)
+
+goal_objective: 以 R4 AMBP 為主約完成 CMITP v0.1.0 薄管理包全量實作、隔離 qualification、assurance、獨立審查與授權 GitHub 發布；所有外部 HOLD 保持明示，產品維持 `NOT_RELEASED`。
+mode: JIT orchestration + HARNESS + LOOP + dynamic DAG (main canonical writer; read-only reviewer lanes)
+toolchain: AES 1.1.2 / AMBP r20 · CKRS 0.9.0 · PA Blueprint Compiler 0.6.1 · PA FDE 0.5.1
+
+| Phase | Work | Evidence / output | Gate |
+|---|---|---|---|
+| R5-P0 | Bind R4 AMBP, HANDOFF, lease, source-of-truth; preserve R3/archive bytes | goal + PLAN/TASKS R5; `report/r4/construction-lease.json` | R3/archive/source unchanged |
+| R5-P1 | Implement CMITP product tree: lock, catalog, config template, cmitp.ps1 CLI/controller/launcher | `CMITP/**`, `CMITP/cmitp.lock.json`, `scripts/build_cmitp_lock.py` | lock asset hashes + PS 5.1 parse |
+| R5-P2 | Isolated CLI/lifecycle/conflict/LKG/credential-canary qualification | `report/r4/implementation/evidence/cli-qualification.json` | 47/47 PASS |
+| R5-P3 | Official non-billed direct preflight + isolated native Codex qualification via product install/launch | `official-direct-preflight.json`, `native-direct-qualification.json` | preflight PASS; text/tool-loop/apply_patch PASS; paid calls within per-stage lease; canary NOT_OBSERVED disclosed |
+| R5-P4 | Real-host read-only binding inventory; A/B sealed protocol + listener-trust preflight (corrected probe; PASS; A/B still 0 attempts under stop-scale); capability matrix; assurance readback | `host-binding-readonly.json`, `ab-protocol.json`, `ab-status.json`, `capability-matrix.json`, `assurance-readback.json` | real host not mutated; A/B HOLD_NO_GAIN; local assurance PASS |
+| R5-P5 | Secret/PII scan, independent fresh-context review, repair loop | `secret-pii-scan.json`, `report/r4/implementation/independent-review.md` | scan 0 hits; reviewer PASS |
+| R5-P6 | Conjunctive release gate; manifest rebuild/verify; semantic commit; Owner-authorized push; fresh clone readback | `release-gate.json`, `RELEASE-MANIFEST.json`, `VERIFY.md`, publication readback | `NOT_RELEASED` + all required HOLDs listed; remote readback matches; final tree clean |
+
+### R5 stop / fail-closed boundaries
+- 不得為達 RELEASED 而降低 gate 或偽造真宿主／A/B／canary 證據；所有未證能力維持 observe/false。
+- 真實宿主 config 不在運行中推理行程內修改；需 quiesce + 獨立 controller。
+- 每次付費呼叫遵守 `construction-lease.json` 每階段上限 8；無 auth/rate-limit retry、無自動 fallback。

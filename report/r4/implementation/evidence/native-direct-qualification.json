@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPNativeDirectQualificationEvidence",
+  "captured_at": "2026-12-26T15:30:25.186012+00:00",
+  "started_at": "2026-12-26T14:34:30.237400+00:00",
+  "toolchain": {
+    "product": "CMITP 0.1.0",
+    "powershell_invocation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File CMITP/scripts/cmitp.ps1",
+    "codex_binary": "codex.cmd (resolved from PATH; version recorded in receipts)"
+  },
+  "claim_scope": "ISOLATED_CODEX_HOME_NATIVE_CODEX_CLI_DIRECT_ROUTE_ONLY; TEST_ENV_ONLY; not Desktop Store app, not Hermes, not Code Mode/parallel/Subagent/Compaction/Resume, not A/B gain, not product RELEASED",
+  "ok": true,
+  "cases": [
+    {
+      "name": "native_text_direct_ok",
+      "ok": true,
+      "duration_ms": 50532,
+      "child_exit_code": 0,
+      "credential_source": "owner_controlled_file",
+      "final_messages": [
+        "OK"
+      ],
+      "turn_completed_count": 1,
+      "event_types": [
+        "item.completed",
+        "thread.started",
+        "turn.completed",
+        "turn.started"
+      ],
+      "model_metadata_fallback_warning_absent": true,
+      "usage_turns": [
+        {
+          "input_tokens": 7501,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 65,
+          "reasoning_output_tokens": 63
+        }
+      ],
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($WORK\\codex-home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($WORK\\codex-home\\config.toml): `features.some_existing_feature` is ignored."
+      ],
+      "stdout_sha256": "3919b0adb313aed161325486e9c9a5d9a1edb4ab9b5f910b739fca4c8d2ff5dc",
+      "stderr_sha256": "f46a437c0e8d914976aa91cfc1783933b9d3d73f328aff16ccc68ad4083f2cc1",
+      "mentions_previous_response_id": false,
+      "mentions_http_400": false,
+      "captures": [
+        "launch-aae286e999d74180.stdout.txt",
+        "launch-aae286e999d74180.stderr.txt"
+      ]
+    },
+    {
+      "name": "native_tool_result_loop_real_shell",
+      "ok": true,
+      "duration_ms": 69639,
+      "child_exit_code": 0,
+      "proof_file_created_exact": true,
+      "command_execution_completed_exit0": true,
+      "command_results": [
+        {
+          "status": "in_progress",
+          "exit_code": null,
+          "has_output": false
+        },
+        {
+          "status": "completed",
+          "exit_code": 0,
+          "has_output": true
+        },
+        {
+          "status": "in_progress",
+          "exit_code": null,
+          "has_output": false
+        },
+        {
+          "status": "completed",
+          "exit_code": 0,
+          "has_output": true
+        },
+        {
+          "status": "in_progress",
+          "exit_code": null,
+          "has_output": false
+        },
+        {
+          "status": "failed",
+          "exit_code": 1,
+          "has_output": true
+        },
+        {
+          "status": "in_progress",
+          "exit_code": null,
+          "has_output": false
+        },
+        {
+          "status": "completed",
+          "exit_code": 0,
+          "has_output": false
+        }
+      ],
+      "final_messages": [
+        "**FACT／未完成，不能回覆 DONE。**\n\n我照原樣執行了指定的 PowerShell 命令，但結果如下：\n\n- `python` 不在 PATH 中：`The term 'python' is not recognized...`，因此 `credential_canary.py` 未執行，`shell-canary.json` 未產生（`Test-Path` → `False`）。\n- 後續 PowerShell 語句仍執行：已建立 `proof.txt`，唯讀回 `hello-cmitp`，長度 11 bytes，校驗通過。\n- 已嘗試 `py -B ...`：回報 `No installed Python found!`；並檢查常見安裝路徑與 `$WORKSPACE\\CMITP` 目錄樹（深度 3），未找到任何 `python.exe`。\n\n**結果：** 命令的 canary 步驟未成功，`shell-canary.json` 缺檔，因此不回覆 `DONE`。需要可用的 Python 執行環境後才能完成此命令。"
+      ],
+      "turn_completed_count": 1,
+      "usage_turns": [
+        {
+          "input_tokens": 44389,
+          "cached_input_tokens": 41216,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2173,
+          "reasoning_output_tokens": 1347
+        }
+      ],
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($WORK\\codex-home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($WORK\\codex-home\\config.toml): `features.some_existing_feature` is ignored."
+      ],
+      "stdout_sha256": "b1210b099eadccb042dbc8cee4dd8739ab71acfc11407b2aa6f1c0061b36c863",
+      "stderr_sha256": "e7169b708ba643664f51d33e8dd4d21aed69972f29f2ee51dc6c157a54c5a4f5",
+      "mentions_previous_response_id": false,
+      "mentions_http_400": false,
+      "captures": [
+        "launch-2d431f23e9b248fd.stdout.txt",
+        "launch-2d431f23e9b248fd.stderr.txt"
+      ],
+      "native_tool_result_loop_core_ok": true,
+      "combined_canary_substep_ok": false,
+      "combined_canary_substep_note": "Auxiliary canary substep failed in run 1 because python was not on the native shell PATH; dispositioned separately as NOT_OBSERVED in native_shell_child_credential_canary, not part of the core loop assertion.",
+      "scope_of_pass": "CORE_NATIVE_TOOL_RESULT_LOOP_ONLY",
+      "final_assistant_message_claimed_done": false,
+      "final_assistant_message_note": "Final message truthfully reported the auxiliary canary substep failure instead of replying DONE; the proof-creation command exited 0 and proof.txt was exact."
+    },
+    {
+      "name": "native_shell_child_credential_canary",
+      "ok": null,
+      "observed": {
+        "open_key_present_in_native_shell_child": null,
+        "open_key_length_matches_owner_source": null,
+        "open_key_starts_with_oc": null,
+        "credential_env_names": null,
+        "ambient_forbidden_present": null,
+        "value_emitted": false
+      },
+      "interpretation": "Credential boundary for the launcher direct child is verified by isolated CLI canary (credential_canary.py launched via cmitp.ps1 launch): direct child receives only OPENCODE_API_KEY and no ambient credentials. Whether the native Codex shell tool child inherits OPENCODE_API_KEY remains NOT_OBSERVED in this session because the native sandbox blocked the probe interpreter; capability credential_grandchild_isolation remains UNVERIFIED_PENDING (observe) and is an open HOLD/residual risk requiring Owner safety review per R4-REQ-22. It is not rounded up to PASS.",
+      "status": "NOT_OBSERVED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "method": "native shell tool runs python -B credential_canary.py",
+          "result": "FAILED_TEST_HARNESS_ENV",
+          "detail": "python was not resolvable in the native sandbox shell PATH; proof.txt creation in the same session still exited 0; no key value was emitted."
+        },
+        {
+          "attempt": 2,
+          "method": "native shell tool runs absolute interpreter path python -B credential_canary.py (stage S3 targeted rerun)",
+          "result": "NOT_OBSERVED_SANDBOX_RESTRICTED_INTERPRETER",
+          "envelope_ok": true,
+          "child_exit_code": 0,
+          "canary_file_created": false,
+          "stdout_sha256": "c309341e570a3f48f2cbd5d5e5d8451e81257d3859d7870539f2c91b626b9377",
+          "stderr_sha256": "04fc41dda2fad87fccd55c2978ec62594e5fd60146848c1c90e66e6d200422eb",
+          "mentions_previous_response_id": false,
+          "mentions_http_400": false,
+          "detail": "Native elevated sandbox denied access to the interpreter executable located outside the workspace readable roots; the model reported the failure truthfully and did not reply DONE. No key value was emitted or recorded."
+        }
+      ]
+    },
+    {
+      "name": "native_apply_patch_freeform_real_edit",
+      "ok": true,
+      "duration_ms": 51046,
+      "child_exit_code": 0,
+      "patched_file_created": true,
+      "patched_content_matches": true,
+      "tool_items": [
+        {
+          "type": "file_change",
+          "tool": null,
+          "status": "in_progress"
+        },
+        {
+          "type": "file_change",
+          "tool": null,
+          "status": "completed"
+        }
+      ],
+      "final_messages": [
+        "DONE"
+      ],
+      "usage_turns": [
+        {
+          "input_tokens": 15246,
+          "cached_input_tokens": 14592,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 166,
+          "reasoning_output_tokens": 104
+        }
+      ],
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($WORK\\codex-home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($WORK\\codex-home\\config.toml): `features.some_existing_feature` is ignored."
+      ],
+      "stdout_sha256": "c9b3fe17c0a8fa57e8d152c8e1645652a804a5c0acd5d5e6649976caa8927f23",
+      "stderr_sha256": "321c67e8609a5a8b86e5bcc9c082fa0d8ac078dd9b2a4a2471fa4cd769f7a909",
+      "captures": [
+        "launch-f326bdba64d7473b.stdout.txt",
+        "launch-f326bdba64d7473b.stderr.txt"
+      ]
+    }
+  ],
+  "product_checks": [
+    {
+      "name": "install_isolated",
+      "ok": true,
+      "exit_code": 0,
+      "route_ok": true,
+      "writes_performed": true,
+      "error_codes": []
+    },
+    {
+      "name": "doctor_after_install",
+      "ok": true,
+      "exit_code": 0,
+      "checks_failed": 0,
+      "error_codes": []
+    },
+    {
+      "name": "doctor_after_native_cases",
+      "ok": true,
+      "exit_code": 0,
+      "checks_failed": 0
+    },
+    {
+      "name": "rollback_to_lkg_after_native_cases",
+      "ok": true,
+      "exit_code": 0,
+      "lkg_restored": true,
+      "restored_config_sha256": "705fbce6e86934d24f3f496d23fb15e4e812b273504d8c556cfae573215094c2"
+    },
+    {
+      "name": "baseline_preserved_surface_restored",
+      "ok": true,
+      "note": "Confirmed byte-exact restoration of the isolated legacy config (608 bytes, sha256 705fbce6e86934d24f3f496d23fb15e4e812b273504d8c556cfae573215094c2) after rollback."
+    }
+  ],
+  "paid_calls_estimate": 13,
+  "credential_boundary": {
+    "source": "Owner-controlled file read in-memory by cmitp.ps1 launch; injected only into direct child environment",
+    "value_recorded_or_emitted": false,
+    "secret_leak_hits_in_state_or_work_files": [],
+    "shell_tool_child_key_present": "NOT_OBSERVED",
+    "residual_risk": "Native Codex sandbox blocked the credential probe interpreter; shell-tool child/grandchild/MCP/hook inheritance of OPENCODE_API_KEY remains NOT_OBSERVED. Launcher direct-child injection is verified; no secret value was written to config/argv/log/receipt/state/repo. HOLD/Owner safety decision required before any claim of native shell credential isolation."
+  },
+  "portable_responses_observation": {
+    "official_gateway_rejects_previous_response_id_http_400": "established by report/r4/evidence/direct-route-r4.json",
+    "native_multi_round_tool_loop_completed_on_same_official_gateway": true,
+    "previous_response_id_mentions_in_client_outputs": false,
+    "http_400_mentions_in_client_outputs": false,
+    "conclusion": "Behavioral oracle: with the official portable gateway rejecting previous_response_id, native Codex completed a successful multi-round tool-result loop using only native config/profile/catalog, so no adapter/proxy/gateway was required. This is behavioral evidence, not a raw wire-level capture.",
+    "second_run_mentions_previous_response_id": false,
+    "second_run_mentions_http_400": false,
+    "second_run_note": "Second native exec (4 tool rounds) also completed API/tool circulation with zero previous_response_id/400 client mentions; behavioral evidence only.",
+    "native_tool_loop_core_scope": "Real shell command executed (exit 0), proof.txt content verified exact, tool result returned to model and final assistant message produced through official direct with native config/catalog only; no adapter/proxy/gateway.",
+    "native_tool_loop_combined_canary_substep": false,
+    "native_tool_loop_final_message_claimed_done": false,
+    "native_tool_loop_final_message_note": "The model truthfully withheld DONE because the extra canary substep inside the same command failed (python unavailable in native shell PATH). Core tool-result loop remains verified by the proof command exit 0 and file readback; the combined-command case is not represented as a full pass."
+  },
+  "limitations": [
+    "All paid calls were made under the Owner's explicit authorization for CMITP v0.1.0 official Responses direct qualification; keys were read in memory and never logged.",
+    "Isolated CODEH_HOME + isolated workdir + CMITP_QUIESCE_ACK test attestation; the real user Codex config was not mutated.",
+    "Desktop Store app and Hermes native E2E receipts remain NOT_RUN/HOLD for product release gates.",
+    "Capabilities not exercised here (Code Mode, parallel tool calls, Native Subagents, Compaction/Resume, image input) remain UNVERIFIED_PENDING observe/false."
+  ],
+  "paid_calls_accounting": {
+    "method": "upper-bound estimate = model tool-call rounds + 1 final response per codex exec invocation",
+    "stages": {
+      "S1_pre_rollout_native_feasibility": {
+        "cases": [
+          "native_text_direct_ok",
+          "native_tool_result_loop_real_shell (run 1, combined command)",
+          "native_apply_patch_freeform_real_edit"
+        ],
+        "estimated_paid_calls": 8,
+        "limit": 8,
+        "within_limit": true,
+        "breakdown": {
+          "text": 1,
+          "tool_loop_combined_run1": 5,
+          "apply_patch": 2
+        }
+      },
+      "S3_targeted_credential_canary_attempt": {
+        "cases": [
+          "canary second attempt (native shell env probe)"
+        ],
+        "estimated_paid_calls": 5,
+        "limit": 8,
+        "within_limit": true,
+        "breakdown": {
+          "tool_rounds": 4,
+          "final_response": 1
+        }
+      }
+    },
+    "total_estimated_paid_calls": 13,
+    "auth_or_rate_limit_retries": 0,
+    "automatic_fallbacks": 0,
+    "note": "Both stages stayed within the construction-lease per-stage cap of 8 paid calls. Paid calls stopped after the S3 attempt; no further paid tests were made."
+  },
+  "capability_observations": {
+    "official_responses_direct": {
+      "status": "VERIFIED_HTTP_AND_ISOLATED_NATIVE_CLI",
+      "catalog_claim": true
+    },
+    "native_text_direct": {
+      "status": "VERIFIED_ISOLATED_NATIVE_CLI",
+      "evidence": "case native_text_direct_ok"
+    },
+    "native_tool_result_loop": {
+      "status": "VERIFIED_ISOLATED_NATIVE_CLI_REAL_SHELL_COMMAND",
+      "evidence": "case native_tool_result_loop_real_shell (proof.txt exact, command exit 0)"
+    },
+    "apply_patch_freeform": {
+      "status": "VERIFIED_ISOLATED_NATIVE_CLI_REAL_FILE_EDIT",
+      "evidence": "case native_apply_patch_freeform_real_edit (file_change completed, patched.txt exact)"
+    },
+    "code_mode": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    },
+    "parallel_tool_calls": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    },
+    "native_subagents": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    },
+    "context_compaction_resume": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    },
+    "image_input": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    },
+    "credential_grandchild_isolation": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observed": "NOT_OBSERVED"
+    },
+    "desktop_store_native_e2e": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    },
+    "hermes_native_e2e": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    },
+    "ab_engineering_gain": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false
+    }
+  },
+  "ok_meaning": "Core native isolated qualification cases (official direct text, real shell tool-result loop, real Apply Patch file edit) and product install/doctor/rollback checks PASSED; open HOLD items below remain NOT_RUN/NOT_OBSERVED and product is NOT_RELEASED.",
+  "open_holds": [
+    "credential shell-tool child/grandchild/MCP/hook isolation NOT_OBSERVED; residual-risk HOLD for Owner (R4-REQ-22)",
+    "Desktop Store app native E2E NOT_RUN; real host config not mutated (must quiesce host outside this process)",
+    "Hermes real-host binding/native E2E UNAVAILABLE (install-state lock not owned) / NOT_RUN",
+    "Code Mode, parallel tool calls, Native Subagents, Compaction/Resume, image input NOT_RUN (UNVERIFIED_PENDING observe/false)",
+    "A/B engineering gain NOT_RUN (sealed protocol; Legacy baseline listener trust precondition)",
+    "formal J5/host attestation UNAVAILABLE; product RELEASED = false"
+  ],
+  "provenance": {
+    "product_lock_sha256_at_native_run": "7d2d7349b967ae3f909807c90cf839b9217708d4b9330747009adbb8ec3c39fd",
+    "post_run_product_evolution": "After the paid native run, product changes were limited to: $USER_HOME/$WORKSPACE output masking, doctor Model Identity Receipt fields and version-floor/credential diagnostics, launch route/state/catalog hard checks and secret-echo redaction, prompt-option applicability, receipt candidate digest (now canonical product tree digest), and crash-recovery transaction journaling. Official route, provider/profile/catalog semantics, install install-shape and launcher child-env injection behavior were preserved; the non-paid CLI qualification suite was rerun against the final product lock (47/47 PASS).",
+    "paid_calls_handling": "No further paid calls were made after the S3 targeted canary attempt. Each stage remained within its per-stage lease bound of 8 paid calls (S1 8/8, S3 5/8).",
+    "evidence_consistency": "All numeric/boolean fields in this evidence are aligned to the two executed runs: run 1 S1 (text + combined proof/canary attempt + apply_patch) and run 2 S3 targeted canary attempt."
+  },
+  "paid_calls_estimate_breakdown": {
+    "S1_pre_rollout_native_feasibility": 8,
+    "S3_targeted_credential_canary_attempt": 5,
+    "method": "upper-bound estimate = model tool-call rounds + 1 final response per codex exec invocation"
+  },
+  "first_compiled_at": "2026-12-26T14:37:25.356336+00:00",
+  "evidence_compiled_after_all_runs": true,
+  "execution_runs": [
+    {
+      "stage": "S1_pre_rollout_native_feasibility",
+      "description": "native text OK + combined real shell tool-result loop/proof + Apply Patch real edit",
+      "paid_calls_estimate": 8,
+      "captures": "ephemeral local scratch only; not committed (contains local workspace/PII paths)"
+    },
+    {
+      "stage": "S3_targeted_credential_canary_attempt",
+      "receipt_records": [
+        {
+          "receipt_role": "install",
+          "run_id": "f187983028384067",
+          "captured_at": "2026-12-26T14:38:18.701267Z",
+          "result": "PASS",
+          "exit_code": 0,
+          "oracle_id": "ORACLE-R4-CLI-INTERFACE",
+          "local_receipt_sha256": "6cfaa356235b46be398b87a27f3648da194f07e2d498b755dee9174a6b07d790",
+          "public_file": null,
+          "retention_note": "Receipt content contains local workspace path in environment_ref (pre-masking run); not copied into public repo. SHA-256 and metadata recorded here."
+        },
+        {
+          "receipt_role": "launch",
+          "run_id": "c1a9f58e4c8e44ae",
+          "captured_at": "2026-12-26T14:39:17.580812Z",
+          "result": "PASS",
+          "exit_code": 0,
+          "oracle_id": "ORACLE-R4-AUTH-EXCLUSIVITY",
+          "local_receipt_sha256": "f1346c1e8b8a9ddd33b9a7a62d085faead8c60314d7479734bd2be97f37cc6ae",
+          "public_file": null,
+          "retention_note": "Receipt content contains local workspace path in environment_ref (pre-masking run); not copied into public repo. SHA-256 and metadata recorded here."
+        },
+        {
+          "receipt_role": "rollback",
+          "run_id": "4219cb451fdd4c12",
+          "captured_at": "2026-12-26T14:39:18.605276Z",
+          "result": "PASS",
+          "exit_code": 0,
+          "oracle_id": "ORACLE-R4-TRANSACTION",
+          "local_receipt_sha256": "80253101eab6e36523394a5861c508510a64f238a169bf7492f73e1dd624c76a",
+          "public_file": null,
+          "retention_note": "Receipt content contains local workspace path in environment_ref (pre-masking run); not copied into public repo. SHA-256 and metadata recorded here."
+        }
+      ],
+      "paid_calls_estimate": 5,
+      "stdout_sha256": "c309341e570a3f48f2cbd5d5e5d8451e81257d3859d7870539f2c91b626b9377",
+      "stderr_sha256": "04fc41dda2fad87fccd55c2978ec62594e5fd60146848c1c90e66e6d200422eb",
+      "canary_result": null,
+      "result": "NOT_OBSERVED_SANDBOX_RESTRICTED_INTERPRETER",
+      "captures": "ephemeral local scratch only; not committed (local path/PII content)"
+    }
+  ],
+  "canonical_harness_note": "The evidence was produced by the actual two executions recorded above (S1 combined command and S3 targeted canary attempt) and then merged/relabeled after the paid runs. The checked-in CMITP/tests/qualification/probe_native_direct.py is a cleaned future-rerun harness (pure PowerShell canary, single-run schema, stage accounting) that cannot byte-reproduce this merged evidence without new paid calls and Owner authorization. All observed values, hashes, timestamps, run_ids and limitations are recorded; no claim exceeds the captured observations.",
+  "raw_evidence_limitation": "Raw launch stdout/stderr captures and original receipts remained in ephemeral local scratch during execution and were not committed because they contain local absolute paths/PII. Receipt metadata/hashes and per-case stdout/stderr SHA-256 digests are recorded here. Byte-level replay requires a new authorized paid run with the checked-in harness."
+}

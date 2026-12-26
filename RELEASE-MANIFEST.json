@@ -9,6 +9,7 @@
   "scope": {
     "included_roots": [
       "AMBP",
+      "CMITP",
       "report",
       "direct-revision",
       "run",
@@ -35,8 +36,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 354,
-  "total_bytes": 25076158,
+  "file_count": 386,
+  "total_bytes": 25523375,
   "files": [
     {
       "path": ".gitattributes",
@@ -45,8 +46,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 241,
-      "sha256": "aad9428eae8ce4fddbc3abb723d36bdcf559d7fb6c4992fc54fa91c206e387a5"
+      "bytes": 307,
+      "sha256": "936bbdf0dfb6c6293e8da56ac6f85ecef50e7d167055de199ef4a92fbe947faa"
     },
     {
       "path": "AGENTS.md",
@@ -69,9 +70,69 @@
       "sha256": "2a594da544eb87178dd37d7e3cb5752af602f9ca5b3e4b28609aa901244c59b6"
     },
     {
+      "path": "CMITP/README.md",
+      "bytes": 12657,
+      "sha256": "51b3825f8c59e3434b1d5ac727982663eb70e76f3a5fd49f185446ca157cc6fc"
+    },
+    {
+      "path": "CMITP/VERSION",
+      "bytes": 6,
+      "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67"
+    },
+    {
+      "path": "CMITP/cmitp.lock.json",
+      "bytes": 11331,
+      "sha256": "4ce2f9fede91fbeecc9bb1c63c14eb22bc4ad64ba839a4a25775397207a6fbc6"
+    },
+    {
+      "path": "CMITP/config/deepseek-go.config.toml",
+      "bytes": 561,
+      "sha256": "ba7c149446448380b8417bd7d1540ce7fd2b1ad0b8a43bf6ed6cede5dc38e2cb"
+    },
+    {
+      "path": "CMITP/config/models.json",
+      "bytes": 1784,
+      "sha256": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+    },
+    {
+      "path": "CMITP/scripts/cmitp.ps1",
+      "bytes": 136764,
+      "sha256": "bcb4217501efcddccda0aadee7dabfb2efe00828b3f549b5cd33b55146c720a6"
+    },
+    {
+      "path": "CMITP/tests/qualification/ab_harness.py",
+      "bytes": 21306,
+      "sha256": "a778b2bf32b2e8a7cb3d415b7d5f96d930af275c2ac9f2e99bca372b842eb758"
+    },
+    {
+      "path": "CMITP/tests/qualification/credential_canary.py",
+      "bytes": 2763,
+      "sha256": "b8bfd3dfcfe3fcd19b9a5531c231ca5db53c56c2f26a0a0b9e61daff7df9d32e"
+    },
+    {
+      "path": "CMITP/tests/qualification/probe_native_direct.py",
+      "bytes": 24179,
+      "sha256": "cad8d1a9464ed7c12f51c584dfb25fa965deb227ad6d7b9f12f31cd129d247be"
+    },
+    {
+      "path": "CMITP/tests/qualification/probe_official_preflight.py",
+      "bytes": 7457,
+      "sha256": "4129351f809c430ee666687675a5f720d9155ffed0948aa64bdef5c008ea3b34"
+    },
+    {
+      "path": "CMITP/tests/qualification/release_gate.py",
+      "bytes": 9135,
+      "sha256": "a6879b235ac243e6f6552135f4481443921ab12701f38b31d362072f957b1f6a"
+    },
+    {
+      "path": "CMITP/tests/qualification/test_cmitp_cli.py",
+      "bytes": 58457,
+      "sha256": "a0453b072ad12b4b7ceaa5255462d75950bce319dcf22c671aa4d8eb69afd379"
+    },
+    {
       "path": "README.md",
-      "bytes": 3852,
-      "sha256": "092fb6ed79b829a3652714b7281ec0a4571774888059ce173f99d1668df22bb9"
+      "bytes": 5603,
+      "sha256": "3ca832c5122125bb05eeeb4881ae0ff6be5421ccc444b9503de14d94626d391e"
     },
     {
       "path": "direct-revision/brief.json",
@@ -582,6 +643,86 @@
       "path": "report/r4/evidence/toolchain-readback.json",
       "bytes": 7282,
       "sha256": "f4ea63f7a834e559a1dbc7591d1d708d3c1810ebae0c17f64e5dedad01168f44"
+    },
+    {
+      "path": "report/r4/implementation/README.md",
+      "bytes": 3087,
+      "sha256": "fc49a952f70e19bd24d88b5917a80180ebeb56dafcc104123faf27bb5b1a5aee"
+    },
+    {
+      "path": "report/r4/implementation/evidence/ab-protocol.json",
+      "bytes": 5622,
+      "sha256": "3ca0170e64d1e99704b59c159e4a082d8aad06ba199365f0fd50ae66d2df53f3"
+    },
+    {
+      "path": "report/r4/implementation/evidence/ab-status.json",
+      "bytes": 4879,
+      "sha256": "f52db39747f79aacfd976eedf9b92687a627dce07f46d910f937ea2b65cf69f9"
+    },
+    {
+      "path": "report/r4/implementation/evidence/assurance-readback.json",
+      "bytes": 10433,
+      "sha256": "5af34b9e72aba76527b22f31079590bf446b0d89e4a64b1af1f165af01034417"
+    },
+    {
+      "path": "report/r4/implementation/evidence/capability-matrix.json",
+      "bytes": 5998,
+      "sha256": "da2d3c8b7a99d70c7b34fbb96d00792fd67a21c5cb4763b3d33f24ba74a15a78"
+    },
+    {
+      "path": "report/r4/implementation/evidence/cli-qualification.json",
+      "bytes": 8731,
+      "sha256": "1d907915115479655301f8a95f4cebc280df9fed38ebe5d373ce66588b1c0025"
+    },
+    {
+      "path": "report/r4/implementation/evidence/host-binding-readonly.json",
+      "bytes": 5462,
+      "sha256": "68d155e2ee3d58aabe7456ac4fdf38f9216c594dd974acb10a01284045994f0d"
+    },
+    {
+      "path": "report/r4/implementation/evidence/native-direct-qualification.json",
+      "bytes": 22239,
+      "sha256": "2155427878f63d95962b10a08bf669f20e97442eb89f31fa466c020bd0470d94"
+    },
+    {
+      "path": "report/r4/implementation/evidence/official-direct-preflight.json",
+      "bytes": 4227,
+      "sha256": "f2286a45697569301ba0b1b3bb426ea9692b4d9fa44ad2798ed0cea2af8c0136"
+    },
+    {
+      "path": "report/r4/implementation/evidence/r4-ledger-validation-recheck.json",
+      "bytes": 810,
+      "sha256": "26639c82e0cef21e2dd842c6b025a3147aafa10bdcb47d9045bbb77b9aa49809"
+    },
+    {
+      "path": "report/r4/implementation/evidence/r4-report-audit-recheck.json",
+      "bytes": 2214,
+      "sha256": "f16429693693b145219a3783c540ab2219ab03c61bacbe45e81feba0cd76a4e2"
+    },
+    {
+      "path": "report/r4/implementation/evidence/release-gate.json",
+      "bytes": 7447,
+      "sha256": "dd7949ba5a2ff5464e1cdb7fc0e7e13c842064391b144f02b5f375e256372db1"
+    },
+    {
+      "path": "report/r4/implementation/evidence/secret-pii-scan.json",
+      "bytes": 1826,
+      "sha256": "ea184d21f5d1227f80bc7beaadf50d7363faa385c6f9bca1de17c5f6b07e2ac4"
+    },
+    {
+      "path": "report/r4/implementation/implementation-disposition.tsv",
+      "bytes": 13288,
+      "sha256": "1d006232f68e41371f2ebc01f5dd868a7bc391b9820f26765ea5dc9d0b05e5fb"
+    },
+    {
+      "path": "report/r4/implementation/implementation-report.md",
+      "bytes": 23505,
+      "sha256": "3adfdb34489bd009a8748028eca0a4bd5a41c8d56877155226675d58100d32f8"
+    },
+    {
+      "path": "report/r4/implementation/independent-review.md",
+      "bytes": 7354,
+      "sha256": "eb4219a7227cdeb6dca044d0d9150cf242e3d47c1e83761ee6ba3626d50fca21"
     },
     {
       "path": "report/r4/report-audit.json",
@@ -1749,14 +1890,19 @@
       "sha256": "e17d46246d47bd7cd495e7699db551ddedb1ff771e433ec21deff5008e7b8525"
     },
     {
+      "path": "scripts/build_cmitp_lock.py",
+      "bytes": 12931,
+      "sha256": "b892ae7c291f7ed1d1739593d015b0fcf81cedb20e23e51e2e73cd901f7ad5d0"
+    },
+    {
       "path": "scripts/build_r4_bundle.py",
       "bytes": 8082,
       "sha256": "139d916e1558445e001b57a2477111cc924f25bb9e1ec7c7792abbb94924eb9e"
     },
     {
       "path": "scripts/build_release_manifest.py",
-      "bytes": 4760,
-      "sha256": "b0b7f33b2c821adb09bc344e35bb2aab35b70c2d0226f201d89136a5c0714e74"
+      "bytes": 4769,
+      "sha256": "dd2dc5a69f37a6eb2e802b4d8736fc05e6a56232f20f408a34a8addcd0ac004d"
     },
     {
       "path": "scripts/finalize_r4_self_audit.py",
@@ -1764,9 +1910,19 @@
       "sha256": "d4c4254c7493478db1e4d20579df17bd6e8b239ba7e81143a377d11f4a22b564"
     },
     {
+      "path": "scripts/implementation_assurance.py",
+      "bytes": 5558,
+      "sha256": "d6aa5ff798514161525e2948d09d9106991e3cc8a5680618e054a484fdf04f0a"
+    },
+    {
       "path": "scripts/inspect_host.py",
       "bytes": 9810,
       "sha256": "c03c3aa5d7a6492de5f8e5ba114c96623e98d97f691bad0bec5a914b97930766"
+    },
+    {
+      "path": "scripts/publish_implementation.py",
+      "bytes": 7532,
+      "sha256": "de2c71dbcca207acf37163a3f8f3d108385a6edd6d68dade6058b81d27bfe9b7"
     },
     {
       "path": "scripts/r4_direct_probe.py",
@@ -1787,6 +1943,11 @@
       "path": "scripts/r4_toolchain_evidence.py",
       "bytes": 5781,
       "sha256": "d8abf813edcab54f228cefdeefad70ac63cfd906a2865f129cf3dd67dbbd4a55"
+    },
+    {
+      "path": "scripts/scan_implementation_secrets.py",
+      "bytes": 5848,
+      "sha256": "80fd17d2707b401276f80db841c22844adccdd8c4fdb4871b192306d4dc4a689"
     },
     {
       "path": "scripts/scan_r4_secrets.py",

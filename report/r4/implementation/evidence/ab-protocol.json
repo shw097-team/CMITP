@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPSealedABProtocol",
+  "protocol_id": "CMITP-v0.1.0-AB-2026-12-26",
+  "sealed_at": "2026-12-26",
+  "authority_ref": "report/r4/construction-lease.json",
+  "owner_release_state": "NOT_RELEASED",
+  "hypothesis": "Official OpenCode Go Responses direct profile (B, CMITP managed config) reduces integration friction / tool-loop overhead versus Legacy Loopback baseline A without quality degradation.",
+  "arms": {
+    "A_legacy_baseline": {
+      "route": "existing Legacy desktop_router / OpenCodeX loopback baseline",
+      "precondition": "Legacy listener trust preflight must pass before ANY arm A invocation: PID, executable path, sha256, OS user, process command line, bind address 127.0.0.1:10102, auth boundary; otherwise A/B MUST HOLD.",
+      "isolation": "per-arm isolated CODEX_HOME + session + cache directory; Legacy listener shared only after trust preflight and with per-arm session separation"
+    },
+    "B_official_direct_cmitp": {
+      "route": "official direct https://opencode.ai/inference/go/openai/v1/responses -> deepseek-v4.1-flash",
+      "config": "CMITP v0.1.0 transactionally installed profile/catalog in isolated CODEX_HOME",
+      "isolation": "per-arm isolated CODEX_HOME + session + cache directory"
+    }
+  },
+  "controls_fixed": [
+    "task prompt and repository commit",
+    "oracle definitions and commands",
+    "codex binary version and sandbox/approval policy",
+    "time/resource limits",
+    "model deepseek-v4.1-flash and effort setting",
+    "host class"
+  ],
+  "concrete_tasks": [
+    {
+      "task_id": "AB-T1",
+      "description": "Create a file via native shell tool with exact byte content from a fixed prompt",
+      "oracle": "byte-exact file readback + model final marker"
+    },
+    {
+      "task_id": "AB-T2",
+      "description": "Apply a 3-line freeform patch to a fixture file",
+      "oracle": "apply_patch file_change completed + exact diff readback"
+    },
+    {
+      "task_id": "AB-T3",
+      "description": "Run a fixed Python unit test fixture and fix one failing assertion",
+      "oracle": "python -B -m unittest fixture exits 0"
+    },
+    {
+      "task_id": "AB-T4",
+      "description": "Produce a JSON summary file matching a fixed schema",
+      "oracle": "JSON parse + required keys + byte-exact canonical value"
+    },
+    {
+      "task_id": "AB-T5",
+      "description": "Diagnose and repair a deliberately malformed config fixture using file tools",
+      "oracle": "fixture validation script exits 0 and preserves sentinel lines"
+    },
+    {
+      "task_id": "AB-T6",
+      "description": "Multi-step file edit plus verification command",
+      "oracle": "exact file hashes + command exit 0 recorded in attempt ledger"
+    }
+  ],
+  "execution_runner": {
+    "status": "GATED_NOT_EXECUTED_IN_THIS_SESSION",
+    "reason": "Legacy baseline A listener trust/auth boundary not verified; no paid paired run permitted. The harness implements protocol sealing and fail-closed preflight; paid paired execution remains gated behind preflight PASS and Owner budget.",
+    "attempts_ledger": "must record every attempt, failure, retry, duration, token usage and cost proxy; zero attempts recorded because preflight failed closed",
+    "codex_version_reference": "codex-cli 0.180.0 (observed in host binding inventory)"
+  },
+  "design": {
+    "type": "paired interleaved randomized order",
+    "unit": "matched task pair (same task run once per arm in alternating order)",
+    "minimum_pairs": 6,
+    "power_rationale": "With 6 matched pairs (12 attempts per arm) the exact sign/McNemar test at alpha=0.10 has limited power; this is a minimum engineering signal only, not a statistical certification. Any observed gain must be reproduced before a RELEASED claim.",
+    "primary_endpoints": [
+      "task success rate against pre-registered oracle",
+      "wall-clock duration per successful task",
+      "total billed tokens / cost proxy per task",
+      "number of failed attempts and retries"
+    ],
+    "quality_non_inferiority": {
+      "metric": "success rate against identical oracle",
+      "margin": "arm B success rate >= arm A success rate (zero absolute degradation tolerated on the minimum 6-pair sample)"
+    },
+    "gain_threshold": "At least one pre-registered endpoint shows reproducible improvement across >= 4 of 6 paired tasks with zero quality degradation; otherwise result is CANDIDATE/NO_GAIN.",
+    "budget": {
+      "max_paid_calls_per_attempt": 8,
+      "max_paid_output_tokens_per_request": 512,
+      "paid_retry_limit": 0,
+      "owner_intervention_in_routine": 0
+    },
+    "stop_rules": [
+      "401/402/403/429 or quota uncertainty -> immediate stop, no retry amplification, no fallback",
+      "Legacy listener trust preflight missing/failed -> A/B HOLD",
+      "quality degradation on any oracle -> stop and mark NO_GAIN",
+      "secret/PII detected in evidence -> stop, do not publish"
+    ],
+    "exclusion_rules": [
+      "No attempt may be excluded after the fact; all failures, retries and timeouts count in the denominator.",
+      "Only attempts invalidated by an independently verified infrastructure fault outside the arm may be re-run, and the original is still recorded."
+    ],
+    "anti_post_hoc": "Thresholds, tasks, oracles, budget and stop rules are sealed in this protocol JSON before any run; post-hoc changes invalidate the experiment."
+  },
+  "status": "SEALED_BEFORE_RUN",
+  "protocol_sha256": "b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed"
+}

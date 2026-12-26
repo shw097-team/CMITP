@@ -2,7 +2,7 @@
 
 **R4 — 完整可執行 AMBP（Owner-authorized construction package）**
 
-> 本檔描述 CMITP **v0.1.0**；本次新編制的 AMBP 是 **R4**。  
+> 本檔描述 CMITP **v0.1.0**；AMBP 是 **R4**，其下游薄管理包已於 R4 implementation loop 實作落地。  
 > Active admission 的唯一權威是 [`AMBP/ADMISSION.json`](AMBP/ADMISSION.json)。  
 > Product release state 維持 **`NOT_RELEASED`**；AMBP 啟用狀態只以 `AMBP/ADMISSION.json` 為準，施工藍圖不是產品發布。
 
@@ -21,6 +21,8 @@ CMITP 是針對 **OpenCode Go 官方 Responses 直連** 與 **DeepSeek V4.1 Flas
 
 | Artifact | Path |
 |---|---|
+| **CMITP v0.1.0 產品實作（thin management pack）** | [`CMITP/`](CMITP/) · [`CMITP/README.md`](CMITP/README.md) · [`CMITP/cmitp.lock.json`](CMITP/cmitp.lock.json) · [`CMITP/scripts/cmitp.ps1`](CMITP/scripts/cmitp.ps1) |
+| **下游實作施工報告與證據** | [`report/r4/implementation/implementation-report.md`](report/r4/implementation/implementation-report.md) · [`report/r4/implementation/evidence/`](report/r4/implementation/evidence/) · [`report/r4/implementation/independent-review.md`](report/r4/implementation/independent-review.md) |
 | Active admission | [`AMBP/ADMISSION.json`](AMBP/ADMISSION.json) |
 | AMBP entry | [`AMBP/README.md`](AMBP/README.md) |
 | R4 master blueprint | [`report/r4/MASTER-BLUEPRINT.md`](report/r4/MASTER-BLUEPRINT.md) |
@@ -38,8 +40,8 @@ CMITP 是針對 **OpenCode Go 官方 Responses 直連** 與 **DeepSeek V4.1 Flas
 
 ## Claim ceiling
 
-- **FACT / OBSERVED**：官方 Responses direct HTTP metadata、text low/high/max、雙 function-call emission、完整 conversation tool-result HTTP one-step；隔離 Native Codex CLI 單回合直連成功；工具回合遭 sandbox policy 阻擋並保留失敗證據。
-- **NOT RUN / IMPLEMENTATION HOLD**：CMITP 軟體實作、Desktop/Hermes 真宿主 Native E2E、成功 native tool-result loop、Code Mode、parallel、Native Subagent、Compaction/Resume、A/B gain、正式 J5/host attestation。
+- **FACT / OBSERVED**：官方 Responses direct HTTP metadata、text low/high/max、雙 function-call emission、完整 conversation tool-result HTTP one-step；**CMITP v0.1.0 thin management pack 已實作**（`inspect|plan|install|doctor|rollback|launch`、交易式 install/rollback/LKG、per-host state/receipts、credential launcher、capability matrix）；47/47 隔離 CLI／交易／衝突／crash-recovery／launch-hardening／canary 測試 PASS；隔離原生 Codex CLI 經 CMITP install+launch 完成 official direct text、**真實 shell tool-result loop（核心範圍：proof command exit 0；同命令附帶 canary 子步驟失敗另列 NOT_OBSERVED）**與 **真實 Apply Patch file edit**（`patched.txt` 精確）；非計費官方 `/models`、`/usage`、無憑證 401 preflight PASS。91 個 acceptance ID 中 44 個為隔離/稽核 PASS，47 個仍 PARTIAL_HOLD／NOT_RUN_HOLD（見 `report/r4/implementation/implementation-disposition.tsv`）。
+- **NOT RUN / OPEN HOLD**：Desktop Store app 與 Hermes 真宿主 Native E2E（本 session 不改運行中宿主；Hermes install-state lock）、credential shell-tool child/grandchild 繼承實測（`NOT_OBSERVED` residual risk）、Code Mode、parallel、Native Subagent、Compaction/Resume、image input、A/B gain（`HOLD_NO_GAIN`；listener trust preflight 已修正並 PASS（PID 15380；A/B 仍未執行））、正式 J5/host attestation、Owner release authorization。
 - **NEVER CLAIM**：HTTP smoke 等於 Native E2E；`CONSTRUCTION_OPEN` 等於 `RELEASED`；catalog boolean 等於能力已證；Legacy Loopback 是正式直連。
 - **R3 history**：`run/`、`direct-revision/`、`report/ambp-bundle/`、`AMBP/history/` 與 archive 的歷史收據不可覆寫；R4 為 additive 新修訂。
 
@@ -56,4 +58,4 @@ CMITP 是針對 **OpenCode Go 官方 Responses 直連** 與 **DeepSeek V4.1 Flas
 
 - 所有密鑰只由 Owner-controlled launcher 注入 child process env；不得進 config、repo、argv、log、backup 或 receipt。
 - AMBP R4 只驗收 CMITP v0.1.0 全量；來源長期延展只在 `report/r4/acceptance/future-intents.tsv` 以 `NON_NORMATIVE_FUTURE` 保存，不新增版本或 v0.1 gate。
-- 下游實作必須依 `report/r4/construction-lease.json` 與 `R4-WO-*` DAG；實際 host mutation、publication、secret/safety/scope/release 邊界依 admission 與 lease 執行。
+- 下游實作記錄見 [`report/r4/implementation/implementation-report.md`](report/r4/implementation/implementation-report.md) 與 [`evidence/release-gate.json`](report/r4/implementation/evidence/release-gate.json)；實際 host mutation、publication、secret/safety/scope/release 邊界依 admission、lease 與 release gate 執行，`product_release_state` 維持 `NOT_RELEASED`。

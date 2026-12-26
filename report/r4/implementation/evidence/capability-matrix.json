@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCapabilityPromotionMatrix",
+  "captured_at": "2026-12-26",
+  "claim_scope": "LOCAL_ISOLATED_EVIDENCE; TEST_ENV_ONLY; unverified capabilities stay false/null/observe; product NOT_RELEASED",
+  "promotion_rule": {
+    "unverified_pending_rule": "UNVERIFIED_PENDING stays false/null/observe and is never promoted by metadata or a single HTTP emission.",
+    "confirmed_unsupported_rule": "CONFIRMED_UNSUPPORTED requires HOLD plus Owner explicit new revision/waiver.",
+    "drift_rule": "Upstream Codex/donor/provider schema or metadata drift triggers doctor fail-closed and re-qualification while preserving the LKG rollback path."
+  },
+  "capabilities": {
+    "install_rollback_lkg_cli": {
+      "status": "VERIFIED_ISOLATED_TEMP_HOME",
+      "catalog_claim": false,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/cli-qualification.json"
+      ]
+    },
+    "version_floor_drift_fail_closed": {
+      "status": "VERIFIED_ISOLATED_TEST",
+      "catalog_claim": false,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/cli-qualification.json"
+      ]
+    },
+    "official_responses_direct": {
+      "status": "VERIFIED_HTTP_AND_ISOLATED_NATIVE_CLI",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/evidence/direct-route-r4.json",
+        "report/r4/implementation/evidence/official-direct-preflight.json",
+        "report/r4/implementation/evidence/native-direct-qualification.json"
+      ]
+    },
+    "native_text_direct": {
+      "status": "VERIFIED_ISOLATED_NATIVE_CLI",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/native-direct-qualification.json"
+      ]
+    },
+    "native_tool_result_loop": {
+      "status": "VERIFIED_ISOLATED_NATIVE_CLI_REAL_SHELL_COMMAND",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/native-direct-qualification.json"
+      ]
+    },
+    "apply_patch_freeform": {
+      "status": "VERIFIED_ISOLATED_NATIVE_CLI_REAL_FILE_EDIT",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/native-direct-qualification.json"
+      ]
+    },
+    "reasoning_levels_low_high_max": {
+      "status": "VERIFIED_OFFICIAL_HTTP_METADATA_AND_PROBES",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/evidence/direct-route-r4.json",
+        "report/r4/implementation/evidence/official-direct-preflight.json"
+      ]
+    },
+    "credential_launcher_direct_child": {
+      "status": "VERIFIED_ISOLATED_CANARY",
+      "catalog_claim": false,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/cli-qualification.json"
+      ]
+    },
+    "transaction_crash_recovery_cli": {
+      "status": "VERIFIED_ISOLATED_TEST",
+      "catalog_claim": false,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/cli-qualification.json"
+      ]
+    },
+    "launch_route_state_hardening": {
+      "status": "VERIFIED_ISOLATED_TEST",
+      "catalog_claim": false,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/cli-qualification.json"
+      ]
+    },
+    "secret_echo_redaction": {
+      "status": "VERIFIED_ISOLATED_TEST",
+      "catalog_claim": false,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/cli-qualification.json"
+      ]
+    },
+    "code_mode": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": []
+    },
+    "parallel_tool_calls": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": []
+    },
+    "native_subagents": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": []
+    },
+    "context_compaction_resume": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": []
+    },
+    "image_input": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": []
+    },
+    "credential_grandchild_isolation": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": [
+        "report/r4/implementation/evidence/native-direct-qualification.json"
+      ],
+      "observed": "NOT_OBSERVED_NATIVE_SANDBOX_BLOCKED_PROBE",
+      "residual_risk_hold": true
+    },
+    "desktop_store_native_e2e": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": [
+        "report/r4/implementation/evidence/host-binding-readonly.json"
+      ]
+    },
+    "hermes_native_e2e": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": [
+        "report/r4/implementation/evidence/host-binding-readonly.json"
+      ]
+    },
+    "ab_engineering_gain": {
+      "status": "UNVERIFIED_PENDING",
+      "catalog_claim": false,
+      "observe": true,
+      "evidence": [
+        "report/r4/implementation/evidence/ab-status.json"
+      ]
+    }
+  },
+  "counts": {
+    "total": 20,
+    "unverified_pending": 9,
+    "verified": 11,
+    "catalog_claim_true": 5
+  },
+  "catalog_conservative_flags": {
+    "supports_parallel_tool_calls": false,
+    "supports_image_detail_original": false,
+    "input_modalities": [
+      "text"
+    ],
+    "supports_search_tool": false
+  },
+  "drift_response": "doctor recomputes catalog/lock hashes and host version floor; mismatch fails closed exit 3 and requires re-qualification; LKG rollback remains available."
+}

@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPImplementationLocalAssuranceReadback",
+  "captured_at": "2026-12-26T15:33:18.367892+00:00",
+  "toolchain": {
+    "AES": "1.1.2",
+    "CKRS": "0.9.0",
+    "PA_Blueprint_Compiler": "0.6.1",
+    "PA_FDE_Stack": "0.5.1"
+  },
+  "claim_scope": "LOCAL_STRUCTURAL_ASSURANCE_ONLY; TEST_ENV_ONLY; not formal J5 or external host attestation; not product RELEASED",
+  "ok": true,
+  "checks": [
+    {
+      "argv": [
+        "aes_cli.py",
+        "version"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "stdout_sha256": "1cca7694a1d91eb8567f66c4ef4ce051d9a68e21606d4cd0046c3b29c2915cbc",
+      "stderr_present": false,
+      "json_keys": [
+        "ambp_revision",
+        "ok",
+        "product",
+        "profile",
+        "python",
+        "version"
+      ],
+      "summary": {
+        "ok": true,
+        "product": "AES",
+        "version": "1.1.2",
+        "ambp_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+        "profile": "aes-joint",
+        "python": "3.11.9"
+      }
+    },
+    {
+      "argv": [
+        "aes_cli.py",
+        "doctor",
+        "--root",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\aes\\1.1.2\\runtime",
+        "--ckrs-root",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "stdout_sha256": "8155bbbd39cab0874e8d8b97e73ab251f0982648c58a10c01594f07995b938be",
+      "stderr_present": false,
+      "json_keys": [
+        "checks",
+        "limitations",
+        "ok"
+      ],
+      "summary": {
+        "ok": true,
+        "checks": {
+          "profile": {
+            "ok": true,
+            "profile": "aes-joint",
+            "version": "1.1.2"
+          },
+          "ambp_bundle": {
+            "ok": true,
+            "bundle_digest": "c9447bcb4943ce7139f943f8ab351e102b9de14b12c1f692ab04662f2a8b2f30",
+            "revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+            "files_verified": 6
+          },
+          "ckrs_live_binding": {
+            "ok": true,
+            "status": "VERIFIED_READBACK",
+            "tree_variant": null,
+            "obs_version": "0.9.0",
+            "obs_plugin_tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+            "expected_version": "0.9.0",
+            "expected_plugin_tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+            "expected_plugin_tree_lf_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+            "runtime_dependency_on_pa_ases": false,
+            "basis": "CLI_VERSION_AND_TREE_READBACK_NOT_ATTESTATION"
+          },
+          "v1_live_bindings": {
+            "ok": true,
+            "checked": true,
+            "status": "INSTALLED_CACHE_RESOLVED",
+            "ckrs_root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0",
+            "pa_root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\pa-ases-blueprint-compiler\\0.6.1\\src"
+          },
+          "version": {
+            "ok": true,
+            "version": "1.1.2",
+            "ambp_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion"
+          },
+          "intent_fidelity": {
+            "ok": null,
+            "status": "UNVERIFIED_LEGACY",
+            "note": "no --intent-ledger supplied; legacy artifacts remain read-only"
+          }
+        },
+        "limitations": [
+          "doctor is read-only and structural; no host attestation or formal qualification"
+        ]
+      }
+    },
+    {
+      "argv": [
+        "pa_ases_cli.py",
+        "bundle-info",
+        "--bundle",
+        "$WORKSPACE\\report\\r4\\bundle"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "stdout_sha256": "7f6ae5116674b0ac41b45a8d5746aa078de1282bcb6f6ed27d8220f54b6bcf63",
+      "stderr_present": false,
+      "json_keys": [
+        "bundle_digest",
+        "file_count",
+        "mission_id",
+        "revision"
+      ],
+      "summary": {
+        "mission_id": "cmitp-v0.1.0-ambp-research",
+        "revision": "2026.12.26-cmitp-v010-r4-full-executable",
+        "bundle_digest": "05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747",
+        "file_count": 6
+      }
+    },
+    {
+      "argv": [
+        "ckrs.py",
+        "manifest-verify",
+        "--manifest",
+        "$WORKSPACE\\run\\delivery-manifest.json",
+        "--run-dir",
+        "$WORKSPACE\\run"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "stdout_sha256": "c2bd5288b9006c1f2aa9099c7778b2428058af9c200a01b7a75f6024fd216b62",
+      "stderr_present": false,
+      "json_keys": [
+        "bytes_mismatch",
+        "canonical_report",
+        "duplicate_canonical",
+        "errors",
+        "file_count_actual",
+        "file_count_manifest",
+        "hash_mismatch",
+        "kind",
+        "manifest_sha256",
+        "missing",
+        "ok",
+        "unlisted",
+        "unsafe_paths"
+      ],
+      "summary": {
+        "ok": true,
+        "kind": "ManifestVerification",
+        "manifest_sha256": "7058369f4d1d1df6c4323beb97aea5e6fa492ee431dc36c1168d72ded89f6ac4",
+        "file_count_manifest": 211,
+        "file_count_actual": 211,
+        "canonical_report": "research-report.md",
+        "missing": [],
+        "unlisted": [],
+        "hash_mismatch": [],
+        "bytes_mismatch": [],
+        "unsafe_paths": [],
+        "duplicate_canonical": [],
+        "errors": []
+      }
+    },
+    {
+      "argv": [
+        "ckrs.py",
+        "manifest-verify",
+        "--manifest",
+        "$WORKSPACE\\direct-revision\\delivery-manifest.json",
+        "--run-dir",
+        "$WORKSPACE\\direct-revision"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "stdout_sha256": "76ea8f6a669a0130dd8735cb41238d2e10d38096ffabe8d4255d6a05e9829c7a",
+      "stderr_present": false,
+      "json_keys": [
+        "bytes_mismatch",
+        "canonical_report",
+        "duplicate_canonical",
+        "errors",
+        "file_count_actual",
+        "file_count_manifest",
+        "hash_mismatch",
+        "kind",
+        "manifest_sha256",
+        "missing",
+        "ok",
+        "unlisted",
+        "unsafe_paths"
+      ],
+      "summary": {
+        "ok": true,
+        "kind": "ManifestVerification",
+        "manifest_sha256": "7f227c2b4ee9aa558bf69cc21ea8d04b65393ce25546900eb9e6c6c4be9b5d14",
+        "file_count_manifest": 38,
+        "file_count_actual": 38,
+        "canonical_report": "research-report.md",
+        "missing": [],
+        "unlisted": [],
+        "hash_mismatch": [],
+        "bytes_mismatch": [],
+        "unsafe_paths": [],
+        "duplicate_canonical": [],
+        "errors": []
+      }
+    },
+    {
+      "argv": [
+        "ckrs.py",
+        "report-audit",
+        "--report",
+        "$WORKSPACE\\report\\r4\\research-report.md",
+        "--brief-file",
+        "$WORKSPACE\\run\\brief.json",
+        "--source-root",
+        "$WORKSPACE\\run\\lanes",
+        "--strict-coverage",
+        "--out",
+        "$WORKSPACE\\report\\r4\\implementation\\evidence\\r4-report-audit-recheck.json"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "stdout_sha256": "f405f4fcf062f578fbfc3252b76013c11c806bca6e7f206076f0953016bc3e4e",
+      "stderr_present": false,
+      "json_keys": [
+        "errors",
+        "kind",
+        "locator_count",
+        "missing_dimensions",
+        "ok",
+        "result_ref",
+        "result_sha256",
+        "source_coverage_ratio",
+        "warnings"
+      ],
+      "summary": {
+        "ok": true,
+        "kind": "ReportAuditReceipt",
+        "result_ref": "r4-report-audit-recheck.json",
+        "result_sha256": "f16429693693b145219a3783c540ab2219ab03c61bacbe45e81feba0cd76a4e2",
+        "missing_dimensions": [],
+        "locator_count": 16,
+        "source_coverage_ratio": 1.0,
+        "errors": [],
+        "warnings": []
+      }
+    },
+    {
+      "argv": [
+        "validate_r4_ledgers.py",
+        "--out",
+        "$WORKSPACE\\report\\r4\\implementation\\evidence\\r4-ledger-validation-recheck.json"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "stdout_sha256": "a0d8fe7153532a482a53aa9706ba86d55f84f01ebba84df8e6e9161a5acf0f40",
+      "stderr_present": false,
+      "json_keys": [
+        "captured_at",
+        "checks",
+        "claim_scope",
+        "errors",
+        "kind",
+        "ok",
+        "schema_version"
+      ],
+      "summary": {
+        "schema_version": 1,
+        "kind": "CMITPR4LedgerValidation",
+        "captured_at": "2026-12-26T15:33:18.288018+00:00",
+        "claim_scope": "LOCAL_STRUCTURAL_AUDIT_ONLY; TEST_ENV_ONLY; not product release or formal J5",
+        "ok": true,
+        "checks": {
+          "counts": {
+            "requirements": 72,
+            "acceptance": 91,
+            "work_orders": 42,
+            "tools": 59,
+            "oracles": 34,
+            "trace_rows": 72
+          },
+          "dag": {
+            "nodes": 42,
+            "acyclic": true
+          },
+          "trace": {
+            "requirements": 72,
+            "acs_referenced": 91,
+            "wos_referenced": 42,
+            "oracles_registered": 34
+          },
+          "tools": {
+            "rows": 59,
+            "required_named_missing": []
+          },
+          "sources": 15,
+          "r3_history_artifacts_checked": 9,
+          "banned_terms": {}
+        },
+        "errors": []
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "HEAD",
+        "--",
+        "run",
+        "direct-revision",
+        "AMBP/history",
+        "archive",
+        "source"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "changed_immutable_or_source_paths": [],
+      "note": "source/ is read-only per AGENTS.md; R3 history/archive/source must remain byte-unchanged."
+    }
+  ],
+  "limitations": [
+    "AES/PA/CKRS local toolchain verification is structural and does not constitute a cryptographic Owner signature or external formal J5 attestation.",
+    "Product release gate remains conjunctive and is recorded separately in release-gate.json."
+  ]
+}

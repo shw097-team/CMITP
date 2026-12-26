@@ -15,3 +15,7 @@ Thumbs.db
 *.token
 credentials.json
 auth.json
+
+# Local working scratch (never committed)
+scratch/
+*.cmitp-tmp-*

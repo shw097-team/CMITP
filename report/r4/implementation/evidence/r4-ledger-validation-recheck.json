@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4LedgerValidation",
+  "captured_at": "2026-12-26T15:33:18.288018+00:00",
+  "claim_scope": "LOCAL_STRUCTURAL_AUDIT_ONLY; TEST_ENV_ONLY; not product release or formal J5",
+  "ok": true,
+  "checks": {
+    "counts": {
+      "requirements": 72,
+      "acceptance": 91,
+      "work_orders": 42,
+      "tools": 59,
+      "oracles": 34,
+      "trace_rows": 72
+    },
+    "dag": {
+      "nodes": 42,
+      "acyclic": true
+    },
+    "trace": {
+      "requirements": 72,
+      "acs_referenced": 91,
+      "wos_referenced": 42,
+      "oracles_registered": 34
+    },
+    "tools": {
+      "rows": 59,
+      "required_named_missing": []
+    },
+    "sources": 15,
+    "r3_history_artifacts_checked": 9,
+    "banned_terms": {}
+  },
+  "errors": []
+}

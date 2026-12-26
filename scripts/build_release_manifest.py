@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "RELEASE-MANIFEST.json"
-INCLUDE_ROOTS = ["AMBP", "report", "direct-revision", "run", "source", "scripts"]
+INCLUDE_ROOTS = ["AMBP", "CMITP", "report", "direct-revision", "run", "source", "scripts"]
 INCLUDE_FILES = ["README.md", "AGENTS.md", ".gitattributes", ".gitignore"]
 EXCLUDE_PARTS = {".git", "__pycache__", ".qmd-cache", ".pytest_cache"}
 EXCLUDE_PREFIXES = ("archive",)

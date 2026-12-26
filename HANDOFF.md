@@ -143,3 +143,37 @@
 - R3 engineering hygiene：完成（archive/r1,r2 + active r3 import + scratch removed）。
 - R3 GitHub push / remote clone verification：見 `VERIFY.md` 與最終回覆記錄。
 - 下一 session 第一件事：`git status`、`git log -2 --oneline`、讀 `AMBP/ADMISSION.json`，然後向 Owner 確認 execution 授權與首個 host（Desktop 或 Hermes）驗收順序。
+
+
+---
+
+# R5 Handoff — Next Ticket (STOP-SCALE)
+
+> 本 session 已完成 CMITP v0.1.0 薄管理包主體實作、隔離 qualification、獨立審查 PASS、assurance、manifest、授權 GitHub 發布與 fresh clone readback。以下為移交下一票內容；本 session 不再擴張。
+
+## 目前狀態（唯一權威）
+- AMBP R4 admission：`AMBP/ADMISSION.json` = `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION` / `CONSTRUCTION_OPEN`（未變）。
+- 產品：`NOT_RELEASED` / `CANDIDATE_HOLD`；`report/r4/implementation/evidence/release-gate.json`（91 AC：44 PASS / 47 HOLD；`required_failed_count=51`）。
+- 實作：`CMITP/`（v0.1.0）；證據：`report/r4/implementation/**`；獨立審查：`report/r4/implementation/independent-review.md`（VERDICT PASS）。
+- Final commit / remote HEAD / readback：見 `VERIFY.md` Revision 5。
+
+## 下一票待辦（47 HOLD；沿 `implementation-disposition.tsv` 逐項）
+1. **A/B 付費執行**：listener trust preflight 已 PASS（PID 15380 bun.exe、127.0.0.1:10102、hash/user/commandline/auth metadata 已記於 `ab-status.json`；舊誤判記錄在 `superseded_preflight_attempts`）。仍需 Owner 明確 execution authorization + 隔離 per-arm CODEX_HOME/session/cache 驗證 + paid budget 後執行；不得以 preflight PASS 自動啟動 A/B。
+2. **Desktop 真宿主 activation**：需在宿主 quiesce 後由獨立 controller 執行 `cmitp.ps1 install --host desktop --lease report/r4/construction-lease.json`，再取得真實 native task receipt；不可在宿主自身推理行程內改 config。
+3. **Hermes**：install-state lock 需 install-owner 修復；`HERMES_CODEX_HOME_UNAVAILABLE` fail-closed；之後需獨立 native receipt 與 host binding。
+4. **未證能力 oracle**：Code Mode、parallel tool calls、Native Subagents、Compaction/Resume、image input、長上下文（1M）。
+5. **Credential shell-child/grandchild/MCP/hook canary**：launcher direct-child + secret-echo redaction 已驗；native shell child 繼承仍 `NOT_OBSERVED`（residual-risk HOLD，Owner 安全決定或等價安全引用）。
+6. **正式 Assurance / Release**：formal AES exact-set / J5 / host attestation、Owner release authorization；其餘 PARTIAL_HOLD（403/429 矩陣、完整 floor/schema 矩陣、native cancel/timeout、real process-kill 注入、wire-level portable Responses、returned-model-bound identity receipt）。
+7. **Advisory（不阻塞、本次未修）**：`ab-protocol.json` 封存歷史文字仍寫舊 preflight failed（由 `ab-status.json` supersede）；`release_gate.py` 對 ab protocol/status 驗內嵌 canonical hash；`acceptance-cases.tsv` R4 status 欄為歷史（實作 disposition 為 implementation-loop 權威）；A/B harness 付費 paired runner 尚未實作（preflight/封存已具備）。
+
+## 重要檔案
+- `CMITP/README.md`、`CMITP/scripts/cmitp.ps1`、`CMITP/cmitp.lock.json`
+- `report/r4/implementation/implementation-report.md`
+- `report/r4/implementation/implementation-disposition.tsv`
+- `report/r4/implementation/independent-review.md`
+- `report/r4/implementation/evidence/`（cli-qualification 47/47、official-direct-preflight、native-direct-qualification、host-binding-readonly、ab-protocol/status、capability-matrix、assurance-readback、secret-pii-scan、release-gate）
+- `scripts/build_cmitp_lock.py`、`scripts/implementation_assurance.py`、`scripts/scan_implementation_secrets.py`、`scripts/publish_implementation.py`
+
+## 使用邊界
+- Product `RELEASED` 只能由 Owner 在所有必要 AC PASS、正式 Assurance PASS、無 OPEN HOLD 後宣示；`CONSTRUCTION_OPEN` 不等於 `RELEASED`。
+- 憑證只能由 Owner-controlled launcher 在記憶體注入 direct child env；不可落 config/argv/log/receipt/backup/repo。

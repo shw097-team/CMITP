@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPRealHostReadOnlyBindingEvidence",
+  "captured_at": "2026-12-26T15:33:19.804969+00:00",
+  "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File CMITP/scripts/cmitp.ps1 inspect --host auto --json",
+  "claim_scope": "READ_ONLY_REAL_HOST_BINDING_INVENTORY; no host mutation; no credential value read; not native E2E",
+  "exit_code": 0,
+  "stderr_present": false,
+  "state_files_created_by_inspect": false,
+  "envelope": {
+    "schema_version": 1,
+    "kind": "CMITPCLIEnvelope",
+    "ok": true,
+    "command": "inspect",
+    "host": "auto",
+    "subject_ref": "CMITP:v0.1.0/tree:5745cc28e2bb1835",
+    "receipt_path": null,
+    "data": {
+      "hosts": {
+        "desktop": {
+          "host": "desktop",
+          "kind": "GPT Desktop local Codex (shared user CODEX_HOME)",
+          "available": true,
+          "availability_code": "",
+          "codex_home": "$USER_HOME\\.codex",
+          "config_path": "$USER_HOME\\.codex\\config.toml",
+          "config_present": true,
+          "binary_path": "$USER_HOME\\AppData\\Roaming\\npm\\codex.cmd",
+          "binary_sha256": "c54db6755e710c39703f7c37512f9e35ed41042d8080558d2b84b8d2694323c3",
+          "version_text": "codex-cli 0.180.0",
+          "version_ok": true,
+          "version_floor": "0.164.0",
+          "version_meets_floor": true,
+          "launch_method": "codex CLI / Desktop native config root",
+          "env_presence": {
+            "OPENCODE_API_KEY": false
+          },
+          "notes": [],
+          "config": {
+            "bytes": 18817,
+            "sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+            "line_endings": "LF",
+            "managed_block_present": false,
+            "managed_block_sha256": null,
+            "root": {
+              "model_reasoning_effort": "high",
+              "model": "opencode-go/deepseek-v4.1-flash",
+              "model_catalog_json": "$USER_HOME\\.codex\\desktop-model-router\\catalog.json",
+              "model_provider": "desktop_router"
+            },
+            "provider": {},
+            "profile": {},
+            "provider_ids": [
+              "opencode_go",
+              "desktop_router"
+            ],
+            "legacy_provider_blocks_present": true,
+            "effective_route": "legacy_or_invalid",
+            "route_ok": false,
+            "route_issues": [
+              "MANAGED_BLOCK_MISSING",
+              "DIRECT_BASE_URL_MISMATCH",
+              "DIRECT_ENV_KEY_MISMATCH",
+              "DIRECT_WIRE_API_MISMATCH",
+              "ROOT_MODEL_MISMATCH",
+              "ROOT_PROVIDER_MISMATCH",
+              "DIRECT_ROUTE_LOOPBACK_OR_LEGACY"
+            ],
+            "preserved_surface_digest": "7ccef8250c995cb4477904d6817d1ffc19c59bec13dc865fa5225ae6d4ad7a71"
+          },
+          "product": {
+            "root": "$PRODUCT_ROOT",
+            "lock_ok": true,
+            "lock_errors": [],
+            "catalog_digest": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+          },
+          "writes_performed": false,
+          "auth_file": {
+            "present": true,
+            "content_read": false
+          }
+        },
+        "hermes": {
+          "host": "hermes",
+          "kind": "Hermes connected Codex CLI / App Server",
+          "available": false,
+          "availability_code": "HERMES_CODEX_HOME_UNAVAILABLE",
+          "codex_home": "$USER_HOME\\AppData\\Local\\hermes\\codex-home",
+          "config_path": "$USER_HOME\\AppData\\Local\\hermes\\codex-home\\config.toml",
+          "config_present": false,
+          "binary_path": "",
+          "binary_sha256": null,
+          "version_text": null,
+          "version_ok": false,
+          "version_floor": "0.164.0",
+          "version_meets_floor": false,
+          "launch_method": "Hermes-managed Codex App Server/CLI with CODEX_HOME binding",
+          "env_presence": {
+            "OPENCODE_API_KEY": false,
+            "HERMES_HOME": true
+          },
+          "notes": [
+            "Hermes Codex home not found; Hermes install-state lock requires install-owner remediation; fail-closed HOLD."
+          ],
+          "config": null,
+          "product": {
+            "root": "$PRODUCT_ROOT",
+            "lock_ok": true,
+            "lock_errors": [],
+            "catalog_digest": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+          },
+          "writes_performed": false
+        }
+      },
+      "writes_performed": false,
+      "product": {
+        "version": "0.1.0",
+        "root": "$PRODUCT_ROOT",
+        "lock_ok": true,
+        "lock_errors": [],
+        "catalog_digest": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+      }
+    },
+    "warnings": [],
+    "errors": []
+  },
+  "conclusions": [
+    "Desktop binding resolved: Codex CLI 0.180.0 (meets floor 0.164.0); shared user CODEX_HOME config is present and still on Legacy baseline desktop_router (not installed by CMITP); legacy provider blocks present; effective_route=legacy_or_invalid.",
+    "Hermes binding unavailable: Hermes Codex home not found and Hermes install-state lock not owned; fail-closed availability_code reported, no fabricated receipt.",
+    "Real host config was not mutated during this inspection; read-only commands created zero files."
+  ]
+}

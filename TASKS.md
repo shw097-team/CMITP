@@ -59,3 +59,25 @@ Legend for R4: `DOING`, `DONE`, `BLOCKED`, `NOT_RUN`. No row is `DONE` without i
 | R4-12 | R4-11 | M3 | Session promotion audit: verify every passed item is active/main/manifest and no passed item sits in candidate/discard | `VERIFY.md` promotion audit; `CLOSEOUT.md`; `RELEASE-MANIFEST.json` | DONE |
 | R4-13 | R4-12 | M3 | Engineering hygiene: remove redundant exploratory probe, clean caches, strengthen `.gitignore`, rebuild 354-file manifest | root manifest `c438551a…2ebda6`; workspace clean | DONE |
 | R4-14 | R4-13 | M3 | Complete R4 session closeout/handoff update, final commit/push and fresh public clone readback | `CLOSEOUT.md`, `HANDOFF.md`, `VERIFY.md`, final remote HEAD | DONE |
+
+
+## Revision 5 — R5 Implementation LOOP TASKS（full product construction）
+
+| ID | Depends | Work | Evidence | Status |
+|---|---|---|---|---|
+| R5-01 | R4-14 | Bind goal/PLAN/TASKS, R4 AMBP/HANDOFF/lease/source-of-truth; preserve R3/archive/source | `PLAN.md`, `TASKS.md`, `report/r4/construction-lease.json` | DONE |
+| R5-02 | R5-01 | Implement CMITP thin pack: lock, conservative catalog, config template, cmitp.ps1 (inspect/plan/install/doctor/rollback/launch, JSON envelope, receipt v2, per-host state, transaction/LKG) | `CMITP/**`, `scripts/build_cmitp_lock.py` | DONE |
+| R5-03 | R5-02 | CLI qualification: lifecycle, conflicts, lock, drift, version floor, hermes isolation, credential canary, usage errors | `report/r4/implementation/evidence/cli-qualification.json` | DONE (47/47) |
+| R5-04 | R5-02 | Official non-billed preflight `/models`, `/usage`, no-auth 401 | `official-direct-preflight.json` | DONE |
+| R5-05 | R5-02,R5-04 | Isolated native Codex direct via CMITP install+launch: text, real shell tool-result loop, real Apply Patch; paid-call accounting | `native-direct-qualification.json` | DONE with HOLDs (canary NOT_OBSERVED) |
+| R5-06 | R5-01 | Real host read-only binding inventory via `inspect --host auto` (no mutation, masked) | `host-binding-readonly.json` | DONE (hermes unavailable fail-closed) |
+| R5-07 | R5-05 | Seal A/B protocol; listener-trust preflight; record HOLD_NO_GAIN | `ab-protocol.json`, `ab-status.json` | DONE (SEALED / HOLD_NO_GAIN) |
+| R5-08 | R5-03,R5-05,R5-07 | Capability promotion matrix + drift policy | `capability-matrix.json`, `CMITP/cmitp.lock.json` | DONE |
+| R5-09 | R5-02 | AES/PA/CKRS/R4 structural assurance readback; R3/archive immutability check | `assurance-readback.json`, `r4-ledger-validation-recheck.json`, `r4-report-audit-recheck.json` | DONE |
+| R5-10 | R5-03,R5-04,R5-05,R5-08 | Secret/PII scan (exact/pattern/PII) | `secret-pii-scan.json` | DONE (0 hits; R3 vendor constants disclosed) |
+| R5-11 | R5-02..R5-10 | Implementation report, CMITP README, root README, evidence index | `CMITP/README.md`, `report/r4/implementation/**`, `README.md` | DONE |
+| R5-12 | R5-11 | Independent fresh-context read-only review (multi-agent lanes) + blocking repair loop | `report/r4/implementation/independent-review.md` | DONE |
+| R5-13 | R5-12 | Conjunctive release gate, manifest rebuild/verify, secret rescan, semantic commit | `release-gate.json`, `RELEASE-MANIFEST.json`, `VERIFY.md` | DONE |
+| R5-14 | R5-13 | Owner-authorized GitHub push + fresh public clone readback + closeout/handoff | `VERIFY.md`, `CLOSEOUT.md`, `HANDOFF.md`, publication readback in `VERIFY.md` | DONE |
+
+Status note: `TODO`/`DOING` above reflect execution at report time; final statuses are recorded in `VERIFY.md`/`CLOSEOUT.md` after independent review and publication.

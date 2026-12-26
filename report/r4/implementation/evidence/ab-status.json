@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPABExecutionStatus",
+  "captured_at": "2026-12-26T15:29:51.288438+00:00",
+  "protocol_ref": "report/r4/implementation/evidence/ab-protocol.json",
+  "protocol_sha256": "b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed",
+  "harness": "CMITP/tests/qualification/ab_harness.py — protocol sealing + multi-endpoint (127.0.0.1/::1/localhost) Legacy listener-trust/auth preflight with OS listener rows and PID identity verification; paid paired execution is gated off",
+  "legacy_listener_trust_preflight": {
+    "listener_port": 10102,
+    "probes": {
+      "127.0.0.1": {
+        "result": "CONNECTED"
+      },
+      "::1": {
+        "result": "TIMEOUT"
+      },
+      "localhost": {
+        "result": "CONNECTED"
+      }
+    },
+    "probe_endpoints": [
+      "127.0.0.1",
+      "::1",
+      "localhost"
+    ],
+    "timeout_is_not_not_listening": true,
+    "connected_endpoints": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "listener_address": "127.0.0.1:10102",
+    "bind_addresses": [
+      "127.0.0.1:10102"
+    ],
+    "bind_status": "LISTENING_CONFIRMED_BY_OS",
+    "listening": true,
+    "loopback_only": true,
+    "pid_count": 1,
+    "process_identity_readback": [
+      {
+        "pid": 15380,
+        "resolved": true,
+        "name": "bun.exe",
+        "executable_path_masked": "$USER_HOME\\AppData\\Roaming\\npm\\node_modules\\@bitkyc08\\opencodex\\node_modules\\@oven\\bun-windows-x64-baseline\\bin\\bun.exe",
+        "executable_sha256": "9005d0d585d80425e9b715690de3e614651124c94458ef3d3a302ca1a6d3d813",
+        "commandline_masked": "\"$USER_HOME\\AppData\\Roaming\\npm\\node_modules\\@bitkyc08\\opencodex\\node_modules\\@oven\\bun-windows-x64-baseline\\bin\\bun.exe\" $USER_HOME\\.codex\\desktop-model-router\\router.ts",
+        "referenced_scripts": [
+          {
+            "path_masked": "$USER_HOME\\.codex\\desktop-model-router\\router.ts",
+            "sha256": "3ecb99ed8c519e3f3ab2a0e8ab0bef557d3476ee20f76eec6ff49b7d291b1dc5",
+            "bytes": 4113
+          }
+        ],
+        "start": "/Date(1798276777669)/",
+        "os_user": "<redacted>",
+        "os_user_present": true,
+        "os_user_matches_current_user": true,
+        "domain_present": true
+      }
+    ],
+    "auth_boundary": {
+      "client_provider_contract": {
+        "config_present": true,
+        "desktop_router_base_url_matches": true,
+        "requires_openai_auth_true": true,
+        "wire_api_responses": true
+      },
+      "router_admin_token_file_present": true,
+      "router_script_present": true,
+      "credential_sent": false,
+      "http_request_sent": false,
+      "credential_exchange_probe": "NOT_SENT_BY_DESIGN (preflight is read-only identity/bind metadata verification)",
+      "metadata_ok": true
+    },
+    "auth_sent": false,
+    "tcp_error_type": null,
+    "trusted_listener_verified": true,
+    "reason": "listener identity, loopback bind, executable/script hashes, Owner user and auth-boundary metadata verified",
+    "probe_environment_note": "Run preflight outside a sandboxed shell for authoritative loopback visibility; sandboxed loopback may return TIMEOUT even while the listener is alive."
+  },
+  "listener_trust_preflight_passed": true,
+  "result": "HOLD_NO_GAIN",
+  "gain_certified": false,
+  "attempts_recorded": 0,
+  "paid_calls_used": 0,
+  "reason": "A/B remains HOLD_NO_GAIN: Legacy listener trust preflight PASSED after probe correction, but no paid paired A/B run was executed in this session (Owner stop-scale scope; 0 attempts, no gain certified).",
+  "next_required_for_run": [
+    "isolated per-arm CODEX_HOME/session/cache provisioning verified",
+    "Owner-approved execution authorization and paid call budget for both arms under construction-lease bounds"
+  ],
+  "superseded_preflight_attempts": [
+    {
+      "superseded_at": "2026-12-26T15:29:51.288438+00:00",
+      "previous_result": "HOLD_NO_GAIN",
+      "previous_preflight": {
+        "listener_address": "127.0.0.1:10102",
+        "listening": false,
+        "tcp_error_type": "TimeoutError",
+        "pid_count": 0,
+        "process_identity_readback": [],
+        "auth_sent": false,
+        "trusted_listener_verified": false,
+        "reason": "listener not listening on 127.0.0.1:10102"
+      },
+      "misjudgement_root_cause": "Old preflight ran inside a sandboxed shell where loopback TCP connect returns TIMEOUT; it probed only 127.0.0.1 and filtered Get-NetTCPConnection by -LocalAddress, then misclassified TIMEOUT/empty rows as 'listener not listening'. Actual listener was alive on 127.0.0.1:10102 (PID 15380 bun.exe desktop-model-router/router.ts); escalated probe returned CONNECTED on 127.0.0.1 and localhost and ::1 TIMEOUT (not bound)."
+    }
+  ],
+  "claims": "NOT_RUN_NO_GAIN"
+}

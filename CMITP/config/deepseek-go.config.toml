@@ -1,0 +1,15 @@
+# CMITP v0.1.0 managed direct config template.
+# The installer materializes these tables inside a marked managed block and
+# sets the managed root keys (model, model_provider, model_catalog_json,
+# model_reasoning_effort). No credential value is stored in this file.
+
+[model_providers.opencode-go]
+name = "OpenCode Go Official Direct"
+base_url = "https://opencode.ai/inference/go/openai/v1"
+env_key = "OPENCODE_API_KEY"
+wire_api = "responses"
+
+[profiles.cmitp-direct]
+model = "deepseek-v4.1-flash"
+model_provider = "opencode-go"
+model_reasoning_effort = "high"
