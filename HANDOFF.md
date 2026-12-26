@@ -155,7 +155,7 @@
 - AMBP R4 admission：`AMBP/ADMISSION.json` = `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION` / `CONSTRUCTION_OPEN`（未變）。
 - 產品：`NOT_RELEASED` / `CANDIDATE_HOLD`；`report/r4/implementation/evidence/release-gate.json`（91 AC：44 PASS / 47 HOLD；`required_failed_count=51`）。
 - 實作：`CMITP/`（v0.1.0）；證據：`report/r4/implementation/**`；獨立審查：`report/r4/implementation/independent-review.md`（VERDICT PASS）。
-- Final commit / remote HEAD / readback：見 `VERIFY.md` Revision 5。
+- Final commit / remote HEAD / readback：technical commit `91d8164712a616946293c5b71b3d8e13ee2a63b7` pushed to `main`; fresh public clone readback PASS（manifest 386 files sha256 `2cc0a59c…`, clone CLI 47/47 PASS）；其後 status-only closeout commit 更新 VERIFY/CLOSEOUT/HANDOFF（不影響 manifest）。
 
 ## 下一票待辦（47 HOLD；沿 `implementation-disposition.tsv` 逐項）
 1. **A/B 付費執行**：listener trust preflight 已 PASS（PID 15380 bun.exe、127.0.0.1:10102、hash/user/commandline/auth metadata 已記於 `ab-status.json`；舊誤判記錄在 `superseded_preflight_attempts`）。仍需 Owner 明確 execution authorization + 隔離 per-arm CODEX_HOME/session/cache 驗證 + paid budget 後執行；不得以 preflight PASS 自動啟動 A/B。

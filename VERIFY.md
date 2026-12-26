@@ -146,5 +146,5 @@
 
 ### Publication readback
 
-- Technical commit A: `__TECH_COMMIT__`
-- Remote readback / fresh public clone（publisher script）: `__PUB_READBACK__`
+- Technical commit A: `91d8164712a616946293c5b71b3d8e13ee2a63b7`
+- Remote readback / fresh public clone（publisher script）: `PASS — remote HEAD = local HEAD 91d8164712a616946293c5b71b3d8e13ee2a63b7; fresh public clone head matches, clean tree; lock rebuild reproduces no diff; manifest verify ok (386 files, sha256 2cc0a59c75c0313c566a8e9ea638ceca54d1943a28cf66229e39a2430ff10115); clone CLI qualification 47/47 PASS. A status-only closeout commit follows that updates VERIFY/CLOSEOUT/HANDOFF only (excluded from RELEASE-MANIFEST; technical evidence/manifest unchanged).`
