@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "CMITPConjunctiveReleaseGate",
-  "captured_at": "2026-12-26T15:40:26.966902+00:00",
+  "captured_at": "2026-12-26T15:45:00.323240+00:00",
   "claim_scope": "LOCAL_STRUCTURAL_AND_ISOLATED_EVIDENCE_ONLY; TEST_ENV_ONLY; no formal J5 or host attestation",
   "product": "CMITP",
   "product_version": "0.1.0",
@@ -66,7 +66,7 @@
       "R4-AC-29:PARTIAL_HOLD",
       "R4-AC-30:PARTIAL_HOLD"
     ],
-    "disposition_sha256": "1d006232f68e41371f2ebc01f5dd868a7bc391b9820f26765ea5dc9d0b05e5fb"
+    "disposition_sha256": "121c7f9a3f112f70114493af59400e09fe6ed3a6caeacd75609fb8b5cd7cb78a"
   },
   "checks": [
     {
@@ -102,7 +102,7 @@
     {
       "id": "secret_pii_scan_zero_hits",
       "ok": true,
-      "detail": "sha256=ea184d21f5d1227f80bc7beaadf50d7363faa385c6f9bca1de17c5f6b07e2ac4"
+      "detail": "sha256=8d46b21f6f13b3b76c98bab37cbd11ae5f70da733ba6e54bd84dcccfd0f8dab8"
     },
     {
       "id": "capability_matrix_present_unverified_stays_observe",
@@ -131,8 +131,8 @@
     },
     {
       "id": "implementation_independent_review",
-      "ok": true,
-      "detail": "path=report/r4/implementation/independent-review.md pass=True"
+      "ok": false,
+      "detail": "path=report/r4/implementation/independent-review.md pass=False"
     },
     {
       "id": "owner_release_authorization",
@@ -144,12 +144,14 @@
     "ab_gain_measured",
     "desktop_real_host_native_activation",
     "hermes_real_host_native_activation",
+    "implementation_independent_review",
     "owner_release_authorization"
   ],
   "required_failed": [
     "ab_gain_measured",
     "desktop_real_host_native_activation",
     "hermes_real_host_native_activation",
+    "implementation_independent_review",
     "owner_release_authorization",
     "AC-012:PARTIAL_HOLD",
     "AC-015:NOT_RUN_HOLD",

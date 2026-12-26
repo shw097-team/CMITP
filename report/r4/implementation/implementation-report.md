@@ -3,6 +3,7 @@
 > **Revision／Scope**：CMITP `v0.1.0`、AMBP `R4`（`2026.12.26-cmitp-v010-r4-full-executable`）；本報告為 additive 下游施工記錄。
 > **兩軸狀態**：AMBP 施工准入 `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION`／`CONSTRUCTION_OPEN`（`AMBP/ADMISSION.json`）；**產品發布 `product_release_state = NOT_RELEASED`**（`evidence/release-gate.json`：`CANDIDATE_HOLD`）。
 > **Claim ceiling**：本地結構、隔離 temp `CODEX_HOME`、隔離原生 Codex CLI 與非計費官方 preflight；`TEST_ENV_ONLY`；非 Desktop Store／Hermes 真宿主 Native E2E、非 A/B gain、非正式 J5／host attestation。
+> **Independent review 狀態（最終）**：先由 `Erdos` PASS；其後遲到 second-round security review `Ampere` **FAIL**（3 HIGH open：quoted TOML guard bypass、600s timeout child-tree kill、publish clone manifest verification）。依 Owner stop-scale 規則不再開第二輪修補，blockers 記入 `CLOSEOUT.md`／`HANDOFF.md`，本 session **以 HOLD 結案**。
 > **施工結論（不誇大）**：CMITP 薄管理包主體已實作並通過隔離測試；**不是**「全部 91 條驗收已 PASS」。逐 ID 狀態以 `implementation-disposition.tsv` 為單一權威：`PASS_ISO 37 + PASS_AUDIT 7 = 44` 條通過，`PARTIAL_HOLD 25 + NOT_RUN_HOLD 22 = 47` 條仍為 HOLD（見 §4 與 `evidence/release-gate.json`）。
 
 ## 1. 原始意圖對齊（FACT／DECISION 分離）
@@ -134,4 +135,4 @@ outer.ts`；executable sha256 `9005d0d5…`、`router.ts` sha256 `3ecb99ed…`�
 
 ## 7. 結論
 
-CMITP v0.1.0 薄管理包主體（CLI、交易式 install/rollback/LKG、crash-recovery journal、per-host state/receipts、credential launcher＋secret-echo redaction、doctor、catalog/profile/lock）已完整實作並通過 47/47 隔離 CLI 測試與隔離原生 Codex 直連 text／real shell tool-result loop／real Apply Patch 實測。**91 個 acceptance ID 中 44 個隔離/稽核 PASS，47 個仍 PARTIAL_HOLD／NOT_RUN_HOLD；產品維持 `NOT_RELEASED`**，待 Owner 依 `evidence/release-gate.json.required_failed` 與 `implementation-disposition.tsv` 逐項關閉後才可宣告發布。
+CMITP v0.1.0 薄管理包主體（CLI、交易式 install/rollback/LKG、crash-recovery journal、per-host state/receipts、credential launcher＋secret-echo redaction、doctor、catalog/profile/lock）已完整實作並通過 47/47 隔離 CLI 測試與隔離原生 Codex 直連 text／real shell tool-result loop／real Apply Patch 實測。**91 個 acceptance ID 中 44 個隔離/稽核 PASS，47 個仍 PARTIAL_HOLD／NOT_RUN_HOLD；產品維持 `NOT_RELEASED`**；late security review blockers 未修，implementation closure 為 **HOLD**，待下一票依 `CLOSEOUT.md`／`HANDOFF.md` 與 `evidence/release-gate.json.required_failed` 逐項關閉後才可宣告發布。

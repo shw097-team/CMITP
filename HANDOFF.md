@@ -177,3 +177,11 @@
 ## 使用邊界
 - Product `RELEASED` 只能由 Owner 在所有必要 AC PASS、正式 Assurance PASS、無 OPEN HOLD 後宣示；`CONSTRUCTION_OPEN` 不等於 `RELEASED`。
 - 憑證只能由 Owner-controlled launcher 在記憶體注入 direct child env；不可落 config/argv/log/receipt/backup/repo。
+
+
+## Late security review blockers (next ticket priority; current closure HOLD)
+
+1. HIGH: quote-aware TOML parsing for root `profile` key and reserved table names (`"profile"`, `[model_providers."opencode-go"]`, `[profiles."cmitp-direct"]`) in `Build-ConfigCandidate` / `Get-InstalledSnapshot` guard paths.
+2. HIGH: terminate entire launch child process tree on 600s timeout (taskkill /T or Job Object) and bound stdout/stderr drain; ensure credential-bearing grandchildren cannot survive.
+3. HIGH: fix `publish_implementation.py` to run `clone_dir/scripts/build_release_manifest.py` with cwd=clone_dir and include `working_tree_clean_before` in `ok`.
+4. MEDIUM: refresh baseline on re-install after rollback; use exact path comparison for host/config state binding; fail closed on corrupt state/journal JSON; read state after lock in rollback; tighten A/B trust flag wording (metadata-only auth boundary; no credential exchange probe, still HOLD_NO_GAIN); broaden public PII scanner / clean historical absolute paths if policy allows; make doctor backup check inspect `backups/`; fix report control-byte rendering.

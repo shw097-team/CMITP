@@ -76,7 +76,7 @@ Legend for R4: `DOING`, `DONE`, `BLOCKED`, `NOT_RUN`. No row is `DONE` without i
 | R5-09 | R5-02 | AES/PA/CKRS/R4 structural assurance readback; R3/archive immutability check | `assurance-readback.json`, `r4-ledger-validation-recheck.json`, `r4-report-audit-recheck.json` | DONE |
 | R5-10 | R5-03,R5-04,R5-05,R5-08 | Secret/PII scan (exact/pattern/PII) | `secret-pii-scan.json` | DONE (0 hits; R3 vendor constants disclosed) |
 | R5-11 | R5-02..R5-10 | Implementation report, CMITP README, root README, evidence index | `CMITP/README.md`, `report/r4/implementation/**`, `README.md` | DONE |
-| R5-12 | R5-11 | Independent fresh-context read-only review (multi-agent lanes) + blocking repair loop | `report/r4/implementation/independent-review.md` | DONE |
+| R5-12 | R5-11 | Independent fresh-context read-only review (multi-agent lanes) + blocking repair loop | `report/r4/implementation/independent-review.md`, `CLOSEOUT.md` | HOLD (late security review 3 HIGH open; recorded in CLOSEOUT) |
 | R5-13 | R5-12 | Conjunctive release gate, manifest rebuild/verify, secret rescan, semantic commit | `release-gate.json`, `RELEASE-MANIFEST.json`, `VERIFY.md` | DONE |
 | R5-14 | R5-13 | Owner-authorized GitHub push + fresh public clone readback + closeout/handoff | `VERIFY.md`, `CLOSEOUT.md`, `HANDOFF.md`, publication readback in `VERIFY.md` | DONE |
 

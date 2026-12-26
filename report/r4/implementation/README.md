@@ -17,7 +17,7 @@
 | Secret/PII scan | [`evidence/secret-pii-scan.json`](evidence/secret-pii-scan.json) | exact/pattern/PII 0 命中（R3 公開 vendor 常數分級不輸出值） |
 | 逐 AC disposition | [`implementation-disposition.tsv`](implementation-disposition.tsv) | 全部 91 個 acceptance ID 的 PASS_ISO／PASS_AUDIT／PARTIAL_HOLD／NOT_RUN_HOLD 與證據 |
 | Release gate | [`evidence/release-gate.json`](evidence/release-gate.json) | 合取式 gate 讀取 disposition；`CANDIDATE_HOLD`／`NOT_RELEASED` |
-| 獨立審查 | [`independent-review.md`](independent-review.md) | fresh-context read-only review verdict（完成後寫入） |
+| 獨立審查 | [`independent-review.md`](independent-review.md) | 先 PASS（Erdos）；其後 late security review FAIL（Ampere；3 HIGH open）→ 依 stop-scale 以 HOLD 結案，blockers 見 `CLOSEOUT.md` |
 
 ## 重播
 

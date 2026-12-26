@@ -55,4 +55,15 @@
 Blocking findings: none remaining.
 Advisory findings: recorded above; not required for closure under Owner stop-scale scope.
 
-VERDICT: PASS
+VERDICT PASS (superseded by late security review FAIL below)
+
+
+## Late security review (arrived after the first PASS) — BLOCKING OPEN, CLOSURE HOLD
+
+- Reviewer `Ampere` (agent `01a2b2d6-09ba-7e00-9a3c-88b87f0e23cd`) returned **FAIL** on final bytes with three HIGH and several MEDIUM findings. Under the Owner stop-scale rule (at most one repair round; if blocking remains, record the list in CLOSEOUT and close as HOLD, do not open a second round), these are **recorded and NOT repaired** in this session:
+  - HIGH: quoted TOML keys such as `"profile" = "..."` (and quoted table names `[model_providers."opencode-go"]`) bypass the unquoted-regex root-profile / duplicate-table guards in `cmitp.ps1`, potentially hiding a non-direct effective profile.
+  - HIGH: 600s launch timeout only calls `$p.Kill()` on the wrapper; `.cmd` child tree (cmd/node/grandchildren) can survive holding stdout/stderr pipes and the injected credential; `Task.Result` waits without a deadline.
+  - HIGH: `scripts/publish_implementation.py` invokes the original workspace's `scripts/build_release_manifest.py`, which resolves `ROOT` by `__file__` and therefore verifies the original workspace rather than the fresh clone; also `working_tree_clean_before` is not included in final `ok`.
+  - MEDIUM (carried to next ticket): re-install after rollback reuses old baseline (could override post-rollback external managed-root edits); masked-string path comparison may equate distinct paths; corrupt state/journal JSON is silently ignored instead of fail-closed; rollback reads state before acquiring lock; A/B listener trust flags exceed proven auth-enforcement evidence (admin token file presence only, no credential exchange probe; A/B still 0 attempts); repo-wide absolute workspace paths remain in some historical/status docs and the scanner PII pattern is narrow; `no_raw_secret_backup` doctor check is unconditional true (no backup write path exists); report has a control-byte rendering glitch.
+
+Final independent review verdict for this session: **FAIL / OPEN BLOCKING** (closure HOLD per stop-scale).

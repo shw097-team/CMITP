@@ -135,3 +135,30 @@ CMITP 軟體尚未實作；Desktop/Hermes native E2E、成功 native tool-result
 - **Final commits / readback**: see `VERIFY.md` Revision 5 publication readback section and final response.
 
 - **Publication record**: technical commit `91d8164712a616946293c5b71b3d8e13ee2a63b7` pushed to `main`; fresh public clone readback PASS (remote=head, clean, lock reproduces, manifest verify 386 files sha256 `2cc0a59c…`, clone CLI qualification 47/47 PASS). A status-only closeout commit follows for VERIFY/CLOSEOUT/HANDOFF updates only.
+
+
+## LATE INDEPENDENT SECURITY REVIEW — CLOSURE HELD (STOP-SCALE)
+
+> Late second-round security review (`Ampere`, agent `01a2b2d6-09ba-7e00-9a3c-88b87f0e23cd`) returned **FAIL** after the first PASS was recorded. Per Owner stop-scale rule, no second repair round is opened; closure is **HOLD** with the following blocking list carried to the next ticket.
+
+### Blocking (HIGH) — NOT repaired in this session
+1. Quoted TOML keys/tables (`"profile" =`, `[model_providers."opencode-go"]`) are not matched by the unquoted regex guards in `CMITP/scripts/cmitp.ps1` (`Get-RootProfileValue` / duplicate-table check); install/launch could miss a non-direct effective profile and still inject credentials.
+2. 600s launch timeout only kills the direct wrapper (`$p.Kill()`); `.cmd` child tree (cmd/node/grandchildren) may survive holding pipes and the injected `OPENCODE_API_KEY`; stdout/stderr task waits have no deadline after timeout.
+3. `scripts/publish_implementation.py` fresh-clone manifest verification runs the original workspace's `build_release_manifest.py` (which resolves ROOT via `__file__`), so it verifies the original workspace, not the clone; `working_tree_clean_before` is not included in final `ok`.
+
+### MEDIUM — recorded, not repaired
+- Re-install after rollback reuses old baseline LKG (could override post-rollback external managed-root edits).
+- Masked-string path comparisons may equate different absolute paths.
+- Corrupt/unreadable state/journal JSON is silently ignored rather than fail-closed.
+- Rollback reads state before acquiring the state lock.
+- A/B listener trust PASS flag relies on admin-token file presence and metadata; no credential-exchange/auth-enforcement probe (A/B remains 0 attempts / HOLD_NO_GAIN, no gain claimed).
+- Repo-wide absolute workspace paths remain in some historical/status docs; scanner PII patterns are narrow.
+- `no_raw_secret_backup` doctor check is unconditional true (no backup write path exists).
+- Rendering glitch (control bytes) in report Windows command line text.
+
+### Final session status
+- Product: `NOT_RELEASED` / `CANDIDATE_HOLD`; 91 AC disposition = 44 PASS / **47 HOLD** (unchanged).
+- Independent review: **FAIL / open blocking**; implementation closure: **HOLD** (published technical artifacts remain available for next ticket).
+- R5-12 review closure: **HOLD** (blocking list above); R5-13/R5-14 technical publication/readback executed; final status commit records this HOLD.
+
+- **Final HOLD-record commit**: 將 late security FAIL/HOLD 記錄同步至 `independent-review.md`、`release-gate.json`（`required_failed_count=52`，含 `implementation_independent_review`）、`secret-pii-scan.json` 與重建 manifest（sha256 `6a6c75af…`）；推送後 fresh clone readback 見最終回覆。

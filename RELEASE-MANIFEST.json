@@ -37,7 +37,7 @@
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
   "file_count": 386,
-  "total_bytes": 25523375,
+  "total_bytes": 25526415,
   "files": [
     {
       "path": ".gitattributes",
@@ -131,8 +131,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5603,
-      "sha256": "3ca832c5122125bb05eeeb4881ae0ff6be5421ccc444b9503de14d94626d391e"
+      "bytes": 5917,
+      "sha256": "a1a66bd7ec8ece6d868ff15680bdb7bf6de9db380c3cacdf0ce0a4bfe01f1810"
     },
     {
       "path": "direct-revision/brief.json",
@@ -646,8 +646,8 @@
     },
     {
       "path": "report/r4/implementation/README.md",
-      "bytes": 3087,
-      "sha256": "fc49a952f70e19bd24d88b5917a80180ebeb56dafcc104123faf27bb5b1a5aee"
+      "bytes": 3171,
+      "sha256": "cf2ebd84320e8952295367400aa9fedf7b6b4c6a50b53c1113a59675a3d9f06b"
     },
     {
       "path": "report/r4/implementation/evidence/ab-protocol.json",
@@ -701,28 +701,28 @@
     },
     {
       "path": "report/r4/implementation/evidence/release-gate.json",
-      "bytes": 7447,
-      "sha256": "dd7949ba5a2ff5464e1cdb7fc0e7e13c842064391b144f02b5f375e256372db1"
+      "bytes": 7533,
+      "sha256": "71116894f089b14e3441b51bf519a216d87a76a7ecdbff518a4037cda7948df0"
     },
     {
       "path": "report/r4/implementation/evidence/secret-pii-scan.json",
       "bytes": 1826,
-      "sha256": "ea184d21f5d1227f80bc7beaadf50d7363faa385c6f9bca1de17c5f6b07e2ac4"
+      "sha256": "8d46b21f6f13b3b76c98bab37cbd11ae5f70da733ba6e54bd84dcccfd0f8dab8"
     },
     {
       "path": "report/r4/implementation/implementation-disposition.tsv",
-      "bytes": 13288,
-      "sha256": "1d006232f68e41371f2ebc01f5dd868a7bc391b9820f26765ea5dc9d0b05e5fb"
+      "bytes": 13319,
+      "sha256": "121c7f9a3f112f70114493af59400e09fe6ed3a6caeacd75609fb8b5cd7cb78a"
     },
     {
       "path": "report/r4/implementation/implementation-report.md",
-      "bytes": 23505,
-      "sha256": "3adfdb34489bd009a8748028eca0a4bd5a41c8d56877155226675d58100d32f8"
+      "bytes": 23959,
+      "sha256": "1dbf39a306ee5fdd189062292e25304882d89ee2f5b93b01d9d903fde8c27542"
     },
     {
       "path": "report/r4/implementation/independent-review.md",
-      "bytes": 7354,
-      "sha256": "eb4219a7227cdeb6dca044d0d9150cf242e3d47c1e83761ee6ba3626d50fca21"
+      "bytes": 9425,
+      "sha256": "3857f8caa50ffab6cce59f7afd04406ab8c077168b3f79369dae0189cc0a2cf0"
     },
     {
       "path": "report/r4/report-audit.json",

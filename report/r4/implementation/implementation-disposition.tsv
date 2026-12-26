@@ -89,4 +89,4 @@ R4-AC-26	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json
 R4-AC-27	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
 R4-AC-28	PASS_AUDIT	yes	report/r4/audits/*;assurance-readback.json	
 R4-AC-29	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	
-R4-AC-30	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	independent fresh-context review completed with final VERDICT: PASS after blocking repairs; see report/r4/implementation/independent-review.md (44 PASS_ISO/PASS_AUDIT vs 47 HOLD AC disposition unchanged; product NOT_RELEASED).
+R4-AC-30	PARTIAL_HOLD	no	native-direct-qualification.json;capability-matrix.json;release-gate.json	independent review completed with PASS then late security review FAIL (3 HIGH open: quoted TOML guard bypass, timeout child-tree kill, publish clone manifest verification); closure HOLD per stop-scale; blockers recorded in CLOSEOUT.md/independent-review.md.
