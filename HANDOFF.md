@@ -9,7 +9,7 @@
 - **Execution scope：** `HOLD`（尚未 Desktop/Hermes native E2E、完整工具 loop、A/B gain、Assurance）。
 - **唯一正式路線：** Codex → OpenCode Go 官方 Responses direct (`https://opencode.ai/inference/go/openai/v1/responses`) → OpenCode Go Gateway → `deepseek-v4.1-flash`。
 - **Legacy Loopback：** baseline A / Owner 手動 fallback only；禁止自動 fallback、禁止 direct profile 選 Legacy。
-- **當前 active branch：** `main`；最新 R3 commit / remote readback 見 `VERIFY.md` 與 `git log -1`。
+- **當前 active branch：** `main`；R3 technical/admission commit `a71cc88` 已通過 public clone 驗證；最新 status commit/remote readback 見 `VERIFY.md` 與 `git log -1`。
 
 ## 2. 權威入口
 

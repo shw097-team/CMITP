@@ -59,7 +59,12 @@
 
 - Repository: https://github.com/shw097-team/CMITP — public, main.
 - Prior R2 content/status commits: `6ad5ef2` → `700b57c`.
-- R3 technical commit: pending at the time of this draft; after push, remote verification will run public clone + both run/delta manifests + repo `RELEASE-MANIFEST.json` verify + both report-audits + bundle-info. Final commit and readback results are recorded in the delivery response/status update.
+- R3 technical/admission commit：`a71cc880dc5a649b3239f0dbc82946b166e2554a`（`Admit R3 AMBP baseline, rebuild docs, and organize active evidence`）已推送。
+- 推送後 fresh public clone 再驗：local/remote/clone commit 一致；clone 302 files、working tree clean；visibility=public/private=false。
+- Remote `manifest-verify`: main exit=0、delta exit=0；remote `scripts/build_release_manifest.py verify` exit=0。
+- Remote strict `report-audit`: main exit=0、delta exit=0。
+- Remote AMBP readback：`ADMITTED_FOR_AMBP_COMPILATION` / execution `HOLD`；bundle `...r3-admitted` / `8baeb7be…cb38d5fe` / 6 files。
+- 後續狀態更新 commit 只修改 excluded governance 文件（PLAN/TASKS/VERIFY/CLOSEOUT/HANDOFF），不改 technical release manifest。
 
 ## 7. Non-claims
 

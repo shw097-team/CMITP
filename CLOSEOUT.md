@@ -68,7 +68,8 @@
 
 - Repository：https://github.com/shw097-team/CMITP （public / main）
 - 先前 R2 commit：`6ad5ef2`、`700b57c`。
-- R3 technical commit / final status commit：見本次交付最終回覆與 `VERIFY.md` 更新；remote fresh clone 已重跑 manifest/audit/bundle 驗證。
+- R3 technical/admission commit：`a71cc880dc5a649b3239f0dbc82946b166e2554a` 已推送；public fresh clone 302 files、clean；remote `manifest-verify`（main/delta）、`RELEASE-MANIFEST` verify、strict `report-audit`（main/delta）皆 exit 0；bundle/revision/admission readback 相符（`AMBP/ADMISSION.json`：`ADMITTED_FOR_AMBP_COMPILATION` / execution `HOLD`）。
+- 最後狀態 commit 只更新 excluded governance 文件（PLAN/TASKS/VERIFY/CLOSEOUT/HANDOFF）。
 
 ## 6. 公開交付狀態
 

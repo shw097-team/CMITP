@@ -1,7 +1,7 @@
 # CMITP v0.1.0 Research PLAN
 
 mission_id: `cmitp-v010-ambp-research-loop`
-status: `R3_ADMISSION_IMPLEMENTATION_IN_PROGRESS`; Blueprint admitted for AMBP compilation, execution HOLD
+status: `R3_ADMISSION_AND_PUBLICATION_COMPLETE`; Blueprint admitted for AMBP compilation, execution HOLD
 canonical_writer: Main agent only
 source_policy: `CMITP v0.1.0_方案.md` is primary; `CMITP v0.1.0_討論.md` is corroborating design history. User instructions and quoted Owner intent outrank AI-authored proposals inside either document.
 

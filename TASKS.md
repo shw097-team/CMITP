@@ -31,10 +31,10 @@ Status legend: `TODO`, `DOING`, `DONE`, `BLOCKED`, `SKIPPED`.
 
 | ID | Depends | Lane | Task | Evidence / output | Status |
 |---|---|---|---|---|---|
-| T18 | T17 | R3 | Bind Owner R3 authorization; compile R3 admitted AMBP bundle and admission record | `AMBP/ADMISSION.json`, `report/ambp-bundle/`, `report/ambp-sources.json` | DOING |
-| T19 | T18 | R3 | Engineering hygiene: archive R1/R2 historical artifacts, delete failed scratch/exploratory outputs, keep active R3 import | `archive/README.md`, `archive/SHA256SUMS.txt`, active tree | DOING |
-| T20 | T19 | R3 | Build repo-level `RELEASE-MANIFEST.json` and verify all active technical artifacts | `scripts/build_release_manifest.py`, `RELEASE-MANIFEST.json` | DOING |
-| T21 | T18 | R3 | Full rebuild README and AGENTS for R3 admitted state | `README.md`, `AGENTS.md` | DOING |
-| T22 | T20,T21 | R3 | Rebuild/verify with AES 1.1.2 / CKRS 0.9.0 / PA toolchains; refresh admission/evidence hashes | `VERIFY.md`, `AMBP/ADMISSION.json`, manifests/audits | DOING |
-| T23 | T22 | R3 | Publish R3 through Owner-authorized GitHub credential; public clone readback | remote commit + `VERIFY.md` | DOING |
-| T24 | T23 | R3 | Produce complete CLOSEOUT and HANDOFF for new session | `CLOSEOUT.md`, `HANDOFF.md` | DOING |
+| T18 | T17 | R3 | Bind Owner R3 authorization; compile R3 admitted AMBP bundle and admission record | `AMBP/ADMISSION.json`, `report/ambp-bundle/`, `report/ambp-sources.json` | DONE |
+| T19 | T18 | R3 | Engineering hygiene: archive R1/R2 historical artifacts, delete failed scratch/exploratory outputs, keep active R3 import | `archive/README.md`, `archive/SHA256SUMS.txt`, active tree | DONE |
+| T20 | T19 | R3 | Build repo-level `RELEASE-MANIFEST.json` and verify all active technical artifacts | `scripts/build_release_manifest.py`, `RELEASE-MANIFEST.json` | DONE |
+| T21 | T18 | R3 | Full rebuild README and AGENTS for R3 admitted state | `README.md`, `AGENTS.md` | DONE |
+| T22 | T20,T21 | R3 | Rebuild/verify with AES 1.1.2 / CKRS 0.9.0 / PA toolchains; refresh admission/evidence hashes | `VERIFY.md`, `AMBP/ADMISSION.json`, manifests/audits | DONE |
+| T23 | T22 | R3 | Publish R3 through Owner-authorized GitHub credential; public clone readback | remote commit `a71cc88` + `VERIFY.md` | DONE |
+| T24 | T23 | R3 | Produce complete CLOSEOUT and HANDOFF for new session | `CLOSEOUT.md`, `HANDOFF.md` | DONE |
