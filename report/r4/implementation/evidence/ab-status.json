@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "kind": "CMITPABExecutionStatus",
-  "captured_at": "2026-12-26T15:29:51.288438+00:00",
+  "captured_at": "2026-12-26T16:48:51.997802+00:00",
   "protocol_ref": "report/r4/implementation/evidence/ab-protocol.json",
   "protocol_sha256": "b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed",
-  "harness": "CMITP/tests/qualification/ab_harness.py — protocol sealing + multi-endpoint (127.0.0.1/::1/localhost) Legacy listener-trust/auth preflight with OS listener rows and PID identity verification; paid paired execution is gated off",
+  "harness": "CMITP/tests/qualification/ab_harness.py (sealing + listener trust preflight) + CMITP/tests/qualification/ab_paid_runner.py (paid paired runner; supervisor-controlled; 6 pairs x 2 arms; isolated CODEX_HOME)",
   "legacy_listener_trust_preflight": {
     "listener_port": 10102,
     "probes": {
@@ -79,15 +79,67 @@
     "probe_environment_note": "Run preflight outside a sandboxed shell for authoritative loopback visibility; sandboxed loopback may return TIMEOUT even while the listener is alive."
   },
   "listener_trust_preflight_passed": true,
-  "result": "HOLD_NO_GAIN",
+  "result": "NO_GAIN",
   "gain_certified": false,
-  "attempts_recorded": 0,
-  "paid_calls_used": 0,
-  "reason": "A/B remains HOLD_NO_GAIN: Legacy listener trust preflight PASSED after probe correction, but no paid paired A/B run was executed in this session (Owner stop-scale scope; 0 attempts, no gain certified).",
-  "next_required_for_run": [
-    "isolated per-arm CODEX_HOME/session/cache provisioning verified",
-    "Owner-approved execution authorization and paid call budget for both arms under construction-lease bounds"
-  ],
+  "attempts_recorded": 13,
+  "paid_calls_used": 51,
+  "pairs_completed": 6,
+  "attempts_ledger_ref": "report/r4/implementation/evidence/ab-attempts.json",
+  "summary": {
+    "attempts_total": 13,
+    "attempts_scored_total": 12,
+    "infra_invalidated_excluded": 1,
+    "attempts_superseded_duplicates": 0,
+    "attempts_A": 6,
+    "attempts_B": 6,
+    "pairs_completed": [
+      "AB-T1",
+      "AB-T2",
+      "AB-T3",
+      "AB-T4",
+      "AB-T5",
+      "AB-T6"
+    ],
+    "pairs_completed_count": 6,
+    "oracle_success_A": 6,
+    "oracle_success_B": 6,
+    "success_rate_A": 1.0,
+    "success_rate_B": 1.0,
+    "quality_non_inferior_B_ge_A": true,
+    "degradation_pairs": [],
+    "metrics": {
+      "success_rate": {
+        "improved_pairs": [],
+        "qualifying_pairs": 6
+      },
+      "wall_clock_duration_successful": {
+        "improved_pairs": [
+          "AB-T1",
+          "AB-T3"
+        ],
+        "qualifying_pairs": 6
+      },
+      "total_tokens_cost_proxy": {
+        "improved_pairs": [
+          "AB-T1",
+          "AB-T2",
+          "AB-T3"
+        ],
+        "qualifying_pairs": 6
+      },
+      "failed_attempts_and_retries": {
+        "improved_pairs": [],
+        "qualifying_pairs": 6
+      }
+    },
+    "gate_threshold": "B success rate >= A success rate (zero quality degradation) AND at least one pre-registered metric improved in >=4 of 6 paired tasks",
+    "any_metric_improved_in_ge4_of_6": false,
+    "gain_certified": false,
+    "result": "NO_GAIN",
+    "stop_reason": null
+  },
+  "reason": "Paired interleaved A/B executed against sealed protocol: pairs_completed=6/6, success A=6/6 B=6/6, quality_non_inferior=True, gate_result=NO_GAIN.",
+  "claims": "PAIRED_AB_EXECUTED",
   "superseded_preflight_attempts": [
     {
       "superseded_at": "2026-12-26T15:29:51.288438+00:00",
@@ -103,7 +155,13 @@
         "reason": "listener not listening on 127.0.0.1:10102"
       },
       "misjudgement_root_cause": "Old preflight ran inside a sandboxed shell where loopback TCP connect returns TIMEOUT; it probed only 127.0.0.1 and filtered Get-NetTCPConnection by -LocalAddress, then misclassified TIMEOUT/empty rows as 'listener not listening'. Actual listener was alive on 127.0.0.1:10102 (PID 15380 bun.exe desktop-model-router/router.ts); escalated probe returned CONNECTED on 127.0.0.1 and localhost and ::1 TIMEOUT (not bound)."
+    },
+    {
+      "superseded_at": "2026-12-26T16:44:10.942591+00:00",
+      "previous_result": "HOLD_NO_GAIN",
+      "previous_attempts_recorded": 0,
+      "previous_reason": "A/B remains HOLD_NO_GAIN: Legacy listener trust preflight PASSED after probe correction, but no paid paired A/B run was executed in this session (Owner stop-scale scope; 0 attempts, no gain certified).",
+      "note": "Superseded by Owner-authorized paid paired A/B execution in this ticket; full attempt ledger in ab-attempts.json."
     }
-  ],
-  "claims": "NOT_RUN_NO_GAIN"
+  ]
 }

@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPABTicketToolchainReceipt",
+  "ticket": "CMITP v0.1.0 A/B gain verification + real-host activation",
+  "protocol_id": "CMITP-v0.1.0-AB-2026-12-26",
+  "captured_at": "2026-12-26T16:15:55Z",
+  "captured_by": "Hermes Lane 3 (ticket docs + non-paid toolchain verification)",
+  "workspace": "C:/Projects/Agent_Workspace/CMITP_Workspace",
+  "host": {
+    "os": "Windows 11",
+    "platform": "Microsoft Windows NT 10.0.26200.0",
+    "shell": "bash (git-bash/MSYS)"
+  },
+  "scope_guards": {
+    "non_paid": true,
+    "codex_lanes_run": false,
+    "paid_calls_made": 0,
+    "governance_commands_run": false,
+    "canonical_evidence_modified": false,
+    "credentials_read_or_printed": false
+  },
+  "status_legend": {
+    "green": "command succeeded and result meets ticket expectation",
+    "degraded": "command ran but result carries a caveat or expected pre-activation gap requiring action later",
+    "red": "command failed or tool unusable"
+  },
+  "environment_notes": [
+    "Session environment has CODEX_HOME set to an isolated scratch dir ($USER_HOME\\AppData\\Local\\hermes\\profiles\\<profile>\\cache\\scratch\\abtest); real-host readings were taken with CODEX_HOME unset (env -u CODEX_HOME) and cross-checked against host-binding-readonly.json.",
+    "In-session loopback probe succeeded (127.0.0.1 CONNECTED, localhost CONNECTED, ::1 TIMEOUT) so ab_harness preflight trusted=true; earlier sandbox-blocked TIMEOUT behaviour was NOT observed in this tool session.",
+    "No AES / CKRS / PA / FDE governance commands were executed; no Codex lane or paid call was made."
+  ],
+  "commands": [
+    {
+      "id": "codex_version",
+      "group": "toolchain",
+      "command": "codex --version",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "codex-cli 0.180.0",
+      "note": "Meets CMITP version floor 0.164.0; binary $USER_HOME\\AppData\\Roaming\\npm\\codex.cmd sha256 c54db6755e710c39703f7c37512f9e35ed41042d8080558d2b84b8d2694323c3 (from inspect)."
+    },
+    {
+      "id": "git_head",
+      "group": "toolchain",
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "f2c60fd50b6e1da66a3105fa5cbb7c35af0d77b1",
+      "branch": "main"
+    },
+    {
+      "id": "git_status",
+      "group": "toolchain",
+      "command": "git status --porcelain",
+      "exit_code": 0,
+      "status": "green",
+      "observed": [
+        "?? CMITP/tests/qualification/ab_paid_runner.py"
+      ],
+      "note": "Expected pre-commit state: paid runner is untracked, nothing else modified. ab-ticket/ files written by this ticket will also be untracked until the T-19 commit."
+    },
+    {
+      "id": "powershell_version",
+      "group": "toolchain",
+      "command": "powershell -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "5.1.26100.10248",
+      "note": "Meets powershell floor 5.1."
+    },
+    {
+      "id": "python_version",
+      "group": "toolchain",
+      "command": "python --version",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "Python 3.14.9",
+      "note": "Resolved to Hermes-managed python 3.14.9; python3 reports the same version."
+    },
+    {
+      "id": "ab_harness_preflight",
+      "group": "ticket_verification",
+      "command": "python -B CMITP/tests/qualification/ab_harness.py preflight --status-out <scratch>/lane3-toolchain/ab-status-preflight-lane3.json",
+      "exit_code": 0,
+      "status": "green",
+      "observed": {
+        "result": "HOLD_NO_GAIN",
+        "listener_trust_preflight_passed": true,
+        "listening": true,
+        "bind_status": "LISTENING_CONFIRMED_BY_OS",
+        "probes": {
+          "127.0.0.1": "CONNECTED",
+          "::1": "TIMEOUT",
+          "localhost": "CONNECTED"
+        },
+        "pid_count": 1,
+        "trusted": true
+      },
+      "status_output": "<scratch>/lane3-toolchain/ab-status-preflight-lane3.json",
+      "status_output_sha256": "d78aea84984287f7ae24b5c90efb06b51fcd54e7c031e65239182494b38998c0",
+      "canonical_evidence_modified": false,
+      "note": "Writes only to scratch; report/r4/implementation/evidence/ab-status.json untouched. result stays HOLD_NO_GAIN because no paid run is recorded yet, not because preflight failed."
+    },
+    {
+      "id": "cmitp_inspect_desktop_realhost",
+      "group": "ticket_verification",
+      "command": "env -u CODEX_HOME powershell -NoProfile -ExecutionPolicy Bypass -File CMITP/scripts/cmitp.ps1 inspect --host desktop --json",
+      "exit_code": 0,
+      "status": "green",
+      "observed": {
+        "ok": true,
+        "host": "desktop",
+        "codex_home": "$USER_HOME\\.codex",
+        "config_path": "$USER_HOME\\.codex\\config.toml",
+        "config_present": true,
+        "config_sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+        "managed_block_present": false,
+        "effective_route": "legacy_or_invalid",
+        "route_ok": false,
+        "binary_sha256": "c54db6755e710c39703f7c37512f9e35ed41042d8080558d2b84b8d2694323c3",
+        "version_text": "codex-cli 0.180.0",
+        "writes_performed": false
+      },
+      "note": "Real-host baseline read-only inspection; matches host-binding-readonly.json (config bytes 18,817). Effective route is still legacy baseline - expected, host NOT activated."
+    },
+    {
+      "id": "cmitp_inspect_desktop_session_env",
+      "group": "ticket_verification",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File CMITP/scripts/cmitp.ps1 inspect --host desktop --json",
+      "exit_code": 0,
+      "status": "degraded",
+      "observed": {
+        "ok": true,
+        "host": "desktop",
+        "codex_home": "$USER_HOME\\AppData\\Local\\hermes\\profiles\\<profile>\\cache\\scratch\\abtest",
+        "config_present": true,
+        "config_sha256": "74316fb1b29954752cfb2f7f68c0664a29d3e5ebde7abcf37138b5990afb8e5e",
+        "config_bytes": 368,
+        "managed_block_present": false,
+        "effective_route": "legacy_or_invalid",
+        "route_ok": false,
+        "writes_performed": false
+      },
+      "note": "Caveat: with session CODEX_HOME set, --host desktop resolves to the isolated scratch abtest home, not the real host. Always unset CODEX_HOME for real-host readings."
+    },
+    {
+      "id": "cmitp_doctor_desktop_realhost",
+      "group": "ticket_verification",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File CMITP/scripts/cmitp.ps1 doctor --host desktop --json",
+      "exit_code": 3,
+      "status": "degraded",
+      "observed": {
+        "envelope_ok": false,
+        "data_ok": false,
+        "checks_failed": 6,
+        "failed_check_ids": [
+          "config_managed_block",
+          "direct_provider_contract",
+          "root_selection_contract",
+          "effective_route_direct_no_loopback",
+          "root_catalog_matches_product",
+          "credential_source_presence"
+        ],
+        "installed_state": null,
+        "route_issues": [
+          "MANAGED_BLOCK_MISSING",
+          "DIRECT_BASE_URL_MISMATCH",
+          "DIRECT_ENV_KEY_MISMATCH",
+          "DIRECT_WIRE_API_MISMATCH",
+          "ROOT_MODEL_MISMATCH",
+          "ROOT_PROVIDER_MISMATCH",
+          "DIRECT_ROUTE_LOOPBACK_OR_LEGACY"
+        ],
+        "stderr_error_codes": [
+          "DOCTOR_CONFIG_MANAGED_BLOCK",
+          "DOCTOR_DIRECT_PROVIDER_CONTRACT",
+          "DOCTOR_ROOT_SELECTION_CONTRACT",
+          "DOCTOR_EFFECTIVE_ROUTE_DIRECT_NO_LOOPBACK",
+          "DOCTOR_ROOT_CATALOG_MATCHES_PRODUCT",
+          "DOCTOR_CREDENTIAL_SOURCE_PRESENCE"
+        ]
+      },
+      "note": "Expected pre-activation gap: CMITP is not installed on the real host, so direct-route checks fail and exit code is 3. Read-only; no writes. This is the baseline the GAIN activation path (T-13) must change, and the state rollback (T-15) must restore."
+    },
+    {
+      "id": "cmitp_doctor_desktop_session_env",
+      "group": "ticket_verification",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File CMITP/scripts/cmitp.ps1 doctor --host desktop --json (session CODEX_HOME set)",
+      "exit_code": 3,
+      "status": "degraded",
+      "observed": {
+        "envelope_ok": false,
+        "checks_failed": 6,
+        "failed_check_ids": [
+          "config_managed_block",
+          "direct_provider_contract",
+          "root_selection_contract",
+          "effective_route_direct_no_loopback",
+          "root_catalog_matches_product",
+          "credential_source_presence"
+        ],
+        "installed_state": null
+      },
+      "note": "Same 6 failed checks against the isolated abtest config; evidence that doctor was not run against real host in this invocation."
+    },
+    {
+      "id": "ab_paid_runner_status",
+      "group": "run_state_readback",
+      "command": "python -B CMITP/tests/qualification/ab_paid_runner.py status --run-root <scratch>/ab-run",
+      "exit_code": 0,
+      "status": "green",
+      "observed": {
+        "run_root": "<scratch>/ab-run",
+        "attempts": [
+          {
+            "pair": 1,
+            "task_id": "AB-T1",
+            "arm": "B",
+            "oracle_ok": true,
+            "calls": 2,
+            "ms": 52139,
+            "timed_out": false,
+            "stop": null
+          },
+          {
+            "pair": 1,
+            "task_id": "AB-T1",
+            "arm": "A",
+            "oracle_ok": false,
+            "calls": 0,
+            "ms": null,
+            "timed_out": false,
+            "stop": "infra_sandbox_setup_popup"
+          }
+        ],
+        "stop": null
+      },
+      "note": "Non-paid read-only progress check. Attempts ledger remains the authority: 2 rows (1 success, 1 infra_invalidated retained)."
+    }
+  ],
+  "live_run_state": {
+    "run_root": "<scratch>/ab-run",
+    "plan_seed": 20261226,
+    "pair_order": [
+      {
+        "pair": 1,
+        "task_id": "AB-T1",
+        "order": [
+          "B",
+          "A"
+        ]
+      },
+      {
+        "pair": 2,
+        "task_id": "AB-T2",
+        "order": [
+          "B",
+          "A"
+        ]
+      },
+      {
+        "pair": 3,
+        "task_id": "AB-T3",
+        "order": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "pair": 4,
+        "task_id": "AB-T4",
+        "order": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "pair": 5,
+        "task_id": "AB-T5",
+        "order": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "pair": 6,
+        "task_id": "AB-T6",
+        "order": [
+          "B",
+          "A"
+        ]
+      }
+    ],
+    "attempts": 2,
+    "oracle_success_A": 0,
+    "oracle_success_B": 1,
+    "paid_calls_used_so_far": 2,
+    "stop_flag": null,
+    "owner_state": "PAUSED_AWAITING_SANDBOX_FIX_TEST_LANE",
+    "canonical_ab_status_still_pre_run": true
+  },
+  "artifact_hashes": {
+    "ab-protocol.json_sha256": "b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed",
+    "ab_harness.py_sha256": "a778b2bf32b2e8a7cb3d415b7d5f96d930af275c2ac9f2e99bca372b842eb758",
+    "ab_paid_runner.py_sha256": "2b42d250cc5a189456988b14254b3a5239087f6dc311d52b9de197862bd5f663",
+    "real_host_desktop_config_sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+    "preflight_scratch_output_sha256": "d78aea84984287f7ae24b5c90efb06b51fcd54e7c031e65239182494b38998c0"
+  },
+  "summary": {
+    "commands_total": 11,
+    "green": 8,
+    "degraded": 3,
+    "red": 0,
+    "blocking_toolchain_defects": 0,
+    "interpretation": "All required tools are present and operational. Degraded items are (a) CODEX_HOME session-env resolution caveat and (b) expected pre-activation doctor failures - both are state facts, not tool failures."
+  },
+  "notes": [
+    "This receipt is non-paid and read-only with respect to the repository and real host; only scratch output was written.",
+    "The A/B paid result, gate value and activation status in canonical evidence are NOT certified by this receipt; see TASKS.tsv and finalize output.",
+    "Scratch raw outputs are disposable and NOT part of the repo; hashes above allow re-verification while they exist."
+  ]
+}

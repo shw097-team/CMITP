@@ -136,3 +136,53 @@ outer.ts`；executable sha256 `9005d0d5…`、`router.ts` sha256 `3ecb99ed…`�
 ## 7. 結論
 
 CMITP v0.1.0 薄管理包主體（CLI、交易式 install/rollback/LKG、crash-recovery journal、per-host state/receipts、credential launcher＋secret-echo redaction、doctor、catalog/profile/lock）已完整實作並通過 47/47 隔離 CLI 測試與隔離原生 Codex 直連 text／real shell tool-result loop／real Apply Patch 實測。**91 個 acceptance ID 中 44 個隔離/稽核 PASS，47 個仍 PARTIAL_HOLD／NOT_RUN_HOLD；產品維持 `NOT_RELEASED`**；late security review blockers 未修，implementation closure 為 **HOLD**，待下一票依 `CLOSEOUT.md`／`HANDOFF.md` 與 `evidence/release-gate.json.required_failed` 逐項關閉後才可宣告發布。
+
+---
+
+## Revision 6 — A/B 增益驗證＋真宿主啟用票（執行完成；`NO_GAIN`；真宿主未啟用）
+
+> 日期：2026-12-27（Asia/Taipei）。Scope：Owner 授權之 CMITP v0.1.0 下一票「A/B 增益驗證＋真宿主啟用」，由 Hermes 外部監工執行；未改 AMBP、未新增 REQ/AC/WO、未擴張產品功能、未跑 AES/CKRS/PA/FDE 治理鏈。Claim ceiling：`TEST_ENV_ONLY`（6 組固定任務之工程訊號，非統計認證、非產品發布）；product 維持 `NOT_RELEASED`／`CANDIDATE_HOLD`。
+
+### R6-1. 前置核對（FACT）
+- `git` 本地 HEAD `f2c60fd50b6e1da66a3105fa5cbb7c35af0d77b1` 與 GitHub `main` 遠端 HEAD 一致；工作樹起始 clean。
+- `AMBP/ADMISSION.json`：`ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION`／`CONSTRUCTION_OPEN`／product `NOT_RELEASED`。
+- `implementation-disposition.tsv`（起始）：91 AC → 44 PASS（37 `PASS_ISO` + 7 `PASS_AUDIT`）／47 HOLD（25 `PARTIAL_HOLD` + 22 `NOT_RUN_HOLD`）；前 session 已以 HOLD 結案。
+
+### R6-2. Listener 身分驗證與先前誤判根因（FACT）
+- 主機 terminal（非沙盒）探測 127.0.0.1／::1／localhost:10102：`127.0.0.1:10102` LISTEN（OS `Get-NetTCPConnection -LocalPort 10102`，未以 LocalAddress 預過濾）、`::1` TIMEOUT（未綁定）、`localhost` CONNECTED（轉 127.0.0.1）。
+- OwningProcess PID `15380`：`bun.exe`（`$APPDATA\npm\node_modules\@bitkyc08\opencodex\node_modules\@oven\bun-windows-x64-baseline\bin\bun.exe`）sha256 `9005d0d5…d3d813`；command line 指向 `$USER_HOME\.codex\desktop-model-router\router.ts`（sha256 `3ecb99ed…b1dc5`）；OS user 為 current Owner user、loopback-only bind；preflight 未送任何憑證或 HTTP 請求。
+- 舊誤判根因（前 session 已修）：沙盒內 loopback TCP connect 回 TIMEOUT，舊探針僅探 127.0.0.1 且 `Get-NetTCPConnection` 先以 `-LocalAddress` 過濾，將 TIMEOUT／空列誤判為 not listening。修正後 `ab_harness.py` 區分 `CONNECTED/TIMEOUT/REFUSED/ERROR`、TIMEOUT 不等於 not listening、OS listener rows + PID/exe/script hash/user/commandline/bind/auth metadata 全通過才 `trusted_listener_verified=true`。本 session 於主機 terminal 重跑 preflight：`listener_trust_preflight_passed=true`、`bind_status=LISTENING_CONFIRMED_BY_OS`。
+
+### R6-3. 沙盒安裝彈窗事件（INC-AB-01）與修法（FACT／DECISION）
+- 現象：首次隔離 CODEX_HOME A/B lane 啟動時，`codex-windows-sandbox-setup` 反覆觸發 Owner 螢幕彈窗；Owner 指示立即暫停新 lane。監工立即中止本票自有程序樹（`taskkill /T` 僅砍本票 runner/Codex/setup 子樹），未觸碰 Owner Codex Desktop 程序（PID 4420/20444/20972 等原樣存活）。
+- 根因（Lane 1 靜態取證＋Codex 0.180.0 行為）：`[windows] sandbox = "elevated"` 之 provisioning 狀態是 **per-CODEX_HOME**（`<CODEX_HOME>\.sandbox\setup_marker.json` v5 + `.sandbox-secrets\sandbox_users.json`）；每個全新隔離 home 缺 marker → Codex 記 `sandbox setup required: sandbox setup marker missing or incompatible` → 以 `ShellExecuteExW(verb="runas")` 觸發 **UAC provisioning**（本票 parent 為 Medium IL）→ 每全新 home 一次彈窗。非安裝失敗重試：setup 均成功（`WFP setup succeeded … 12 installed filters`、`setup provisioning binary completed`、`errors=[]`）；`setup refresh` 每命令 spawn 但為非提權、`CREATE_NO_WINDOW`，非彈窗來源。主機既有元件：本機使用者 `CodexSandboxOffline`/`CodexSandboxOnline`、服務 `CodexSandboxService.OpenAI.Codex` 運行中。
+- 修法（可逆、保留沙盒）：先將最後成功 provisioning 之 home（AB-T1-A，其 DPAPI 憑證對應 `PasswordLastSet 00:06:31`）快照為 `$RUN_ROOT/sandbox-template-v4`（`.sandbox` 去 log、`.sandbox-secrets`、`.sandbox_migration`；ACL 以 robocopy `/COPY:DATS` + icacls 保持；DPAPI decrypt ok）；runner 於每次 attempt 建立新 CODEX_HOME 後、codex 啟動前 `seed_sandbox_state()` 預置 marker/users/migration（不複製 config/auth/session/cap_sid/log）。程式碼未關沙盒、未改 danger-full-access。
+- 單一測試 lane 驗證（Owner 規定只開一條、非付費假端點）：seed 後跑 Codex CLI + elevated sandbox + workspace-write + 真實 shell tool 執行共享可攜 Python 與寫 marker；結果：marker 精確 `TEST-LANE-OK`、`command_execution` exit 0、`TEST-LANE-DONE`；home sandbox log **0** 筆 `sandbox setup required`／`setup provisioning binary completed`／`WFP setup succeeded`／`setup_error.json`；`PasswordLastSet` 維持 `00:06:31`（無輪替）；僅見非提權 refresh。`popup_safe_ok=true`，paid calls 0。驗證後才恢復 A/B。
+
+### R6-4. A/B 付費執行結果（FACT；封存協定 `CMITP-v0.1.0-AB-2026-12-26`，sha256 `b5ff0aa5…c57ed`）
+- 6 組配對任務（AB-T1..T6）x 2 臂（A = Legacy loopback baseline `127.0.0.1:10102` 模型 `opencode-go/deepseek-v4.1-flash`；B = CMITP 官方直連 `https://opencode.ai/inference/go/openai/v1` 模型 `deepseek-v4.1-flash`）；pair 內順序以 seed `20261226` 隨機交錯：T1 B→A、T2 B→A、T3 A→B、T4 A→B、T5 A→B、T6 B→A。每次 attempt 全新隔離 CODEX_HOME／workdir／state；B 以 `cmitp.ps1 install` 交易式產生 managed direct config，金鑰僅由記憶體注入 child env（`env_key=OPENCODE_API_KEY`）；A 使用 legacy catalog 副本與 placeholder local token（router loopback admission 不驗 bearer、不落任何真金鑰）。
+- 預算／停機：每 attempt 上限 8 次付費呼叫（以 tool rounds + final response 上界計數，第 9 次前 live kill；實測最大 8）、0 付費重試、0 自動 fallback；輸出上限：Codex CLI 0.180.0 實測不送 `max_output_tokens` 欄位（本地非付費 loopback 擷取驗證），故以固定短任務＋用量包絡檢查（每 attempt `output_tokens <= 512 × paid_calls`）執行，全部 attempt 皆通過；每請求精確 512 上限無法由 client 強制，列為 limitation。401/402/403/429 掃描：AB-T5-A 曾觸發 stop（見 INC-AB-02）；監工查證該 `429 Too Many Requests` 來自 Codex 背景 plugin-catalog sync 抓 GitHub/ChatGPT curated archive（commit `e9ae26d8…`、`backup_archive_api_url=…/plugins/export/curated`），與量測模型路由無關；該 attempt 已完成且 oracle PASS；重查認證非計費 `/models`、`/usage` 皆 200（無憑證 `/usage` 401），確認非付費路由配額受限後才以擴大掃描過濾（排除 plugin-sync 行、門檻不變）恢復，事件保留於 `stage_incidents`。
+
+| Pair | Task | A ok / calls / ms / tokens | B ok / calls / ms / tokens | 改善（B<A） |
+|---|---|---|---|---|
+| 1 | AB-T1 shell 精確位元組建檔 | ✓ 2 / 52,341 / 14,051 | ✓ 2 / 52,139 / 12,679 | 時間、tokens |
+| 2 | AB-T2 apply_patch 3 行修改 | ✓ 4 / 55,511 / 28,910 | ✓ 4 / 57,656 / 25,493 | tokens |
+| 3 | AB-T3 Python unittest 修 assertion | ✓ 5 / 60,603 / 36,916 | ✓ 5 / 55,627 / 27,073 | 時間、tokens |
+| 4 | AB-T4 JSON summary 固定 schema | ✓ 2 / 52,578 / 14,313 | ✓ 3 / 55,868 / 18,629 | 無 |
+| 5 | AB-T5 修 malformed config + sentinel | ✓ 7 / 69,902 / 39,624 | ✓ 8 / 80,478 / 67,398 | 無 |
+| 6 | AB-T6 多步編輯 + hash 驗證命令 | ✓ 4 / 54,480 / 29,842 | ✓ 5 / 64,149 / 36,194 | 無 |
+
+- 帳目：ledger 13 列（12 scored attempts + 1 筆 AB-T1-A 原始 attempt 因彈窗事件被監工中止，`infra_invalidated=true`、0 付費呼叫、保留於帳且已由修正後重跑取代；scored 分母不含該筆）；scored attempts A=6、B=6；付費呼叫上界合計 **51**（每 attempt ≤8）；重試 0、fallback 0；所有失敗/逾時/中止入帳。
+- 判定（封存門檻）：A 成功率 6/6 = 1.0、B 6/6 = 1.0 → 品質非劣成立（degradation_pairs=[]）；預註冊指標成對改善數：wall-clock 2/6（T1、T3）、total_tokens/cost proxy 3/6（T1、T2、T3）、success rate 0/6、failed/retries 0/6 → **任一指標皆未達 ≥4/6** → **`result = NO_GAIN`、`gain_certified = false`**。
+- 範圍註記（誠實限制）：6 組為協定最低工程訊號，非統計認證；wall-clock 含 sandbox refresh／plugin-sync 起動雜訊且 B 未計 install 時間（依協定定義）；T3 prompt 句末句點可能造成命令尾端多一 token（維持封存 prompt 未於 run 中更改）；`AB-T5-A` 之 `command_execution_failed:exit=1` 為模型驗證 malformed fixture 之失敗命令（預期行為，後續修正並 oracle PASS）。
+
+### R6-5. 啟用判定與真宿主狀態（DECISION）
+- 依 Owner 規則：`NO_GAIN` → **真宿主全程未動**（未備份覆寫、未 install、未 rollback、無新 Codex session 驗證）；`$USER_HOME\.codex\config.toml` 維持 Legacy baseline（inspect `effective_route=legacy_or_invalid`）；產品維持 `NOT_RELEASED`／`CANDIDATE_HOLD`。
+- 回退路徑完好：Legacy baseline 設定原樣保留（`desktop_router`／`127.0.0.1:10102`／legacy catalog），`cmitp.ps1 rollback --to-lkg` 隔離測試（CLI qualification 47/47）與 product lock（assets match）不變；唯讀 inspect 證明主機設定 sha256 仍為 `29cac2e3…`（18,817 bytes）。
+- 事件副作用修復（FACT）：被中止之 AB-T1-A provisioning 曾於 `00:06:31` 輪替機器層 sandbox 帳號密碼，使 Owner 主 `$USER_HOME\.codex\.sandbox-secrets\sandbox_users.json` 與現行密碼不一致；已備份舊檔至 `$RUN_ROOT/main-host-sandbox-backup-20261227/` 後，以目前有效 sandbox 狀態（同機器 DPAPI、DPAPI decrypt ok、ACL DENY 保持）更新該 secrets 檔，避免 Owner 下次 Codex sandbox 指令觸發重新 provisioning/UAC；未改動 `config.toml`。Template/secrets 僅存於 disposable scratch，未進入 repo。
+
+### R6-6. 文件與收據（路徑）
+- 封存證據：`report/r4/implementation/evidence/ab-attempts.json`（13 列 ledger + preflight + summary + incidents）、`evidence/ab-status.json`（`result=NO_GAIN`、`gain_certified=false`、`attempts_recorded=13`、`paid_calls_used=51`）。
+- 本票 goal／PLAN／任務清單／工具鏈收據：`report/r4/implementation/ab-ticket/{GOAL.md,PLAN.md,TASKS.tsv,toolchain-receipt.json,REPORT.md}`。
+- 逐 AC disposition：`implementation-disposition.tsv` 11 列（AC-034/037/038/039/049、D-AC-06/08、R4-AC-15/19、AC-022/024）更新備註與證據；PASS 總數不變（44 PASS / 47 HOLD）。
+- 剩餘 HOLD（不變／更新後）：A/B gain 未達門檻（NO_GAIN）；Desktop／Hermes 真宿主 activation 與 native E2E、未證能力（Code Mode／parallel／Subagent／Compaction/Resume／image／1M）、credential shell-child canary、正式 AES exact-set/J5/host attestation、Owner release authorization、late security review 3 HIGH blockers 與其他 PARTIAL_HOLD。

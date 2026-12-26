@@ -36,8 +36,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 386,
-  "total_bytes": 25526415,
+  "file_count": 394,
+  "total_bytes": 25705098,
   "files": [
     {
       "path": ".gitattributes",
@@ -103,6 +103,11 @@
       "path": "CMITP/tests/qualification/ab_harness.py",
       "bytes": 21306,
       "sha256": "a778b2bf32b2e8a7cb3d415b7d5f96d930af275c2ac9f2e99bca372b842eb758"
+    },
+    {
+      "path": "CMITP/tests/qualification/ab_paid_runner.py",
+      "bytes": 57570,
+      "sha256": "b0de088047183501b693d926e71d7b529c31e97275498f1fd5fe4f527f24836d"
     },
     {
       "path": "CMITP/tests/qualification/credential_canary.py",
@@ -650,14 +655,49 @@
       "sha256": "cf2ebd84320e8952295367400aa9fedf7b6b4c6a50b53c1113a59675a3d9f06b"
     },
     {
+      "path": "report/r4/implementation/ab-ticket/GOAL.md",
+      "bytes": 10545,
+      "sha256": "7dd635864862f33d08b93a1c940e6723ab40c5b195e77682aec83f476b150e43"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/PLAN.md",
+      "bytes": 12725,
+      "sha256": "70a1705ef2894bdf80c857dc97879d86f6e97f3c7364baeccf796d1ae63c823a"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/REPORT.md",
+      "bytes": 2722,
+      "sha256": "c40a2179df3d0fc944af4895e955011e33157e7e66659f5a7f44cdf56b7389d8"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/TASKS.tsv",
+      "bytes": 7526,
+      "sha256": "3d5e1c9209a41880e7e17c502e6f36de5ed30e74986d3cd4172a0172b669d026"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/toolchain-receipt.json",
+      "bytes": 12155,
+      "sha256": "dc767d67c1ee6bae90a99490a7741c1be9d7e6d896b9ce05b845fe7d94e60aa7"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/writeback-templates.md",
+      "bytes": 13695,
+      "sha256": "41e1b1190ef91423660ccaf5ead4c0cfc73e35773a96a769c44a2e6be85ef476"
+    },
+    {
+      "path": "report/r4/implementation/evidence/ab-attempts.json",
+      "bytes": 47911,
+      "sha256": "0d496504366e549fa5e9ea02b847ca4d9323ea5db2c0c57ba5b9bed4856906f7"
+    },
+    {
       "path": "report/r4/implementation/evidence/ab-protocol.json",
       "bytes": 5622,
       "sha256": "3ca0170e64d1e99704b59c159e4a082d8aad06ba199365f0fd50ae66d2df53f3"
     },
     {
       "path": "report/r4/implementation/evidence/ab-status.json",
-      "bytes": 4879,
-      "sha256": "f52db39747f79aacfd976eedf9b92687a627dce07f46d910f937ea2b65cf69f9"
+      "bytes": 6619,
+      "sha256": "f088dc01da9c51eaf69de9326d8954955b346507bea628f2c027744d0dd43e21"
     },
     {
       "path": "report/r4/implementation/evidence/assurance-readback.json",
@@ -701,23 +741,23 @@
     },
     {
       "path": "report/r4/implementation/evidence/release-gate.json",
-      "bytes": 7533,
-      "sha256": "71116894f089b14e3441b51bf519a216d87a76a7ecdbff518a4037cda7948df0"
+      "bytes": 7529,
+      "sha256": "bab738bfc50251c71ef181e973b4f601fc737c62a04f44a5cad458147db00a1b"
     },
     {
       "path": "report/r4/implementation/evidence/secret-pii-scan.json",
       "bytes": 1826,
-      "sha256": "8d46b21f6f13b3b76c98bab37cbd11ae5f70da733ba6e54bd84dcccfd0f8dab8"
+      "sha256": "7c3f30e26362623b23a9be84c18011500eace067cc4d0e349e7f5769dd3c41c6"
     },
     {
       "path": "report/r4/implementation/implementation-disposition.tsv",
-      "bytes": 13319,
-      "sha256": "121c7f9a3f112f70114493af59400e09fe6ed3a6caeacd75609fb8b5cd7cb78a"
+      "bytes": 14476,
+      "sha256": "86438f717f42aa6accfd18beaf06454375ccbea35ae1ceb07207011e9d01a893"
     },
     {
       "path": "report/r4/implementation/implementation-report.md",
-      "bytes": 23959,
-      "sha256": "1dbf39a306ee5fdd189062292e25304882d89ee2f5b93b01d9d903fde8c27542"
+      "bytes": 34900,
+      "sha256": "24ca68169346aafc7657ddfa8fd8be9154a87329653a31aa1e32c2a6b0de712e"
     },
     {
       "path": "report/r4/implementation/independent-review.md",

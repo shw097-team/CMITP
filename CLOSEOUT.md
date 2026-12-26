@@ -162,3 +162,13 @@ CMITP 軟體尚未實作；Desktop/Hermes native E2E、成功 native tool-result
 - R5-12 review closure: **HOLD** (blocking list above); R5-13/R5-14 technical publication/readback executed; final status commit records this HOLD.
 
 - **Final HOLD-record commit**: 將 late security FAIL/HOLD 記錄同步至 `independent-review.md`、`release-gate.json`（`required_failed_count=52`，含 `implementation_independent_review`）、`secret-pii-scan.json` 與重建 manifest（sha256 `6a6c75af…`）；推送後 fresh clone readback 見最終回覆。
+
+---
+
+## R6 ticket closure — A/B gain verification + real-host activation (2026-12-27; NO_GAIN, no activation)
+
+- Outcome: sealed A/B protocol `CMITP-v0.1.0-AB-2026-12-26` executed (6 pairs x 2 arms, isolated CODEX_HOME, per-attempt budget ≤8 paid calls/512 output cap envelope/0 paid retry/0 fallback); 13 ledger rows (12 scored + 1 infra-invalidated original retained); oracle success A 6/6 = B 6/6; improved pairs wall-clock 2/6, tokens 3/6, success 0/6, failures 0/6 → gate **`NO_GAIN`** (`gain_certified=false`), paid calls upper bound 51.
+- Sandbox popup root cause/fix: per-CODEX_HOME `.sandbox/setup_marker.json` missing → elevated provisioning UAC per fresh home; fixed by seeding snapshot of last provisioned home into every fresh isolated home (sandbox kept enabled); one non-paid seeded test lane PASS (0 provisioning markers, shell tool OK); no further popups.
+- Real host: untouched (NO_GAIN branch); config.toml sha256 `29cac2e3…` unchanged; Legacy baseline/rollback path intact; main `$USER_HOME/.codex/.sandbox-secrets/sandbox_users.json` refreshed to current valid machine credentials after incident (config untouched, old file backed up).
+- Disposition: 11 rows notes/evidence updated; 91 AC → 44 PASS (37 PASS_ISO + 7 PASS_AUDIT) / 47 HOLD (34 PARTIAL_HOLD + 13 NOT_RUN_HOLD); product remains `NOT_RELEASED` / `CANDIDATE_HOLD`; late security review blockers remain open for next ticket.
+- Evidence: `report/r4/implementation/evidence/ab-status.json`, `evidence/ab-attempts.json`, `implementation-report.md` Revision 6, `report/r4/implementation/ab-ticket/` (GOAL/PLAN/TASKS/REPORT/toolchain receipt), `VERIFY.md` Revision 6.

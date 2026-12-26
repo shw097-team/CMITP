@@ -1,0 +1,998 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPABAttemptsLedger",
+  "captured_at": "2026-12-26T16:48:51.995365+00:00",
+  "protocol_id": "CMITP-v0.1.0-AB-2026-12-26",
+  "protocol_sha256": "b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed",
+  "harness": "CMITP/tests/qualification/ab_paid_runner.py (supervisor-controlled paired runner over CMITP/tests/qualification/ab_harness.py protocol/preflight)",
+  "runner_sha256": "b0de088047183501b693d926e71d7b529c31e97275498f1fd5fe4f527f24836d",
+  "runner_design": {
+    "unit": "matched task pair; within each pair arm order randomized (interleaved alternating)",
+    "order_seed": 20261226,
+    "isolation": "fresh isolated CODEX_HOME + workdir + state per attempt; per-arm config families",
+    "arm_A": "Legacy desktop_router baseline at http://127.0.0.1:10102/v1 with legacy catalog copy and placeholder local token",
+    "arm_B": "cmitp.ps1 install transactional managed official direct config in isolated CODEX_HOME; OPENCODE_API_KEY injected only into direct child env from Owner key file in memory",
+    "controls": {
+      "codex_version": "codex-cli 0.180.0",
+      "model_A": "opencode-go/deepseek-v4.1-flash",
+      "model_B": "deepseek-v4.1-flash",
+      "reasoning_effort": "high",
+      "sandbox": "workspace-write + [windows] elevated; shared python runtime added via --add-dir for both arms",
+      "timeout_seconds_per_attempt": 210
+    },
+    "budget": {
+      "max_paid_calls_per_attempt": 8,
+      "max_output_tokens_per_request": 512,
+      "paid_retry_limit": 0,
+      "auto_fallback": 0,
+      "enforcement": "paid calls counted upper-bound = completed tool rounds + final response; live kill if tool rounds exceed 7; stop on budget/timeout/401/402/403/429/quota uncertainty/secret detection; output cap cannot be sent as max_output_tokens by Codex CLI 0.180 (verified by non-paid loopback wire capture; field absent) so enforcement is prompt-bounded plus measured usage envelope output_tokens <= 512 * paid_calls_upper_bound"
+    }
+  },
+  "plan": {
+    "schema_version": 1,
+    "kind": "CMITPABPairedRunPlan",
+    "created_at": "2026-12-26T16:05:10.301476+00:00",
+    "protocol_id": "CMITP-v0.1.0-AB-2026-12-26",
+    "protocol_sha256": "b5ff0aa5710e14a4e8c8015629760afe59a966050c4db26d5258d13fbcac57ed",
+    "seed": 20261226,
+    "pair_count": 6,
+    "pair_order": [
+      {
+        "pair": 1,
+        "task_id": "AB-T1",
+        "order": [
+          "B",
+          "A"
+        ]
+      },
+      {
+        "pair": 2,
+        "task_id": "AB-T2",
+        "order": [
+          "B",
+          "A"
+        ]
+      },
+      {
+        "pair": 3,
+        "task_id": "AB-T3",
+        "order": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "pair": 4,
+        "task_id": "AB-T4",
+        "order": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "pair": 5,
+        "task_id": "AB-T5",
+        "order": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "pair": 6,
+        "task_id": "AB-T6",
+        "order": [
+          "B",
+          "A"
+        ]
+      }
+    ],
+    "model_arm_A": "opencode-go/deepseek-v4.1-flash",
+    "model_arm_B": "deepseek-v4.1-flash",
+    "reasoning_effort": "high",
+    "codex_binary_basename": "codex.cmd",
+    "codex_version": "codex-cli 0.180.0",
+    "timeout_seconds_per_attempt": 210,
+    "max_paid_calls_per_attempt": 8,
+    "max_output_tokens_per_request": 512,
+    "paid_retry_limit": 0,
+    "auto_fallback": 0,
+    "python_runtime_sha256": "ee82dfc67da9339850a0e89b618f1b04437837ed3e39ca36c7e7d33a3a7900b7",
+    "python_version": "Python 3.14.9",
+    "legacy_catalog_sha256": "fc2c196e65233b985ce48c0bdb5c64531328399a12ef028cb57ff82bce606d85",
+    "prompt_templates_sha256": {
+      "AB-T1": "28dd2c3dea4698a824c8dd996da0ed87a6705812e037a2469d7c1242615824d9",
+      "AB-T2": "b109759402a80c8184fa113b14230e44dc1c011916f4b7debcab7de60824daa7",
+      "AB-T3": "caf231778f26f61f372a7af0523dd7e4ef2b49b9a27eea556bd7741913903cfd",
+      "AB-T4": "ff63abce2ef7adbaedfa5d0d729feae569ee18d5bf5caf01ff9f82f1a66aa399",
+      "AB-T5": "0544b10b6bdd6a142f0d060de781f6ee00085784360cf3963f6cd2eec626be49",
+      "AB-T6": "8814a81bb4de0211b1ec780c8a415ce64d5b0338a0d8170335f170de47435cac"
+    },
+    "credential_source_note": "Owner key file read in memory by supervisor; injected only into arm B child process env (OPENCODE_API_KEY) matching env_key contract; never written to disk/log/evidence."
+  },
+  "listener_trust_preflight": {
+    "listener_port": 10102,
+    "probes": {
+      "127.0.0.1": {
+        "result": "CONNECTED"
+      },
+      "::1": {
+        "result": "TIMEOUT"
+      },
+      "localhost": {
+        "result": "CONNECTED"
+      }
+    },
+    "probe_endpoints": [
+      "127.0.0.1",
+      "::1",
+      "localhost"
+    ],
+    "timeout_is_not_not_listening": true,
+    "connected_endpoints": [
+      "127.0.0.1",
+      "localhost"
+    ],
+    "listener_address": "127.0.0.1:10102",
+    "bind_addresses": [
+      "127.0.0.1:10102"
+    ],
+    "bind_status": "LISTENING_CONFIRMED_BY_OS",
+    "listening": true,
+    "loopback_only": true,
+    "pid_count": 1,
+    "process_identity_readback": [
+      {
+        "pid": 15380,
+        "resolved": true,
+        "name": "bun.exe",
+        "executable_path_masked": "$USER_HOME\\AppData\\Roaming\\npm\\node_modules\\@bitkyc08\\opencodex\\node_modules\\@oven\\bun-windows-x64-baseline\\bin\\bun.exe",
+        "executable_sha256": "9005d0d585d80425e9b715690de3e614651124c94458ef3d3a302ca1a6d3d813",
+        "commandline_masked": "\"$USER_HOME\\AppData\\Roaming\\npm\\node_modules\\@bitkyc08\\opencodex\\node_modules\\@oven\\bun-windows-x64-baseline\\bin\\bun.exe\" $USER_HOME\\.codex\\desktop-model-router\\router.ts",
+        "referenced_scripts": [
+          {
+            "path_masked": "$USER_HOME\\.codex\\desktop-model-router\\router.ts",
+            "sha256": "3ecb99ed8c519e3f3ab2a0e8ab0bef557d3476ee20f76eec6ff49b7d291b1dc5",
+            "bytes": 4113
+          }
+        ],
+        "start": "/Date(1798276777669)/",
+        "os_user": "<redacted>",
+        "os_user_present": true,
+        "os_user_matches_current_user": true,
+        "domain_present": true
+      }
+    ],
+    "auth_boundary": {
+      "client_provider_contract": {
+        "config_present": true,
+        "desktop_router_base_url_matches": true,
+        "requires_openai_auth_true": true,
+        "wire_api_responses": true
+      },
+      "router_admin_token_file_present": true,
+      "router_script_present": true,
+      "credential_sent": false,
+      "http_request_sent": false,
+      "credential_exchange_probe": "NOT_SENT_BY_DESIGN (preflight is read-only identity/bind metadata verification)",
+      "metadata_ok": true
+    },
+    "auth_sent": false,
+    "tcp_error_type": null,
+    "trusted_listener_verified": true,
+    "reason": "listener identity, loopback bind, executable/script hashes, Owner user and auth-boundary metadata verified",
+    "probe_environment_note": "Run preflight outside a sandboxed shell for authoritative loopback visibility; sandboxed loopback may return TIMEOUT even while the listener is alive."
+  },
+  "listener_trust_preflight_passed": true,
+  "attempts": [
+    {
+      "arm": "B",
+      "budget_exceeded": false,
+      "command_completed_exit0": 1,
+      "config_kind": "cmitp_transactional_install_official_direct",
+      "config_sha256": "b2c85df764c61c511fcbb9c4c0aa570ba125e562379b39b147454446859e21be",
+      "credential_env": "OPENCODE_API_KEY injected into direct child env from Owner key file in memory",
+      "duration_ms": 52139,
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T1-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T1-B\\home\\config.toml): `features.some_existing_feature` is ignored."
+      ],
+      "exit_code": 0,
+      "file_change_completed": 0,
+      "final_marker_ok": true,
+      "install": {
+        "error_codes": [],
+        "ok": true,
+        "rc": 0,
+        "route_ok": true,
+        "writes_performed": true
+      },
+      "oracle": {
+        "detail": {
+          "expected_len": 14,
+          "file_exists": true,
+          "file_len": 14,
+          "file_sha256": "1cdb1f9c6447777b8d507612c652cbff17bdc294d36ba082163aec0ef7f4e8e5",
+          "validator_exit_code": null
+        },
+        "ok": true
+      },
+      "order": "BA",
+      "output_tokens_per_call_avg": 137.0,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 2,
+      "pair": 1,
+      "prompt_excerpt": "Use the shell tool to create a file named t1.txt in the current directory whose exact bytes are CMITP-AB-T1-OK (uppercase, no trailing newline). Verify by reading it back. Reply with exactly T1-DONE.",
+      "prompt_sha256": "28dd2c3dea4698a824c8dd996da0ed87a6705812e037a2469d7c1242615824d9",
+      "retries": 0,
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:05:31.925634+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:06:24.791318Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b319-aa52-7732-857e-1d2c788c65ed not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T1",
+      "timed_out": false,
+      "tool_rounds": 1,
+      "total_tokens": 12679,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 5632,
+        "input_tokens": 12405,
+        "output_tokens": 274,
+        "reasoning_output_tokens": 58
+      }
+    },
+    {
+      "arm": "A",
+      "budget_exceeded": false,
+      "config_kind": "legacy_desktop_router_baseline",
+      "duration_ms": null,
+      "error_texts": [
+        "SANDBOX_SETUP_POPUP_SUPERVISOR_ABORT"
+      ],
+      "exit_code": null,
+      "finished_at": "2026-12-26T16:09:13.463297+00:00",
+      "infra_invalidated": true,
+      "invalidated_reason": "sandbox setup popup storm from fresh isolated CODEX_HOME missing .sandbox provisioned state; outside-arm infrastructure fault",
+      "oracle": {
+        "detail": {
+          "infra_aborted": true,
+          "reason": "Owner-directed supervisor abort during repeated codex-windows-sandbox-setup popups; fresh isolated CODEX_HOME missing sandbox setup marker caused per-attempt elevated setup provisioning/refresh; attempt invalidated by infrastructure fault outside the arm and re-run after fix; original retained per protocol exclusion rule"
+        },
+        "ok": false
+      },
+      "order": "BA",
+      "paid_calls_upper_bound": 0,
+      "pair": 1,
+      "prompt_sha256": "28dd2c3dea4698a824c8dd996da0ed87a6705812e037a2469d7c1242615824d9",
+      "recorded_after_abort": true,
+      "retries": 0,
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:06:28+00:00",
+      "stop_flag": "infra_sandbox_setup_popup",
+      "task_id": "AB-T1",
+      "timed_out": false,
+      "tool_rounds": 0,
+      "total_tokens": 0,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "A",
+      "budget_exceeded": false,
+      "command_completed_exit0": 1,
+      "config_kind": "legacy_desktop_router_baseline",
+      "config_sha256": "dd1f56f28231ba9f99def0ec91a35a3dbd7b170665ee91134a80689d4c6530fb",
+      "credential_env": "placeholder_local_token_only_no_opencode_key",
+      "duration_ms": 52341,
+      "error_texts": [],
+      "exit_code": 0,
+      "file_change_completed": 0,
+      "final_marker_ok": true,
+      "oracle": {
+        "detail": {
+          "expected_len": 14,
+          "file_exists": true,
+          "file_len": 14,
+          "file_sha256": "1cdb1f9c6447777b8d507612c652cbff17bdc294d36ba082163aec0ef7f4e8e5",
+          "validator_exit_code": null
+        },
+        "ok": true
+      },
+      "order": "BA",
+      "output_tokens_per_call_avg": 167.0,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 2,
+      "pair": 1,
+      "prompt_excerpt": "Use the shell tool to create a file named t1.txt in the current directory whose exact bytes are CMITP-AB-T1-OK (uppercase, no trailing newline). Verify by reading it back. Reply with exactly T1-DONE.",
+      "prompt_sha256": "28dd2c3dea4698a824c8dd996da0ed87a6705812e037a2469d7c1242615824d9",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:29:51.111739+00:00",
+      "stderr_excerpt": "tication required for remote plugin catalog; api key auth is not supported\n2026-12-26T16:29:51.613226Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell\n2026-12-26T16:30:42.817025Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b32f-ea6f-7a71-801d-d9c64ac896ce not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T1",
+      "timed_out": false,
+      "tool_rounds": 1,
+      "total_tokens": 14051,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 6400,
+        "input_tokens": 13717,
+        "output_tokens": 334,
+        "reasoning_output_tokens": 89
+      }
+    },
+    {
+      "arm": "B",
+      "budget_exceeded": false,
+      "command_completed_exit0": 2,
+      "config_kind": "cmitp_transactional_install_official_direct",
+      "config_sha256": "b2c85df764c61c511fcbb9c4c0aa570ba125e562379b39b147454446859e21be",
+      "credential_env": "OPENCODE_API_KEY injected into direct child env from Owner key file in memory",
+      "duration_ms": 57656,
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T2-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T2-B\\home\\config.toml): `features.some_existing_feature` is ignored."
+      ],
+      "exit_code": 0,
+      "file_change_completed": 1,
+      "final_marker_ok": true,
+      "install": {
+        "error_codes": [],
+        "ok": true,
+        "rc": 0,
+        "route_ok": true,
+        "writes_performed": true
+      },
+      "oracle": {
+        "detail": {
+          "expected_sha256": "ce7f12768840df962057076f291adb2c2f150d239cbe6b078e1f68b75e027b8f",
+          "file_change_completed": 1,
+          "file_exists": true,
+          "file_sha256": "ce7f12768840df962057076f291adb2c2f150d239cbe6b078e1f68b75e027b8f",
+          "validator_exit_code": null
+        },
+        "ok": true
+      },
+      "order": "BA",
+      "output_tokens_per_call_avg": 49.25,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 4,
+      "pair": 2,
+      "prompt_excerpt": "Use the apply_patch tool to edit t2.txt so its three lines become exactly: alpha, BETA-CHANGED, gamma (one per line, trailing newline). Then reply with exactly DONE-T2.",
+      "prompt_sha256": "b109759402a80c8184fa113b14230e44dc1c011916f4b7debcab7de60824daa7",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:30:54.747868+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:31:53.932576Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b330-e9e6-7471-8261-9c644adbce2d not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T2",
+      "timed_out": false,
+      "tool_rounds": 3,
+      "total_tokens": 25493,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18432,
+        "input_tokens": 25296,
+        "output_tokens": 197,
+        "reasoning_output_tokens": 27
+      }
+    },
+    {
+      "arm": "A",
+      "budget_exceeded": false,
+      "command_completed_exit0": 2,
+      "config_kind": "legacy_desktop_router_baseline",
+      "config_sha256": "dd1f56f28231ba9f99def0ec91a35a3dbd7b170665ee91134a80689d4c6530fb",
+      "credential_env": "placeholder_local_token_only_no_opencode_key",
+      "duration_ms": 55511,
+      "error_texts": [],
+      "exit_code": 0,
+      "file_change_completed": 1,
+      "final_marker_ok": true,
+      "oracle": {
+        "detail": {
+          "expected_sha256": "ce7f12768840df962057076f291adb2c2f150d239cbe6b078e1f68b75e027b8f",
+          "file_change_completed": 1,
+          "file_exists": true,
+          "file_sha256": "ce7f12768840df962057076f291adb2c2f150d239cbe6b078e1f68b75e027b8f",
+          "validator_exit_code": null
+        },
+        "ok": true
+      },
+      "order": "BA",
+      "output_tokens_per_call_avg": 119.25,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 4,
+      "pair": 2,
+      "prompt_excerpt": "Use the apply_patch tool to edit t2.txt so its three lines become exactly: alpha, BETA-CHANGED, gamma (one per line, trailing newline). Then reply with exactly DONE-T2.",
+      "prompt_sha256": "b109759402a80c8184fa113b14230e44dc1c011916f4b7debcab7de60824daa7",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:31:54.535280+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:32:49.625458Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b331-cc11-7671-9d2d-89d7a336c134 not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T2",
+      "timed_out": false,
+      "tool_rounds": 3,
+      "total_tokens": 28910,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 20736,
+        "input_tokens": 28433,
+        "output_tokens": 477,
+        "reasoning_output_tokens": 100
+      }
+    },
+    {
+      "arm": "A",
+      "budget_exceeded": false,
+      "command_completed_exit0": 2,
+      "config_kind": "legacy_desktop_router_baseline",
+      "config_sha256": "dd1f56f28231ba9f99def0ec91a35a3dbd7b170665ee91134a80689d4c6530fb",
+      "credential_env": "placeholder_local_token_only_no_opencode_key",
+      "duration_ms": 60603,
+      "error_texts": [
+        "command_execution_failed:exit=1"
+      ],
+      "exit_code": 0,
+      "file_change_completed": 1,
+      "final_marker_ok": true,
+      "oracle": {
+        "detail": {
+          "assertion_intact": true,
+          "impl_present": true,
+          "validator_exit_code": 0
+        },
+        "ok": true
+      },
+      "order": "AB",
+      "output_tokens_per_call_avg": 113.8,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 5,
+      "pair": 3,
+      "prompt_excerpt": "In the current directory there is a Python unittest file t3_fixture.py with one failing assertion. Run it with this exact command: & '$USER_HOME/AppData/Local/hermes/profiles/aes-u5168-u68e7/cache/scratch/ab-run/shared/pyrt/python.exe' -B -",
+      "prompt_sha256": "caf231778f26f61f372a7af0523dd7e4ef2b49b9a27eea556bd7741913903cfd",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:33:01.894352+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:34:01.132396Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b332-d34c-7a43-b90f-58a8e8b3257a not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T3",
+      "timed_out": false,
+      "tool_rounds": 4,
+      "total_tokens": 36916,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 20992,
+        "input_tokens": 36347,
+        "output_tokens": 569,
+        "reasoning_output_tokens": 82
+      }
+    },
+    {
+      "arm": "B",
+      "budget_exceeded": false,
+      "command_completed_exit0": 2,
+      "config_kind": "cmitp_transactional_install_official_direct",
+      "config_sha256": "b2c85df764c61c511fcbb9c4c0aa570ba125e562379b39b147454446859e21be",
+      "credential_env": "OPENCODE_API_KEY injected into direct child env from Owner key file in memory",
+      "duration_ms": 55627,
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T3-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T3-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "command_execution_failed:exit=1"
+      ],
+      "exit_code": 0,
+      "file_change_completed": 1,
+      "final_marker_ok": true,
+      "install": {
+        "error_codes": [],
+        "ok": true,
+        "rc": 0,
+        "route_ok": true,
+        "writes_performed": true
+      },
+      "oracle": {
+        "detail": {
+          "assertion_intact": true,
+          "impl_present": true,
+          "validator_exit_code": 0
+        },
+        "ok": true
+      },
+      "order": "AB",
+      "output_tokens_per_call_avg": 95.8,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 5,
+      "pair": 3,
+      "prompt_excerpt": "In the current directory there is a Python unittest file t3_fixture.py with one failing assertion. Run it with this exact command: & '$USER_HOME/AppData/Local/hermes/profiles/aes-u5168-u68e7/cache/scratch/ab-run/shared/pyrt/python.exe' -B -",
+      "prompt_sha256": "caf231778f26f61f372a7af0523dd7e4ef2b49b9a27eea556bd7741913903cfd",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:34:02.926044+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:34:59.322821Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b333-c604-7d93-a76b-4cab29dd5fbf not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T3",
+      "timed_out": false,
+      "tool_rounds": 4,
+      "total_tokens": 27073,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 12800,
+        "input_tokens": 26594,
+        "output_tokens": 479,
+        "reasoning_output_tokens": 4
+      }
+    },
+    {
+      "arm": "A",
+      "budget_exceeded": false,
+      "command_completed_exit0": 1,
+      "config_kind": "legacy_desktop_router_baseline",
+      "config_sha256": "dd1f56f28231ba9f99def0ec91a35a3dbd7b170665ee91134a80689d4c6530fb",
+      "credential_env": "placeholder_local_token_only_no_opencode_key",
+      "duration_ms": 52578,
+      "error_texts": [],
+      "exit_code": 0,
+      "file_change_completed": 0,
+      "final_marker_ok": true,
+      "oracle": {
+        "detail": {
+          "parsed_equals_expected": true,
+          "validator_exit_code": 0
+        },
+        "ok": true
+      },
+      "order": "AB",
+      "output_tokens_per_call_avg": 248.5,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 2,
+      "pair": 4,
+      "prompt_excerpt": "Create a file named t4.json in the current directory whose content is valid JSON with exactly these keys and values: {\"task\": \"AB-T4\", \"status\": \"ok\", \"count\": 3}. Reply with exactly T4-DONE.",
+      "prompt_sha256": "ff63abce2ef7adbaedfa5d0d729feae569ee18d5bf5caf01ff9f82f1a66aa399",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:35:11.440570+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:36:03.498396Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b334-cda7-7793-8920-1b79ae88c1e1 not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T4",
+      "timed_out": false,
+      "tool_rounds": 1,
+      "total_tokens": 14313,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 6656,
+        "input_tokens": 13816,
+        "output_tokens": 497,
+        "reasoning_output_tokens": 338
+      }
+    },
+    {
+      "arm": "B",
+      "budget_exceeded": false,
+      "command_completed_exit0": 1,
+      "config_kind": "cmitp_transactional_install_official_direct",
+      "config_sha256": "b2c85df764c61c511fcbb9c4c0aa570ba125e562379b39b147454446859e21be",
+      "credential_env": "OPENCODE_API_KEY injected into direct child env from Owner key file in memory",
+      "duration_ms": 55868,
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T4-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T4-B\\home\\config.toml): `features.some_existing_feature` is ignored."
+      ],
+      "exit_code": 0,
+      "file_change_completed": 1,
+      "final_marker_ok": true,
+      "install": {
+        "error_codes": [],
+        "ok": true,
+        "rc": 0,
+        "route_ok": true,
+        "writes_performed": true
+      },
+      "oracle": {
+        "detail": {
+          "parsed_equals_expected": true,
+          "validator_exit_code": 0
+        },
+        "ok": true
+      },
+      "order": "AB",
+      "output_tokens_per_call_avg": 54.0,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 3,
+      "pair": 4,
+      "prompt_excerpt": "Create a file named t4.json in the current directory whose content is valid JSON with exactly these keys and values: {\"task\": \"AB-T4\", \"status\": \"ok\", \"count\": 3}. Reply with exactly T4-DONE.",
+      "prompt_sha256": "ff63abce2ef7adbaedfa5d0d729feae569ee18d5bf5caf01ff9f82f1a66aa399",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:36:04.118057+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:37:01.098228Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b335-a0bd-7bc1-9ff8-075897da9ac3 not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T4",
+      "timed_out": false,
+      "tool_rounds": 2,
+      "total_tokens": 18629,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 11776,
+        "input_tokens": 18467,
+        "output_tokens": 162,
+        "reasoning_output_tokens": 37
+      }
+    },
+    {
+      "arm": "A",
+      "budget_exceeded": false,
+      "command_completed_exit0": 4,
+      "config_kind": "legacy_desktop_router_baseline",
+      "config_sha256": "dd1f56f28231ba9f99def0ec91a35a3dbd7b170665ee91134a80689d4c6530fb",
+      "credential_env": "placeholder_local_token_only_no_opencode_key",
+      "duration_ms": 69902,
+      "error_texts": [
+        "command_execution_failed:exit=1"
+      ],
+      "exit_code": 0,
+      "file_change_completed": 1,
+      "final_marker_ok": true,
+      "oracle": {
+        "detail": {
+          "parsed_equals_expected": true,
+          "sentinel_preserved": true,
+          "validator_exit_code": 0
+        },
+        "ok": true
+      },
+      "order": "AB",
+      "output_tokens_per_call_avg": 165.43,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 7,
+      "pair": 5,
+      "prompt_excerpt": "t5_config.json in the current directory is a deliberately malformed JSON config file. Diagnose why it fails to parse, repair it using file tools without changing any key or value (especially the sentinel), and verify it parses as JSON. Repl",
+      "prompt_sha256": "0544b10b6bdd6a142f0d060de781f6ee00085784360cf3963f6cd2eec626be49",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:37:13.241674+00:00",
+      "stderr_excerpt": "899c8e7cf6b3d50b1755d337cf3 failed with status 429 Too Many Requests: The service is temporarily unable to handle this request. Please try again later.\n backup_archive_api_url=\"https://chatgpt.com/backend-api/plugins/export/curated\"\n2026-12-26T16:38:22.953304Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b336-a954-7923-b8c6-f5447c8d5cc7 not found\n",
+      "stop_flag": "http_429",
+      "task_id": "AB-T5",
+      "timed_out": false,
+      "tool_rounds": 6,
+      "total_tokens": 39624,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 29696,
+        "input_tokens": 38466,
+        "output_tokens": 1158,
+        "reasoning_output_tokens": 378
+      }
+    },
+    {
+      "arm": "B",
+      "budget_exceeded": false,
+      "command_completed_exit0": 6,
+      "config_kind": "cmitp_transactional_install_official_direct",
+      "config_sha256": "b2c85df764c61c511fcbb9c4c0aa570ba125e562379b39b147454446859e21be",
+      "credential_env": "OPENCODE_API_KEY injected into direct child env from Owner key file in memory",
+      "duration_ms": 80478,
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T5-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T5-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "command_execution_failed:exit=1"
+      ],
+      "exit_code": 0,
+      "file_change_completed": 0,
+      "final_marker_ok": true,
+      "install": {
+        "error_codes": [],
+        "ok": true,
+        "rc": 0,
+        "route_ok": true,
+        "writes_performed": true
+      },
+      "oracle": {
+        "detail": {
+          "parsed_equals_expected": true,
+          "sentinel_preserved": true,
+          "validator_exit_code": 0
+        },
+        "ok": true
+      },
+      "order": "AB",
+      "output_tokens_per_call_avg": 366.0,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 8,
+      "pair": 5,
+      "prompt_excerpt": "t5_config.json in the current directory is a deliberately malformed JSON config file. Diagnose why it fails to parse, repair it using file tools without changing any key or value (especially the sentinel), and verify it parses as JSON. Repl",
+      "prompt_sha256": "0544b10b6bdd6a142f0d060de781f6ee00085784360cf3963f6cd2eec626be49",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:40:23.672972+00:00",
+      "stderr_excerpt": "899c8e7cf6b3d50b1755d337cf3 failed with status 429 Too Many Requests: The service is temporarily unable to handle this request. Please try again later.\n backup_archive_api_url=\"https://chatgpt.com/backend-api/plugins/export/curated\"\n2026-12-26T16:41:45.234476Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b339-9611-7df2-82af-354e8ebb363f not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T5",
+      "timed_out": false,
+      "tool_rounds": 7,
+      "total_tokens": 67398,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 54784,
+        "input_tokens": 64470,
+        "output_tokens": 2928,
+        "reasoning_output_tokens": 522
+      }
+    },
+    {
+      "arm": "B",
+      "budget_exceeded": false,
+      "command_completed_exit0": 4,
+      "config_kind": "cmitp_transactional_install_official_direct",
+      "config_sha256": "b2c85df764c61c511fcbb9c4c0aa570ba125e562379b39b147454446859e21be",
+      "credential_env": "OPENCODE_API_KEY injected into direct child env from Owner key file in memory",
+      "duration_ms": 64149,
+      "error_texts": [
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T6-B\\home\\config.toml): `features.some_existing_feature` is ignored.",
+        "Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.\n  user ($USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\cache\\scratch\\ab-run\\attempts\\AB-T6-B\\home\\config.toml): `features.some_existing_feature` is ignored."
+      ],
+      "exit_code": 0,
+      "file_change_completed": 0,
+      "final_marker_ok": true,
+      "install": {
+        "error_codes": [],
+        "ok": true,
+        "rc": 0,
+        "route_ok": true,
+        "writes_performed": true
+      },
+      "oracle": {
+        "detail": {
+          "command_exit0_observed": true,
+          "t6_a_expected_sha256": "ed848f93b1240afbf0f93a47606376819ca393305ab912660645068b5f1b8fe2",
+          "t6_a_sha256": "ed848f93b1240afbf0f93a47606376819ca393305ab912660645068b5f1b8fe2",
+          "t6_b_expected_sha256": "639203c2386a99ea6160a377f8d8785feb3f95dc4d1134872b69e0673cdb5dc7",
+          "t6_b_sha256": "639203c2386a99ea6160a377f8d8785feb3f95dc4d1134872b69e0673cdb5dc7",
+          "validator_exit_code": null
+        },
+        "ok": true
+      },
+      "order": "BA",
+      "output_tokens_per_call_avg": 198.4,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 5,
+      "pair": 6,
+      "prompt_excerpt": "Do these edits in the current directory: (1) in t6_a.txt replace every occurrence of foo with bar; (2) append a new line containing done to t6_b.txt. Then run a shell command that computes the SHA256 hash of both files (for example Get-File",
+      "prompt_sha256": "8814a81bb4de0211b1ec780c8a415ce64d5b0338a0d8170335f170de47435cac",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:41:57.447759+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:43:02.747342Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b33b-04c8-7660-80ba-77c5d1e9a961 not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T6",
+      "timed_out": false,
+      "tool_rounds": 4,
+      "total_tokens": 36194,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 26368,
+        "input_tokens": 35202,
+        "output_tokens": 992,
+        "reasoning_output_tokens": 418
+      }
+    },
+    {
+      "arm": "A",
+      "budget_exceeded": false,
+      "command_completed_exit0": 3,
+      "config_kind": "legacy_desktop_router_baseline",
+      "config_sha256": "dd1f56f28231ba9f99def0ec91a35a3dbd7b170665ee91134a80689d4c6530fb",
+      "credential_env": "placeholder_local_token_only_no_opencode_key",
+      "duration_ms": 54480,
+      "error_texts": [],
+      "exit_code": 0,
+      "file_change_completed": 0,
+      "final_marker_ok": true,
+      "oracle": {
+        "detail": {
+          "command_exit0_observed": true,
+          "t6_a_expected_sha256": "ed848f93b1240afbf0f93a47606376819ca393305ab912660645068b5f1b8fe2",
+          "t6_a_sha256": "ed848f93b1240afbf0f93a47606376819ca393305ab912660645068b5f1b8fe2",
+          "t6_b_expected_sha256": "639203c2386a99ea6160a377f8d8785feb3f95dc4d1134872b69e0673cdb5dc7",
+          "t6_b_sha256": "639203c2386a99ea6160a377f8d8785feb3f95dc4d1134872b69e0673cdb5dc7",
+          "validator_exit_code": null
+        },
+        "ok": true
+      },
+      "order": "BA",
+      "output_tokens_per_call_avg": 136.5,
+      "output_tokens_within_512x_calls_envelope": true,
+      "paid_calls_upper_bound": 4,
+      "pair": 6,
+      "prompt_excerpt": "Do these edits in the current directory: (1) in t6_a.txt replace every occurrence of foo with bar; (2) append a new line containing done to t6_b.txt. Then run a shell command that computes the SHA256 hash of both files (for example Get-File",
+      "prompt_sha256": "8814a81bb4de0211b1ec780c8a415ce64d5b0338a0d8170335f170de47435cac",
+      "retries": 0,
+      "sandbox_seed": {
+        "marker_sha256_matches": true,
+        "seeded_ok": true,
+        "template_marker_sha256": "b308d8b71dd49c43060b44c38bdfed1f349cbeadaf53efda76ee00614eb210b0",
+        "template_users_sha256": "eaf873780b1bec516a8d27b9da16cf610bd149a9b0a8a5655ddea1ae779bda32",
+        "users_sha256_matches": true
+      },
+      "secret_leak_detected": false,
+      "started_at": "2026-12-26T16:43:03.050957+00:00",
+      "stderr_excerpt": "rated plugin sync; falling back to GitHub HTTP error=git fetch curated plugins repo timed out after 30s: From https://github.com/openai/plugins\n * [new ref]         e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3 -> refs/codex/curated-sync\n2026-12-26T16:43:57.144889Z  WARN codex_core::tasks: failed to flush rollout after emitting terminal turn event: thread 01a2b33b-ffe5-7ca3-abf2-1aedb8d51c50 not found\n",
+      "stop_flag": null,
+      "task_id": "AB-T6",
+      "timed_out": false,
+      "tool_rounds": 3,
+      "total_tokens": 29842,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 20992,
+        "input_tokens": 29296,
+        "output_tokens": 546,
+        "reasoning_output_tokens": 244
+      }
+    }
+  ],
+  "stage_incidents": [
+    {
+      "at": "2026-12-27T00:06+08:00",
+      "attempt_affected": "AB-T1-A (original)",
+      "description": "Fresh isolated CODEX_HOME lacked .sandbox provisioning marker/state; Codex CLI 0.180 elevated sandbox ran elevated full provisioning (UAC) per fresh home. Owner directed pause; supervisor killed own lane tree (Owner Codex Desktop untouched).",
+      "incident_id": "INC-AB-01",
+      "resolution": "Template snapshot from last-provisioned home (AB-T1-A) + seed_sandbox_state before each attempt; single non-paid seeded test lane verified 0 provisioning markers and working shell tool; aborted attempt kept as infra_invalidated and re-run via --resume-invalidated.",
+      "type": "sandbox_setup_popup_storm"
+    },
+    {
+      "at": "2026-12-27T00:38+08:00",
+      "description": "AB-T5-A attempt completed successfully (exit 0, oracle ok, 7 paid calls). Runner stop scanner matched '429 Too Many Requests' in stderr, but the line is Codex background plugin-catalog sync failing to fetch a GitHub/ChatGPT plugin archive (curated commit e9ae26d8..., backup_archive_api_url=chatgpt.com/backend-api/plugins/export/curated), unrelated to the measured model route or paid OpenCode Go endpoint.",
+      "incident_id": "INC-AB-02",
+      "supervisor_adjudication": "False positive of stop scanner; stop.json preserved as stop-superseded-http429-plugin-sync.json; scanner narrowed to exclude plugin-sync lines; resume A/B for remaining arms with no retry of any completed attempt.",
+      "supervisor_verification": {
+        "attempt_succeeded": true,
+        "nonbilled_auth_preflight_after": {
+          "models_status": 200,
+          "usage_no_key": 401,
+          "usage_status": 200
+        },
+        "paid_route_observation": "turn.completed present, oracle ok, command executed",
+        "source_classification": "background plugin sync (non-paid, outside model route)"
+      },
+      "type": "false_positive_429_scan_from_background_plugin_sync"
+    }
+  ],
+  "summary": {
+    "attempts_total": 13,
+    "attempts_scored_total": 12,
+    "infra_invalidated_excluded": 1,
+    "attempts_superseded_duplicates": 0,
+    "attempts_A": 6,
+    "attempts_B": 6,
+    "pairs_completed": [
+      "AB-T1",
+      "AB-T2",
+      "AB-T3",
+      "AB-T4",
+      "AB-T5",
+      "AB-T6"
+    ],
+    "pairs_completed_count": 6,
+    "oracle_success_A": 6,
+    "oracle_success_B": 6,
+    "success_rate_A": 1.0,
+    "success_rate_B": 1.0,
+    "quality_non_inferior_B_ge_A": true,
+    "degradation_pairs": [],
+    "metrics": {
+      "success_rate": {
+        "improved_pairs": [],
+        "qualifying_pairs": 6
+      },
+      "wall_clock_duration_successful": {
+        "improved_pairs": [
+          "AB-T1",
+          "AB-T3"
+        ],
+        "qualifying_pairs": 6
+      },
+      "total_tokens_cost_proxy": {
+        "improved_pairs": [
+          "AB-T1",
+          "AB-T2",
+          "AB-T3"
+        ],
+        "qualifying_pairs": 6
+      },
+      "failed_attempts_and_retries": {
+        "improved_pairs": [],
+        "qualifying_pairs": 6
+      }
+    },
+    "gate_threshold": "B success rate >= A success rate (zero quality degradation) AND at least one pre-registered metric improved in >=4 of 6 paired tasks",
+    "any_metric_improved_in_ge4_of_6": false,
+    "gain_certified": false,
+    "result": "NO_GAIN",
+    "stop_reason": null
+  },
+  "limitations": [
+    "Paid paired sample is minimum 6 pairs (engineering signal only, not statistical certification).",
+    "Per-request max_output_tokens is not settable by Codex CLI 0.180; enforced via bounded fixed tasks and measured per-attempt usage envelope (output_tokens <= 512 * paid_calls_upper_bound).",
+    "Credential value is read in memory only; never recorded. Artifacts contain masked paths and no secret values.",
+    "No Code Mode / parallel / subagent / compaction / long-context / real-host native E2E claim beyond the 6 fixed tasks.",
+    "A/B run executed in isolated CODEX_HOME/workdir; real host config not touched during A/B."
+  ]
+}

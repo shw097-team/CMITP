@@ -185,3 +185,12 @@
 2. HIGH: terminate entire launch child process tree on 600s timeout (taskkill /T or Job Object) and bound stdout/stderr drain; ensure credential-bearing grandchildren cannot survive.
 3. HIGH: fix `publish_implementation.py` to run `clone_dir/scripts/build_release_manifest.py` with cwd=clone_dir and include `working_tree_clean_before` in `ok`.
 4. MEDIUM: refresh baseline on re-install after rollback; use exact path comparison for host/config state binding; fail closed on corrupt state/journal JSON; read state after lock in rollback; tighten A/B trust flag wording (metadata-only auth boundary; no credential exchange probe, still HOLD_NO_GAIN); broaden public PII scanner / clean historical absolute paths if policy allows; make doctor backup check inspect `backups/`; fix report control-byte rendering.
+
+---
+
+## R6 Handoff — after A/B gain ticket (NO_GAIN, no activation)
+
+- State: product `NOT_RELEASED` / `CANDIDATE_HOLD`; 91 AC = 44 PASS / 47 HOLD (updated notes/evidence for 11 A/B/activation/listener rows; see `implementation-disposition.tsv`).
+- A/B: executed under sealed protocol; result `NO_GAIN` (A 6/6 = B 6/6 success; improved pairs: wall-clock 2/6, tokens 3/6; no metric ≥4/6). Ledger + incidents: `evidence/ab-attempts.json`; status: `evidence/ab-status.json`; runner: `CMITP/tests/qualification/ab_paid_runner.py`; sandbox seeding hook included (template kept in scratch only, disposable).
+- Real host: not activated (NO_GAIN); `$USER_HOME/.codex/config.toml` unchanged; rollback path intact; sandbox secrets repaired to current valid state after incident.
+- Next ticket priorities: Desktop/Hermes real-host activation (requires quiesce) and native receipt; capability oracles; credential shell-child canary; late security review blockers (3 HIGH in CLOSEOUT R5 section); formal AES exact-set/J5; Owner release authorization; remaining PARTIAL_HOLD rows. A/B gain remains NOT certified (do not re-run without new Owner-authorized protocol/budget).
