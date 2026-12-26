@@ -1,0 +1,1579 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4TraceabilityMatrix",
+  "mission_id": "cmitp-v0.1.0-ambp-research",
+  "revision": "2026.12.26-cmitp-v010-r4-full-executable",
+  "base_ref": "8baeb7beaf59fe8b2a1c0419e81a1c9576968bc2d02ea404896caa06cb38d5fe",
+  "note": "R3 rows retained verbatim unless explicitly extended with R4 AC/WO; all mappings are design obligations. No receipt exists until executed.",
+  "counts": {
+    "requirements": 72,
+    "acceptance": 91,
+    "work_orders": 42,
+    "rows": 72
+  },
+  "topological_order": [
+    "WO-001",
+    "WO-002",
+    "WO-005",
+    "WO-003",
+    "WO-006",
+    "WO-007",
+    "WO-008",
+    "WO-023",
+    "R4-WO-02",
+    "WO-009",
+    "R4-WO-04",
+    "WO-010",
+    "R4-WO-17",
+    "WO-004",
+    "WO-011",
+    "R4-WO-01",
+    "R4-WO-03",
+    "R4-WO-14",
+    "R4-WO-06",
+    "R4-WO-15",
+    "R4-WO-16",
+    "R4-WO-05",
+    "R4-WO-07",
+    "WO-012",
+    "R4-WO-09",
+    "WO-013",
+    "WO-024",
+    "R4-WO-08",
+    "WO-014",
+    "R4-WO-11",
+    "WO-015",
+    "WO-016",
+    "R4-WO-12",
+    "WO-017",
+    "WO-018",
+    "WO-019",
+    "WO-020",
+    "R4-WO-10",
+    "WO-021",
+    "R4-WO-13",
+    "WO-022",
+    "R4-WO-18"
+  ],
+  "rows": [
+    {
+      "req": "REQ-001",
+      "acceptance": [
+        "AC-001",
+        "AC-040",
+        "AC-048"
+      ],
+      "work_orders": [
+        "WO-010",
+        "WO-014",
+        "WO-022"
+      ],
+      "tests": "identity/manifest static check",
+      "receipts": [
+        "product-identity.json",
+        "release-gate.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-STATIC-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-002",
+      "acceptance": [
+        "AC-001",
+        "AC-041"
+      ],
+      "work_orders": [
+        "WO-014",
+        "WO-018",
+        "WO-020"
+      ],
+      "tests": "dependency scan + AES regression",
+      "receipts": [
+        "static-ac.json",
+        "aes-regression.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-STATIC-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-003",
+      "acceptance": [
+        "AC-003",
+        "AC-004",
+        "AC-041"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-009"
+      ],
+      "tests": "TOML/JSON schema + isolated profile readback",
+      "receipts": [
+        "schema-report.json",
+        "profile-readback.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-STATIC-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-004",
+      "acceptance": [
+        "AC-009",
+        "AC-010",
+        "AC-049"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-011",
+        "WO-014",
+        "WO-024"
+      ],
+      "tests": "process/listener inventory; Legacy router only baseline/fallback, direct route no loopback",
+      "receipts": [
+        "host-inventory.json",
+        "static-ac.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-STATIC-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-005",
+      "acceptance": [
+        "AC-011",
+        "AC-036",
+        "AC-043",
+        "D-AC-09",
+        "D-AC-11"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-018",
+        "WO-024"
+      ],
+      "tests": "official Go subscription/auth preserved while direct route replaces loopback target",
+      "receipts": [
+        "provider-inventory.json",
+        "model-identity-receipt.json",
+        "direct-activation-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-DIRECT-CONFIG"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-006",
+      "acceptance": [
+        "AC-022",
+        "AC-024",
+        "AC-025",
+        "D-AC-11"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-016",
+        "WO-017",
+        "WO-024"
+      ],
+      "tests": "separate Desktop and Hermes direct native task receipts; CLI is verification path only",
+      "receipts": [
+        "desktop-e2e.json",
+        "hermes-e2e.json",
+        "direct-activation-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-DIRECT-CONFIG"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-007",
+      "acceptance": [
+        "AC-005",
+        "AC-046"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-007",
+        "WO-010",
+        "WO-011"
+      ],
+      "tests": "requested model ID + Standard-only identity receipt",
+      "receipts": [
+        "model-identity-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-DIRECT-CONFIG"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-008",
+      "acceptance": [
+        "AC-002",
+        "AC-003"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-006",
+        "WO-008",
+        "WO-010"
+      ],
+      "tests": "donor isolated download/hash/manual review",
+      "receipts": [
+        "donor-lock.json",
+        "schema-report.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-DIRECT-CONFIG"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-009",
+      "acceptance": [
+        "AC-003",
+        "AC-012",
+        "AC-015",
+        "AC-016",
+        "AC-021",
+        "AC-044"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-007",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "capability intersection matrix + negative probes",
+      "receipts": [
+        "capability-contract.json",
+        "native-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-010",
+      "acceptance": [
+        "AC-012"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-009",
+        "WO-015"
+      ],
+      "tests": "real reasoning effort request/response and usage check",
+      "receipts": [
+        "model-identity-receipt.json",
+        "native-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-011",
+      "acceptance": [
+        "AC-020",
+        "AC-044"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "long-context compaction/handover oracle",
+      "receipts": [
+        "native-e2e.json",
+        "compaction-trace.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-012",
+      "acceptance": [
+        "AC-014"
+      ],
+      "work_orders": [
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "baseline fail -> apply patch -> tests pass",
+      "receipts": [
+        "native-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-013",
+      "acceptance": [
+        "AC-013",
+        "AC-015"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "multi-turn tool + code-mode search/read/edit/test/result trace",
+      "receipts": [
+        "capability-contract.json",
+        "native-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-014",
+      "acceptance": [
+        "AC-016",
+        "AC-017"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "same-turn multi-call trace + complete error/result oracle",
+      "receipts": [
+        "native-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-015",
+      "acceptance": [
+        "AC-021"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-018"
+      ],
+      "tests": "real parent-to-child delegation trace",
+      "receipts": [
+        "native-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-016",
+      "acceptance": [
+        "AC-018",
+        "AC-019",
+        "AC-020"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-016",
+        "WO-017"
+      ],
+      "tests": "cancel/interrupt/resume/compaction long-task sequence",
+      "receipts": [
+        "native-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CAPABILITY-MATRIX"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-017",
+      "acceptance": [
+        "AC-005",
+        "AC-036",
+        "AC-043"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-009",
+        "WO-014",
+        "WO-019"
+      ],
+      "tests": "no Fast/free/paid fallback config+route audit",
+      "receipts": [
+        "static-ac.json",
+        "model-identity-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-018",
+      "acceptance": [
+        "AC-041"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-011"
+      ],
+      "tests": "read-only filesystem/process snapshot before/after inspect",
+      "receipts": [
+        "host-inventory.json",
+        "provider-inventory.json",
+        "readonly-proof.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-019",
+      "acceptance": [
+        "AC-042"
+      ],
+      "work_orders": [
+        "WO-011"
+      ],
+      "tests": "plan preflight masked diff, zero-write sentinel test",
+      "receipts": [
+        "plan-diff.json",
+        "readonly-proof.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-020",
+      "acceptance": [
+        "AC-003",
+        "AC-004",
+        "AC-041",
+        "AC-042"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-008",
+        "WO-009",
+        "WO-012"
+      ],
+      "tests": "staged minimal apply/readback in isolated CODEX_HOME",
+      "receipts": [
+        "profile-readback.json",
+        "install-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-021",
+      "acceptance": [
+        "AC-008",
+        "AC-045"
+      ],
+      "work_orders": [
+        "WO-003",
+        "WO-011",
+        "WO-012",
+        "WO-014"
+      ],
+      "tests": "non-managed-field baseline diff",
+      "receipts": [
+        "baseline-receipt.json",
+        "install-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-022",
+      "acceptance": [
+        "AC-026"
+      ],
+      "work_orders": [
+        "WO-012",
+        "WO-020"
+      ],
+      "tests": "repeat install no-op/idempotence test",
+      "receipts": [
+        "lifecycle-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-023",
+      "acceptance": [
+        "AC-002",
+        "AC-040",
+        "AC-046"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-010"
+      ],
+      "tests": "lock source/hash/version completeness and identity fields",
+      "receipts": [
+        "donor-lock.json",
+        "cmitp.lock.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-024",
+      "acceptance": [
+        "AC-030",
+        "AC-049"
+      ],
+      "work_orders": [
+        "WO-013"
+      ],
+      "tests": "doctor positive + negative drift/listener/schema tests",
+      "receipts": [
+        "doctor-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-025",
+      "acceptance": [
+        "AC-027",
+        "AC-028",
+        "AC-029"
+      ],
+      "work_orders": [
+        "WO-013",
+        "WO-020"
+      ],
+      "tests": "failure and external-edit rollback/LKG drill",
+      "receipts": [
+        "lifecycle-receipt.json",
+        "rollback-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-026",
+      "acceptance": [
+        "AC-027",
+        "AC-029",
+        "AC-042"
+      ],
+      "work_orders": [
+        "WO-012",
+        "WO-013",
+        "WO-020"
+      ],
+      "tests": "stage/apply/readback interruption injection",
+      "receipts": [
+        "journal.json",
+        "rollback-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-027",
+      "acceptance": [
+        "AC-035",
+        "AC-045"
+      ],
+      "work_orders": [
+        "WO-003",
+        "WO-011",
+        "WO-014",
+        "WO-020"
+      ],
+      "tests": "sentinel secret redaction + public tree scan",
+      "receipts": [
+        "secret-scan.json",
+        "static-ac.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-028",
+      "acceptance": [
+        "AC-006",
+        "AC-043"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-003",
+        "WO-014"
+      ],
+      "tests": "auth-reference/config digest preservation diff",
+      "receipts": [
+        "baseline-receipt.json",
+        "static-ac.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-029",
+      "acceptance": [
+        "AC-007"
+      ],
+      "work_orders": [
+        "WO-014",
+        "WO-018"
+      ],
+      "tests": "sandbox/approval policy diff",
+      "receipts": [
+        "static-ac.json",
+        "aes-regression.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-CONFIG-SECURITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-030",
+      "acceptance": [
+        "AC-022",
+        "AC-023",
+        "AC-024",
+        "AC-025"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-016",
+        "WO-017"
+      ],
+      "tests": "Desktop + Hermes host-native E2E; CLI is separate verification path",
+      "receipts": [
+        "desktop-e2e.json",
+        "hermes-e2e.json",
+        "cli-e2e.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-HOST-E2E"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-031",
+      "acceptance": [
+        "AC-031",
+        "AC-032",
+        "AC-033"
+      ],
+      "work_orders": [
+        "WO-018"
+      ],
+      "tests": "AES/CKRS/PA-ASES regression oracle",
+      "receipts": [
+        "aes-regression.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-HOST-E2E"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-032",
+      "acceptance": [
+        "AC-034",
+        "AC-037",
+        "AC-038",
+        "AC-039"
+      ],
+      "work_orders": [
+        "WO-004",
+        "WO-019"
+      ],
+      "tests": "pre-registered paired A/B on real tasks + all-attempt accounting",
+      "receipts": [
+        "baseline-results.json",
+        "gain-report.json",
+        "gain-raw-attempts.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-HOST-E2E"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-033",
+      "acceptance": [
+        "AC-026",
+        "AC-027",
+        "AC-028",
+        "AC-029"
+      ],
+      "work_orders": [
+        "WO-020"
+      ],
+      "tests": "independent install/recovery reproducibility drill",
+      "receipts": [
+        "lifecycle-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-LIFECYCLE-ASSURANCE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-034",
+      "acceptance": [
+        "AC-047"
+      ],
+      "work_orders": [
+        "WO-021"
+      ],
+      "tests": "existing AES Assurance exact-set receipt",
+      "receipts": [
+        "acceptance-report.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-LIFECYCLE-ASSURANCE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "REQ-035",
+      "acceptance": [
+        "AC-048"
+      ],
+      "work_orders": [
+        "WO-022"
+      ],
+      "tests": "all-gates conjunctive release decision receipt",
+      "receipts": [
+        "release-gate.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R3-LIFECYCLE-ASSURANCE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-01",
+      "acceptance": [
+        "AC-005",
+        "AC-041",
+        "AC-043",
+        "D-AC-01",
+        "D-AC-09",
+        "D-AC-11",
+        "R4-AC-14",
+        "R4-AC-15"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-009",
+        "WO-011",
+        "WO-012",
+        "WO-024",
+        "R4-WO-08",
+        "R4-WO-17"
+      ],
+      "tests": "official direct target binding; Legacy Loopback only baseline/manual fallback",
+      "receipts": [
+        "provider-inventory.json",
+        "profile-readback.json",
+        "direct-activation-receipt.json",
+        "r4-host-route-gate.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-DIRECT-ROUTE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-02",
+      "acceptance": [
+        "AC-005",
+        "AC-036",
+        "AC-046",
+        "D-AC-02",
+        "D-AC-10"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-007",
+        "WO-010",
+        "WO-019"
+      ],
+      "tests": "official Go canonical_id/API id separation + Standard-only/Fast-Free rejection",
+      "receipts": [
+        "model-identity-receipt.json",
+        "static-ac.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-MODEL-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-03",
+      "acceptance": [
+        "AC-030",
+        "AC-040",
+        "AC-046",
+        "D-AC-03"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-010",
+        "WO-013",
+        "WO-021"
+      ],
+      "tests": "identity/documented-alias/drift receipt completeness",
+      "receipts": [
+        "model-identity-receipt.json",
+        "doctor-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-MODEL-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-04",
+      "acceptance": [
+        "AC-026",
+        "AC-027",
+        "AC-029",
+        "AC-042",
+        "D-AC-04"
+      ],
+      "work_orders": [
+        "WO-011",
+        "WO-012",
+        "WO-013",
+        "WO-014",
+        "WO-020"
+      ],
+      "tests": "transaction journal + lock/conflict/interruption injection",
+      "receipts": [
+        "journal.json",
+        "rollback-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-TRANSACTION"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-05",
+      "acceptance": [
+        "AC-006",
+        "AC-035",
+        "AC-045",
+        "D-AC-05"
+      ],
+      "work_orders": [
+        "WO-003",
+        "WO-011",
+        "WO-014",
+        "WO-020"
+      ],
+      "tests": "sentinel secret, backup ACL, public evidence redaction",
+      "receipts": [
+        "secret-scan.json",
+        "static-ac.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-TRANSACTION"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-06",
+      "acceptance": [
+        "AC-034",
+        "AC-037",
+        "AC-038",
+        "AC-039",
+        "D-AC-06"
+      ],
+      "work_orders": [
+        "WO-004",
+        "WO-018",
+        "WO-019",
+        "WO-021"
+      ],
+      "tests": "pre-registration, stratified paired analysis, quality non-inferiority",
+      "receipts": [
+        "gain-report.json",
+        "acceptance-report.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-AB"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-07",
+      "acceptance": [
+        "AC-030",
+        "AC-040",
+        "AC-048",
+        "D-AC-07"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-007",
+        "WO-010",
+        "WO-013",
+        "WO-021"
+      ],
+      "tests": "version/schema change detection and re-qualification",
+      "receipts": [
+        "doctor-receipt.json",
+        "release-gate.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-MODEL-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-08",
+      "acceptance": [
+        "AC-049",
+        "D-AC-08",
+        "D-AC-12",
+        "R4-AC-14",
+        "R4-AC-15"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-011",
+        "WO-013",
+        "WO-014",
+        "WO-024",
+        "R4-WO-10"
+      ],
+      "tests": "Legacy fallback only; direct profile excludes loopback; explicit fallback trust tests and rollback",
+      "receipts": [
+        "loopback-trust-receipt.json",
+        "rollback-receipt.json",
+        "legacy-trust-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-DIRECT-ROUTE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-09",
+      "acceptance": [
+        "AC-043",
+        "D-AC-09",
+        "D-AC-11",
+        "D-AC-12",
+        "R4-AC-12",
+        "R4-AC-14"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-006",
+        "WO-009",
+        "WO-011",
+        "WO-012",
+        "WO-024",
+        "R4-WO-08"
+      ],
+      "tests": "official provider/profile/Desktop root/Hermes activation readback and rollback",
+      "receipts": [
+        "profile-readback.json",
+        "direct-activation-receipt.json",
+        "rollback-receipt.json",
+        "r4-host-binding.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-DIRECT-ROUTE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-10",
+      "acceptance": [
+        "AC-006",
+        "AC-035",
+        "D-AC-09",
+        "D-AC-10",
+        "D-AC-12",
+        "R4-AC-13"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-011",
+        "WO-012",
+        "WO-014",
+        "WO-023",
+        "R4-WO-03",
+        "R4-WO-11"
+      ],
+      "tests": "OPENCODE_API_KEY child-process env bound; missing/401/403 fail-closed; no secret persisted",
+      "receipts": [
+        "direct-auth-preflight.json",
+        "secret-scan.json",
+        "credential-launcher.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-DIRECT-ROUTE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "D-REQ-11",
+      "acceptance": [
+        "AC-012",
+        "AC-015",
+        "AC-016",
+        "AC-021",
+        "AC-044",
+        "AC-046",
+        "D-AC-10"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-007",
+        "WO-008",
+        "WO-015",
+        "WO-023"
+      ],
+      "tests": "official Go metadata used as candidate-catalog donor; unlisted parallel/code-mode/subagent still require native tool oracle",
+      "receipts": [
+        "capability-contract.json",
+        "native-e2e.json",
+        "model-identity-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-MODEL-IDENTITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-01",
+      "acceptance": [
+        "R4-AC-01",
+        "R4-AC-02",
+        "R4-AC-30"
+      ],
+      "work_orders": [
+        "R4-WO-14",
+        "R4-WO-18"
+      ],
+      "tests": "intent/source/traceability audit + independent review",
+      "receipts": [
+        "r4-intent-audit.json",
+        "r4-independent-review.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-PREOPEN-INTENT"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-02",
+      "acceptance": [
+        "R4-AC-03",
+        "R4-AC-28"
+      ],
+      "work_orders": [
+        "R4-WO-06",
+        "R4-WO-14",
+        "R4-WO-15"
+      ],
+      "tests": "staged loop ledger + full v0.1 scope coverage + two-axis gate audit",
+      "receipts": [
+        "r4-loop-state.json",
+        "r4-scope-gate.json",
+        "future-intents.tsv"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-PREOPEN-LOOP"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-03",
+      "acceptance": [
+        "R4-AC-07"
+      ],
+      "work_orders": [
+        "R4-WO-17"
+      ],
+      "tests": "version/platform floor fail-closed matrix",
+      "receipts": [
+        "version-platform-floor.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-VERSION-FLOOR"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-04",
+      "acceptance": [
+        "R4-AC-04"
+      ],
+      "work_orders": [
+        "R4-WO-02"
+      ],
+      "tests": "tool ledger completeness + dependency negative closure",
+      "receipts": [
+        "tool-ledger-audit.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-TOOL-CLOSURE"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-05",
+      "acceptance": [
+        "R4-AC-09"
+      ],
+      "work_orders": [
+        "R4-WO-05"
+      ],
+      "tests": "capability promotion matrix + drift demotion oracle",
+      "receipts": [
+        "capability-promotion.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-CAPABILITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-06",
+      "acceptance": [
+        "R4-AC-08"
+      ],
+      "work_orders": [
+        "R4-WO-04",
+        "R4-WO-06"
+      ],
+      "tests": "native Codex portable Responses full-conversation/session-stability probe; fail-to-Owner if proxy required",
+      "receipts": [
+        "portable-responses-receipt.json",
+        "capability-spike.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-PORTABLE-RESPONSES"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-07",
+      "acceptance": [
+        "R4-AC-12"
+      ],
+      "work_orders": [
+        "R4-WO-08"
+      ],
+      "tests": "per-host binding schema and independent native receipts",
+      "receipts": [
+        "desktop-binding.json",
+        "hermes-binding.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-HOST-BINDING"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-08",
+      "acceptance": [
+        "R4-AC-05",
+        "R4-AC-13"
+      ],
+      "work_orders": [
+        "R4-WO-03",
+        "R4-WO-11"
+      ],
+      "tests": "auth-mode exclusivity + credential launcher negative tests",
+      "receipts": [
+        "auth-exclusivity.json",
+        "credential-launcher.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-AUTH-EXCLUSIVITY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-09",
+      "acceptance": [
+        "R4-AC-10",
+        "R4-AC-11"
+      ],
+      "work_orders": [
+        "R4-WO-07"
+      ],
+      "tests": "full tool-result loop, Apply Patch, Code Mode, parallel, Subagent, Compaction/Resume oracles",
+      "receipts": [
+        "native-tool-loop.json",
+        "native-session.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-NATIVE-TOOLS"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-10",
+      "acceptance": [
+        "R4-AC-06"
+      ],
+      "work_orders": [
+        "R4-WO-09"
+      ],
+      "tests": "optional-feature quarantine + preserved-surface baseline diff",
+      "receipts": [
+        "preserved-surface-diff.json",
+        "optional-quarantine.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-PRESERVED-SURFACE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-11",
+      "acceptance": [
+        "R4-AC-16"
+      ],
+      "work_orders": [
+        "R4-WO-10"
+      ],
+      "tests": "transaction lock/crash/conflict/idempotence/rollback/LKG drills",
+      "receipts": [
+        "transaction-drills.json",
+        "rollback-receipt.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-TRANSACTION"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-12",
+      "acceptance": [
+        "R4-AC-20",
+        "R4-AC-21",
+        "R4-AC-30"
+      ],
+      "work_orders": [
+        "R4-WO-13"
+      ],
+      "tests": "AES Assurance exact-set receipt + conjunctive release gate",
+      "receipts": [
+        "aes-assurance-receipt.json",
+        "release-gate.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-ASSURANCE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-13",
+      "acceptance": [
+        "R4-AC-19"
+      ],
+      "work_orders": [
+        "R4-WO-12"
+      ],
+      "tests": "sealed A/B protocol + all-attempt paired raw analysis",
+      "receipts": [
+        "ab-protocol.json",
+        "ab-gain-report.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-AB"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-14",
+      "acceptance": [
+        "R4-AC-22"
+      ],
+      "work_orders": [
+        "R4-WO-14"
+      ],
+      "tests": "RACI/single-writer/role-separation audit",
+      "receipts": [
+        "raci-audit.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-RACI"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-15",
+      "acceptance": [
+        "R4-AC-23"
+      ],
+      "work_orders": [
+        "R4-WO-14"
+      ],
+      "tests": "unattended loop dry-run with checkpoints/resume/stop/retry",
+      "receipts": [
+        "autonomy-dry-run.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-AUTONOMY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-16",
+      "acceptance": [
+        "R4-AC-05",
+        "AC-036",
+        "R4-AC-24"
+      ],
+      "work_orders": [
+        "R4-WO-03",
+        "R4-WO-11",
+        "R4-WO-15"
+      ],
+      "tests": "route separation + credential source + non-normative future intent preservation",
+      "receipts": [
+        "auth-exclusivity.json",
+        "credential-launcher.json",
+        "future-intents.tsv"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-ROUTE-CREDENTIAL"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-17",
+      "acceptance": [
+        "R4-AC-26",
+        "R4-AC-18"
+      ],
+      "work_orders": [
+        "R4-WO-18",
+        "R4-WO-11"
+      ],
+      "tests": "additive revision preserving R3/archive + fresh public clone readback",
+      "receipts": [
+        "predecessor-integrity.json",
+        "fresh-clone-readback.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-REGRESSION"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-18",
+      "acceptance": [
+        "R4-AC-27"
+      ],
+      "work_orders": [
+        "R4-WO-16"
+      ],
+      "tests": "governance efficiency, digest cache, partial re-verification and duplicate-manual-gate audit",
+      "receipts": [
+        "governance-efficiency-audit.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-GOVERNANCE"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-19",
+      "acceptance": [
+        "R4-AC-25"
+      ],
+      "work_orders": [
+        "R4-WO-13"
+      ],
+      "tests": "receipt schema, observability and RCA regression audit",
+      "receipts": [
+        "receipt-schema-audit.json",
+        "rca-ledger.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-RECEIPT"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-20",
+      "acceptance": [
+        "R4-AC-24"
+      ],
+      "work_orders": [
+        "R4-WO-15"
+      ],
+      "tests": "non-normative future-intent register provenance audit",
+      "receipts": [
+        "future-intents.tsv"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-FUTURE-INTENTS"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-21",
+      "acceptance": [
+        "R4-AC-17"
+      ],
+      "work_orders": [
+        "R4-WO-01"
+      ],
+      "tests": "product artifact tree + CLI/flags/exit/state/receipt/launcher contract test",
+      "receipts": [
+        "interface-contract.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-CLI-INTERFACE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-22",
+      "acceptance": [
+        "R4-AC-13",
+        "R4-AC-18"
+      ],
+      "work_orders": [
+        "R4-WO-11"
+      ],
+      "tests": "child/grandchild/MCP/hook credential canary and redaction audit",
+      "receipts": [
+        "credential-canary.json",
+        "secret-scan.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-SECRET-BOUNDARY"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    },
+    {
+      "req": "R4-REQ-23",
+      "acceptance": [
+        "R4-AC-18"
+      ],
+      "work_orders": [
+        "R4-WO-11"
+      ],
+      "tests": "public allowlist projector and PII/secret pre-push scan",
+      "receipts": [
+        "privacy-projection.json",
+        "secret-scan.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-PUBLIC-EVIDENCE"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-24",
+      "acceptance": [
+        "R4-AC-26"
+      ],
+      "work_orders": [
+        "R4-WO-13"
+      ],
+      "tests": "deterministic manifest and cross-manifest/predecessor integrity verifier",
+      "receipts": [
+        "manifest-integrity.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-MANIFEST"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-25",
+      "acceptance": [
+        "R4-AC-21",
+        "R4-AC-28"
+      ],
+      "work_orders": [
+        "R4-WO-13",
+        "R4-WO-14"
+      ],
+      "tests": "two-axis construction-open vs product-release gate oracle",
+      "receipts": [
+        "two-axis-gate.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-TWO-AXIS"
+      ],
+      "receipt_schema": "CMITPPreOpenAuditV1"
+    },
+    {
+      "req": "R4-REQ-26",
+      "acceptance": [
+        "R4-AC-29"
+      ],
+      "work_orders": [
+        "R4-WO-06"
+      ],
+      "tests": "pre-rollout isolated capability feasibility spikes",
+      "receipts": [
+        "capability-spike.json"
+      ],
+      "oracle_ids": [
+        "ORACLE-R4-CAPABILITY-SPIKE"
+      ],
+      "receipt_schema": "CMITPReceiptV2"
+    }
+  ]
+}

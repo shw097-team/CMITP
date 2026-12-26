@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4ConstructionLease",
+  "lease_id": "CMITP-v0.1.0-R4-CONSTRUCTION-LEASE-2026-12-26",
+  "authority_ref": "user:2026-12-26-r4-ambp-authorization",
+  "owner_request_ref": "report/r4/OWNER-REQUEST.md",
+  "status": "BOUNDED_OWNER_DELEGATION",
+  "scope_state": "OPEN",
+  "purpose": "Govern R4 AMBP authoring/repair and define the machine-readable envelope for downstream CMITP v0.1 construction stages; it does not grant product release.",
+  "route": {
+    "formal_endpoint": "https://opencode.ai/inference/go/openai/v1",
+    "wire_api": "responses",
+    "env_key": "OPENCODE_API_KEY",
+    "model": "deepseek-v4.1-flash",
+    "legacy_route": "baseline A / Owner manual fallback only",
+    "auto_fallback": false
+  },
+  "allowed_paths_for_r4_authoring": [
+    "CMITP/**",
+    "report/r4/**",
+    "scripts/r4*.py",
+    "scripts/inspect_host.py",
+    "scripts/build_admission.py",
+    "scripts/build_release_manifest.py",
+    "AMBP/ADMISSION.json",
+    "AMBP/README.md",
+    "README.md",
+    "AGENTS.md",
+    "RELEASE-MANIFEST.json",
+    ".gitignore",
+    "PLAN.md",
+    "TASKS.md",
+    "VERIFY.md",
+    "CLOSEOUT.md",
+    "HANDOFF.md"
+  ],
+  "read_only_paths": [
+    "source/**",
+    "run/**",
+    "direct-revision/**",
+    "report/ambp-sources.json",
+    "report/ambp-bundle/**",
+    "report/traceability.json",
+    "archive/**",
+    "AMBP/history/**"
+  ],
+  "forbidden_effects": [
+    "write real host user config without the downstream transactional host-mutation gate",
+    "persist any API key, token, Authorization header, or credential-file content",
+    "modify archive/** or AMBP/history/**",
+    "add a persistent runtime, gateway, proxy, model router, secret vault, or Codex fork",
+    "switch directly from official direct to Legacy or loopback automatically",
+    "use unverified listener loopback or send OpenAI auth to an unverified listener",
+    "bypass qualification by setting unverified capability booleans to true"
+  ],
+  "hosts": {
+    "formal_hosts": [
+      "GPT Desktop local Codex",
+      "Hermes Codex CLI/App Server"
+    ],
+    "isolation_rule": "Qualification first runs in isolated CODEX_HOME/session/cache. Real host config mutation requires an independent thin controller, lock and quiesce/readback; it must not occur inside the same reasoning process being modified."
+  },
+  "bounds": {
+    "wall_clock_seconds_per_command": 600,
+    "max_subagents": 4,
+    "paid_calls_per_stage_max": 8,
+    "paid_output_tokens_per_request_max": 512,
+    "paid_retry_limit": 0,
+    "nonpaid_retry_limit": 2,
+    "per_run_validity_hours": 24,
+    "quota_source": "Owner existing OpenCode Go subscription",
+    "stop_on": [
+      "401",
+      "402",
+      "403",
+      "429",
+      "quota_exhausted",
+      "budget_unknown",
+      "secret_or_pii_detected",
+      "route_mismatch",
+      "subject_digest_changed",
+      "unexpected_host_state"
+    ]
+  },
+  "checkpoint": {
+    "receipt_schema": "CMITPReceiptV2",
+    "state_root": "CMITP/state or report/r4/verification during AMBP authoring",
+    "require_subject_ref": true,
+    "require_candidate_sha256": true,
+    "require_run_id": true,
+    "require_oracle_id": true,
+    "require_environment_ref": true,
+    "resume_rule": "resume only when subject/candidate digest and lease bounds match the last APPLIED receipt",
+    "unknown_effect_rule": "reconcile UNKNOWN before any retry; never blind-retry an unresolved effect",
+    "graceful_abort_rule": "release locks, preserve raw receipts, restore managed fields through masked journal if mutation was partially applied"
+  },
+  "routine_automation": [
+    "inventory and read-only inspect",
+    "plan and masked diff",
+    "isolated CODEX_HOME qualification",
+    "bounded non-mutating tests and receipt capture",
+    "RCA, repair and same-oracle regression"
+  ],
+  "owner_reserved": [
+    "product RELEASED declaration",
+    "secret rotation/revocation or credential-boundary exception",
+    "sandbox/approval/security downgrade",
+    "scope change away from official Responses direct / no-auto-fallback",
+    "real-host mutation outside this lease and its downstream transactional gate",
+    "budget/quota increase or multi-key quota workaround",
+    "formal external J5/host attestation claim"
+  ],
+  "current_authoring_turn": {
+    "real_host_config_mutation_exercised": false,
+    "paid_direct_probe_evidence": "report/r4/evidence/direct-route-r4.json",
+    "direct_probe_authorization_ref": "user:2026-12-26-r4-ambp-authorization"
+  },
+  "limitations": [
+    "This is a machine-readable policy/authorization envelope, not a cryptographic Owner signature.",
+    "The per-stage caps constrain downstream automation; current paid probe evidence was produced before this file was materialized under the same Owner authorization."
+  ]
+}

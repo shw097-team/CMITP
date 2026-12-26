@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shw097-team/CMITP/schemas/cli-json-envelope.schema.json",
+  "title": "CMITP CLI JSON Envelope v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "ok",
+    "command",
+    "host",
+    "subject_ref",
+    "receipt_path",
+    "data",
+    "warnings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "CMITPCLIEnvelope"
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "command": {
+      "enum": [
+        "inspect",
+        "plan",
+        "install",
+        "doctor",
+        "rollback",
+        "launch"
+      ]
+    },
+    "host": {
+      "type": "string"
+    },
+    "subject_ref": {
+      "type": "string"
+    },
+    "receipt_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": false
+}

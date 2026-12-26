@@ -1,0 +1,43 @@
+task_id	depends_on	write_scope	expected
+WO-001		run/host-inventory	雙宿主唯讀盤點：binary/version/user/CODEX_HOME/profile/override，遮罩敏感值；CLI 僅列獨立驗證路徑，不新增第三正式宿主。
+WO-002		run/provider-inventory	盤點 Legacy baseline 與官方 Go direct：現有 desktop_router/opencode_go 舊設定、官方 endpoint https://opencode.ai/inference/go/openai/v1、wire_api responses、env OPENCODE_API_KEY、/models 與 /usage 非計費探測；不重用 /zen/go/v1 作 direct。
+WO-003	WO-001,WO-002	run/baseline-receipt	凍結遮罩配置摘要與欄位 diff；CMITP backup/journal 不含 secret，rollback 只還原 managed fields。
+WO-004	WO-003,R4-WO-04	run/baseline-results	在 R4-WO-04 通過後執行調校前真實工程基線與可得用量/耗時作為 A/B 的 A；Legacy baseline 的 listener trust preflight 必須先通過或隔離在已驗證 listener/auth 邊界，否則停止 A/B。
+WO-005		run/donor-lock	隔離下載 DeepSeek v1.7.0 donor、保存 SHA-256、審查 script 與允許欄位，不執行。
+WO-006	WO-001,WO-005	run/schema-report	以目標 Codex 版本核對 catalog/profile schema、profile layer 與其他模型保留行為。
+WO-007	WO-002,WO-005	run/capability-contract	以 OpenCode Go /inference/go/v1/models metadata 與 Codex schema 建 capability contract：1M context、384K output、low/high/max、tools/image/system_updates/effort_updates；平行/CodeMode/Subagent 留待 E2E。
+WO-008	WO-006,WO-007	run/candidate-catalog	生成候選適配 Catalog；未證能力保守，不覆蓋其他模型。
+WO-009	WO-008	run/candidate-profile	生成 official direct profile：model=deepseek-v4.1-flash、model_provider=opencode-go、官方 Responses base URL、自有 catalog；另定 Desktop root activation 與 Hermes profile 映射。
+WO-010	WO-005,WO-008,WO-009	run/lock-manifest	建立版本鎖；正式發布不留必要版本/hash 空值，identity 無證據只能 DOCUMENTED_ALIAS。
+WO-011	WO-003,WO-010	run/readonly-tools	實作 inspect/plan 唯讀與遮罩差異，零寫入、零祕密；顯示 direct provider/profile/root switch diff 與 Legacy fallback 分離。
+WO-012	WO-011,R4-WO-06,R4-WO-07,R4-WO-14	run/install	在 capability spike、native tool-loop oracle 與最小 LOOP skeleton 通過後實作 direct install；以不含 secret 的遮罩 diff/journal 新增 managed provider/profile/root switch，保留 Legacy blocks，衝突停手。
+WO-013	WO-012	run/doctor-rollback	doctor 驗 direct endpoint/wire/env/catalog/model 與無 loopback；rollback 只還原 managed fields（遮罩 diff/journal，不建立 raw secret backup），測中斷/檔案鎖/外部修改/缺少 env。
+WO-014	WO-013,WO-024,R4-WO-05	run/static-ac	配置/安全/靜態 AC 與 sentinel secret、ACL、官方 direct 身分測試。
+WO-015	WO-014,R4-WO-07	run/cli-e2e	CLI Native E2E：真實隔離工作區的模型、工具、錯誤、取消、resume。
+WO-016	WO-014	run/desktop-e2e	Desktop 本機 Codex Native E2E 真實任務 receipt。
+WO-017	WO-015,R4-WO-08	run/hermes-e2e	Hermes 實際 Codex 接線官方 direct profile Native E2E；不得以 CLI shell 結果替代。
+WO-018	WO-015,WO-016,WO-017	run/regression	AES/CKRS/PA-ASES 必要能力回歸與其他模型回歸。
+WO-019	WO-004,WO-018,R4-WO-12	run/gain-report	預註冊分層交錯 A/B，計入全部失敗/重試/成本；至少一項可重現協作或效率增益且品質非劣。
+WO-020	WO-013,WO-019	run/lifecycle	獨立安裝/升級/中斷/rollback/LKG 可回復驗收。
+WO-021	WO-020	run/acceptance	由既有 AES Assurance 執行正式驗收，不借宿主結果。
+WO-022	WO-021	run/release-handoff	Release Grant/LKG 與 H&C handoff；未過閘門不得 RELEASED。
+WO-023	WO-002,WO-007	run/direct-auth-preflight	官方 direct 非計費 preflight：/inference/go/v1/models 200 且 deepseek-v4.1-flash 存在、/v1/usage 200、啟動 env OPENCODE_API_KEY 注入可用且不外洩；無 env/401/403 fail-closed。
+WO-024	WO-008,WO-009,WO-012,WO-013,WO-023	run/direct-activation	官方 direct 啟用與 readback：Desktop root／Hermes profile 都指向官方 provider 與 deepseek-v4.1-flash，direct session 無 127.0.0.1:10102；Legacy blocks 保留但 inactive；使用 WO-013 的一鍵 rollback 回 Legacy LKG。
+R4-WO-01	WO-006,WO-011	CMITP/scripts/cmitp.ps1; CMITP/config	實作產品樹/CLI/狀態/回執契約：CMITP/、config/、scripts/cmitp.ps1、state/receipts、inspect/plan/install/doctor/rollback/launch、exit/JSON schema與 launcher。
+R4-WO-02	WO-005,WO-008	report/r4/acceptance/tools-technologies.tsv; CMITP/	建立版本化 Tool & Dependency Ledger，實作負向依賴閉包檢查；拒用/延後第三方不得成必要依賴。
+R4-WO-03	WO-002,WO-023,R4-WO-01,R4-WO-04	CMITP/scripts; CMITP/tests	實作認證模式互斥與受控 launcher：host 啟動 child env 注入 OPENCODE_API_KEY；Console 只讀；缺 env/401/403/429 fail-closed。
+R4-WO-04	WO-002,WO-007,WO-023	CMITP/config; CMITP/tests	先在隔離 native Codex 驗測 portable Responses：偵測 previous_response_id 是否被使用/拒絕；只可用原生 config/flag 讓 Codex 重播完整 conversation，保留 session header/prefix 與工具結果；若必須自建 adapter/proxy 才能運作，立即 STOP/HOLD 並回 Owner，不實作 gateway。
+R4-WO-05	WO-007,WO-008,WO-023,R4-WO-04,R4-WO-06	CMITP/config; CMITP/tests	建立 capability promotion matrix、drift 偵測與重新資格化；UNVERIFIED_PENDING 保持 false/null/observe；CONFIRMED_UNSUPPORTED 必須 HOLD/Owner 新 revision。
+R4-WO-06	WO-008,WO-009,WO-023,R4-WO-03,R4-WO-04	run/r4/native-spike	在 install/rollout 前完成隔離宿主 capability feasibility spike：Apply Patch、Code Mode、parallel、Subagent、Compaction/Resume、errors/cancel/image；不支援留 observe/waiver。
+R4-WO-07	WO-008,WO-009,WO-023,R4-WO-03,R4-WO-04,R4-WO-06	CMITP/tests/qualification	在 install/rollout 前建 native tool-loop oracle harness：同回合多工具、tool-result 回送、Apply Patch diff、Code Mode、錯誤/取消/超時。
+R4-WO-08	WO-001,WO-012,WO-024,R4-WO-03	report/r4/evidence/host-binding	實作 Desktop/Hermes Host Binding schema、per-host inventory 與 native receipt；各自 binary path/hash/version、masked user、CODEX_HOME、profile/override、launch method、env presence 與 effective config。Hermes install-state lock 權限不足時記錄 Owner/install-owner remediation gate 並 fail-closed，不捏造 receipt。
+R4-WO-09	WO-003,WO-012,R4-WO-02	CMITP/config; CMITP/tests	實作 optional/vendor feature quarantine 與 preserved-surface baseline diff；MCP、Skills/Plugins、其他 provider/model、sessions、sandbox/approval、auth 保留。
+R4-WO-10	WO-013,WO-020,R4-WO-03,R4-WO-09	CMITP/state; CMITP/tests	以獨立薄 controller（非常駐、與宿主內 Agent 行程分離）執行檔鎖、quiesce/重啟、中斷、崩潰、外部修改、三方衝突、冪等、rollback/LKG、無 secret 備份演練。
+R4-WO-11	WO-011,R4-WO-03,R4-WO-08	CMITP/scripts; report/r4/evidence	執行 child/grandchild/MCP/hook credential canary 與 public privacy projector/PII-secret scan；命中即停手/禁止 push。
+R4-WO-12	WO-004,R4-WO-07,R4-WO-08,R4-WO-11	run/r4/ab	封存 A/B protocol、Legacy baseline A listener-trust/auth 邊界與 per-arm 隔離 CODEX_HOME/session/cache trial harness：固定控制、交錯、全嘗試/失敗/重試/成本、品質非劣與不可事後改門檻。
+R4-WO-13	WO-010,WO-021,R4-WO-02,R4-WO-10,R4-WO-12	report/r4/verification	整合 AES Assurance exact-set、決定性 manifest/cross-verifier、archive/R3 immutability 與 release gate receipts。
+R4-WO-14	WO-011,R4-WO-01	run/r4/autonomy	在 install/rollout 前完成最小無人值守 LOOP skeleton：驗證 construction-lease、checkpoint/resume/stop/graceful abort/retry 與 receipt；之後用同一 LOOP 執行 S1→S5 dry-run，不以 S0-S2 充當。
+R4-WO-15	R4-WO-02,R4-WO-03	report/r4/acceptance/future-intents.tsv	建立非規範 future-intents register，保留來源長期延展意圖與定位（Provider 收斂、Credential Binding/Rotation、OS-native store、更新/診斷/遷移、選配自然語言入口/Plugin-Skill、多模型 Profiles、自舉）；不虛構版本、不提升為 v0.1 驗收 gate、不冒稱實作。
+R4-WO-16	WO-011,R4-WO-02,R4-WO-14	report/r4/audits/governance-efficiency.md	執行治理效率審查：每義務一機器 gate、digest 快取/局部重驗、移除重複人工關卡；保留秘密/安全/發布 fail-closed。
+R4-WO-17	WO-006,WO-023,R4-WO-04	CMITP/config; CMITP/tests	建立版本/platform floor registry 與不支援版本/schema/路徑/編碼 fail-closed 測試矩陣。
+R4-WO-18	WO-022,R4-WO-13,R4-WO-14,R4-WO-16	report/r4/verification; GitHub	發布與 fresh public clone readback：active R4、R3/archive 不可變、manifest/audit/bundle 全重驗、無秘密/PII。

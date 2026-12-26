@@ -1,0 +1,5 @@
+id	source_intent	intent_summary	source_refs	disposition	boundary
+FI-01	Provider/接入收斂	整合本機既有 OpenCode Go 接入套件、配置、Provider／Model 路由與冗餘接線（來源長期延展）。	source/CMITP v0.1.0_討論.md:6116-6123; source/CMITP v0.1.0_方案.md:253-267	NON_NORMATIVE_FUTURE	不屬於本次 CMITP v0.1.0 AMBP 驗收；不新增版本；禁止自動落成 runtime/gateway
+FI-02	Credential Binding & Rotation	API Key 安全儲存、更換、有效憑證引用、雙宿主生效及回復；OS-native credential store（Windows Credential Manager / PowerShell SecretManagement / DPAPI），非自建 Secret Vault。	source/CMITP v0.1.0_討論.md:4996-5010,6128-6132	NON_NORMATIVE_FUTURE	v0.1 只 env_key；本項非本次 gate；禁止多 Key 配額規避
+FI-03	Unified Lifecycle Management	更新、診斷、配置遷移、選配自然語言管理入口、選配 Codex Plugin/Skill、多模型 Profiles。	source/CMITP v0.1.0_討論.md:6136-6143,6258	NON_NORMATIVE_FUTURE	本次不新增版本或驗收；選配入口不得成為默認 runtime
+FI-04	完整原始意圖收斂	長期整合全部核定責任、能力保真與整體工程收斂；不以此擴大本次 CMITP v0.1.0 的既定 REQ/AC。	source/CMITP v0.1.0_討論.md:6146-6154	NON_NORMATIVE_FUTURE	本 AMBP 僅驗收 v0.1.0；未來由 Owner 明確新授權/revision 決定

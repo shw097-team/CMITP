@@ -1,0 +1,8 @@
+node	action	required_input_or_effect	fail_closed_condition	receipt
+L0	Bind + authorize	Owner explicit envelope + hashes + available tools	Deny if scope missing/secret/unauthorized route	r4-authorization-and-toolchain.json
+L1	Plan + validate	DAG acyclic, requirements→AC→WO→oracle mapped, source/schema/toolchain valid	Hold if unmapped requirement/AC/WO or unsupported platform	r4-trace-audit.json
+L2	Execute bounded stage	Single writer; time-boxed command; secret-free env; paid call lease	Stop/branch on failure, timeout, budget, locked file, conflict	stage-execution.json
+L3	Readback + test	Real outputs/diffs, oracle exit codes, raw receipts, secret/PII scan	Fail if no raw or mismatch; no self-assert PASS	stage-readback.json
+L4	RCA + repair	Root-cause record, at most 2 strategies per root cause, same oracle regression	Escalate/block after limit; UNKNOWN reconcile first	rca-and-regression.json
+L5	Independent gate	Fresh reviewer/AES Assurance bound to subject digest	No PASS without raw exact-set; no self-signed substitute	independent-review.json
+L6	Commit/publish or rollback	Semantic commit/push only after all gates; fresh clone readback	Fail closed on secret/manifest drift; rollback to LKG	publish-or-rollback.json

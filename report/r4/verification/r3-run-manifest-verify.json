@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "kind": "ManifestVerification",
+  "manifest_sha256": "7058369f4d1d1df6c4323beb97aea5e6fa492ee431dc36c1168d72ded89f6ac4",
+  "file_count_manifest": 211,
+  "file_count_actual": 211,
+  "canonical_report": "research-report.md",
+  "missing": [],
+  "unlisted": [],
+  "hash_mismatch": [],
+  "bytes_mismatch": [],
+  "unsafe_paths": [],
+  "duplicate_canonical": [],
+  "errors": []
+}

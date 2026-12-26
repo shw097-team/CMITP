@@ -1,0 +1,35 @@
+oracle_id	phase	description	command_ref	expected_exit	receipt_schema	status
+ORACLE-R3-STATIC-IDENTITY	IMPLEMENTATION_QUALIFICATION	product identity/version/no-AES-dependency static audit	python -B scripts/validate_r4_ledgers.py	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R3-DIRECT-CONFIG	IMPLEMENTATION_QUALIFICATION	direct provider/profile/catalog schema and config isolation	future isolated CODEX_HOME config oracle (WO-006/WO-008/WO-009)	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R3-CAPABILITY-MATRIX	IMPLEMENTATION_QUALIFICATION	capability matrix with model∩provider∩harness∩policy evidence	future native oracle per WO-007/WO-014/WO-015	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R3-CONFIG-SECURITY	IMPLEMENTATION_QUALIFICATION	configuration transaction, preservation, secret boundary and auth exclusivity	future isolated transaction/security oracle per WO-010/WO-011/WO-012/WO-013	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R3-HOST-E2E	IMPLEMENTATION_QUALIFICATION	Desktop/Hermes native task and independent receipts	future native task oracle per WO-015/WO-016/WO-017	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R3-LIFECYCLE-ASSURANCE	RELEASE_GATE	rollback/LKG/A-B/assurance and release gate	future FDE/AES/CKRS assurance oracle per WO-019/WO-020/WO-021/WO-022	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-DIRECT-ROUTE	IMPLEMENTATION_QUALIFICATION	official Go direct route and Legacy negative boundary	report/r4/evidence/direct-route-r4.json	0	CMITPReceiptV2	OBSERVED_HTTP_ONLY
+ORACLE-R4-MODEL-IDENTITY	IMPLEMENTATION_QUALIFICATION	model identity/canonical alias and Fast/Free rejection	direct-revision/evidence/official-go-evidence.json; report/r4/evidence/direct-route-r4.json	0	CMITPReceiptV2	OBSERVED_HTTP_ONLY
+ORACLE-R4-TRANSACTION	IMPLEMENTATION_QUALIFICATION	transaction lock/quiesce/diff/rollback/LKG preservation	future isolated transaction oracle per R4-WO-10	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-AB	IMPLEMENTATION_QUALIFICATION	sealed paired interleaved A/B with all attempts and per-arm isolation	future sealed A/B oracle per R4-WO-12	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-CAPABILITY	IMPLEMENTATION_QUALIFICATION	capability qualification/demotion matrix	future native oracle per R4-WO-05	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-PORTABLE-RESPONSES	IMPLEMENTATION_QUALIFICATION	native Codex portable Responses previous_response_id/complete-conversation oracle	future isolated native Codex probe per R4-WO-04; no adapter/proxy allowed	0	CMITPReceiptV2	HTTP_PROBE_ONLY_NATIVE_NOT_RUN
+ORACLE-R4-HOST-BINDING	IMPLEMENTATION_QUALIFICATION	Desktop/Hermes independent host binding receipt	future per-host oracle per R4-WO-08	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-AUTH-EXCLUSIVITY	IMPLEMENTATION_QUALIFICATION	auth mode exclusivity and launcher negative tests	future credential/launcher oracle per R4-WO-03/R4-WO-11	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-NATIVE-TOOLS	IMPLEMENTATION_QUALIFICATION	native tool/session loop oracle with real diff/tool trace	future native tool/session oracle per R4-WO-06/R4-WO-07	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-PRESERVED-SURFACE	IMPLEMENTATION_QUALIFICATION	non-managed surface baseline diff and optional feature quarantine	future isolated install diff oracle per R4-WO-09	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-ASSURANCE	RELEASE_GATE	local AES/FDE/CKRS exact-set and formal release gate boundary	python -B scripts/validate_r4_ledgers.py; manifest verify; report-audit	0	CMITPReceiptV2	LOCAL_STRUCTURAL_ONLY
+ORACLE-R4-RACI	CONSTRUCTION_OPEN_AUDIT	single-writer/controller/maker/reviewer/publisher separation	report/r4/audits/01-original-intent-fidelity.md; report/r4/evidence/self-audit.json	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-AUTONOMY	IMPLEMENTATION_QUALIFICATION	lease-bound unattended loop with checkpoints/fault injection	future S1-S5 loop dry-run per R4-WO-14 and construction-lease.json	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-ROUTE-CREDENTIAL	CONSTRUCTION_OPEN_AUDIT	route separation and credential-source policy	report/r4/audits/04-drift-coverage.md; report/r4/construction-lease.json	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-REGRESSION	CONSTRUCTION_OPEN_AUDIT	R3 immutability and R4 additive regression	python -B scripts/validate_r4_ledgers.py; CKRS manifest-verify	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-GOVERNANCE	CONSTRUCTION_OPEN_AUDIT	one machine gate per obligation and no duplicate manual gate	report/r4/audits/governance-efficiency.md	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-RECEIPT	CONSTRUCTION_OPEN_AUDIT	receipt schema v2 and evidence trace audit	report/r4/audits/07-integration-regression.md; report/r4/acceptance/receipt-contract.tsv	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-FUTURE-INTENTS	CONSTRUCTION_OPEN_AUDIT	non-normative future intent register provenance/anti-version-invention	report/r4/audits/05-feasibility-automation.md; report/r4/acceptance/future-intents.tsv	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-CLI-INTERFACE	IMPLEMENTATION_QUALIFICATION	CMITP CLI argv/stdout/stderr/exit/JSON envelope interface	future isolated CLI oracle per R4-WO-01 and acceptance/cli-interface.tsv	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-SECRET-BOUNDARY	IMPLEMENTATION_QUALIFICATION	secret/PII boundary and canary scan	report/r4/audits/04-drift-coverage.md; future canary per R4-WO-11	0	CMITPReceiptV2	PREOPEN_SCAN_ONLY
+ORACLE-R4-PUBLIC-EVIDENCE	CONSTRUCTION_OPEN_AUDIT	public evidence allowlist/redaction and no PII/secret	report/r4/audits/04-drift-coverage.md	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-MANIFEST	CONSTRUCTION_OPEN_AUDIT	deterministic manifests, missing/extra/hash/bytes/unsafe-path/duplicate and predecessor checks	CKRS manifest-verify + scripts/build_release_manifest.py verify	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-TWO-AXIS	CONSTRUCTION_OPEN_AUDIT	two-axis construction-open vs product-release gate boundary	report/r4/audits/06-conflicts-blockers.md; report/r4/evidence/self-audit.json	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-CAPABILITY-SPIKE	IMPLEMENTATION_QUALIFICATION	pre-rollout isolated capability feasibility spike	future isolated spike per R4-WO-06	0	CMITPReceiptV2	PLANNED_NOT_RUN
+ORACLE-R4-PREOPEN-INTENT	CONSTRUCTION_OPEN_AUDIT	intent/source/reverse coverage audit	report/r4/audits/01-original-intent-fidelity.md	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-PREOPEN-LOOP	CONSTRUCTION_OPEN_AUDIT	DAG/stage/full-v0.1-loop admissibility audit	report/r4/audits/05-feasibility-automation.md	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-TOOL-CLOSURE	CONSTRUCTION_OPEN_AUDIT	named tool coverage and negative dependency closure audit	report/r4/audits/04-drift-coverage.md	0	CMITPPreOpenAuditV1	PASS
+ORACLE-R4-VERSION-FLOOR	IMPLEMENTATION_QUALIFICATION	version/platform floor registry and fail-closed matrix	future version-floor test oracle per R4-WO-17	0	CMITPReceiptV2	PLANNED_NOT_RUN

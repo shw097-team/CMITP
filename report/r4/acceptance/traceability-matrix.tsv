@@ -1,0 +1,73 @@
+requirement	acceptance	work_orders	oracle_ids	receipt_schema	tests	receipts
+REQ-001	AC-001,AC-040,AC-048	WO-010,WO-014,WO-022	ORACLE-R3-STATIC-IDENTITY	CMITPReceiptV2	identity/manifest static check	product-identity.json,release-gate.json
+REQ-002	AC-001,AC-041	WO-014,WO-018,WO-020	ORACLE-R3-STATIC-IDENTITY	CMITPReceiptV2	dependency scan + AES regression	static-ac.json,aes-regression.json
+REQ-003	AC-003,AC-004,AC-041	WO-006,WO-009	ORACLE-R3-STATIC-IDENTITY	CMITPReceiptV2	TOML/JSON schema + isolated profile readback	schema-report.json,profile-readback.json
+REQ-004	AC-009,AC-010,AC-049	WO-001,WO-011,WO-014,WO-024	ORACLE-R3-STATIC-IDENTITY	CMITPReceiptV2	process/listener inventory; Legacy router only baseline/fallback, direct route no loopback	host-inventory.json,static-ac.json
+REQ-005	AC-011,AC-036,AC-043,D-AC-09,D-AC-11	WO-001,WO-002,WO-003,WO-018,WO-024	ORACLE-R3-DIRECT-CONFIG	CMITPReceiptV2	official Go subscription/auth preserved while direct route replaces loopback target	provider-inventory.json,model-identity-receipt.json,direct-activation-receipt.json
+REQ-006	AC-022,AC-024,AC-025,D-AC-11	WO-015,WO-016,WO-017,WO-024	ORACLE-R3-DIRECT-CONFIG	CMITPReceiptV2	separate Desktop and Hermes direct native task receipts; CLI is verification path only	desktop-e2e.json,hermes-e2e.json,direct-activation-receipt.json
+REQ-007	AC-005,AC-046	WO-002,WO-007,WO-010,WO-011	ORACLE-R3-DIRECT-CONFIG	CMITPReceiptV2	requested model ID + Standard-only identity receipt	model-identity-receipt.json
+REQ-008	AC-002,AC-003	WO-005,WO-006,WO-008,WO-010	ORACLE-R3-DIRECT-CONFIG	CMITPReceiptV2	donor isolated download/hash/manual review	donor-lock.json,schema-report.json
+REQ-009	AC-003,AC-012,AC-015,AC-016,AC-021,AC-044	WO-006,WO-007,WO-008,WO-015	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	capability intersection matrix + negative probes	capability-contract.json,native-e2e.json
+REQ-010	AC-012	WO-007,WO-009,WO-015	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	real reasoning effort request/response and usage check	model-identity-receipt.json,native-e2e.json
+REQ-011	AC-020,AC-044	WO-006,WO-008,WO-015	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	long-context compaction/handover oracle	native-e2e.json,compaction-trace.json
+REQ-012	AC-014	WO-008,WO-015	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	baseline fail -> apply patch -> tests pass	native-e2e.json
+REQ-013	AC-013,AC-015	WO-007,WO-008,WO-015	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	multi-turn tool + code-mode search/read/edit/test/result trace	capability-contract.json,native-e2e.json
+REQ-014	AC-016,AC-017	WO-007,WO-008,WO-015	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	same-turn multi-call trace + complete error/result oracle	native-e2e.json
+REQ-015	AC-021	WO-015,WO-018	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	real parent-to-child delegation trace	native-e2e.json
+REQ-016	AC-018,AC-019,AC-020	WO-015,WO-016,WO-017	ORACLE-R3-CAPABILITY-MATRIX	CMITPReceiptV2	cancel/interrupt/resume/compaction long-task sequence	native-e2e.json
+REQ-017	AC-005,AC-036,AC-043	WO-002,WO-009,WO-014,WO-019	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	no Fast/free/paid fallback config+route audit	static-ac.json,model-identity-receipt.json
+REQ-018	AC-041	WO-001,WO-002,WO-011	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	read-only filesystem/process snapshot before/after inspect	host-inventory.json,provider-inventory.json,readonly-proof.json
+REQ-019	AC-042	WO-011	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	plan preflight masked diff, zero-write sentinel test	plan-diff.json,readonly-proof.json
+REQ-020	AC-003,AC-004,AC-041,AC-042	WO-006,WO-008,WO-009,WO-012	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	staged minimal apply/readback in isolated CODEX_HOME	profile-readback.json,install-receipt.json
+REQ-021	AC-008,AC-045	WO-003,WO-011,WO-012,WO-014	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	non-managed-field baseline diff	baseline-receipt.json,install-receipt.json
+REQ-022	AC-026	WO-012,WO-020	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	repeat install no-op/idempotence test	lifecycle-receipt.json
+REQ-023	AC-002,AC-040,AC-046	WO-005,WO-010	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	lock source/hash/version completeness and identity fields	donor-lock.json,cmitp.lock.json
+REQ-024	AC-030,AC-049	WO-013	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	doctor positive + negative drift/listener/schema tests	doctor-receipt.json
+REQ-025	AC-027,AC-028,AC-029	WO-013,WO-020	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	failure and external-edit rollback/LKG drill	lifecycle-receipt.json,rollback-receipt.json
+REQ-026	AC-027,AC-029,AC-042	WO-012,WO-013,WO-020	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	stage/apply/readback interruption injection	journal.json,rollback-receipt.json
+REQ-027	AC-035,AC-045	WO-003,WO-011,WO-014,WO-020	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	sentinel secret redaction + public tree scan	secret-scan.json,static-ac.json
+REQ-028	AC-006,AC-043	WO-002,WO-003,WO-014	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	auth-reference/config digest preservation diff	baseline-receipt.json,static-ac.json
+REQ-029	AC-007	WO-014,WO-018	ORACLE-R3-CONFIG-SECURITY	CMITPReceiptV2	sandbox/approval policy diff	static-ac.json,aes-regression.json
+REQ-030	AC-022,AC-023,AC-024,AC-025	WO-015,WO-016,WO-017	ORACLE-R3-HOST-E2E	CMITPReceiptV2	Desktop + Hermes host-native E2E; CLI is separate verification path	desktop-e2e.json,hermes-e2e.json,cli-e2e.json
+REQ-031	AC-031,AC-032,AC-033	WO-018	ORACLE-R3-HOST-E2E	CMITPReceiptV2	AES/CKRS/PA-ASES regression oracle	aes-regression.json
+REQ-032	AC-034,AC-037,AC-038,AC-039	WO-004,WO-019	ORACLE-R3-HOST-E2E	CMITPReceiptV2	pre-registered paired A/B on real tasks + all-attempt accounting	baseline-results.json,gain-report.json,gain-raw-attempts.json
+REQ-033	AC-026,AC-027,AC-028,AC-029	WO-020	ORACLE-R3-LIFECYCLE-ASSURANCE	CMITPReceiptV2	independent install/recovery reproducibility drill	lifecycle-receipt.json
+REQ-034	AC-047	WO-021	ORACLE-R3-LIFECYCLE-ASSURANCE	CMITPReceiptV2	existing AES Assurance exact-set receipt	acceptance-report.json
+REQ-035	AC-048	WO-022	ORACLE-R3-LIFECYCLE-ASSURANCE	CMITPReceiptV2	all-gates conjunctive release decision receipt	release-gate.json
+D-REQ-01	AC-005,AC-041,AC-043,D-AC-01,D-AC-09,D-AC-11,R4-AC-14,R4-AC-15	WO-001,WO-002,WO-009,WO-011,WO-012,WO-024,R4-WO-08,R4-WO-17	ORACLE-R4-DIRECT-ROUTE	CMITPReceiptV2	official direct target binding; Legacy Loopback only baseline/manual fallback	provider-inventory.json,profile-readback.json,direct-activation-receipt.json,r4-host-route-gate.json
+D-REQ-02	AC-005,AC-036,AC-046,D-AC-02,D-AC-10	WO-002,WO-007,WO-010,WO-019	ORACLE-R4-MODEL-IDENTITY	CMITPReceiptV2	official Go canonical_id/API id separation + Standard-only/Fast-Free rejection	model-identity-receipt.json,static-ac.json
+D-REQ-03	AC-030,AC-040,AC-046,D-AC-03	WO-007,WO-010,WO-013,WO-021	ORACLE-R4-MODEL-IDENTITY	CMITPReceiptV2	identity/documented-alias/drift receipt completeness	model-identity-receipt.json,doctor-receipt.json
+D-REQ-04	AC-026,AC-027,AC-029,AC-042,D-AC-04	WO-011,WO-012,WO-013,WO-014,WO-020	ORACLE-R4-TRANSACTION	CMITPReceiptV2	transaction journal + lock/conflict/interruption injection	journal.json,rollback-receipt.json
+D-REQ-05	AC-006,AC-035,AC-045,D-AC-05	WO-003,WO-011,WO-014,WO-020	ORACLE-R4-TRANSACTION	CMITPReceiptV2	sentinel secret, backup ACL, public evidence redaction	secret-scan.json,static-ac.json
+D-REQ-06	AC-034,AC-037,AC-038,AC-039,D-AC-06	WO-004,WO-018,WO-019,WO-021	ORACLE-R4-AB	CMITPReceiptV2	pre-registration, stratified paired analysis, quality non-inferiority	gain-report.json,acceptance-report.json
+D-REQ-07	AC-030,AC-040,AC-048,D-AC-07	WO-005,WO-007,WO-010,WO-013,WO-021	ORACLE-R4-MODEL-IDENTITY	CMITPReceiptV2	version/schema change detection and re-qualification	doctor-receipt.json,release-gate.json
+D-REQ-08	AC-049,D-AC-08,D-AC-12,R4-AC-14,R4-AC-15	WO-001,WO-002,WO-011,WO-013,WO-014,WO-024,R4-WO-10	ORACLE-R4-DIRECT-ROUTE	CMITPReceiptV2	Legacy fallback only; direct profile excludes loopback; explicit fallback trust tests and rollback	loopback-trust-receipt.json,rollback-receipt.json,legacy-trust-receipt.json
+D-REQ-09	AC-043,D-AC-09,D-AC-11,D-AC-12,R4-AC-12,R4-AC-14	WO-001,WO-006,WO-009,WO-011,WO-012,WO-024,R4-WO-08	ORACLE-R4-DIRECT-ROUTE	CMITPReceiptV2	official provider/profile/Desktop root/Hermes activation readback and rollback	profile-readback.json,direct-activation-receipt.json,rollback-receipt.json,r4-host-binding.json
+D-REQ-10	AC-006,AC-035,D-AC-09,D-AC-10,D-AC-12,R4-AC-13	WO-002,WO-011,WO-012,WO-014,WO-023,R4-WO-03,R4-WO-11	ORACLE-R4-DIRECT-ROUTE	CMITPReceiptV2	OPENCODE_API_KEY child-process env bound; missing/401/403 fail-closed; no secret persisted	direct-auth-preflight.json,secret-scan.json,credential-launcher.json
+D-REQ-11	AC-012,AC-015,AC-016,AC-021,AC-044,AC-046,D-AC-10	WO-005,WO-007,WO-008,WO-015,WO-023	ORACLE-R4-MODEL-IDENTITY	CMITPReceiptV2	official Go metadata used as candidate-catalog donor; unlisted parallel/code-mode/subagent still require native tool oracle	capability-contract.json,native-e2e.json,model-identity-receipt.json
+R4-REQ-01	R4-AC-01,R4-AC-02,R4-AC-30	R4-WO-14,R4-WO-18	ORACLE-R4-PREOPEN-INTENT	CMITPPreOpenAuditV1	intent/source/traceability audit + independent review	r4-intent-audit.json,r4-independent-review.json
+R4-REQ-02	R4-AC-03,R4-AC-28	R4-WO-06,R4-WO-14,R4-WO-15	ORACLE-R4-PREOPEN-LOOP	CMITPPreOpenAuditV1	staged loop ledger + full v0.1 scope coverage + two-axis gate audit	r4-loop-state.json,r4-scope-gate.json,future-intents.tsv
+R4-REQ-03	R4-AC-07	R4-WO-17	ORACLE-R4-VERSION-FLOOR	CMITPReceiptV2	version/platform floor fail-closed matrix	version-platform-floor.json
+R4-REQ-04	R4-AC-04	R4-WO-02	ORACLE-R4-TOOL-CLOSURE	CMITPPreOpenAuditV1	tool ledger completeness + dependency negative closure	tool-ledger-audit.json
+R4-REQ-05	R4-AC-09	R4-WO-05	ORACLE-R4-CAPABILITY	CMITPReceiptV2	capability promotion matrix + drift demotion oracle	capability-promotion.json
+R4-REQ-06	R4-AC-08	R4-WO-04,R4-WO-06	ORACLE-R4-PORTABLE-RESPONSES	CMITPReceiptV2	native Codex portable Responses full-conversation/session-stability probe; fail-to-Owner if proxy required	portable-responses-receipt.json,capability-spike.json
+R4-REQ-07	R4-AC-12	R4-WO-08	ORACLE-R4-HOST-BINDING	CMITPReceiptV2	per-host binding schema and independent native receipts	desktop-binding.json,hermes-binding.json
+R4-REQ-08	R4-AC-05,R4-AC-13	R4-WO-03,R4-WO-11	ORACLE-R4-AUTH-EXCLUSIVITY	CMITPReceiptV2	auth-mode exclusivity + credential launcher negative tests	auth-exclusivity.json,credential-launcher.json
+R4-REQ-09	R4-AC-10,R4-AC-11	R4-WO-07	ORACLE-R4-NATIVE-TOOLS	CMITPReceiptV2	full tool-result loop, Apply Patch, Code Mode, parallel, Subagent, Compaction/Resume oracles	native-tool-loop.json,native-session.json
+R4-REQ-10	R4-AC-06	R4-WO-09	ORACLE-R4-PRESERVED-SURFACE	CMITPReceiptV2	optional-feature quarantine + preserved-surface baseline diff	preserved-surface-diff.json,optional-quarantine.json
+R4-REQ-11	R4-AC-16	R4-WO-10	ORACLE-R4-TRANSACTION	CMITPReceiptV2	transaction lock/crash/conflict/idempotence/rollback/LKG drills	transaction-drills.json,rollback-receipt.json
+R4-REQ-12	R4-AC-20,R4-AC-21,R4-AC-30	R4-WO-13	ORACLE-R4-ASSURANCE	CMITPReceiptV2	AES Assurance exact-set receipt + conjunctive release gate	aes-assurance-receipt.json,release-gate.json
+R4-REQ-13	R4-AC-19	R4-WO-12	ORACLE-R4-AB	CMITPReceiptV2	sealed A/B protocol + all-attempt paired raw analysis	ab-protocol.json,ab-gain-report.json
+R4-REQ-14	R4-AC-22	R4-WO-14	ORACLE-R4-RACI	CMITPPreOpenAuditV1	RACI/single-writer/role-separation audit	raci-audit.json
+R4-REQ-15	R4-AC-23	R4-WO-14	ORACLE-R4-AUTONOMY	CMITPReceiptV2	unattended loop dry-run with checkpoints/resume/stop/retry	autonomy-dry-run.json
+R4-REQ-16	R4-AC-05,AC-036,R4-AC-24	R4-WO-03,R4-WO-11,R4-WO-15	ORACLE-R4-ROUTE-CREDENTIAL	CMITPPreOpenAuditV1	route separation + credential source + non-normative future intent preservation	auth-exclusivity.json,credential-launcher.json,future-intents.tsv
+R4-REQ-17	R4-AC-26,R4-AC-18	R4-WO-18,R4-WO-11	ORACLE-R4-REGRESSION	CMITPPreOpenAuditV1	additive revision preserving R3/archive + fresh public clone readback	predecessor-integrity.json,fresh-clone-readback.json
+R4-REQ-18	R4-AC-27	R4-WO-16	ORACLE-R4-GOVERNANCE	CMITPPreOpenAuditV1	governance efficiency, digest cache, partial re-verification and duplicate-manual-gate audit	governance-efficiency-audit.json
+R4-REQ-19	R4-AC-25	R4-WO-13	ORACLE-R4-RECEIPT	CMITPPreOpenAuditV1	receipt schema, observability and RCA regression audit	receipt-schema-audit.json,rca-ledger.json
+R4-REQ-20	R4-AC-24	R4-WO-15	ORACLE-R4-FUTURE-INTENTS	CMITPPreOpenAuditV1	non-normative future-intent register provenance audit	future-intents.tsv
+R4-REQ-21	R4-AC-17	R4-WO-01	ORACLE-R4-CLI-INTERFACE	CMITPReceiptV2	product artifact tree + CLI/flags/exit/state/receipt/launcher contract test	interface-contract.json
+R4-REQ-22	R4-AC-13,R4-AC-18	R4-WO-11	ORACLE-R4-SECRET-BOUNDARY	CMITPReceiptV2	child/grandchild/MCP/hook credential canary and redaction audit	credential-canary.json,secret-scan.json
+R4-REQ-23	R4-AC-18	R4-WO-11	ORACLE-R4-PUBLIC-EVIDENCE	CMITPPreOpenAuditV1	public allowlist projector and PII/secret pre-push scan	privacy-projection.json,secret-scan.json
+R4-REQ-24	R4-AC-26	R4-WO-13	ORACLE-R4-MANIFEST	CMITPPreOpenAuditV1	deterministic manifest and cross-manifest/predecessor integrity verifier	manifest-integrity.json
+R4-REQ-25	R4-AC-21,R4-AC-28	R4-WO-13,R4-WO-14	ORACLE-R4-TWO-AXIS	CMITPPreOpenAuditV1	two-axis construction-open vs product-release gate oracle	two-axis-gate.json
+R4-REQ-26	R4-AC-29	R4-WO-06	ORACLE-R4-CAPABILITY-SPIKE	CMITPReceiptV2	pre-rollout isolated capability feasibility spikes	capability-spike.json

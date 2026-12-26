@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4NativeCLIIsolatedProbe",
+  "probed_at": "2026-12-26T13:02:54.343269+00:00",
+  "authorization_ref": "user:2026-12-26-r4-ambp-authorization",
+  "isolation": {
+    "temp_codex_home": true,
+    "temp_workdir": true,
+    "real_host_config_modified": false,
+    "credential_content_recorded": false,
+    "open_key_removed_from_host_env_then_injected_to_child_only": true
+  },
+  "endpoint": "https://opencode.ai/inference/go/openai/v1",
+  "model": "deepseek-v4.1-flash",
+  "config_contract": {
+    "model_provider": "opencode-go",
+    "provider_name": "OpenCode Go Official Direct",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "env_key": "OPENCODE_API_KEY",
+    "wire_api": "responses"
+  },
+  "prompt_sha256": "7d1bd7825604fe966f095d12d896620ae34d317aa41fa1e8ff1ec7d6b7cafdaf",
+  "exit_code": 0,
+  "elapsed_ms": 3375,
+  "timeout": false,
+  "stdout_sha256": "70632599022ae596d480df243e109a319b254f681c69e88918221af876d27d64",
+  "stderr_sha256": "adfd4e63995c1289d0b06eecdae20e5adcad3be75151e92269cfb582c65cd3ad",
+  "json_event_count": 5,
+  "json_event_types": [
+    "thread.started",
+    "item.completed",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "safe_text_fragments": [
+    "error",
+    "agent_message",
+    "OK"
+  ],
+  "stderr_tail": "2026-12-26T13:02:55.158496Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:02:55.160925Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:02:55.161871Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:02:55.162062Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:02:55.162569Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:02:55.174600Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:02:55.188246Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:02:57.430809Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n",
+  "claims": "ISOLATED_NATIVE_CLI_PROBE_ONLY; not Desktop Store app or Hermes native E2E",
+  "limitations": [
+    "This runs the installed Codex CLI with an isolated temporary CODEX_HOME; it does not mutate real user config or prove the Desktop Store app or Hermes host.",
+    "Credential values are never written to this evidence or command argv; only SHA-256 digests and sanitized output summaries are stored."
+  ]
+}

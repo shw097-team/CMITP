@@ -1,7 +1,7 @@
 # CMITP v0.1.0 Research PLAN
 
 mission_id: `cmitp-v010-ambp-research-loop`
-status: `R3_ADMISSION_AND_PUBLICATION_COMPLETE`; Blueprint admitted for AMBP compilation, execution HOLD
+status: `R4_EXECUTABLE_AMBP_COMPLETE`; `AMBP/ADMISSION.json` = `ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION` / execution `scope_state=OPEN`; product `NOT_RELEASED`; R3 retained as read-only history
 canonical_writer: Main agent only
 source_policy: `CMITP v0.1.0_方案.md` is primary; `CMITP v0.1.0_討論.md` is corroborating design history. User instructions and quoted Owner intent outrank AI-authored proposals inside either document.
 
@@ -60,3 +60,53 @@ Goal: promote the reviewed R2 report and verified direct-route evidence into an 
 | R3-5 | Re-verify with current AES 1.1.2 / CKRS 0.9.0 / PA toolchains; update admission hashes | `VERIFY.md`, `AMBP/ADMISSION.json` | all audits/manifests/imports pass |
 | R3-6 | Publish R3 via Owner-authorized GitHub credential; verify fresh public clone/readbacks | public repo commit, `VERIFY.md` | 0 manifests errors |
 | R3-7 | Closeout and handoff for a fresh session | `CLOSEOUT.md`, `HANDOFF.md` | Remaining work and commands explicit |
+
+## Revision 4 — Full Executable AMBP, Executable Construction Admission
+
+Owner authorization for R4 (source: current user turn, 2026-12-26):
+- integrate the session research and R3 report with the two Owner source documents;
+- preserve the original intent, design/upgrade intent, pain points, goals and requirements;
+- route = OpenCode Go official Responses direct; Legacy Loopback = baseline A / Owner manual fallback only;
+- complete executable AMBP authoring with self-check and repair;
+- use the authorized OpenCode Go key for necessary direct-route empirical tests;
+- run multi-agent parallel lanes with AES, CKRS and PA-ASES Blueprint Compiler/FDE toolchains under JIT orchestration + loop;
+- perform original-intent fidelity, destructive gap, source-reverse, integration/upgrade regression, drift/coverage, named tool/tech/selection/workflow/open-source coverage, feasibility, single-Owner, Native-E2E autonomous-loop, automation suitability, conflicts/blockers/link/governance-overweight audits;
+- independent fresh-context review must pass before closure;
+- publish process/evidence/artifacts to the target GitHub repo with the Owner-authorized credential;
+- promote the repaired AMBP to primary, executable construction admission (not a product `RELEASED` claim).
+
+R4 phase model (each phase is inside the same build loop; no phase may reduce the final full-scope obligation):
+
+| Phase | Work | Outputs | Gate |
+|---|---|---|---|
+| P0 | Preserve R3 evidence; bind Owner authorization, goal, plan, tasks, source hashes, and toolchain | `AMBP/history/r3-ADMISSION.json`, `report/r4/OWNER-AUTHORIZATION.json`, R4 plan/tasks | R3 bytes unchanged; toolchain readback `ok` |
+| P1 | Reconstruct original intent and coverage; compare R3 against both source documents and current Owner instruction | `report/r4/audits/01-original-intent-fidelity.md`, `report/r4/acceptance/intents.tsv`, `source-map.tsv` | no untraceable intent atom or silent downgrade |
+| P2 | Author the full four-PACK AMBP: intent/outcomes, domain requirements, architecture contracts, implementation/verification | `report/r4/blueprint/01..04*.md`, ledgers under `report/r4/acceptance/` | requirements ↔ AC ↔ WP ↔ oracle/receipts complete; no cycle |
+| P3 | Run necessary direct-route tests and read-only host/toolchain probes with secret-safe scripts | `report/r4/evidence/direct-route-r4.json`, `host-readonly-inventory.json`, `toolchain-readback.json` | no secret value in stdout/file/argv; failed probes recorded as NOT_RUN/FAILED, never rounded up |
+| P4 | Compile R4 bundle from canonical R4 sources with PA Blueprint Compiler 0.6.1; import-proof in isolated root | `report/r4/bundle/`, `report/r4/verification/ambp-import-root-r4/`, `report/r4/traceability.json` | `bundle-info` + import `ok`; `scope_state=OPEN`; 6 validated members |
+| P5 | Internal self-audit and repair loop: intent/source/drift/coverage/destructive/feasibility/automation/conflicts/governance + secret scan | `report/r4/audits/*.md`, `report/r4/acceptance/findings-and-resolution.tsv`, `report/r4/evidence/self-audit.json` | every finding dispositioned `FIXED` or `ACCEPTED_LIMIT`; no open blocker |
+| P6 | Independent fresh-context review; repair findings; re-audit until reviewer PASS | `report/r4/reviews/independent-review.md`, `report/r4/reviews/review-resolution.tsv` | reviewer verdict PASS; no unresolved blocking finding |
+| P7 | Active admission + manifests + regression: CKRS strict report audits/manifests, R4 admission, repo release manifest, remote push and fresh-clone readback | `AMBP/ADMISSION.json` (R4), `RELEASE-MANIFEST.json`, `VERIFY.md`, final public repo commit | all local gates exit 0; remote readback reproducible; product `RELEASED` not claimed |
+
+### R4 lanes and write boundaries
+
+| Lane | Objective | Write scope | Gate |
+|---|---|---|---|
+| M0 | Bind R4 goal/plan/tasks, source hashes, R3 immutability, toolchain | `PLAN.md`, `TASKS.md`, `report/r4/` | main writer only |
+| A (read-only) | Original-intent fidelity / anti-downgrade / requirement gap analysis | none (return findings) | cross-checked by main writer + fresh reviewer |
+| B (read-only) | Named tool/technology/selection/workflow/open-source coverage | none (return matrix) | every named item has decision/status/source |
+| C (read-only) | Destructive gaps, feasibility, single-Owner, autonomous-loop, governance pressure test | none (return findings) | blockers mapped to fixes |
+| M1 | Direct-route empirical tests + host/toolchain read-only evidence | `report/r4/evidence/`, `scripts/r4_direct_probe.py`, `scripts/inspect_host.py` | secrets never emitted; all responses hashed |
+| M2 | Author canonical R4 blueprint/ledgers/bundle and self-audits | `report/r4/**`, `report/r4/research-report.md` | CKRS audit, PA bundle/import, trace completeness |
+| Reviewer (fresh context) | Independent read-only review of actual bytes | none (return review) | PASS required before closure |
+| M3 | Update active admission/manifests, publish, read back | `AMBP/ADMISSION.json`, `RELEASE-MANIFEST.json`, `VERIFY.md`, remote repo | all checks exit 0; independent review PASS |
+
+### R4 stop / fail-closed conditions
+
+- Any secret value is emitted, persisted, or passed through argv/log/receipt → stop, redact, rotate only with Owner action.
+- Any R3 historical byte in `archive/` or R3 admission/receipt is overwritten → stop; restore from git and use additive R4 files.
+- Any claimed PASS lacks an actual command/raw artifact with matching hash/time/exit → mark `NOT_RUN`/`FAILED`; no rounding up.
+- Direct profile/root/effective request resolves to `/zen/go/v1`, `desktop_router`, or loopback `127.0.0.1:10102` → stop/fail.
+- An R4 acceptance case cannot be mapped to a command/oracle/receipt or depends on an unavailable host → mark `HOLD`/`UNAVAILABLE`, not silently remove.
+- Product `RELEASED`, formal J5, or full native E2E is claimed without executed evidence → fail.
+- Governance overhead would prevent unattended construction → collapse duplicate manual gates to automated machine-checkable gates, keeping safety/fail-closed gates intact.

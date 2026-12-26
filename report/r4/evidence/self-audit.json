@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4PreOpenSelfAudit",
+  "captured_at": "2026-12-26T13:43:47.633978+00:00",
+  "revision": "2026.12.26-cmitp-v010-r4-full-executable",
+  "claim_scope": "LOCAL_PREOPEN_STRUCTURAL_AUDIT; TEST_ENV_ONLY; no product RELEASED claim",
+  "status": "PASS_WITH_INDEPENDENT_REVIEW",
+  "ok": true,
+  "subject": {
+    "sources": {
+      "path": "report/r4/sources.json",
+      "bytes": 78270,
+      "sha256": "347209b397627e82e0252bbeb4395910f59d1d706d15a669d7f17ab7a0b4f3ac"
+    },
+    "traceability": {
+      "path": "report/r4/traceability.json",
+      "bytes": 34909,
+      "sha256": "183c7afc7ac947f287d4ff57fa3b56fdc5bcca7bc55c9a1016a8d475af677905"
+    },
+    "bundle": {
+      "path": "report/r4/bundle/bundle.json",
+      "bytes": 2474,
+      "sha256": "fc57d49295bd09017cedef4613d05d203b06e381dbddb80953138751aacdaabd"
+    },
+    "bundle_build_receipt": {
+      "path": "report/r4/verification/bundle-build-receipt.json",
+      "bytes": 4048,
+      "sha256": "e5c500c917061f4cfe5c729cf583f2e0515a327650cf5e816b26b5ac6cdfb330"
+    },
+    "audits": [
+      {
+        "path": "report/r4/audits/01-original-intent-fidelity.md",
+        "bytes": 3328,
+        "sha256": "93fc014e806abcb19dd7f00e308e67949eee06574f11a1f9ae1e1bf019836f05"
+      },
+      {
+        "path": "report/r4/audits/02-source-reverse.md",
+        "bytes": 2273,
+        "sha256": "b34e33e486b845a583fef4001b24e9395b5da8d2a550a5bf7bc40ca5fa1d0e44"
+      },
+      {
+        "path": "report/r4/audits/03-destructive-gap-tests.md",
+        "bytes": 3420,
+        "sha256": "7c91e8750a63e8e44c7e62b37800a2a6719bd432e58d7190da123dc0c2f6ad08"
+      },
+      {
+        "path": "report/r4/audits/04-drift-coverage.md",
+        "bytes": 2782,
+        "sha256": "cb31bb0f0d733f48c8501a8280e808947468061c54471fe8c4b1609a02cb595b"
+      },
+      {
+        "path": "report/r4/audits/05-feasibility-automation.md",
+        "bytes": 2048,
+        "sha256": "fde7f55dc1edda4c0adc84f54d04a93e10c8b0bbe41cd6e61c075893ba6a9bbc"
+      },
+      {
+        "path": "report/r4/audits/06-conflicts-blockers.md",
+        "bytes": 2330,
+        "sha256": "fd93219276ac33187f5d7d4d8cb92376245460aeb9dda0ca95e27e34a04c259b"
+      },
+      {
+        "path": "report/r4/audits/07-integration-regression.md",
+        "bytes": 1646,
+        "sha256": "32027053e660fcd597fb062e73db68e640e01d8185218d44768b3a3d3078e498"
+      },
+      {
+        "path": "report/r4/audits/governance-efficiency.md",
+        "bytes": 2419,
+        "sha256": "76bb456b16d74ccd2d4381ce9fcfed82a14ed4603ae55d1e234aacf422e96f54"
+      }
+    ]
+  },
+  "checks": {
+    "ledger_validation": {
+      "ok": true,
+      "evidence": "report/r4/verification/ledger-validation.json",
+      "sha256": "6f897ac61a049b14e40792e2707489b13ef007b4577ecd48edc0dca9771e24a0",
+      "counts": {
+        "counts": {
+          "requirements": 72,
+          "acceptance": 91,
+          "work_orders": 42,
+          "tools": 59,
+          "oracles": 34,
+          "trace_rows": 72
+        },
+        "dag": {
+          "nodes": 42,
+          "acyclic": true
+        },
+        "trace": {
+          "requirements": 72,
+          "acs_referenced": 91,
+          "wos_referenced": 42,
+          "oracles_registered": 34
+        },
+        "tools": {
+          "rows": 59,
+          "required_named_missing": []
+        },
+        "sources": 15,
+        "r3_history_artifacts_checked": 9,
+        "banned_terms": {}
+      },
+      "errors": []
+    },
+    "bundle_compile_and_validate": {
+      "ok": true,
+      "evidence": "report/r4/verification/bundle-build-receipt.json",
+      "bundle_digest": "05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747",
+      "file_count": 6,
+      "preflight_exit": 0
+    },
+    "bundle_candidate_import": {
+      "ok": true,
+      "evidence": "report/r4/verification/ambp-import-root-r4/current.json",
+      "bundle_digest": "05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747",
+      "formal": false,
+      "scope_state": "OPEN"
+    },
+    "report_audit": {
+      "path": "report/r4/report-audit.json",
+      "sha256": "fbeebacfb3331c16f69acbc7c49189f9bb585e47d65b52de3f67ee3b2d91bbca",
+      "ok": true,
+      "missing_dimensions": [],
+      "locator_count": 16,
+      "distinct_locator_count": 16,
+      "source_coverage_ratio": 1.0
+    },
+    "secret_pii_scan": {
+      "path": "report/r4/evidence/secret-scan.json",
+      "sha256": "b527f9ab3c360240dbb34b470cc77e0c60c7a969def60281f66e80e43c45fb7f",
+      "ok": true,
+      "exact_credential_hits": [],
+      "pattern_hits": []
+    },
+    "independent_review": {
+      "configured_verdict": "PASS",
+      "review_file_present": true,
+      "path": "report/r4/reviews/independent-review.md",
+      "sha256": "ec0f5a63820d6c5032ad50970687ab3598b9698cb8dcb277514e74c0dbff0f4e"
+    },
+    "findings": {
+      "total": 32,
+      "status_counts": {
+        "FIXED": 28,
+        "FIXED_BY_GATE": 1,
+        "ACCEPTED_LIMIT": 3
+      },
+      "open_blocking": []
+    }
+  },
+  "limitations": [
+    "This is a local structured pre-open audit, not product release, formal J5, or external host attestation.",
+    "Implementation/qualification limits in findings-and-resolution.tsv remain downstream HOLDs and are not claimed PASS."
+  ]
+}

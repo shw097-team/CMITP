@@ -1,0 +1,8 @@
+role	actor	responsibility	write_authority	gate
+Owner	single human Owner	intent, scope, budget, safety exceptions, product release authorization	final decision only	reserved
+Maker / canonical writer	main agent	sole writer to R4 acceptance/blueprint/bundle/active manifests	single writer per artifact	receipts + diff
+Research lanes	Lane A/B/C read-only subagents	intent, tools coverage and destructive review	none	return findings; main integrates
+Controller	separate main-agent loop role or thin controller process	schedule inside lease, enforce locks/quiesce, verify receipts, stop/rollback; never trusts self-asserted PASS	loop state/receipts only; no artifact content	fail-closed
+Independent reviewer	fresh-context reviewer	read-only review bound to subject digest	none	PASS required
+AES Assurance	AES/PA/CKRS toolchain	structural checks, bundle/import, independent exact-set verification	verification receipts only	fail-closed
+Publisher	Owner-authorized git credential	push after gates, fresh-clone readback	commit/push only after PASS	secret scan + readback

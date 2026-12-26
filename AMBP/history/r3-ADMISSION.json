@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP_AMBP_ADMISSION",
+  "admission_id": "CMITP-v0.1.0-AMBP-R3",
+  "status": "ADMITTED_FOR_AMBP_COMPILATION",
+  "execution_scope_state": "HOLD",
+  "admitted_at": "2026-12-26",
+  "authority": {
+    "class": "OWNER_EXPLICIT",
+    "actor": "Owner",
+    "statement": "授權把新版研究報告升格為准入 AMBP 編制並發布，連帶上推相關測試證據，並重構 README/AGENTS、工程衛生與 CLOSEOUT/HANDOFF。",
+    "source": "user:2026-12-26-r3-admission-hygiene-closeout-authorization"
+  },
+  "admission_scope": {
+    "usable_for": [
+      "AMBP compilation / authoring baseline",
+      "downstream engineering planning and implementation work-order preparation",
+      "reference implementation inputs for official OpenCode Go Responses direct route"
+    ],
+    "not_a_release_of": [
+      "implemented CMITP software",
+      "executed Desktop/Hermes native E2E qualification",
+      "full tool-result loop / Code Mode / Native Subagent / Compaction qualification",
+      "A/B engineering gain certification",
+      "formal J5 or external host attestation"
+    ],
+    "formal_pa_oirp_admission_claimed": false,
+    "rationale": "Project-level Owner admission promotes the reviewed research/evidence baseline into AMBP authoring. Execution remains HOLD because host E2E, full tool loop, A/B gain and formal assurance are unverified."
+  },
+  "toolchain_binding": {
+    "AES": "1.1.2",
+    "AMBP_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+    "CKRS": "0.9.0",
+    "PA_Blueprint_Compiler": "0.6.1",
+    "PA_FDE_Stack": "0.5.1"
+  },
+  "artifacts": {
+    "canonical_report": {
+      "path": "run/research-report.md",
+      "bytes": 38867,
+      "sha256": "36d8f12160ab13492872fdda21aebe0f0c6d255aa55d485ba45362adbc13a5cc"
+    },
+    "delta_report": {
+      "path": "direct-revision/research-report.md",
+      "bytes": 15347,
+      "sha256": "245c16a4dadc00369a412fb40f45be701075dfbd418ce002dba9b8027a488bd0"
+    },
+    "ambp_bundle": {
+      "path": "report/ambp-bundle/bundle.json",
+      "bytes": 2655,
+      "sha256": "dc9fa1d0fbd3d6d8e31fc2a7dc5ce07004fa687ffc2540190525e153bd1aa29b",
+      "revision": "2026.12.26-cmitp-v010-r3-admitted",
+      "bundle_digest": "8baeb7beaf59fe8b2a1c0419e81a1c9576968bc2d02ea404896caa06cb38d5fe",
+      "scope_state": "HOLD",
+      "file_count": 6
+    },
+    "traceability": {
+      "path": "report/traceability.json",
+      "bytes": 18528,
+      "sha256": "7a4ecbd74d1f8fd6238d940fb0bb02119193eea652bbb1f52cff9b53032d42ed",
+      "requirements": 46,
+      "acceptance": 61,
+      "work_orders": 24
+    },
+    "official_go_evidence": {
+      "path": "direct-revision/evidence/official-go-evidence.json",
+      "bytes": 15030,
+      "sha256": "7d285dea934efd6de120682f8acbaca63e9778375b4cbb6a1daef06a5e1ee1f4"
+    },
+    "auth_usage_probe": {
+      "path": "direct-revision/evidence/openai-go-auth-probe.json",
+      "bytes": 5071,
+      "sha256": "4d280675b43ea8afa8aa4eaf319896eb2ff8e2a856c0edff64f9a3817036ebb2"
+    },
+    "official_responses_smoke": {
+      "path": "direct-revision/evidence/official-responses-smoke.json",
+      "bytes": 6488,
+      "sha256": "e703a310b24430ae2d0b4d1b85a5d9d76784c68c198c829e4fa7ae5f18e33c19",
+      "tests": [
+        {
+          "name": "responses_text_high",
+          "http_status": 200,
+          "response_status": "completed",
+          "model": "deepseek-v4.1-flash",
+          "usage": {
+            "input_tokens": 38,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 12,
+            "output_tokens_details": {
+              "reasoning_tokens": 10
+            },
+            "total_tokens": 50,
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go",
+              "list_cost": 1.29e-05,
+              "allowance": 7.74e-06,
+              "tokens": {
+                "input": 38,
+                "output": 12,
+                "reasoning": 10,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "responses_two_tools_low",
+          "http_status": 200,
+          "response_status": "completed",
+          "model": "deepseek-v4.1-flash",
+          "usage": {
+            "input_tokens": 354,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 70,
+            "output_tokens_details": {
+              "reasoning_tokens": 22
+            },
+            "total_tokens": 424,
+            "cost": 0,
+            "opencode": {
+              "billing_source": "go",
+              "list_cost": 9.51e-05,
+              "allowance": 5.706e-05,
+              "tokens": {
+                "input": 354,
+                "output": 70,
+                "reasoning": 22,
+                "cache_read": 0,
+                "cache_write_5m": 0,
+                "cache_write_1h": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run_manifest": {
+      "path": "run/delivery-manifest.json",
+      "bytes": 51750,
+      "sha256": "7058369f4d1d1df6c4323beb97aea5e6fa492ee431dc36c1168d72ded89f6ac4"
+    },
+    "direct_revision_manifest": {
+      "path": "direct-revision/delivery-manifest.json",
+      "bytes": 8385,
+      "sha256": "7f227c2b4ee9aa558bf69cc21ea8d04b65393ce25546900eb9e6c6c4be9b5d14"
+    }
+  },
+  "promoted_items": [
+    "R2 canonical report (research corrected to official OpenCode Go Responses direct route)",
+    "official Go endpoint/model metadata/API documents evidence index",
+    "non-billable auth/models/usage GET preflight",
+    "Owner-authorized minimal billed /responses smoke: high text OK; low two function_call items; billing_source=go",
+    "R3 AMBP bundle and 46-row traceability matrix"
+  ],
+  "execution_hold_items": [
+    "Owner execution release / execution grant for real host mutation",
+    "Desktop and Hermes native direct-route activation and independent receipts",
+    "credential environment inheritance on Desktop Store app and Hermes real binary",
+    "full tool-result loop, Apply Patch, Code Mode, Native Subagent, Compaction and Resume qualification",
+    "A/B gain comparison against Legacy baseline",
+    "formal assurance / release gate"
+  ],
+  "reversible_rollback": "R3 is additive documentation/evidence; code rollback is `git revert` of the R3 commits. No real Codex config or plugin state was changed by R3."
+}

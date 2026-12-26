@@ -1,0 +1,15 @@
+term	meaning
+CMITP	Codex Model Integration & Tuning Pack；獨立模型接入與協作調校薄契約包，非 AES 本體。
+Native-first	優先復用 Codex、OpenCode、DeepSeek 官方能力，不自建 Harness/runtime/gateway。
+Host Binding	實際執行宿主的 binary、版本、CODEX_HOME、profile/參數覆寫與有效配置。
+Provider Binding	正式 role=OpenCode Go 官方 Responses direct；解析實際 provider ID/endpoint/wire/auth 引用；Legacy Loopback 僅 baseline A/fallback。
+LKG	Last Known Good；已驗證且可回退的本機施工基線。
+DOCUMENTED_ALIAS	供應商文件將模型 ID 對應到文件版本，但無不可變權重 digest；不得標為 VERIFIED 權重。
+Accepted Task	在預定 Oracle、時限、資源與重試上限內通過驗收的任務；分母計入所有嘗試。
+Capability Intersection	有效能力 = 模型 ∩ 供應商 ∩ Harness ∩ 安全政策；Catalog 宣告不能創造能力。
+完整可執行 AMBP	本 R4 操作化為：自足 MASTER-BLUEPRINT + 四 PACK + intents/requirements/acceptance/work-orders/trace/tools/risks/oracles/autonomy ledgers + 來源反查、破壞測試、fresh-context 獨立審查與可重播證據。
+CONSTRUCTION_OPEN	AMBP 施工准入狀態：藍圖、DAG、工具鏈、可行性、來源、授權 envelope 與必要開放契約齊備，允許在授權範圍內開始施工；非產品發布。
+PRODUCT_RELEASE_READY	產品發布狀態：全部必要實作、Native E2E、A/B、獨立 Assurance、Owner 發布授權全通過；未達前不得 RELEASED。
+Capability Promotion	能力只有由未證→候選→合格，且綁定 model/provider/harness/version/policy/evidence；drift 可將狀態降回候選/observe。
+Source Reverse Audit	由 requirement/AC/交付物反查 Owner 原文、R3 證據、官方 raw/metadata 與 receipt；缺定位即 fail-closed。
+Authorization Envelope	可機器讀取的授權範圍/路徑/路由/預算/重試/停止條件；routine 可在 envelope 內自主，超出即回 Owner。

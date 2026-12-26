@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4NativeCLIIsolatedProbe",
+  "probed_at": "2026-12-26T13:01:11.491337+00:00",
+  "authorization_ref": "user:2026-12-26-r4-ambp-authorization",
+  "isolation": {
+    "temp_codex_home": true,
+    "temp_workdir": true,
+    "real_host_config_modified": false,
+    "credential_content_recorded": false,
+    "open_key_removed_from_host_env_then_injected_to_child_only": true
+  },
+  "endpoint": "https://opencode.ai/inference/go/openai/v1",
+  "model": "deepseek-v4.1-flash",
+  "config_contract": {
+    "model_provider": "opencode-go",
+    "provider_name": "OpenCode Go Official Direct",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "env_key": "OPENCODE_API_KEY",
+    "wire_api": "responses"
+  },
+  "prompt_sha256": "7d1bd7825604fe966f095d12d896620ae34d317aa41fa1e8ff1ec7d6b7cafdaf",
+  "exit_code": 124,
+  "elapsed_ms": 85141,
+  "timeout": true,
+  "stdout_sha256": "f852023fcf4a6cc42e63e5a371daa0f4bbc74c3218d12ef0a2252197221cf2a0",
+  "stderr_sha256": "192df4e7a22b55399f5018981a29c7647136e3f8c81a4cd508285a38c4fe0ffb",
+  "json_event_count": 7,
+  "json_event_types": [
+    "thread.started",
+    "item.completed",
+    "turn.started",
+    "error",
+    "error",
+    "error",
+    "error"
+  ],
+  "safe_text_fragments": [
+    "error",
+    "Reconnecting... waiting for network (Connection failed: error sending request)",
+    "Reconnecting... waiting for network (Connection failed: error sending request)",
+    "Reconnecting... waiting for network (Connection failed: error sending request)",
+    "Reconnecting... waiting for network (Connection failed: error sending request)"
+  ],
+  "stderr_tail": "used. This will use fallback model metadata.\n2026-12-26T13:01:14.921198Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:01:14.932796Z  WARN codex_models_manager::model_info: Unknown model deepseek-v4.1-flash is used. This will use fallback model metadata.\n2026-12-26T13:01:18.092585Z  WARN codex_core::responses_retry: stream connection failed; waiting to retry turn_id=01a2b270-ed1b-7690-8451-3df413429d7b error=Connection failed: error sending request retry_delay=5s\n2026-12-26T13:01:26.052429Z  WARN codex_core::responses_retry: stream connection failed; waiting to retry turn_id=01a2b270-ed1b-7690-8451-3df413429d7b error=Connection failed: error sending request retry_delay=10s\n2026-12-26T13:01:39.082343Z  WARN codex_core::responses_retry: stream connection failed; waiting to retry turn_id=01a2b270-ed1b-7690-8451-3df413429d7b error=Connection failed: error sending request retry_delay=20s\n2026-12-26T13:02:02.166600Z  WARN codex_core::responses_retry: stream connection failed; waiting to retry turn_id=01a2b270-ed1b-7690-8451-3df413429d7b error=Connection failed: error sending request retry_delay=40s\n",
+  "claims": "ISOLATED_NATIVE_CLI_PROBE_ONLY; not Desktop Store app or Hermes native E2E",
+  "limitations": [
+    "This runs the installed Codex CLI with an isolated temporary CODEX_HOME; it does not mutate real user config or prove the Desktop Store app or Hermes host.",
+    "Credential values are never written to this evidence or command argv; only SHA-256 digests and sanitized output summaries are stored."
+  ]
+}

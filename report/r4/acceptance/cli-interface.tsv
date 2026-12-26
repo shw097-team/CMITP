@@ -1,0 +1,7 @@
+command	required_args	optional_args	writes	stdout_stderr_json_contract	exit_codes	receipts
+inspect	--host <auto|desktop|hermes>	--json	none (read-only)	stdout JSON envelope when --json; else masked text; stderr diagnostics	0/2/3	inspect-readback
+plan	--host <auto|desktop|hermes>	--scope <path>; --json	none (read-only)	stdout JSON envelope with masked diff/impact; stderr diagnostics	0/2/3/4	plan-diff
+install	--host <auto|desktop|hermes>	--lease <path>; --dry-run; --json	managed config fields; state; receipts; no raw secret backup	stdout JSON envelope; stderr diagnostics	0/2/3/4/5	install-receipt.json
+doctor	--host <auto|desktop|hermes>	--json	none (read-only)	stdout JSON envelope; stderr diagnostics	0/2/3	doctor-report.json
+rollback	--host <auto|desktop|hermes>	--to-lkg; --json	restore managed fields only; state; receipts	stdout JSON envelope; stderr diagnostics	0/2/3/4/5	rollback-receipt.json
+launch	--host <auto|desktop|hermes> -- <child-program> [args...]	--json	state/receipts; with --json captures child stdout/stderr to files	without --json pass-through child stdout/stderr; with --json stdout JSON envelope with child capture paths; stderr diagnostics	0/2/3/4/5 (or child exit on pass-through)	launch-receipt.json

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "ReportAudit",
+  "at": "2026-12-26T13:37:02.955356+00:00",
+  "report_ref": "research-report.md",
+  "report_sha256": "36d8f12160ab13492872fdda21aebe0f0c6d255aa55d485ba45362adbc13a5cc",
+  "report_bytes": 38867,
+  "report_lines": 432,
+  "non_whitespace_chars": 25519,
+  "requested_dimensions": [
+    "tradeoffs",
+    "recommendation",
+    "evidence",
+    "limitations"
+  ],
+  "covered_dimensions": [
+    "tradeoffs",
+    "recommendation",
+    "evidence",
+    "limitations"
+  ],
+  "missing_dimensions": [],
+  "locator_count": 23,
+  "distinct_locator_count": 22,
+  "locator_pattern_counts": {
+    "file_ref": 0,
+    "bracket_ref": 5,
+    "L_ref": 0,
+    "line_cn": 0,
+    "filename_line": 18
+  },
+  "distinct_locator_sample": [
+    "engineering_evaluation.md:1",
+    "local_integration.md:103",
+    "local_integration.md:104",
+    "local_integration.md:15",
+    "local_integration.md:60",
+    "local_integration.md:61",
+    "local_integration.md:62",
+    "local_integration.md:63",
+    "local_integration.md:64",
+    "local_integration.md:65",
+    "local_integration.md:67",
+    "local_integration.md:70",
+    "local_integration.md:71",
+    "local_integration.md:81",
+    "local_integration.md:9",
+    "public_research_direct.md:1",
+    "source_analysis.md:1",
+    "《CMITP v0.1.0_討論》: 1159-1162",
+    "《CMITP v0.1.0_討論》: 17-19",
+    "《CMITP v0.1.0_討論》: 3747-3749",
+    "《CMITP v0.1.0_討論》: 4611",
+    "《CMITP v0.1.0_討論》: 5406-5409"
+  ],
+  "explicit_file_locators": {
+    "checked": 18,
+    "valid": 18,
+    "invalid": [],
+    "unresolved": []
+  },
+  "source_inventory": {
+    "source_root_basename": "lanes",
+    "inventory_file_count": 5,
+    "referenced_source_files": 5,
+    "source_coverage_ratio": 1.0,
+    "referenced_sample": [
+      "engineering_evaluation.md",
+      "local_integration.md",
+      "public_research.md",
+      "public_research_direct.md",
+      "source_analysis.md"
+    ],
+    "unreferenced_sample": [],
+    "scan_errors": []
+  },
+  "thresholds": {
+    "min_locators": 12,
+    "min_distinct_source_files": 3,
+    "min_source_coverage_ratio": 0.25,
+    "strict_coverage": true
+  },
+  "errors": [],
+  "warnings": [],
+  "ok": true,
+  "limitations": [
+    "Deterministic coverage audit only; it does not prove semantic truth or completeness of every cited passage.",
+    "Source coverage detects filename mentions, not necessarily substantive reading."
+  ]
+}

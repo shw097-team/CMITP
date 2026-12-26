@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "mission_id": "cmitp-v0.1.0-ambp-research",
+  "revision": "2026.12.26-cmitp-v010-r4-full-executable",
+  "base_ref": "8baeb7beaf59fe8b2a1c0419e81a1c9576968bc2d02ea404896caa06cb38d5fe",
+  "target_ref": "github:shw097-team/CMITP@main",
+  "acceptance_ref": "AMBP/ADMISSION.json",
+  "scope_ref": "CMITP-MVP-BP-001/R4-FULL-SCOPE-CONSTRUCTION-OPEN",
+  "source_refs": [
+    {
+      "turn": "OWNER-06",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-07",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-08",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-R4-01",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-R4-02",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-R4-03",
+      "role": "explicit"
+    },
+    {
+      "turn": "OWNER-R4-04",
+      "role": "explicit"
+    },
+    {
+      "turn": "AI-PROPOSAL-R3",
+      "role": "inferred"
+    },
+    {
+      "turn": "CONFLICT-NAMING-R4",
+      "role": "conflict"
+    },
+    {
+      "turn": "CONFLICT-SCOPE-R4",
+      "role": "conflict"
+    },
+    {
+      "turn": "CONFLICT-DIRECT-ROUTE-R4",
+      "role": "conflict"
+    },
+    {
+      "turn": "CONFLICT-EXECUTION-HOLD-R4",
+      "role": "conflict"
+    }
+  ],
+  "scope_state": "OPEN",
+  "files": [
+    {
+      "path": "packs/01-intent-outcomes.md",
+      "role": "pack01",
+      "sha256": "d91de9a91cecc3a95bf84cc0d4320b342721e9cd1dcc655fb45bd3fa22b7a513"
+    },
+    {
+      "path": "packs/02-domain-requirements.md",
+      "role": "pack02",
+      "sha256": "54105cad6c0e9cafd82a3049d47bd4b0f64d428db79e688e895e655d20b260ac"
+    },
+    {
+      "path": "packs/03-architecture-contracts.md",
+      "role": "pack03",
+      "sha256": "5b2e282a1a0ee711bfb85977837c42dc243db20f375d2b6fcdf3ad3d063f20c1"
+    },
+    {
+      "path": "packs/04-implementation-verification.md",
+      "role": "pack04",
+      "sha256": "c43da704ae6746d5c849a20c9ebaa3d263c1034adc28ac44ef768cc163f60266"
+    },
+    {
+      "path": "dag.tsv",
+      "role": "dag",
+      "sha256": "64629cc9414f8e35772b53e641576c3ade844a45cc68a5fdb3c13b675a2c07e1"
+    },
+    {
+      "path": "discovery.json",
+      "role": "discovery",
+      "sha256": "639e404a22b022a098d48158b0fe8aa4cbc5d7a269146881bd27321d4fb5eb93"
+    }
+  ],
+  "created_at": "2026-12-26T21:24:57+0800",
+  "content_digest": "857a37d637f58cbbb5d7140d94d5624eec64425cab6cba14b3796d00adbf35f1",
+  "bundle_digest": "05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747"
+}

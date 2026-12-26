@@ -1,108 +1,59 @@
 # CMITP v0.1.0 — Codex Model Integration & Tuning Pack
 
-**R3 — Owner-authorized AMBP compilation admission baseline**
+**R4 — 完整可執行 AMBP（Owner-authorized construction package）**
 
-> **Status:** `ADMITTED_FOR_AMBP_COMPILATION` · `execution_scope_state=HOLD` · `NO_FORMAL_RELEASE`  
-> **Formal route:** Codex → OpenCode Go official Responses direct → DeepSeek V4.1 Flash 1214  
-> **Legacy Loopback:** existing `desktop_router` / OpenCodeX is **baseline A / Owner manual fallback only**. It is not the v0.1 target or default route.
+> 本檔描述 CMITP **v0.1.0**；本次新編制的 AMBP 是 **R4**。  
+> Active admission 的唯一權威是 [`AMBP/ADMISSION.json`](AMBP/ADMISSION.json)。  
+> Product release state 維持 **`NOT_RELEASED`**；AMBP 啟用狀態只以 `AMBP/ADMISSION.json` 為準，施工藍圖不是產品發布。
 
-CMITP is the thin configuration, integration and tuning pack for making native Codex work correctly with **OpenCode Go official Responses direct** and **DeepSeek V4.1 Flash 1214**. It is **not** a new agent runtime, request proxy, model router, secret vault or Codex fork.
+CMITP 是針對 **OpenCode Go 官方 Responses 直連** 與 **DeepSeek V4.1 Flash 1214** 的原生 Codex 薄契約管理包。它不是新的 agent runtime、request proxy、model router、secret vault 或 Codex fork，也不改 AES 核心。
 
-## Current verdict
+## 唯一正式路線
 
-| Area | State | Evidence |
-|---|---|---|
-| Official Go Responses direct contract | **VERIFIED** | official Codex harness/Go/API docs + public `/inference/go/v1/models` |
-| Local key access to Go model list/usage | **VERIFIED** | nonbillable `/models` 200 / 42 models / DeepSeek present; `/usage` 200 status ok |
-| Official `/responses` high text smoke | **VERIFIED** | HTTP 200 completed, `model=deepseek-v4.1-flash`, output `OK`, 50 tokens, `billing_source=go` |
-| Official `/responses` low two-tool smoke | **VERIFIED** | HTTP 200 completed, same response emitted `ping {}` + `echo {"value":"a"}` two `function_call` items, 424 tokens, `billing_source=go` |
-| Desktop/Hermes native direct activation | **NOT RUN — HOLD** | root/profile/env readback + host receipts not executed |
-| Full tool-result loop / Code Mode / Subagent / Compaction | **NOT RUN — HOLD** | HTTP tool emission is not full tool execution/loop qualification |
-| A/B engineering gain | **NOT RUN — HOLD** | Legacy baseline vs direct route comparison not executed |
-| Formal assurance / release | **NOT RUN — HOLD** | no J5, host attestation, Release Grant or `RELEASED` claim |
+- `[model_providers.opencode-go]`
+- `base_url = "https://opencode.ai/inference/go/openai/v1"`
+- `wire_api = "responses"`
+- `env_key = "OPENCODE_API_KEY"`
+- `model = "deepseek-v4.1-flash"`（canonical `deepseek/deepseek-v4.1-flash-1214`）
+- Legacy `desktop_router` / OpenCodeX / loopback 只作 **baseline A／Owner 手動 fallback**；不由 direct profile 選用，禁止自動 fallback。
 
-**Admission ≠ execution release.** Owner admitted the research/evidence baseline for AMBP compilation; the execution scope remains `HOLD`.
+## 目前交付
 
-## Start here
+| Artifact | Path |
+|---|---|
+| Active admission | [`AMBP/ADMISSION.json`](AMBP/ADMISSION.json) |
+| AMBP entry | [`AMBP/README.md`](AMBP/README.md) |
+| R4 master blueprint | [`report/r4/MASTER-BLUEPRINT.md`](report/r4/MASTER-BLUEPRINT.md) |
+| R4 four PACKs | [`report/r4/blueprint/`](report/r4/blueprint/) |
+| R4 research report | [`report/r4/research-report.md`](report/r4/research-report.md) |
+| R4 compiled bundle | [`report/r4/bundle/bundle.json`](report/r4/bundle/bundle.json) |
+| R4 traceability | [`report/r4/traceability.json`](report/r4/traceability.json) |
+| R4 acceptance ledgers | [`report/r4/acceptance/`](report/r4/acceptance/) |
+| R4 audits | [`report/r4/audits/`](report/r4/audits/) |
+| R4 evidence | [`report/r4/evidence/`](report/r4/evidence/) |
+| R4 verification | [`report/r4/verification/`](report/r4/verification/) |
+| R4 independent review | [`report/r4/reviews/independent-review.md`](report/r4/reviews/independent-review.md) |
+| R3 retained baseline | [`AMBP/history/r3-ADMISSION.json`](AMBP/history/r3-ADMISSION.json) · [`run/research-report.md`](run/research-report.md) |
+| Repository release manifest | [`RELEASE-MANIFEST.json`](RELEASE-MANIFEST.json) |
 
-- **[AMBP admission baseline](AMBP/README.md)** and machine-readable [`AMBP/ADMISSION.json`](AMBP/ADMISSION.json)
-- **[Canonical research report](run/research-report.md)**
-- **[Official direct-route delta report](direct-revision/research-report.md)**
-- **[AMBP R3 bundle](report/ambp-bundle/bundle.json)** — `revision=2026.12.26-cmitp-v010-r3-admitted`, digest `8baeb7be…cb38d5fe`
-- **[46-row traceability matrix](report/traceability.json)** — 46 REQ / 61 AC / 24 WO
-- **[AGENTS.md](AGENTS.md)** — binding instructions for future AI agents
-- **[HANDOFF.md](HANDOFF.md)** — exact next-session starting point
-- **[CLOSEOUT.md](CLOSEOUT.md)** — session completion record
-- **[VERIFY.md](VERIFY.md)** — verification commands/results
-- **[Repository release manifest](RELEASE-MANIFEST.json)** — active technical delivery manifest
+## Claim ceiling
 
-## Verified direct-route evidence
+- **FACT / OBSERVED**：官方 Responses direct HTTP metadata、text low/high/max、雙 function-call emission、完整 conversation tool-result HTTP one-step；隔離 Native Codex CLI 單回合直連成功；工具回合遭 sandbox policy 阻擋並保留失敗證據。
+- **NOT RUN / IMPLEMENTATION HOLD**：CMITP 軟體實作、Desktop/Hermes 真宿主 Native E2E、成功 native tool-result loop、Code Mode、parallel、Native Subagent、Compaction/Resume、A/B gain、正式 J5/host attestation。
+- **NEVER CLAIM**：HTTP smoke 等於 Native E2E；`CONSTRUCTION_OPEN` 等於 `RELEASED`；catalog boolean 等於能力已證；Legacy Loopback 是正式直連。
+- **R3 history**：`run/`、`direct-revision/`、`report/ambp-bundle/`、`AMBP/history/` 與 archive 的歷史收據不可覆寫；R4 為 additive 新修訂。
 
-1. **Official config**
-   - `[model_providers.opencode-go]`
-   - `base_url = "https://opencode.ai/inference/go/openai/v1"`
-   - `env_key = "OPENCODE_API_KEY"`
-   - `wire_api = "responses"`
-   - Codex appends `/responses`.
-2. **Official Go metadata**
-   - `deepseek-v4.1-flash` = DeepSeek V4.1 Flash 1214
-   - canonical `deepseek/deepseek-v4.1-flash-1214`
-   - context 1,000,000 / output 384,000
-   - tools supported; reasoning low/high/max; `system_updates=true`, `effort_updates=false`
-   - recommended native API `chat-completions`; Responses is the official Go Gateway translation contract.
-3. **Owner-authorized smoke**: see [`official-responses-smoke.json`](direct-revision/evidence/official-responses-smoke.json). No Authorization/key value was recorded.
-4. **Legacy role**: local current root still points to Legacy `desktop_router`; this is baseline A, not a direct-route proof. Direct profile must never select Legacy or loop back to `127.0.0.1:10102`.
+## 工具鏈
 
-## Repository map
+- AES `1.1.2` / AMBP r20
+- CKRS `0.9.0`
+- PA Blueprint Compiler `0.6.1`
+- PA FDE Stack `0.5.1`
 
-```text
-AMBP/                  Admitted AMBP entry + ADMISSION.json
-report/                AMBP sources, R3 four-pack bundle, traceability
-run/                   Active research report, local/GO/GitHub evidence, R1 baseline, R3 import proof
-direct-revision/       Active official Responses direct-route supplement + smoke/auth evidence
-scripts/               build_admission.py, build_release_manifest.py
-source/                Owner-supplied primary plan + design history
-archive/               Read-only R1/R2 historical artifacts (not active, excluded from release manifest)
-README.md / AGENTS.md  Current repo entry and agent instructions
-PLAN.md / TASKS.md     Execution and revision state
-VERIFY.md              Verification receipts
-CLOSEOUT.md / HANDOFF.md  R3 closeout and fresh-session handoff
-RELEASE-MANIFEST.json  Active technical delivery manifest (repo level)
-```
+重現驗證入口見 [`AGENTS.md`](AGENTS.md) §5 與 [`VERIFY.md`](VERIFY.md)。
 
-Raw public pages and API snapshots remain under `run/evidence/public-raw*/` and `direct-revision/evidence/raw/` + `go-models/`; third-party content remains under its original owner's terms.
+## 重要邊界
 
-## Reproduce verification (current AES/CKRS joint toolchain)
-
-Toolchain used for R3: AES `1.1.2` / AMBP r20, CKRS `0.9.0`, PA Blueprint Compiler `0.6.1`, PA FDE `0.5.1`.
-
-```powershell
-# 1. Canonical report strict audit
-python -B <ckrs-0.9.0>\scripts\ckrs.py report-audit `
-  --report run\research-report.md --brief-file run\brief.json `
-  --source-root run\lanes --strict-coverage --out run\report-audit.json
-
-# 2. Direct-route delta audit
-python -B <ckrs-0.9.0>\scripts\ckrs.py report-audit `
-  --report direct-revision\research-report.md --brief-file direct-revision\brief.json `
-  --source-root run\lanes --strict-coverage --out direct-revision\report-audit.json
-
-# 3. Run / delta manifests
-python -B <ckrs-0.9.0>\scripts\ckrs.py manifest-verify `
-  --manifest run\delivery-manifest.json --run-dir run
-python -B <ckrs-0.9.0>\scripts\ckrs.py manifest-verify `
-  --manifest direct-revision\delivery-manifest.json --run-dir direct-revision
-
-# 4. AMBP R3 bundle and repo-level release manifest
-python -B <pa-ases-blueprint-compiler-0.6.1>\scripts\pa_ases_cli.py `
-  bundle-info --bundle report\ambp-bundle
-python -B scripts\build_release_manifest.py verify
-```
-
-### Health rules
-
-- Never store API keys, Authorization headers or private keys in repo/config/logs/argv/receipts.
-- Never promote an unrun test to PASS; keep `NOT_RUN`, `HOLD`, `LIMITED` distinct.
-- Do not change real `~/.codex/config.toml` without separate execution authorization.
-- Do not edit `archive/`; create new revisions.
-- After any technical change, rebuild affected manifests in this order: run/delta manifests → `scripts/build_admission.py` if admission facts changed → `scripts/build_release_manifest.py build`.
+- 所有密鑰只由 Owner-controlled launcher 注入 child process env；不得進 config、repo、argv、log、backup 或 receipt。
+- AMBP R4 只驗收 CMITP v0.1.0 全量；來源長期延展只在 `report/r4/acceptance/future-intents.tsv` 以 `NON_NORMATIVE_FUTURE` 保存，不新增版本或 v0.1 gate。
+- 下游實作必須依 `report/r4/construction-lease.json` 與 `R4-WO-*` DAG；實際 host mutation、publication、secret/safety/scope/release 邊界依 admission 與 lease 執行。

@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4ToolchainReadback",
+  "captured_at": "2026-12-26T12:53:24.619687+00:00",
+  "plugins": {
+    "aes": {
+      "name": "aes",
+      "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\aes\\1.1.2",
+      "version": "1.1.2",
+      "manifest_sha256": "b6c0ce531f772948569f3268e067ac7f682fd9cf8d2e302e0a659ddb8b87dfc8"
+    },
+    "ckrs": {
+      "name": "ckrs",
+      "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0",
+      "version": "0.9.0",
+      "manifest_sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858"
+    },
+    "blueprint": {
+      "name": "blueprint",
+      "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\pa-ases-blueprint-compiler\\0.6.1",
+      "version": "0.6.1",
+      "manifest_sha256": "51cbfa322f9ee5e89fe90a3dd478e8bfc4e2c297f84cf6aa158c19100326aa4d"
+    },
+    "fde": {
+      "name": "fde",
+      "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\pa-ases-fde-stack\\0.5.1",
+      "version": "0.5.1",
+      "manifest_sha256": "04800fbdda3b796bc85091de99fd317ec76aaa0b2f921e0b49fc134ec03eb442"
+    }
+  },
+  "commands": {
+    "aes_version": {
+      "argv": [
+        "aes_cli.py",
+        "version"
+      ],
+      "exit": 0,
+      "json": {
+        "ok": true,
+        "product": "AES",
+        "version": "1.1.2",
+        "ambp_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+        "profile": "aes-joint",
+        "python": "3.11.9"
+      },
+      "text": null,
+      "stderr": null
+    },
+    "aes_doctor": {
+      "argv": [
+        "aes_cli.py",
+        "doctor",
+        "--root",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\aes\\1.1.2\\runtime",
+        "--ckrs-root",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0"
+      ],
+      "exit": 0,
+      "json": {
+        "ok": true,
+        "checks": {
+          "profile": {
+            "ok": true,
+            "profile": "aes-joint",
+            "version": "1.1.2"
+          },
+          "ambp_bundle": {
+            "ok": true,
+            "bundle_digest": "c9447bcb4943ce7139f943f8ab351e102b9de14b12c1f692ab04662f2a8b2f30",
+            "revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+            "files_verified": 6
+          },
+          "ckrs_live_binding": {
+            "ok": true,
+            "status": "VERIFIED_READBACK",
+            "tree_variant": null,
+            "obs_version": "0.9.0",
+            "obs_plugin_tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+            "expected_version": "0.9.0",
+            "expected_plugin_tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+            "expected_plugin_tree_lf_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+            "runtime_dependency_on_pa_ases": false,
+            "basis": "CLI_VERSION_AND_TREE_READBACK_NOT_ATTESTATION"
+          },
+          "v1_live_bindings": {
+            "ok": true,
+            "checked": true,
+            "status": "INSTALLED_CACHE_RESOLVED",
+            "ckrs_root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0",
+            "pa_root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\pa-ases-blueprint-compiler\\0.6.1\\src"
+          },
+          "version": {
+            "ok": true,
+            "version": "1.1.2",
+            "ambp_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion"
+          },
+          "intent_fidelity": {
+            "ok": null,
+            "status": "UNVERIFIED_LEGACY",
+            "note": "no --intent-ledger supplied; legacy artifacts remain read-only"
+          }
+        },
+        "limitations": [
+          "doctor is read-only and structural; no host attestation or formal qualification"
+        ]
+      },
+      "text": null,
+      "stderr": null
+    },
+    "ckrs_version": {
+      "argv": [
+        "ckrs.py",
+        "version"
+      ],
+      "exit": 0,
+      "json": {
+        "ok": true,
+        "schema_version": 1,
+        "name": "ckrs",
+        "version": "0.9.0",
+        "runtime_version": "0.9.0",
+        "manifest_version": "0.9.0",
+        "runtime_module_version": "0.9.0",
+        "runtime_module_sha256": "c9cb109121e72a29bab909f0048716bd79a0ca2d2ba6fe405480ce66c74b2311",
+        "plugin_root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0",
+        "plugin_manifest_sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858",
+        "plugin_tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+        "plugin_identity": {
+          "name": "ckrs",
+          "version": "0.9.0",
+          "tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+          "identity_basis": "VERSION_AND_CONTENT_TREE_NOT_CACHE_PATH"
+        },
+        "schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "entries": [
+          "research",
+          "knowledge-search",
+          "technical-investigation"
+        ],
+        "runtime_dependency_on_pa_ases": false,
+        "dependency_metadata_source": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0\\dependencies.json",
+        "release_class": "formal_release",
+        "foundation_level": "PRIMARY_RELEASED_GPT_UPGRADE",
+        "release_status": "RELEASED_CKRS_0_9_0_MAIN_LOCAL_TEST_ENV_ONLY",
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "host_authenticity_verified": false
+      },
+      "text": null,
+      "stderr": null
+    },
+    "blueprint_version": {
+      "argv": [
+        "pa_ases_cli.py",
+        "--version"
+      ],
+      "exit": 0,
+      "json": null,
+      "text": "pa-ases 0.1.0",
+      "stderr": null
+    },
+    "fde_version": {
+      "argv": [
+        "pa_ases_cli.py",
+        "--version"
+      ],
+      "exit": 0,
+      "json": null,
+      "text": "pa-ases 0.1.0",
+      "stderr": null
+    }
+  },
+  "platform_tools": [
+    {
+      "name": "git",
+      "present": true,
+      "ok": true,
+      "exit": 0,
+      "version_text": "git version 2.53.0.windows.1"
+    },
+    {
+      "name": "gh",
+      "present": true,
+      "ok": true,
+      "exit": 0,
+      "version_text": "gh version 2.108.0 (2026-12-16)"
+    },
+    {
+      "name": "pwsh",
+      "present": true,
+      "ok": true,
+      "exit": 0,
+      "version_text": "PowerShell 7.7.0"
+    },
+    {
+      "name": "python",
+      "present": true,
+      "ok": true,
+      "exit": 0,
+      "version_text": "Python 3.11.9"
+    }
+  ],
+  "cli_banner_note": "pa_ases_cli.py --version prints the shared package banner pa-ases 0.1.0; plugin.json version + manifest_sha256 bind the actual 0.6.1 / 0.5.1 toolchain packages.",
+  "limitations": [
+    "Local structural readback only; no formal host attestation or product release claim."
+  ],
+  "public_projection": {
+    "home_path_token": "$USER_HOME",
+    "raw_credential_content_recorded": false
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "mission_id": "cmitp-v0.1.0-ambp-research",
+  "items": [
+    {
+      "turn": "OWNER-06",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "目前 Legacy 本機 Loopback 轉接路由已經在用；另外建立非閹割版 OpenCode Go 官方 Responses 直連路由，才符合用戶原始意圖。",
+      "refs": [
+        "user:2026-12-26-direct-route-corrective-clarification"
+      ]
+    },
+    {
+      "turn": "OWNER-07",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "必須以「OpenCode Go 官方 Responses 直連路由」路線，對本地 Codex 與 DeepSeek 1214 模型接入修正研究報告，並只補充相關所需研究，不重複已做研究。",
+      "refs": [
+        "user:2026-12-26-direct-route-revision-request"
+      ]
+    },
+    {
+      "turn": "OWNER-08",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "授權把新版研究報告升格為准入 AMBP 編制並發布、上推相關測試證據，重構 README 與 AGENTS，檢查過審項目是否晉升並併入主 manifest 與本地指定資料夾，完成工程衛生與 CLOSEOUT/HANDOFF。",
+      "refs": [
+        "user:2026-12-26-r3-admission-hygiene-closeout-authorization"
+      ]
+    },
+    {
+      "turn": "OWNER-R4-01",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "整合 R3 AMBP 研究與《CMITP v0.1.0_方案》《CMITP v0.1.0_討論》，依 OpenCode Go 官方 Responses 直連、Legacy Loopback 僅既有 baseline A／Owner 手動 fallback 的路線，對齊原始意圖、設計/升級原意、需求/痛點、目標、要求，完成 CMITP v0.1.0 完整可執行 AMBP 編寫並自檢修補。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization"
+      ]
+    },
+    {
+      "turn": "OWNER-R4-02",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "先設置可用的 goal、PLAN、任務清單；AMBP 不可直接縮小施工範圍或切片，要求在施工 LOOP 內分施工階段，但最終必須是完整全量的版本被落地實作施工；使用多子代理並行協作、AES、AES-CKRS、AES-PA-ASES Blueprint Compiler 與完整對應工具鏈，採 JIT orchestration + HARNESS + LOOP + 動態 DAG，自動化編制升級→檢測/審查→研究→RCA→修補→回歸→驗收。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization"
+      ]
+    },
+    {
+      "turn": "OWNER-R4-03",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "授權使用 Owner 的 OpenCode Go API key 對官方 Responses 直連路由做必要實測；要求原意保真、破壞性缺漏、來源反向、整合/升級回歸、飄移、需求覆蓋、全部工具/技術/選型/工作流/開源項目具名與防降級、落地可行性、單一 Owner、Native E2E 自主執行閉環、無人值守高自動化、內部衝突、阻斷、鏈路、治理過重等檢查與修補；須收到獨立審查通知且無問題才可結案。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization"
+      ]
+    },
+    {
+      "turn": "OWNER-R4-04",
+      "speaker": "Owner",
+      "role": "explicit",
+      "text": "授權使用本地 GitHub 憑證把執行過程內容、證據、產物與交付推上目標 repo；過程產物放在 CMITP_Workspace；預先授權把修補升級新版 AMBP 直接升格、授權、宣達為「主用 + 可執行施工」；要求最後產出完整可執行、可直接進入實作施工的新版定案 AMBP。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization"
+      ]
+    },
+    {
+      "turn": "AI-PROPOSAL-R3",
+      "speaker": "assistant",
+      "role": "inferred",
+      "text": "R3 的 46 REQ／61 AC／24 WO 與 MVP-first 屬研究與 AI 提案；R4 保留其全部覆蓋並以 Owner R4 授權升級為可施工修訂。",
+      "refs": [
+        "report/ambp-sources.json",
+        "AMBP/history/r3-ADMISSION.json"
+      ]
+    },
+    {
+      "turn": "CONFLICT-NAMING-R4",
+      "speaker": "assistant",
+      "role": "conflict",
+      "text": "維持正式候選名稱 CMITP；AES Tuned 僅為歷史 alias，取代以 AES Tuned 作正式名稱的提案。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:6305-6308"
+      ],
+      "supersedes": [
+        "CONFLICT-NAMING"
+      ]
+    },
+    {
+      "turn": "CONFLICT-SCOPE-R4",
+      "speaker": "Owner-R4",
+      "role": "conflict",
+      "text": "R4 將完整長期意圖納入 full-intent coverage ledger 與後續版本 gates；v0.1 可分期施工，但不得把長期意圖從追蹤消失，也不得宣稱未實作能力已完成。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization",
+        "source/CMITP v0.1.0_討論.md:6100-6178"
+      ],
+      "supersedes": [
+        "CONFLICT-SCOPE",
+        "R3-NONGOAL-V01-KEY-ROTATION"
+      ]
+    },
+    {
+      "turn": "CONFLICT-DIRECT-ROUTE-R4",
+      "speaker": "Owner",
+      "role": "conflict",
+      "text": "OpenCode Go 官方 Responses 直連為唯一正式路線；Legacy Loopback 僅既有 baseline A／Owner 手動 fallback，禁止自動 fallback。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization",
+        "direct-revision/research-report.md:9-28"
+      ],
+      "supersedes": [
+        "AI-PLAN-LEGACY-LOOPBACK-PRIMARY-BASELINE"
+      ]
+    },
+    {
+      "turn": "CONFLICT-EXECUTION-HOLD-R4",
+      "speaker": "Owner-R4",
+      "role": "conflict",
+      "text": "Owner 本輪預先授權新版 AMBP 升格為主用＋可執行施工；R4 construction scope_state=OPEN，但產品仍非 RELEASED，至少一項產品 release gate 未過不得宣稱產品發布。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization"
+      ],
+      "supersedes": [
+        "R3-EXECUTION-HOLD",
+        "R3-MISSING-OWNER-RATIFICATION"
+      ]
+    }
+  ],
+  "missing": [],
+  "conflicts": [
+    {
+      "turn": "CONFLICT-NAMING-R4",
+      "speaker": "assistant",
+      "role": "conflict",
+      "text": "維持正式候選名稱 CMITP；AES Tuned 僅為歷史 alias，取代以 AES Tuned 作正式名稱的提案。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:6305-6308"
+      ],
+      "supersedes": [
+        "CONFLICT-NAMING"
+      ]
+    },
+    {
+      "turn": "CONFLICT-SCOPE-R4",
+      "speaker": "Owner-R4",
+      "role": "conflict",
+      "text": "R4 將完整長期意圖納入 full-intent coverage ledger 與後續版本 gates；v0.1 可分期施工，但不得把長期意圖從追蹤消失，也不得宣稱未實作能力已完成。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization",
+        "source/CMITP v0.1.0_討論.md:6100-6178"
+      ],
+      "supersedes": [
+        "CONFLICT-SCOPE",
+        "R3-NONGOAL-V01-KEY-ROTATION"
+      ]
+    },
+    {
+      "turn": "CONFLICT-DIRECT-ROUTE-R4",
+      "speaker": "Owner",
+      "role": "conflict",
+      "text": "OpenCode Go 官方 Responses 直連為唯一正式路線；Legacy Loopback 僅既有 baseline A／Owner 手動 fallback，禁止自動 fallback。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization",
+        "direct-revision/research-report.md:9-28"
+      ],
+      "supersedes": [
+        "AI-PLAN-LEGACY-LOOPBACK-PRIMARY-BASELINE"
+      ]
+    },
+    {
+      "turn": "CONFLICT-EXECUTION-HOLD-R4",
+      "speaker": "Owner-R4",
+      "role": "conflict",
+      "text": "Owner 本輪預先授權新版 AMBP 升格為主用＋可執行施工；R4 construction scope_state=OPEN，但產品仍非 RELEASED，至少一項產品 release gate 未過不得宣稱產品發布。",
+      "refs": [
+        "user:2026-12-26-r4-ambp-authorization"
+      ],
+      "supersedes": [
+        "R3-EXECUTION-HOLD",
+        "R3-MISSING-OWNER-RATIFICATION"
+      ]
+    }
+  ],
+  "rejected": [],
+  "missing_attachments": [],
+  "blocked": false
+}

@@ -1,0 +1,9 @@
+id	outcome	intent_ids
+O-01	官方 direct 契約與 Legacy 邊界在 AMBP 中一致且可機械檢查	I-01,I-02,I-11
+O-02	CMITP thin pack 的 artifact/CLI/交易/rollback 可直接實作	I-01,I-03,I-04,I-08,I-10
+O-03	模型身份、Catalog 與 capability promotion 保守且可追溯	I-01,I-05,I-06
+O-04	Desktop/Hermes 各自 native binding 與 receipt 定義完整	I-02,I-03,I-07
+O-05	完整工具/長任務/壓縮/子代理/續接 oracle 可執行	I-05,I-06,I-07
+O-06	A/B 協定封存、可重播、品質非劣的增益驗收	I-08,I-09
+O-07	AES 獨立 Assurance、合取 Release Gate 與產品無過度宣稱	I-04,I-09,I-12
+O-08	自主 LOOP、全意圖覆蓋、published readback 可持續升級	I-04,I-10,I-11,I-12

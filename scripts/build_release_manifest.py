@@ -38,6 +38,8 @@ def active_files() -> list[Path]:
 
 
 def build() -> dict:
+    admission_path = ROOT / "AMBP" / "ADMISSION.json"
+    admission = json.loads(admission_path.read_text(encoding="utf-8"))
     entries = []
     total = 0
     for p in active_files():
@@ -51,10 +53,11 @@ def build() -> dict:
     manifest = {
         "schema_version": 1,
         "kind": "CMITPRepositoryReleaseManifest",
-        "release_label": "CMITP-v0.1.0-AMBP-R3-ADMITTED",
-        "admission_status": "ADMITTED_FOR_AMBP_COMPILATION",
-        "execution_scope_state": "HOLD",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "release_label": "CMITP-v0.1.0-AMBP-R4-" + admission["status"],
+        "admission_status": admission["status"],
+        "execution_scope_state": admission["execution_scope_state"],
+        "product_release_state": admission.get("product_release_state", "NOT_RELEASED"),
+        "generated_at": "2026-12-26",
         "scope": {
             "included_roots": INCLUDE_ROOTS,
             "included_root_files": INCLUDE_FILES,

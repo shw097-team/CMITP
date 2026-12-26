@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "ReportAudit",
+  "at": "2026-12-26T13:37:03.380195+00:00",
+  "report_ref": "research-report.md",
+  "report_sha256": "245c16a4dadc00369a412fb40f45be701075dfbd418ce002dba9b8027a488bd0",
+  "report_bytes": 15347,
+  "report_lines": 168,
+  "non_whitespace_chars": 10279,
+  "requested_dimensions": [
+    "goals",
+    "evidence",
+    "limitations"
+  ],
+  "covered_dimensions": [
+    "goals",
+    "evidence",
+    "limitations"
+  ],
+  "missing_dimensions": [],
+  "locator_count": 21,
+  "distinct_locator_count": 19,
+  "locator_pattern_counts": {
+    "file_ref": 0,
+    "bracket_ref": 0,
+    "L_ref": 0,
+    "line_cn": 0,
+    "filename_line": 21
+  },
+  "distinct_locator_sample": [
+    "engineering_evaluation.md:1",
+    "local_integration.md:1",
+    "local_integration.md:103",
+    "local_integration.md:103-104",
+    "local_integration.md:104",
+    "local_integration.md:15",
+    "local_integration.md:60",
+    "local_integration.md:61",
+    "local_integration.md:62",
+    "local_integration.md:63",
+    "local_integration.md:64",
+    "local_integration.md:65",
+    "local_integration.md:67",
+    "local_integration.md:70",
+    "local_integration.md:71",
+    "local_integration.md:81",
+    "local_integration.md:9",
+    "public_research_direct.md:1",
+    "source_analysis.md:1"
+  ],
+  "explicit_file_locators": {
+    "checked": 21,
+    "valid": 21,
+    "invalid": [],
+    "unresolved": []
+  },
+  "source_inventory": {
+    "source_root_basename": "lanes",
+    "inventory_file_count": 5,
+    "referenced_source_files": 5,
+    "source_coverage_ratio": 1.0,
+    "referenced_sample": [
+      "engineering_evaluation.md",
+      "local_integration.md",
+      "public_research.md",
+      "public_research_direct.md",
+      "source_analysis.md"
+    ],
+    "unreferenced_sample": [],
+    "scan_errors": []
+  },
+  "thresholds": {
+    "min_locators": 12,
+    "min_distinct_source_files": 3,
+    "min_source_coverage_ratio": 0.25,
+    "strict_coverage": true
+  },
+  "errors": [],
+  "warnings": [],
+  "ok": true,
+  "limitations": [
+    "Deterministic coverage audit only; it does not prove semantic truth or completeness of every cited passage.",
+    "Source coverage detects filename mentions, not necessarily substantive reading."
+  ]
+}

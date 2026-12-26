@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4BundleBuildReceipt",
+  "captured_at": "2026-12-26T13:24:57.235480+00:00",
+  "claim_scope": "LOCAL_STRUCTURAL_COMPILE_AND_DIGEST_ONLY; no product release or host attestation",
+  "tool": {
+    "name": "PA-ASES Blueprint Compiler",
+    "version": "0.6.1",
+    "plugin_manifest_sha256": "51cbfa322f9ee5e89fe90a3dd478e8bfc4e2c297f84cf6aa158c19100326aa4d",
+    "canonical_builder": "pa_ases.compiler.discover + pa_ases.bundle.build_bundle/validate_bundle",
+    "rationale": "CLI compile preflight validates sources; final bundle hashes the richer canonical four-PACK Markdown already present in blueprint/."
+  },
+  "compile_preflight": {
+    "command": "python -B <PA-ASES-0.6.1>/scripts/pa_ases_cli.py compile --sources report/r4/sources.json --out <temp>",
+    "exit_code": 0,
+    "ok": true,
+    "bundle_digest": "bf0f55b04ecc6746c2cd2dcd04ab30307438b05cdb158b1509ead0e99107ecbd",
+    "revision": "2026.12.26-cmitp-v010-r4-full-executable",
+    "scope_state": "OPEN",
+    "file_count": 6,
+    "stderr_tail": null
+  },
+  "source_file": {
+    "path": "report/r4/sources.json",
+    "bytes": 78270,
+    "sha256": "347209b397627e82e0252bbeb4395910f59d1d706d15a669d7f17ab7a0b4f3ac"
+  },
+  "pack_sources": [
+    {
+      "role": "pack01",
+      "path": "report/r4/blueprint/01-intent-outcomes.md",
+      "bytes": 13252,
+      "sha256": "d91de9a91cecc3a95bf84cc0d4320b342721e9cd1dcc655fb45bd3fa22b7a513"
+    },
+    {
+      "role": "pack02",
+      "path": "report/r4/blueprint/02-domain-requirements.md",
+      "bytes": 16968,
+      "sha256": "54105cad6c0e9cafd82a3049d47bd4b0f64d428db79e688e895e655d20b260ac"
+    },
+    {
+      "role": "pack03",
+      "path": "report/r4/blueprint/03-architecture-contracts.md",
+      "bytes": 11960,
+      "sha256": "5b2e282a1a0ee711bfb85977837c42dc243db20f375d2b6fcdf3ad3d063f20c1"
+    },
+    {
+      "role": "pack04",
+      "path": "report/r4/blueprint/04-implementation-verification.md",
+      "bytes": 33769,
+      "sha256": "c43da704ae6746d5c849a20c9ebaa3d263c1034adc28ac44ef768cc163f60266"
+    }
+  ],
+  "bundle": {
+    "path": "report/r4/bundle/bundle.json",
+    "bytes": 2474,
+    "sha256": "fc57d49295bd09017cedef4613d05d203b06e381dbddb80953138751aacdaabd",
+    "revision": "2026.12.26-cmitp-v010-r4-full-executable",
+    "scope_state": "OPEN",
+    "bundle_digest": "05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747",
+    "content_digest": "857a37d637f58cbbb5d7140d94d5624eec64425cab6cba14b3796d00adbf35f1",
+    "file_count": 6,
+    "files": [
+      {
+        "path": "packs/01-intent-outcomes.md",
+        "role": "pack01",
+        "sha256": "d91de9a91cecc3a95bf84cc0d4320b342721e9cd1dcc655fb45bd3fa22b7a513"
+      },
+      {
+        "path": "packs/02-domain-requirements.md",
+        "role": "pack02",
+        "sha256": "54105cad6c0e9cafd82a3049d47bd4b0f64d428db79e688e895e655d20b260ac"
+      },
+      {
+        "path": "packs/03-architecture-contracts.md",
+        "role": "pack03",
+        "sha256": "5b2e282a1a0ee711bfb85977837c42dc243db20f375d2b6fcdf3ad3d063f20c1"
+      },
+      {
+        "path": "packs/04-implementation-verification.md",
+        "role": "pack04",
+        "sha256": "c43da704ae6746d5c849a20c9ebaa3d263c1034adc28ac44ef768cc163f60266"
+      },
+      {
+        "path": "dag.tsv",
+        "role": "dag",
+        "sha256": "64629cc9414f8e35772b53e641576c3ade844a45cc68a5fdb3c13b675a2c07e1"
+      },
+      {
+        "path": "discovery.json",
+        "role": "discovery",
+        "sha256": "639e404a22b022a098d48158b0fe8aa4cbc5d7a269146881bd27321d4fb5eb93"
+      }
+    ]
+  },
+  "discovery": {
+    "turn_count": 12,
+    "missing_count": 0,
+    "conflict_count": 4,
+    "rejected_count": 0,
+    "blocked": false
+  },
+  "limitations": [
+    "Local structural compilation only; not a product release or formal host qualification.",
+    "Bundle scope_state OPEN is construction admission only; product release remains NOT_RELEASED."
+  ]
+}

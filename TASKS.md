@@ -38,3 +38,21 @@ Status legend: `TODO`, `DOING`, `DONE`, `BLOCKED`, `SKIPPED`.
 | T22 | T20,T21 | R3 | Rebuild/verify with AES 1.1.2 / CKRS 0.9.0 / PA toolchains; refresh admission/evidence hashes | `VERIFY.md`, `AMBP/ADMISSION.json`, manifests/audits | DONE |
 | T23 | T22 | R3 | Publish R3 through Owner-authorized GitHub credential; public clone readback | remote commit `a71cc88` + `VERIFY.md` | DONE |
 | T24 | T23 | R3 | Produce complete CLOSEOUT and HANDOFF for new session | `CLOSEOUT.md`, `HANDOFF.md` | DONE |
+
+## Revision 4 — Full Executable AMBP, Executable Construction Admission (PASSED / pending publish)
+
+Legend for R4: `DOING`, `DONE`, `BLOCKED`, `NOT_RUN`. No row is `DONE` without its actual artifact/command receipt.
+
+| ID | Depends | Lane | Task | Evidence / output | Status |
+|---|---|---|---|---|---|
+| R4-01 | T24 | M0 | Bind current Owner authorization, preserve R3 bytes, create R4 path tree and Goal/Plan/Tasks | `report/r4/OWNER-REQUEST.md`, `OWNER-AUTHORIZATION.json`, `construction-lease.json`, `AMBP/history/r3-ADMISSION.json` | DONE |
+| R4-02 | R4-01 | A | Reconstruct original intent atoms from 方案+討論+current instruction; detect gaps and anti-downgrade obligations | `report/r4/audits/01-original-intent-fidelity.md`, `acceptance/intents.tsv`, `acceptance/source-map.tsv` | DONE |
+| R4-03 | R4-01 | B | Named coverage ledger for every tool/technology/selection/workflow/open-source project in scope | `report/r4/acceptance/tools-technologies.tsv`, `report/r4/audits/04-drift-coverage.md` | DONE |
+| R4-04 | R4-01 | C | Destructive gap, feasibility, single-Owner, autonomous-loop and governance pressure test | `report/r4/audits/03-destructive-gap-tests.md`, `05-feasibility-automation.md`, `06-conflicts-blockers.md` | DONE |
+| R4-05 | R4-02,R4-03,R4-04 | M2 | Author full R4 four-PACK blueprint + all acceptance/trace/risk/oracle ledgers | `report/r4/blueprint/*.md`, `report/r4/acceptance/*.tsv`, `report/r4/sources.json`, `traceability.json` | DONE |
+| R4-06 | R4-01 | M1 | Run authorized direct-route tests and read-only host/toolchain inventories; secrets never recorded | `report/r4/evidence/direct-route-r4.json`, `native-cli-probe*.json`, `host-readonly-inventory.json`, `toolchain-readback.json` | DONE |
+| R4-07 | R4-05 | M2 | Compile R4 bundle + isolated PA import proof + traceability; verify counts/digests/scope_state OPEN | `report/r4/bundle/`, `report/r4/verification/ambp-import-root-r4/`, `report/r4/traceability.json` | DONE |
+| R4-08 | R4-05,R4-06,R4-07 | M2 | Internal audit/repair loop: intent/source-reverse/regression/drift/coverage/destructive/feasibility/automation/conflicts/governance | `report/r4/audits/*`, `acceptance/findings-and-resolution.tsv`, `evidence/self-audit.json` | DONE |
+| R4-09 | R4-08 | Reviewer | Independent fresh-context read-only review; repair blocking findings; re-review until PASS | `report/r4/reviews/independent-review.md`, `acceptance/findings-and-resolution.tsv` | DONE |
+| R4-10 | R4-09 | M3 | Build active R4 admission record, report audits/manifests, repo manifest; run secret scan and full regression | `AMBP/ADMISSION.json`, `report/r4/research-report.md`, `report/r4/report-audit.json`, `RELEASE-MANIFEST.json` | DONE |
+| R4-11 | R4-10 | M3 | Publish through Owner-authorized GitHub credential; fresh public clone readback; update closeout/handoff/verify | `VERIFY.md`, `CLOSEOUT.md`, `HANDOFF.md`, remote commit + clone receipts | DOING |

@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPR4OfficialDirectProbe",
+  "probed_at": "2026-12-26T12:19:00.939422+00:00",
+  "authorization_ref": "user:2026-12-26-r4-ambp-authorization",
+  "endpoint": "https://opencode.ai/inference/go/openai/v1/responses",
+  "model_requested": "deepseek-v4.1-flash",
+  "session_id": "cmitp-r4-a1ca16b6-2a36-4275-a8b2-313818f7ab21",
+  "credential_source": {
+    "used": true,
+    "content_recorded": false,
+    "owner_file_bytes": 51,
+    "authorization_header_recorded": false
+  },
+  "usage_before": {
+    "http_status": 200,
+    "response_sha256": "f059904486b3737ca7b9e97bf5b25555d0753b0c6332b5ad597c9d789c554448",
+    "windows": {
+      "rolling": "ok",
+      "weekly": "ok",
+      "monthly": "ok"
+    }
+  },
+  "usage_after": {
+    "http_status": 200,
+    "response_sha256": "f059904486b3737ca7b9e97bf5b25555d0753b0c6332b5ad597c9d789c554448",
+    "windows": {
+      "rolling": "ok",
+      "weekly": "ok",
+      "monthly": "ok"
+    }
+  },
+  "usage_percent_changed": {
+    "monthly": false,
+    "rolling": false,
+    "weekly": false
+  },
+  "tests": [
+    {
+      "name": "models_public",
+      "request": {
+        "method": "GET",
+        "url": "https://opencode.ai/inference/go/v1/models",
+        "auth": "none"
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 484,
+        "response_sha256": "4b6167761813462f90682568b31d5e295269f68a6cd1f88de843de7dcab3aaa7",
+        "model_count": 42,
+        "deepseek_present": true
+      }
+    },
+    {
+      "name": "models_auth",
+      "request": {
+        "method": "GET",
+        "url": "https://opencode.ai/inference/go/v1/models",
+        "auth": "header_from_owner_file"
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 500,
+        "response_sha256": "4b6167761813462f90682568b31d5e295269f68a6cd1f88de843de7dcab3aaa7",
+        "model_count": 42,
+        "deepseek_present": true
+      }
+    },
+    {
+      "name": "usage_without_credential_negative",
+      "request": {
+        "method": "GET",
+        "url": "https://opencode.ai/inference/go/v1/usage",
+        "auth": "none"
+      },
+      "result": {
+        "http_status": 401,
+        "response_sha256": "1af5c850e685ac41ba2439ec4dc6eae93c94a33127684005c72fdb5ae59fdcbf"
+      }
+    },
+    {
+      "name": "responses_text_low",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input": "Reply with exactly OK and nothing else.",
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 64
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 1358,
+        "bytes": 1028,
+        "response_sha256": "8d7af2bcba604fa3c266b30f745c4a7db21934d090d148f09824b2a02684eefa",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 12:18:55 GMT",
+          "server": "cloudflare"
+        },
+        "id": "resp_d9d9aa75b54d41fdac0e90326084bdf4",
+        "object": "response",
+        "status": "completed",
+        "model": "deepseek-v4.1-flash",
+        "model_field_present": true,
+        "usage": {
+          "input_tokens": 38,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 9,
+          "output_tokens_details": {
+            "reasoning_tokens": 7
+          },
+          "total_tokens": 47,
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 1.11e-05,
+            "allowance": 6.66e-06,
+            "tokens": {
+              "input": 38,
+              "output": 9,
+              "reasoning": 7,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "error": null,
+        "output_summary": [
+          {
+            "type": "reasoning",
+            "id": "rs_df9561ff5356414bb666fe42891bd651",
+            "status": null,
+            "summary_count": 1
+          },
+          {
+            "type": "message",
+            "id": "msg_f2c7281a20c84071b403826563d18075",
+            "status": "completed",
+            "text": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "responses_text_high",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input": "Reply with exactly OK and nothing else.",
+        "reasoning": {
+          "effort": "high"
+        },
+        "max_output_tokens": 64
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 1406,
+        "bytes": 1029,
+        "response_sha256": "91f74a3fad9c2ad03efad3c912d500a9d60a32ad8833426e6b2b46653e81f5b7",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 12:18:57 GMT",
+          "server": "cloudflare"
+        },
+        "id": "resp_ee16833796b4485e9b4762717a0b5065",
+        "object": "response",
+        "status": "completed",
+        "model": "deepseek-v4.1-flash",
+        "model_field_present": true,
+        "usage": {
+          "input_tokens": 38,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 9,
+          "output_tokens_details": {
+            "reasoning_tokens": 7
+          },
+          "total_tokens": 47,
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 1.11e-05,
+            "allowance": 6.66e-06,
+            "tokens": {
+              "input": 38,
+              "output": 9,
+              "reasoning": 7,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "error": null,
+        "output_summary": [
+          {
+            "type": "reasoning",
+            "id": "rs_22d3f7a87873412ca83b72db31eaf968",
+            "status": null,
+            "summary_count": 1
+          },
+          {
+            "type": "message",
+            "id": "msg_30c12178ea194821995ef1dcccd84895",
+            "status": "completed",
+            "text": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "responses_text_max",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input": "Reply with exactly OK and nothing else.",
+        "reasoning": {
+          "effort": "max"
+        },
+        "max_output_tokens": 64
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 1468,
+        "bytes": 1043,
+        "response_sha256": "8aac94f05b5fcdf0f3f20752b58db0a691765cb90362c249f7c54ab446fc7b5e",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 12:18:58 GMT",
+          "server": "cloudflare"
+        },
+        "id": "resp_50a6756d8248405ab0323231e600741a",
+        "object": "response",
+        "status": "completed",
+        "model": "deepseek-v4.1-flash",
+        "model_field_present": true,
+        "usage": {
+          "input_tokens": 38,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 11,
+          "output_tokens_details": {
+            "reasoning_tokens": 9
+          },
+          "total_tokens": 49,
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 1.23e-05,
+            "allowance": 7.38e-06,
+            "tokens": {
+              "input": 38,
+              "output": 11,
+              "reasoning": 9,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "error": null,
+        "output_summary": [
+          {
+            "type": "reasoning",
+            "id": "rs_bee541d370004380b949114a80ccb5d4",
+            "status": null,
+            "summary_count": 1
+          },
+          {
+            "type": "message",
+            "id": "msg_280acddbacf5491d92c4638092d4ca6d",
+            "status": "completed",
+            "text": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "responses_two_tools_low",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input": "You must call both tools in this same turn: ping with {} and echo with {\"value\":\"a\"}. Do not answer with prose.",
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 128,
+        "tools": [
+          {
+            "type": "function",
+            "name": "ping",
+            "description": "Return pong.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "type": "function",
+            "name": "echo",
+            "description": "Echo the given value.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 1422,
+        "bytes": 1550,
+        "response_sha256": "ae6a509e10afb3a5814f682b75e7fe3c6d056e907100d75ccf70d78a3203770b",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 12:18:59 GMT",
+          "server": "cloudflare"
+        },
+        "id": "resp_41b2df53f8374612bf774746b2be4191",
+        "object": "response",
+        "status": "completed",
+        "model": "deepseek-v4.1-flash",
+        "model_field_present": true,
+        "usage": {
+          "input_tokens": 354,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 61,
+          "output_tokens_details": {
+            "reasoning_tokens": 13
+          },
+          "total_tokens": 415,
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 8.97e-05,
+            "allowance": 5.382e-05,
+            "tokens": {
+              "input": 354,
+              "output": 61,
+              "reasoning": 13,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "error": null,
+        "output_summary": [
+          {
+            "type": "reasoning",
+            "id": "rs_c8209df2e7964b57b3ca0c3899b58404",
+            "status": null,
+            "summary_count": 1
+          },
+          {
+            "type": "function_call",
+            "id": "fc_2de731807a66409988f83fd935d23a28",
+            "status": "completed",
+            "name": "ping",
+            "arguments": "{}",
+            "call_id": "call_f0395fbdda534f8aa371e439"
+          },
+          {
+            "type": "function_call",
+            "id": "fc_6a728d914b6a4c77a60f4546c95922e4",
+            "status": "completed",
+            "name": "echo",
+            "arguments": "{\"value\": \"a\"}",
+            "call_id": "call_07d734bd96c0421c9a7e13be"
+          }
+        ]
+      }
+    },
+    {
+      "name": "responses_tool_result_loop_single_step",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input": [
+          {
+            "type": "function_call_output",
+            "call_id": "call_f0395fbdda534f8aa371e439",
+            "output": "pong"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_07d734bd96c0421c9a7e13be",
+            "output": "echo:a"
+          }
+        ],
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 64,
+        "previous_response_id_present": true
+      },
+      "result": {
+        "http_status": 400,
+        "elapsed_ms": 438,
+        "bytes": 184,
+        "response_sha256": "f9240de067d3d0cb97f88b985aa72bb7039d44c9c40b9f4840bda6b5e941f794",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 12:19:00 GMT",
+          "server": "cloudflare"
+        },
+        "id": null,
+        "object": null,
+        "status": null,
+        "model": null,
+        "model_field_present": false,
+        "usage": null,
+        "error": "{\"type\": \"invalid_request_error\", \"message\": \"previous_response_id: requires a native Responses target; portable routing requires the full conversation in input\"}",
+        "output_summary": []
+      }
+    },
+    {
+      "name": "responses_tool_result_loop_full_conversation",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "input_summary": {
+          "items": [
+            {
+              "type": "message",
+              "role": "user"
+            },
+            {
+              "type": "function_call",
+              "role": null
+            },
+            {
+              "type": "function_call",
+              "role": null
+            },
+            {
+              "type": "function_call_output",
+              "role": null
+            },
+            {
+              "type": "function_call_output",
+              "role": null
+            }
+          ],
+          "previous_response_id_present": false,
+          "tool_call_count": 2
+        },
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 256
+      },
+      "result": {
+        "http_status": 200,
+        "elapsed_ms": 1577,
+        "bytes": 1235,
+        "response_sha256": "a1e75cfa4f060e713caec92c5c4d8463a0bc60baf49f285c5d2b8e9d4ab6a131",
+        "response_headers": {
+          "content-type": "application/json",
+          "date": "Sat, 26 Dec 2026 12:19:45 GMT",
+          "server": "cloudflare"
+        },
+        "id": "resp_0f09a0c3827941538a777bfb48303f1b",
+        "object": "response",
+        "status": "completed",
+        "model": "deepseek-v4.1-flash",
+        "model_field_present": true,
+        "incomplete_details": null,
+        "usage": {
+          "input_tokens": 130,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 55,
+          "output_tokens_details": {
+            "reasoning_tokens": 49
+          },
+          "total_tokens": 185,
+          "cost": 0,
+          "opencode": {
+            "billing_source": "go",
+            "list_cost": 5.25e-05,
+            "allowance": 3.15e-05,
+            "tokens": {
+              "input": 130,
+              "output": 55,
+              "reasoning": 49,
+              "cache_read": 0,
+              "cache_write_5m": 0,
+              "cache_write_1h": 0
+            }
+          }
+        },
+        "error": null,
+        "output_summary": [
+          {
+            "type": "reasoning",
+            "id": "rs_3dbf1f7d85e0432d888601892be443bf",
+            "status": null,
+            "summary_count": 1
+          },
+          {
+            "type": "message",
+            "id": "msg_160f9383b6434f43832fa5bc88a1d448",
+            "status": "completed",
+            "text": "pong\necho:a"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Billed /responses calls were made only under the Owner's explicit authorization for this direct-route validation.",
+    "This is HTTP-level direct route evidence, not Desktop/Hermes native E2E, Code Mode, Subagent, Compaction or A/B gain.",
+    "Response fields are allowlisted; Authorization and credential values are never recorded.",
+    "A single tool-result continuation, if present, is one API round-trip only and does not qualify full Codex tool-loop behavior."
+  ],
+  "updated_at": "2026-12-26T12:19:45.289573+00:00",
+  "tool_loop_finding": {
+    "previous_response_id_supported": false,
+    "gateway_message": "requires a native Responses target; portable routing requires the full conversation in input",
+    "design_consequence": "CMITP and native Codex tests must not assume server-side prior-response chaining through the official Go portable Responses route; preserve full conversation replay or validate actual Codex behavior before claiming it."
+  }
+}

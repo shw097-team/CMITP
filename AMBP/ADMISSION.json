@@ -1,171 +1,214 @@
 {
   "schema_version": 1,
   "kind": "CMITP_AMBP_ADMISSION",
-  "admission_id": "CMITP-v0.1.0-AMBP-R3",
-  "status": "ADMITTED_FOR_AMBP_COMPILATION",
-  "execution_scope_state": "HOLD",
+  "admission_id": "CMITP-v0.1.0-AMBP-R4",
+  "status": "ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION",
+  "execution_scope_state": "OPEN",
+  "construction_scope_state": "OPEN",
+  "product_release_state": "NOT_RELEASED",
   "admitted_at": "2026-12-26",
   "authority": {
     "class": "OWNER_EXPLICIT",
     "actor": "Owner",
-    "statement": "授權把新版研究報告升格為准入 AMBP 編制並發布，連帶上推相關測試證據，並重構 README/AGENTS、工程衛生與 CLOSEOUT/HANDOFF。",
-    "source": "user:2026-12-26-r3-admission-hygiene-closeout-authorization"
+    "statement": "Owner 以 AES 全棧套件與完整工具鏈，授權整合 R3 研究與原始意圖，完成 CMITP v0.1.0 AMBP R4 全量編制、自檢修補、必要直連實測、獨立審查與授權 GitHub 發布，並預授權把修補升級版直接升格為主用＋可執行施工。",
+    "source": "user:2026-12-26-r4-ambp-authorization",
+    "owner_request_ref": "report/r4/OWNER-REQUEST.md",
+    "owner_request_sha256": "2b8de6aec8b2d6f14a74cab4436a9f10a67b7233bac44dd82ed2ec3fe78e551e",
+    "construction_lease_ref": "report/r4/construction-lease.json",
+    "construction_lease_sha256": "be58a2ffc236298568e7c538773e486bc46979f35bc48a3ee6f1b2c423c0c4a0"
   },
   "admission_scope": {
     "usable_for": [
-      "AMBP compilation / authoring baseline",
-      "downstream engineering planning and implementation work-order preparation",
-      "reference implementation inputs for official OpenCode Go Responses direct route"
+      "primary executable-construction AMBP for CMITP v0.1.0",
+      "downstream engineering implementation under construction-lease.json",
+      "official OpenCode Go Responses direct-route qualification and evidence preparation"
     ],
     "not_a_release_of": [
-      "implemented CMITP software",
-      "executed Desktop/Hermes native E2E qualification",
-      "full tool-result loop / Code Mode / Native Subagent / Compaction qualification",
+      "implemented CMITP product software",
+      "Desktop/Hermes native E2E qualification",
+      "successful native tool-result loop / Code Mode / Native Subagent / Compaction / Resume qualification",
       "A/B engineering gain certification",
-      "formal J5 or external host attestation"
+      "formal J5, external host attestation or product RELEASED state"
     ],
     "formal_pa_oirp_admission_claimed": false,
-    "rationale": "Project-level Owner admission promotes the reviewed research/evidence baseline into AMBP authoring. Execution remains HOLD because host E2E, full tool loop, A/B gain and formal assurance are unverified."
+    "rationale": "Project-level AMBP construction admission only. Product release requires the post-build implementation, native qualification, A/B, independent assurance and Owner release gates defined in the R4 AMBP."
+  },
+  "review_gate": {
+    "independent_review_ref": "report/r4/reviews/independent-review.md",
+    "independent_review_present": true,
+    "independent_review_passed": true,
+    "self_audit": {
+      "path": "report/r4/evidence/self-audit.json",
+      "bytes": 5416,
+      "sha256": "d9763633a0e51149baa0b2e92e2f8d06c6d69b452a22f6ad9eade9f0e73673a5"
+    },
+    "ledger_validation_ok": true,
+    "report_audit_ok": true,
+    "secret_scan_ok": true,
+    "bundle_candidate_import_matches": true,
+    "preconditions": {
+      "ledger_validation": true,
+      "report_audit": true,
+      "secret_scan": true,
+      "bundle_import_match": true,
+      "bundle_scope_open": true,
+      "findings_closed": true
+    },
+    "construction_open_basis": [
+      "self-contained R4 AMBP blueprint, four PACKs and acceptance ledgers",
+      "all source/reverse/tool/drift/destructive/feasibility/governance audits complete",
+      "PA Blueprint Compiler compile preflight + canonical bundle validation + candidate import",
+      "CKRS strict report audit and deterministic manifests",
+      "secret/PII scan clean; independent review required for final activation"
+    ]
   },
   "toolchain_binding": {
     "AES": "1.1.2",
     "AMBP_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
     "CKRS": "0.9.0",
     "PA_Blueprint_Compiler": "0.6.1",
-    "PA_FDE_Stack": "0.5.1"
-  },
-  "artifacts": {
-    "canonical_report": {
-      "path": "run/research-report.md",
-      "bytes": 38867,
-      "sha256": "36d8f12160ab13492872fdda21aebe0f0c6d255aa55d485ba45362adbc13a5cc"
-    },
-    "delta_report": {
-      "path": "direct-revision/research-report.md",
-      "bytes": 15347,
-      "sha256": "245c16a4dadc00369a412fb40f45be701075dfbd418ce002dba9b8027a488bd0"
-    },
-    "ambp_bundle": {
-      "path": "report/ambp-bundle/bundle.json",
-      "bytes": 2655,
-      "sha256": "dc9fa1d0fbd3d6d8e31fc2a7dc5ce07004fa687ffc2540190525e153bd1aa29b",
-      "revision": "2026.12.26-cmitp-v010-r3-admitted",
-      "bundle_digest": "8baeb7beaf59fe8b2a1c0419e81a1c9576968bc2d02ea404896caa06cb38d5fe",
-      "scope_state": "HOLD",
-      "file_count": 6
-    },
-    "traceability": {
-      "path": "report/traceability.json",
-      "bytes": 18528,
-      "sha256": "7a4ecbd74d1f8fd6238d940fb0bb02119193eea652bbb1f52cff9b53032d42ed",
-      "requirements": 46,
-      "acceptance": 61,
-      "work_orders": 24
-    },
-    "official_go_evidence": {
-      "path": "direct-revision/evidence/official-go-evidence.json",
-      "bytes": 15030,
-      "sha256": "7d285dea934efd6de120682f8acbaca63e9778375b4cbb6a1daef06a5e1ee1f4"
-    },
-    "auth_usage_probe": {
-      "path": "direct-revision/evidence/openai-go-auth-probe.json",
-      "bytes": 5071,
-      "sha256": "4d280675b43ea8afa8aa4eaf319896eb2ff8e2a856c0edff64f9a3817036ebb2"
-    },
-    "official_responses_smoke": {
-      "path": "direct-revision/evidence/official-responses-smoke.json",
-      "bytes": 6488,
-      "sha256": "e703a310b24430ae2d0b4d1b85a5d9d76784c68c198c829e4fa7ae5f18e33c19",
-      "tests": [
-        {
-          "name": "responses_text_high",
-          "http_status": 200,
-          "response_status": "completed",
-          "model": "deepseek-v4.1-flash",
-          "usage": {
-            "input_tokens": 38,
-            "input_tokens_details": {
-              "cached_tokens": 0
-            },
-            "output_tokens": 12,
-            "output_tokens_details": {
-              "reasoning_tokens": 10
-            },
-            "total_tokens": 50,
-            "cost": 0,
-            "opencode": {
-              "billing_source": "go",
-              "list_cost": 1.29e-05,
-              "allowance": 7.74e-06,
-              "tokens": {
-                "input": 38,
-                "output": 12,
-                "reasoning": 10,
-                "cache_read": 0,
-                "cache_write_5m": 0,
-                "cache_write_1h": 0
-              }
-            }
-          }
-        },
-        {
-          "name": "responses_two_tools_low",
-          "http_status": 200,
-          "response_status": "completed",
-          "model": "deepseek-v4.1-flash",
-          "usage": {
-            "input_tokens": 354,
-            "input_tokens_details": {
-              "cached_tokens": 0
-            },
-            "output_tokens": 70,
-            "output_tokens_details": {
-              "reasoning_tokens": 22
-            },
-            "total_tokens": 424,
-            "cost": 0,
-            "opencode": {
-              "billing_source": "go",
-              "list_cost": 9.51e-05,
-              "allowance": 5.706e-05,
-              "tokens": {
-                "input": 354,
-                "output": 70,
-                "reasoning": 22,
-                "cache_read": 0,
-                "cache_write_5m": 0,
-                "cache_write_1h": 0
-              }
-            }
-          }
-        }
-      ]
-    },
-    "run_manifest": {
-      "path": "run/delivery-manifest.json",
-      "bytes": 51750,
-      "sha256": "7058369f4d1d1df6c4323beb97aea5e6fa492ee431dc36c1168d72ded89f6ac4"
-    },
-    "direct_revision_manifest": {
-      "path": "direct-revision/delivery-manifest.json",
-      "bytes": 8385,
-      "sha256": "7f227c2b4ee9aa558bf69cc21ea8d04b65393ce25546900eb9e6c6c4be9b5d14"
+    "PA_FDE_Stack": "0.5.1",
+    "plugin_manifest_hashes": {
+      "aes": {
+        "name": "aes",
+        "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\aes\\1.1.2",
+        "version": "1.1.2",
+        "manifest_sha256": "b6c0ce531f772948569f3268e067ac7f682fd9cf8d2e302e0a659ddb8b87dfc8"
+      },
+      "ckrs": {
+        "name": "ckrs",
+        "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0",
+        "version": "0.9.0",
+        "manifest_sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858"
+      },
+      "blueprint": {
+        "name": "blueprint",
+        "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\pa-ases-blueprint-compiler\\0.6.1",
+        "version": "0.6.1",
+        "manifest_sha256": "51cbfa322f9ee5e89fe90a3dd478e8bfc4e2c297f84cf6aa158c19100326aa4d"
+      },
+      "fde": {
+        "name": "fde",
+        "root": "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\pa-ases-fde-stack\\0.5.1",
+        "version": "0.5.1",
+        "manifest_sha256": "04800fbdda3b796bc85091de99fd317ec76aaa0b2f921e0b49fc134ec03eb442"
+      }
     }
   },
-  "promoted_items": [
-    "R2 canonical report (research corrected to official OpenCode Go Responses direct route)",
-    "official Go endpoint/model metadata/API documents evidence index",
-    "non-billable auth/models/usage GET preflight",
-    "Owner-authorized minimal billed /responses smoke: high text OK; low two function_call items; billing_source=go",
-    "R3 AMBP bundle and 46-row traceability matrix"
+  "artifacts": {
+    "r4_research_report": {
+      "path": "report/r4/research-report.md",
+      "bytes": 9418,
+      "sha256": "b8108d1593cf41cab49124c7082c90d5f8a3e5fc31772c66e7388d236a990813"
+    },
+    "r4_report_audit": {
+      "path": "report/r4/report-audit.json",
+      "bytes": 2214,
+      "sha256": "fbeebacfb3331c16f69acbc7c49189f9bb585e47d65b52de3f67ee3b2d91bbca"
+    },
+    "r4_sources": {
+      "path": "report/r4/sources.json",
+      "bytes": 78270,
+      "sha256": "347209b397627e82e0252bbeb4395910f59d1d706d15a669d7f17ab7a0b4f3ac"
+    },
+    "r4_traceability": {
+      "path": "report/r4/traceability.json",
+      "bytes": 34909,
+      "sha256": "183c7afc7ac947f287d4ff57fa3b56fdc5bcca7bc55c9a1016a8d475af677905",
+      "requirements": 72,
+      "acceptance": 91,
+      "work_orders": 42,
+      "rows": 72
+    },
+    "r4_ambp_bundle": {
+      "path": "report/r4/bundle/bundle.json",
+      "bytes": 2474,
+      "sha256": "fc57d49295bd09017cedef4613d05d203b06e381dbddb80953138751aacdaabd",
+      "revision": "2026.12.26-cmitp-v010-r4-full-executable",
+      "bundle_digest": "05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747",
+      "content_digest": "857a37d637f58cbbb5d7140d94d5624eec64425cab6cba14b3796d00adbf35f1",
+      "scope_state": "OPEN",
+      "file_count": 6
+    },
+    "r4_bundle_build_receipt": {
+      "path": "report/r4/verification/bundle-build-receipt.json",
+      "bytes": 4048,
+      "sha256": "e5c500c917061f4cfe5c729cf583f2e0515a327650cf5e816b26b5ac6cdfb330"
+    },
+    "r4_candidate_import": {
+      "path": "report/r4/verification/ambp-import-root-r4/current.json",
+      "bytes": 356,
+      "sha256": "39eb253de05ad4842eb3cb8a6077809e40367e06d1b540c45682d99275d56096"
+    },
+    "r4_self_audit": {
+      "path": "report/r4/evidence/self-audit.json",
+      "bytes": 5416,
+      "sha256": "d9763633a0e51149baa0b2e92e2f8d06c6d69b452a22f6ad9eade9f0e73673a5"
+    },
+    "r4_findings": {
+      "path": "report/r4/acceptance/findings-and-resolution.tsv",
+      "bytes": 10360,
+      "sha256": "9dc178a83060c9927c365022e56207f261a6cb1612266c8e90cb9de32fd7f6dc"
+    },
+    "r4_construction_lease": {
+      "path": "report/r4/construction-lease.json",
+      "bytes": 4790,
+      "sha256": "be58a2ffc236298568e7c538773e486bc46979f35bc48a3ee6f1b2c423c0c4a0"
+    },
+    "r4_owner_request": {
+      "path": "report/r4/OWNER-REQUEST.md",
+      "bytes": 4575,
+      "sha256": "2b8de6aec8b2d6f14a74cab4436a9f10a67b7233bac44dd82ed2ec3fe78e551e"
+    },
+    "r4_direct_route_evidence": {
+      "path": "report/r4/evidence/direct-route-r4.json",
+      "bytes": 16095,
+      "sha256": "437a001681d3a6d83b9a45163b94dbd9e09aa10bae5fe88bd94206a9f7eac248"
+    },
+    "r4_native_cli_probe": {
+      "path": "report/r4/evidence/native-cli-probe.json",
+      "bytes": 3000,
+      "sha256": "24b121544e0f539f1946409135a7947da50d1c2335c623edb5d1cc22591b7def"
+    },
+    "r4_native_cli_policy_blocked_probe": {
+      "path": "report/r4/evidence/native-cli-tool-probe-write.json",
+      "bytes": 4796,
+      "sha256": "096d72ef9853d44b4bc4cbdcb2eb00cd47dc2826784fc99ec7a75f5261dc4fc0"
+    },
+    "r4_secret_scan": {
+      "path": "report/r4/evidence/secret-scan.json",
+      "bytes": 2401,
+      "sha256": "b527f9ab3c360240dbb34b470cc77e0c60c7a969def60281f66e80e43c45fb7f"
+    },
+    "r3_history_admission": {
+      "path": "AMBP/history/r3-ADMISSION.json",
+      "bytes": 6682,
+      "sha256": "2a594da544eb87178dd37d7e3cb5752af602f9ca5b3e4b28609aa901244c59b6"
+    }
+  },
+  "counts": {
+    "requirements": 72,
+    "acceptance": 91,
+    "work_orders": 42,
+    "tools": 59,
+    "risks": 22,
+    "contracts": 33,
+    "oracles": 34
+  },
+  "prior_revision_preserved": {
+    "r3_admission_ref": "AMBP/history/r3-ADMISSION.json",
+    "r3_admission_status": "ADMITTED_FOR_AMBP_COMPILATION",
+    "r3_execution_scope_state": "HOLD",
+    "r3_bundle_digest": "8baeb7beaf59fe8b2a1c0419e81a1c9576968bc2d02ea404896caa06cb38d5fe",
+    "r3_bytes_preserved": true
+  },
+  "post_build_release_gate_items": [
+    "CMITP implementation and isolated CODEX_HOME lifecycle oracle",
+    "successful native tool-result loop; Apply Patch; Code Mode; parallel; Subagent; Compaction/Resume",
+    "Desktop and Hermes independent native task receipts",
+    "credential launcher child/grandchild/MCP/hook canary on both hosts",
+    "A/B engineering gain with sealed pre-registered protocol",
+    "independent AES/FDE assurance and Owner release authorization"
   ],
-  "execution_hold_items": [
-    "Owner execution release / execution grant for real host mutation",
-    "Desktop and Hermes native direct-route activation and independent receipts",
-    "credential environment inheritance on Desktop Store app and Hermes real binary",
-    "full tool-result loop, Apply Patch, Code Mode, Native Subagent, Compaction and Resume qualification",
-    "A/B gain comparison against Legacy baseline",
-    "formal assurance / release gate"
-  ],
-  "reversible_rollback": "R3 is additive documentation/evidence; code rollback is `git revert` of the R3 commits. No real Codex config or plugin state was changed by R3."
+  "reversible_rollback": "R4 is additive. Before push, revert R4 commit restores prior R3 active pointers; R3 admission copy is preserved at AMBP/history/r3-ADMISSION.json and R3 bundle/report bytes remain unchanged."
 }

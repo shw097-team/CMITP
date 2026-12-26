@@ -1,0 +1,23 @@
+field	required	rule
+schema_version	yes	integer 2 for CMITPReceiptV2
+kind	yes	named receipt type
+subject_ref	yes	candidate/artifact path + digest
+candidate_sha256	yes	SHA-256 of complete candidate/tree (or explicitly UNAVAILABLE only for NOT_RUN)
+run_id	yes	unique bounded execution id
+captured_at	yes	UTC ISO-8601; never secret
+phase/stage	yes	S0-S7 / L0-L6
+actor	yes	Owner/maker/lane/controller/tool/reviewer/publisher
+producer	yes	exact command or role that produced the receipt
+environment_ref	yes	host/version/CODEX_HOME masked ref; no credential content
+tool_version	yes	exact toolchain/binary/plugin version where applicable
+oracle_id	yes	ID from acceptance/oracles.tsv
+test_id	yes	AC/test identifier or command id
+command_or_operation	yes	semantic action, no secret in argv
+input_digest	yes	SHA-256 of canonical inputs or artifact bytes
+output_digest	yes	SHA-256 of output artifact bytes
+observed_at	yes	UTC ISO-8601 observation time
+exit_code	yes	integer; no exit means NOT_RUN/UNKNOWN
+result	yes	PASS/FAIL/HOLD/UNKNOWN/NOT_RUN; never inferred from absence
+raw_evidence	yes	relative path to readable raw; UNAVAILABLE only when result is NOT_RUN/UNAVAILABLE with reason
+error_class	when_failed	fail-closed; RCA required
+claims	yes	TEST_ENV_ONLY / OBSERVED / NOT_RUN / UNAVAILABLE; never upgrade

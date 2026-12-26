@@ -1,0 +1,92 @@
+id	expected	phase	status
+AC-001	產品識別正確，AES Tuned 僅 history，無 AES 核心依賴。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-002	版本及官方供體來源/摘要可追溯。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-003	Catalog JSON 合法且符合實際目標 Codex schema。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-004	Native Profile 合法，profile layer 與 catalog 隔離行為已讀回。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-005	Provider Model ID 為核定 Standard，實際 requested ID 可證，非 Fast/Free。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-006	既有認證未被改寫或輸出。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-007	Sandbox/Approval 政策未降低。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-008	其他模型/既有 provider/session 未因安裝消失或退化。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-009	未新增 CMITP 常駐 Runtime。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-010	CMITP direct install 不新增或改寫 Legacy proxy；Legacy 僅盤點、作既有 baseline A 或 Owner 手動 fallback；direct route 不經 loopback。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-011	模型請求成功、路由正確並留下 Model Identity Receipt。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-012	核定 Reasoning effort 在真實請求有效；未證等級不宣告。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-013	多輪工具呼叫正常且 session 保持。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-014	Native Apply Patch 正確修改目標工件並由 diff/oracle 驗證。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-015	Native Code Mode 實際執行核定工具；不可只檢 catalog 欄位。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-016	Parallel tools 真同回合呼叫、結果完整無遺漏；不可只檢 boolean。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-017	工具錯誤正確回傳且不默默丟失。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-018	取消、超時、中斷可處理且不留下未知效果。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-019	Session Resume 保留核定 model/provider/effort 並可續做。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-020	Compaction 後保留必要任務/安全約束，不因切換 selector 失敗。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-021	Native Subagents 真實 parent→child 任務完成；不可只檢欄位。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-022	GPT Desktop 真實本機 Codex 生效並成立 Native task receipt。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-023	CLI Native Profile 在真實 CODEX_HOME 生效。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-024	Hermes 實際 Codex 接線生效並成立獨立 receipt。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-025	雙宿主使用同一 canonical 工件 digest，但各自有效配置讀回一致。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-026	重複安裝冪等，無不必要重寫。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-027	安裝失敗/中斷可清理或回復，狀態可辨識。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-028	原始 LKG 配置可恢復。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-029	外部/使用者後續修改不被 rollback 盲目覆蓋。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-030	Doctor 正確辨識版本/schema/hash/provider/router/權限/秘密異常；區分 sandbox loopback 限制。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-031	AES 必要能力無新增回歸。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-032	CKRS 既有接入正常。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-033	PA-ASES Blueprint/FDE 接入正常。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-034	真實工程任務通過既定 Oracle。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-035	Plan/log/backup/receipt/public repo 無 API key/Token 洩漏。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-036	無未授權付費路由、Fast fallback 或 quota evasion。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-037	調校前後配對可重現，所有嘗試/失敗/重試納入。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-038	至少一項可重現協作或效率增益達預註冊門檻。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-039	無不可接受的品質/精度/穩定度退化。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-040	Release 工件、receipts、lock 與 digest 一致。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-041	inspect 唯讀盤點零寫入、零秘密：Desktop/Hermes 真實 binary/version/user/CODEX_HOME/profile/override、canonical role→resolved provider/endpoint/auth 引用與代理依賴均留下 masked readback。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-042	direct plan/preflight 在任何寫入前產生完整遮蔽 diff 與影響範圍；零寫入、零秘密；驗 direct provider/profile/root/env/route，不以 Legacy listener 健康作通用前置。只有 Owner 明確啟用 Legacy baseline/fallback 時才驗 listener trust。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-043	保留 OpenCode Go 訂閱與既有憑證來源；新增官方 direct provider block，舊 Legacy provider blocks 保留不刪；不得把舊 /zen/go/v1 或 desktop_router 當作官方 direct；root/profile managed fields 變更可經遮罩 diff/journal readback 回退。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-044	有效 Context/Compaction 契約有證據：候選 context 宣告、auto-compact 行為與壓縮後必要任務/安全約束保留均通過；不得超過已證有效上限。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-045	非 CMITP 管理欄位（MCP、trusted projects、其他 providers/models、sandbox/approval、sessions、auth.json）以 baseline diff 證明未被改寫；無法證明即停手。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-046	Model Identity Receipt 必要欄位完整：requested/canonical/documented/可得 returned、catalog digest、host/version、reasoning effort、時間、identity_status；缺任一必要欄位或狀態不明即 fail-closed。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+AC-047	既有 AES Assurance 已實際獨立執行並產生 receipt，綁定當前 subject bundle digest、Oracle 與 exact set；無 receipt 或自簽替代均不得通過。	RELEASE_GATE	PLANNED_NOT_RUN
+AC-048	Release gate 合取：全部必要 AC 通過、AES Assurance PASS、無 OPEN HOLD、lock/receipt/digest 一致；任一未過只能 CANDIDATE/HOLD/REJECTED，不得 RELEASED。	RELEASE_GATE	PLANNED_NOT_RUN
+AC-049	Legacy Loopback 只作 baseline/手動 fallback；direct profile 不得選用。只有 Owner 明確啟用 fallback 時才檢查 listener PID/path/hash/user/commandline/127.0.0.1，不符/佔用/缺失 fail-closed，且不得把 OpenAI auth 送往未驗證 loopback。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-01	Host/Provider Binding 缺任一必要欄位時不可生成可安裝 release。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-02	錯誤 alias/Fast 請求被拒絕或阻止；Standard 路由與 identity 狀態可追溯。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-03	Alias/版本漂移可觸發 doctor 警示與重資格化，舊 LKG 仍可回退。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-04	檔案鎖、Stage/Apply/Readback 中斷與外部變更衝突注入皆可安全停手。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-05	Sentinel secret 不出現在 CMITP 輸出/journal/備份/receipt/公開證據；CMITP 不建立含 secret 的原始檔備份；rollback 只還原 managed fields。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-06	A/B 協定、原始有序資料、分層統計與預註冊門檻齊備；否則只可 no-gain candidate。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-07	Donor/Codex/Provider 版本或 schema 改變不能靜默沿用舊 qualification。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-08	Legacy Loopback fallback 與 direct route 隔離；fallback 非預設/非自動，只有 Owner 手動啟用時 listener 身分/執行檔 hash/使用者/命令列/綁定位址/port 所有權符合預期；不符即 fail-closed。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-09	官方 direct provider contract：managed [model_providers.opencode-go] 的 base_url=https://opencode.ai/inference/go/openai/v1、env_key=OPENCODE_API_KEY、wire_api=responses；resolved direct profile/root 的 effective provider=opencode-go、model=deepseek-v4.1-flash；effective selection/request trace 不得使用 /zen/go/v1、desktop_router 或 127.0.0.1:10102；config 內未選用 Legacy provider 定義允許保留。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-10	官方 direct preflight 實跑：GET /inference/go/v1/models 200 且 deepseek-v4.1-flash 存在、GET /v1/usage 200 且 rolling/weekly/monthly 非 rate-limited；啟動環境有 OPENCODE_API_KEY 但無 secret 落盤；跑一次經 Owner 授權的 /responses smoke，requested model 為 Standard；response 有 model 欄位時須為 Standard/等價，無欄位則 returned=UNAVAILABLE，不得據缺欄位判 Fast/Free；Fast/Free 由 requested/usage/route 證據判定。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-11	Desktop 與 Hermes 均以官方 direct 生效並各自留下 native task receipt、effective provider/model/base_url/catalog digest；direct session 無 Legacy Loopback；Legacy provider blocks 仍保留但 inactive；OpenCode Go 官方 Responses translation 的唯讀 identity/trace 可得。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+D-AC-12	Direct rollback：以不含 secret 的遮罩 diff/journal 交易式還原先前 managed root/profile/provider/catalog fields 後，Legacy baseline 可立即啟動；不複製整份原始檔；安裝後外部修改不被覆蓋；無自動 direct→legacy fallback；rollback receipt 不含 secret。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-01	意圖/需求/AC/WO/source map 100% trace；Owner question 與 AI recommendation 分級正確，無 AI 升格 Owner explicit；deferred full intent 無 SILENT_DROP。	CONSTRUCTION_OPEN_AUDIT	PASS
+R4-AC-02	完整可執行且自足的主藍圖存在：四 PACK、acceptance ledgers、tool ledger、oracle/receipt schema、autonomous loop 與 release gates 全具名；不以 post-build receipt 阻擋有效 AMBP 施工准入。	CONSTRUCTION_OPEN_AUDIT	PASS
+R4-AC-03	施工 LOOP 的 S0-S7 階段計畫、依賴與退出閘門存在且無循環；每階段只排序不縮小 CMITP v0.1.0 最終全量；來源長期延展意圖只在非規範 future-intents register 保留，無虛構版本、無 SILENT_DROP。	CONSTRUCTION_OPEN_AUDIT	PASS
+R4-AC-04	Tool & Dependency Ledger 覆蓋全部來源具名項目；decision 與 closure_class 封閉且可機械驗證；無未決策 executable/package/provider/service；非 V01_PRODUCT_SCOPE 項目不出現在必要 install/runtime closure；所有 evidence locator 指向存在檔案。	CONSTRUCTION_OPEN_AUDIT	PASS
+R4-AC-05	認證模式互斥與控制面負向測試：只允許 env_key；無 auth-command/bearer-token/requires_openai_auth 衝突；Console CLI/MCP 未被內部自動執行；缺 env/401/403/429 fail-closed 且無重試放大。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-06	Optional/vendor 功能隔離與保留面 baseline diff：CMITP 自有 Profile/Catalog 不宣告/不主動啟用/不搬入 Alpha/Node REPL/Computer/Browser/image；既有宿主 computer_use、MCP、Skills/Plugins、其他 provider/model、sessions、sandbox/approval、auth 的原值與啟用狀態不被關閉或降低。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-07	Version/platform floor 測試：版本 registry 明列 Codex、donor、provider、OS、PowerShell、Python、TOML、編碼與 schema 地板；不支援 Codex 版本、schema、路徑、Unicode/空白、LF/CRLF、缺依賴或編碼不保真時，在 stage/validate 前停手或完整補償。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-08	Portable Responses 契約實測：偵測 previous_response_id 不支援；以完整 conversation input 重送 tool calls/results 後 completed；session header/穩定 prefix 保留，不截斷工具結果。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-09	Capability promotion matrix：每項能力有狀態/證據/oracle；未證為 false/null/observe；metadata/boolean 不得單獨升級；drift 可降級/重資格化並保留 LKG。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-10	Native tool oracle：Apply Patch 真實檔案 diff、Code Mode 實際工具、同回合多工具無遺漏、工具錯誤正確回傳；不得只檢 catalog/欄位。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-11	Native session oracle：parent→child Subagent 真任務完成；Compaction 保留必要任務/安全約束；Resume 保留 provider/model/effort；cancel/timeout/錯誤與未知效果對帳完整。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-12	Desktop/Hermes Host Binding schema 完整；每個宿主有獨立 native task receipt，含 binary path/hash/version、masked OS user、CODEX_HOME、profile/override、launch method、env presence 與 effective provider/model/base_url/catalog digest；不以一般 CLI 代替 Hermes。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-13	Credential launcher 兩宿主實測：secret 不入 config/argv/log/receipt/repo；missing env/401/403 fail-closed；child/grandchild shell、MCP、hook canary 無未授權取得；若用等價安全引用必須具名並有證據。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-14	Direct effective route 負向測試：resolved provider/model/base_url/wire/request trace 不含 /zen/go/v1、desktop_router 或 127.0.0.1:10102；未選用 Legacy 定義允許保留。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-15	Legacy manual fallback 為顯式交易且非自動路由：Owner 手動啟用才驗 listener PID/path/hash/user/commandline/127.0.0.1 trust；與 direct rollback 分離，外部修改不被覆蓋。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-16	Transaction lifecycle 破壞測試：檔鎖、stage/apply/readback 中斷、崩潰、外部編輯、三方衝突、重複 install 冪等、rollback/LKG 成功；不建立含 secret 備份。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-17	產品介面可施工：CMITP/ artifact tree、config、scripts/cmitp.ps1、state/receipts 依 cli-interface.tsv 實作每個命令的 argv、stdout/stderr、JSON envelope、exit codes、receipt schema 與 launcher env 注入，並在隔離 CODEX_HOME 實跑。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-18	Secret/PII 邊界：exact key/token 與 regex/sentinel 掃描 0 命中；raw host inventory 不公開發布；public evidence 經 allowlist 去識別化，命中即禁止 push。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-19	A/B protocol 在 run 前封存：任務/commit/codex/oracle/權限/資源、配對交錯、主要終點、樣本/power、品質非劣界線、預算、停止/排除規則齊備；所有嘗試/失敗/重試/成本計入，禁止事後改 threshold。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-20	Independent AES Assurance 實跑 receipt：exact set 與 oracle/subject tree digest 綁定，逐案 raw exit=0；無 receipt、skip、stale、foreign、self-signed 替代不得 PASS。	RELEASE_GATE	PLANNED_NOT_RUN
+R4-AC-21	Release Gate 合取：全部必要產品 AC PASS、AES Assurance PASS、無 OPEN HOLD、lock/receipt/digest 一致、Owner 發布授權；任一未過只能 CANDIDATE/HOLD/REJECTED；R4 OPEN 不等於 RELEASED。	RELEASE_GATE	PLANNED_NOT_RUN
+R4-AC-22	RACI/single-owner 實證：每階段唯一 canonical writer；maker/reviewer/publisher/controller 分離；共享路徑無並行寫入，角色與 receipts 可追溯。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-23	無人值守 dry-run 必須至少涵蓋 S1→S5（含隔離 install/readback、Desktop/Hermes Native E2E 或明示 UNAVAILABLE/HOLD、付費呼叫邊界、故障/超時/取消注入、checkpoint/resume、rollback/LKG），連續階段 routine Owner intervention=0 且有完整 receipt；僅跑 S0-S2 不得 PASS；scope/secret/safety/release/預算外變更會回 Owner。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-24	Future-intents register 保留來源中全部長期延展意圖並標 NON_NORMATIVE_FUTURE、source_ref、boundary；不得為其虛構 AMBP 版本或提升為 v0.1 驗收 gate；CMITP v0.1.0 不冒稱已實作、無自建 Secret Vault/常駐 service、無多 Key 配額規避。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-25	Receipt/observability 完整：命令、工具版本、輸入/輸出 hash、時間、exit、actor、phase、error class、evidence locator；RCA 修補後以同 oracle 回歸且關閉。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-26	Additive revision/publication：R3 bytes 與 archive 未改、R4 active、manifest 決定性且跨 manifest/archive 不可變檢查通過、fresh public clone readback 可重現。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-27	Governance efficiency audit：每一義務都有單一機器 gate，無重複人工同名關卡；以內容 digest 快取且只重驗受影響節點；routine Owner gate 數=0（不含預先授權/產品發布保留權）。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-28	Two-axis gate：CONSTRUCTION_OPEN 以 AMBP 完整性、來源/工具鏈/可行性/授權證據決定；PRODUCT_RELEASE_READY 以全部 post-build AC 決定；兩狀態不互相冒充。	CONSTRUCTION_OPEN_AUDIT	PASS
+R4-AC-29	隔離 capability spike 在 rollout 前涵蓋 core capabilities；未證項目為 UNVERIFIED_PENDING（observe/false/null）；oracle 證實不支援必須 HOLD 並取得 Owner waiver 新 revision；不得以 observe/false 假裝 PASS，不存在無處理的永久 HOLD/沉默降級。	IMPLEMENTATION_QUALIFICATION	PLANNED_NOT_RUN
+R4-AC-30	所有 R4 findings/blockers dispositioned；fresh-context independent reviewer PASS 且無 OPEN blocking；來源/連結/Manifest/Secret 全部一致。	RELEASE_GATE	PASS

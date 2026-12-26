@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPHostReadOnlyInventory",
+  "captured_at": "2026-12-26T12:33:01.951003+00:00",
+  "claim_scope": "READ_ONLY_STATIC_HOST_INVENTORY; no live mutation and no effective runtime attestation",
+  "platform": {
+    "system": "Windows",
+    "release": "10",
+    "python": "3.11.9",
+    "os_user_present": true,
+    "os_user": "<redacted>"
+  },
+  "environment_presence": {
+    "OPENCODE_API_KEY": false,
+    "CODEX_HOME": false,
+    "effective_codex_home": "$USER_HOME\\.codex"
+  },
+  "executables": {
+    "codex_paths": [
+      "$USER_HOME\\AppData\\Roaming\\npm\\codex.CMD",
+      "$USER_HOME\\AppData\\Roaming\\npm\\codex.cmd",
+      "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.6710.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe"
+    ],
+    "hermes_paths": [
+      "$USER_HOME\\AppData\\Local\\hermes\\bin\\hermes.EXE",
+      "$USER_HOME\\AppData\\Local\\hermes\\bin\\hermes.exe"
+    ]
+  },
+  "versions": {
+    "codex": [
+      {
+        "path": "$USER_HOME\\AppData\\Roaming\\npm\\codex.CMD",
+        "ok": true,
+        "exit": 0,
+        "version_text": "codex-cli 0.180.0"
+      },
+      {
+        "path": "$USER_HOME\\AppData\\Roaming\\npm\\codex.cmd",
+        "ok": true,
+        "exit": 0,
+        "version_text": "codex-cli 0.180.0"
+      },
+      {
+        "path": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1218.6710.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+        "ok": true,
+        "exit": 0,
+        "version_text": "codex-cli 0.180.0-alpha.5.1"
+      }
+    ],
+    "hermes": [
+      {
+        "path": "$USER_HOME\\AppData\\Local\\hermes\\bin\\hermes.EXE",
+        "ok": false,
+        "exit": 1,
+        "version_text": "hermes: install state is not writable by this user ($USER_HOME\\AppData\\Local\\hermes\\installs\\0d1790b230609f8c\\locks\\install.lock); run as the install owner or grant write access"
+      },
+      {
+        "path": "$USER_HOME\\AppData\\Local\\hermes\\bin\\hermes.exe",
+        "ok": false,
+        "exit": 1,
+        "version_text": "hermes: install state is not writable by this user ($USER_HOME\\AppData\\Local\\hermes\\installs\\0d1790b230609f8c\\locks\\install.lock); run as the install owner or grant write access"
+      }
+    ]
+  },
+  "codex_config": {
+    "path": "$USER_HOME\\.codex\\config.toml",
+    "present": true,
+    "bytes": 18817,
+    "sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+    "parse_ok": true,
+    "top_level_key_names": [
+      "computer_use",
+      "desktop",
+      "features",
+      "hooks",
+      "marketplaces",
+      "mcp_servers",
+      "model",
+      "model_catalog_json",
+      "model_provider",
+      "model_providers",
+      "model_reasoning_effort",
+      "notify",
+      "plugins",
+      "projects",
+      "service_tier",
+      "shell_environment_policy",
+      "windows"
+    ],
+    "selected_root_fields": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "model_provider": "desktop_router",
+      "model_catalog_json": "$USER_HOME\\.codex\\desktop-model-router\\catalog.json",
+      "model_reasoning_effort": "high",
+      "service_tier": "default"
+    },
+    "provider_ids": [
+      "desktop_router",
+      "opencode_go"
+    ],
+    "providers": [
+      {
+        "id": "desktop_router",
+        "base_url": "http://127.0.0.1:10102/v1",
+        "name": "Desktop Model Router",
+        "requires_openai_auth": true,
+        "wire_api": "responses"
+      },
+      {
+        "id": "opencode_go",
+        "base_url": "https://opencode.ai/zen/go/v1",
+        "env_key": "OPENCODE_GO_API_KEY",
+        "name": "OpenCode Go",
+        "requires_openai_auth": false,
+        "wire_api": "responses"
+      }
+    ],
+    "profile_ids": [],
+    "profiles": {}
+  },
+  "auth_file_metadata": {
+    "path": "$USER_HOME\\.codex\\auth.json",
+    "present": true,
+    "bytes": 4252,
+    "content_read": false
+  },
+  "limitations": [
+    "Static config + CLI version only; does not prove Desktop Store app inheritance or Hermes activation.",
+    "Secret values and credential file content are never read or recorded by this inventory.",
+    "Effective route must be verified by a native task receipt, not inferred from static TOML alone."
+  ],
+  "public_projection": {
+    "host_identity_redacted": true,
+    "home_path_token": "$USER_HOME",
+    "raw_host_inventory_committed": false
+  }
+}
