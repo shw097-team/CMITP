@@ -1,7 +1,7 @@
 # CMITP v0.1.0 Research PLAN
 
 mission_id: `cmitp-v010-ambp-research-loop`
-status: `ACTIVE`
+status: `COMPLETED` (research/publication loop); Blueprint remains `DRAFT/HOLD`
 canonical_writer: Main agent only
 source_policy: `CMITP v0.1.0_方案.md` is primary; `CMITP v0.1.0_討論.md` is corroborating design history. User instructions and quoted Owner intent outrank AI-authored proposals inside either document.
 

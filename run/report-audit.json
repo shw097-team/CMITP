@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "kind": "ReportAudit",
-  "at": "2026-12-26T10:21:43.314809+00:00",
+  "at": "2026-12-26T10:29:41.191975+00:00",
   "report_ref": "research-report.md",
-  "report_sha256": "10ca1fb9a0defa413114654b9b4c5ee4ef32b60218639f9c064c5d03a52f9438",
-  "report_bytes": 53674,
-  "report_lines": 522,
-  "non_whitespace_chars": 33619,
+  "report_sha256": "2beb8c461b164cda8f4964d50d10bb9cd8897e6c07de4df344eecf58d9610d0e",
+  "report_bytes": 54219,
+  "report_lines": 524,
+  "non_whitespace_chars": 33915,
   "requested_dimensions": [
     "tradeoffs",
     "recommendation",

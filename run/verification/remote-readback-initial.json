@@ -1,0 +1,25 @@
+{
+  "verified_at": "2026-12-26T18:23:03.6742397+08:00",
+  "repo": "shw097-team/CMITP",
+  "html_url": "https://github.com/shw097-team/CMITP",
+  "visibility": "public",
+  "is_private": false,
+  "default_branch": "main",
+  "local_commit": "15ae90779c01e96087a2eb3d4dbc69891ef631ce",
+  "remote_ref_commit": "15ae90779c01e96087a2eb3d4dbc69891ef631ce",
+  "cloned_commit": "15ae90779c01e96087a2eb3d4dbc69891ef631ce",
+  "local_equals_remote": true,
+  "cloned_file_count": 237,
+  "clone_dirty_files": 0,
+  "readme_raw_status": 200,
+  "readme_raw_bytes_utf8": 5101,
+  "readme_raw_chars": 3995,
+  "report_raw_status": 200,
+  "report_raw_bytes_utf8": 53674,
+  "report_raw_chars": 38129,
+  "verification_method": "git ls-remote + shallow public clone + raw.githubusercontent.com GET + GitHub API visibility",
+  "limitations": [
+    "Records initial public commit readback before final verification/status commit.",
+    "No credential value recorded."
+  ]
+}

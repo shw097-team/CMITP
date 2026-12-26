@@ -77,7 +77,7 @@
 
 ## 6. AMBP 編制決策
 
-1. 以 35 條既有 REQ 為基線，新增 **D-REQ-01..07**（Binding 解析、Alias 角色分離、模型漂移 receipt、交易中斷、秘密流、預註冊 A/B、版本/Schema 重資格化）。
+1. 以 35 條既有 REQ 為基線，新增 **D-REQ-01..08**（Binding 解析、Alias 角色分離、模型漂移 receipt、交易中斷、祕密流、預註冊 A/B、版本/Schema 重資格化、loopback auth trust）；並以 `report/traceability.json` 做 43 REQ→57 AC→22 WO 的逐條 mapping。
 2. 以 40 條 AC 為基線，新增工具級/安全/漂移 acceptance；所有 AC 須映射到 WO/Test/Receipt。AC-015/016/021 是實證 gate，不接受欄位存在或 picker 顯示當 PASS。
 3. 22 個 WorkOrder 保持順序，但在 WO-001/002/007 前加 evidence gate；compile bundle `scope_state=HOLD`，因 Owner 核定、Hermes 實況、Go 能力仍缺。
 4. AMBP 文件分四 PACK：Intent/Outcomes、Domain/Requirements、Architecture/Contracts、Implementation/Verification；canonical report 另含 provenance/risk/decision/roadmap/traceability。

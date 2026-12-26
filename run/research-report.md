@@ -9,7 +9,7 @@
 | 研究基準日 | 2026-12-26 |
 | 主方案 | `source/CMITP v0.1.0_方案.md`（1,652 行；SHA-256 `833ad81a…44cbf5`） |
 | 設計史 | `source/CMITP v0.1.0_討論.md`（6,410 行；SHA-256 見 `run/toolchain.json`） |
-| 研究狀態 | **RESEARCH_CONTENT_COMPLETE / PUBLICATION_VERIFICATION_PENDING / LIMITED_ON_EMPIRICAL_QUALIFICATION** |
+| 研究狀態 | **RESEARCH_AND_PUBLICATION_COMPLETE / LIMITED_ON_EMPIRICAL_QUALIFICATION** |
 | 藍圖狀態 | **DRAFT / HOLD**（已完成可編譯候選 Blueprint，不是可發布產品） |
 | 實作／資格化 | `NOT_RUN`（本研究不實作 CMITP、不改 config、不做推計費 inference） |
 | 發布聲明 | `NOT_RELEASED`；不得稱「最佳協作調校已完成」 |
@@ -50,7 +50,7 @@
 | D：研究摘要 | 12/15–24 arXiv metadata/abstracts | 支持工程方向；非 peer-review 且多數非 1214/Codex |
 | U：未取得 | Hermes 實錄、Go 上游有效能力、計費 inference、A/B 增益 | 必須保留 `UNAVAILABLE/NOT_RUN`，禁止捏造 |
 
-**Claim ceiling：** `TEST_ENV_ONLY / PUBLIC_READBACK_UNVERIFIED / NO_FORMAL_QUALIFICATION`。本機 loopback healthy 與本報告的完整度，不能被解讀成供應端認證成功、Desktop/Hermes E2E 或正式 J5。
+**Claim ceiling：** `TEST_ENV_ONLY / SOURCE_ORIGIN_NOT_ATTESTED / NO_FORMAL_QUALIFICATION`。此處限制的是外部來源與供應端驗證，不是 GitHub 公開 repo 的 readback；本機 loopback healthy 與本報告的完整度，不能被解讀成供應端認證成功、Desktop/Hermes E2E 或正式 J5。
 
 ---
 
@@ -324,6 +324,7 @@ INSPECTED → PLANNED → STAGED → VALIDATED → QUIESCED → APPLIED → READ
 - Sources：`report/ambp-sources.json`（11 turns、2 attachments 實 hash、43 REQ、57 AC、22 DAG、6 components、13 contracts、2 hosts）。
 - Bundle：`report/ambp-bundle/`，由 `pa-ases compile` 產生且 `bundle-info` 可讀。
 - `scope_state = HOLD`，因 discovery 有 3 個 **不阻斷編譯、但阻斷執行／發布** 的 missing（Owner ratification、Hermes binding、Go effective capability）；編譯成功但下游不得取其 execution grant。
+- 註：Blueprint Compiler 在 PACK01 自動產生的標題「缺件（阻斷相依結論）」指的是**缺件阻斷下游執行相依結論**；它不阻斷本研究 DRAFT Blueprint 的編譯，故 bundle 可讀但 scope=`HOLD`。
 - 核心識別：`mission_id=cmitp-v0.1.0-ambp-research`、`revision=2026.12.26-cmitp-v010-r1`、`target_ref=github:shw097-team/CMITP@main`。
 
 四 PACK 責任：
@@ -343,6 +344,7 @@ INSPECTED → PLANNED → STAGED → VALIDATED → QUIESCED → APPLIED → READ
 | 模型/調校 REQ-007–017 | AC-002,005,011–021,034,036,038–040 | WO-002,004–010,014–019 | donor lock、schema/capability contract、model identity receipt、real tool trace、A/B | NOT_RUN |
 | 安裝/生命週期 REQ-018–026 | AC-003–004,008–010,026–030,033,040 | WO-003,010–014,020 | inspect/plan diff、stage/validate journal、readback、doctor/rollback tests | NOT_RUN |
 | 安全/驗收 REQ-027–035 | AC-006–007,030,035–040,031–033 | WO-014,018–022 | sentinel secret scan、ACL receipt、dual-host E2E、AES regression、Gain、Assurance | NOT_RUN |
+| Assurance／Release（REQ-034–035） | AC-047（AES Assurance 實跑）、AC-048（全閘門合取；未過不得 RELEASED） | WO-021,022 | acceptance-report、release-gate；均由 WO-021 的 exact-set/Assurance 後才可產生 | NOT_RUN |
 | D-REQ-01 Binding | D-AC-01, AC-005,023–025 | WO-001–002,009–012 | resolved provider binding + missing field fail-closed | BLOCKED（Hermes） |
 | D-REQ-02 Identity/Alias | D-AC-02, AC-005,011,036 | WO-002,004,007,010,019 | identity receipt＋requested ID＋Standard-only gate | PARTIAL |
 | D-REQ-03 Drift | D-AC-03, AC-030,040 | WO-007,010,013,021 | version/hash/date/documented-release snapshot、doctor drift | NOT_RUN |

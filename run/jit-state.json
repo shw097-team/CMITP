@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "OutcomeJitDag",
   "created_at": "2026-12-26T09:54:30.424582+00:00",
-  "status": "IN_PROGRESS",
+  "status": "COMPLETE",
   "brief_sha256": "2b07782455585ec2ee63c9330298a93670cd6647ee7f4066af66bfa7e667d740",
   "brief_kind": "ResearchBrief",
   "research_mode": "adaptive",
@@ -298,10 +298,10 @@
       "purpose": "coverage, citations, manifest, budget and consistency check",
       "trigger": "always",
       "budget_role": "orchestration",
-      "status": "READY",
-      "attempts": 0,
+      "status": "DONE",
+      "attempts": 1,
       "evidence_refs": [],
-      "note": ""
+      "note": "strict coverage 1.0, 57/57 AC trace, manifest verified, remote initial readback recorded; residual limits disclosed"
     },
     "O1b": {
       "id": "O1b",
@@ -440,6 +440,27 @@
       "bytes": 51435,
       "node": "O7",
       "at": "2026-12-26T10:12:50.978336+00:00"
+    },
+    {
+      "path": "report-audit.json",
+      "sha256": "e52cf6a8fba06a847ca1b1b2318e736739a36e0e1b5682e5f7a7b68ecad074c6",
+      "bytes": 2134,
+      "node": "O8",
+      "at": "2026-12-26T10:29:43.406109+00:00"
+    },
+    {
+      "path": "query-summary.json",
+      "sha256": "9cd059f654ef97c636c8558588977f21f3189d7755cf765fa6976bc07e4c89f0",
+      "bytes": 2619,
+      "node": "O8",
+      "at": "2026-12-26T10:29:43.408104+00:00"
+    },
+    {
+      "path": "verification/fresh-review-2.md",
+      "sha256": "7cce4996317d1a325445c46d4e36236da8243c65f56c9f60d4ecb2fb87347335",
+      "bytes": 6800,
+      "node": "O8",
+      "at": "2026-12-26T10:29:43.410099+00:00"
     }
   ],
   "events": [
@@ -544,16 +565,21 @@
       "evidence_refs": [],
       "gaps": [],
       "triggered": true
+    },
+    {
+      "at": "2026-12-26T10:29:43.410099+00:00",
+      "node": "O8",
+      "status": "DONE",
+      "note": "strict coverage 1.0, 57/57 AC trace, manifest verified, remote initial readback recorded; residual limits disclosed",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": true
     }
   ],
-  "updated_at": "2026-12-26T10:12:50.978336+00:00",
+  "updated_at": "2026-12-26T10:29:43.410099+00:00",
   "budget_snapshot": null,
   "budget_blocked": false,
-  "next_actions": [
-    "O8"
-  ],
-  "required_missing": [
-    "O8"
-  ],
+  "next_actions": [],
+  "required_missing": [],
   "pending_gap_closure": false
 }

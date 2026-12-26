@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "kind": "DeliveryManifest",
-  "created_at": "2026-12-26T10:21:44.447424+00:00",
+  "created_at": "2026-12-26T10:29:43.986451+00:00",
   "root_ref": ".",
   "canonical_report": "research-report.md",
-  "file_count": 219,
-  "total_bytes": 23286881,
+  "file_count": 221,
+  "total_bytes": 23296366,
   "files": [
     {
       "path": "aes-doctor.json",
@@ -34,8 +34,8 @@
     {
       "path": "cross-comparison.md",
       "role": "artifact",
-      "bytes": 16867,
-      "sha256": "344be8d8d93452ae3f7a377b9630b942fbcdf4ce65b172391f0a730c9cfcf476"
+      "bytes": 16970,
+      "sha256": "ff70ebce91ea8ca3e194bc8e5653b6271cb0bfb377a9b37dfb17df8c0c235855"
     },
     {
       "path": "evidence/fetch-api_docs_deepseek_com_quick_start_agent_integrations_codex.json/web-fetch.json",
@@ -1102,8 +1102,8 @@
     {
       "path": "jit-state.json",
       "role": "artifact",
-      "bytes": 16947,
-      "sha256": "ebc3b4cbd6044026ced8b114418915b9b59b99c301c7be5ed83858e34d1648f5"
+      "bytes": 18015,
+      "sha256": "85c84df4f6c2301a37ff97da095642c9b402b2d1a8a2ef4ac0ebaabbc796aa41"
     },
     {
       "path": "lanes/engineering_evaluation.md",
@@ -1163,19 +1163,19 @@
       "path": "query-summary.json",
       "role": "artifact",
       "bytes": 2619,
-      "sha256": "660154a394d87ce137d890221dbe96f082ccff1ff2dd330d5c0ce6d13a4f5328"
+      "sha256": "9cd059f654ef97c636c8558588977f21f3189d7755cf765fa6976bc07e4c89f0"
     },
     {
       "path": "report-audit.json",
       "role": "artifact",
       "bytes": 2134,
-      "sha256": "e7b4478026c73bbac8089069aa414801ffda919f1742c5d69d2db0d4abdc4ffe"
+      "sha256": "e52cf6a8fba06a847ca1b1b2318e736739a36e0e1b5682e5f7a7b68ecad074c6"
     },
     {
       "path": "research-report.md",
       "role": "canonical_report",
-      "bytes": 53674,
-      "sha256": "10ca1fb9a0defa413114654b9b4c5ee4ef32b60218639f9c064c5d03a52f9438"
+      "bytes": 54219,
+      "sha256": "2beb8c461b164cda8f4964d50d10bb9cd8897e6c07de4df344eecf58d9610d0e"
     },
     {
       "path": "searches/01-intent/query-ledger.json",
@@ -1316,10 +1316,22 @@
       "sha256": "e2948b9e6a7b50dafae370e0e48d8e08f2cafaf7119dffa1f1408f0505b6e18c"
     },
     {
+      "path": "verification/fresh-review-2.md",
+      "role": "artifact",
+      "bytes": 6800,
+      "sha256": "7cce4996317d1a325445c46d4e36236da8243c65f56c9f60d4ecb2fb87347335"
+    },
+    {
       "path": "verification/fresh-review.md",
       "role": "artifact",
       "bytes": 7076,
       "sha256": "c7e13dc25ee306317af737ead82e4529344d2e80cd81f239c1644f2ef914a781"
+    },
+    {
+      "path": "verification/remote-readback-initial.json",
+      "role": "artifact",
+      "bytes": 969,
+      "sha256": "7186019f1789bab9ec41e7dd86146ca5d0ebeb7d1abf7f7198eb765a0fdb7d40"
     }
   ],
   "issues": [],

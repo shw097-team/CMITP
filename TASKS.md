@@ -13,5 +13,5 @@ Status legend: `TODO`, `DOING`, `DONE`, `BLOCKED`, `SKIPPED`.
 | T07 | T05,T06 | M6 | Write canonical AMBP research report and machine-readable claim/requirements/architecture ledgers | `run/research-report.md`, `report/traceability.json`, `report/*.json` | DONE |
 | T08 | T05,T06 | M6 | Produce AMBP/blueprint-style four-pack deliverable and validated bundle | `report/ambp-bundle/` | DONE |
 | T09 | T07,T08 | M6 | Build evidence manifests and run CKRS report-audit, ledger-summary, manifest-build/verify | `run/research-report.md`, `run/report-audit.json`, `run/delivery-manifest.json`, `run/verification/` | DONE |
-| T10 | T07,T08,T09 | M7 | Create public GitHub repo `shw097-team/CMITP` using user-authorized credential without persisting it; push execution artifacts | commit + remote verification | DOING |
-| T11 | T09,T10 | M8 | Fresh-context verification, secret scan, remote readback and goal closure | `VERIFY.md`, `run/verification/fresh-review.md` | DOING |
+| T10 | T07,T08,T09 | M7 | Create public GitHub repo `shw097-team/CMITP` using user-authorized credential without persisting it; push execution artifacts | `run/verification/remote-readback-initial.json` + final push | DONE |
+| T11 | T09,T10 | M8 | Fresh-context verification, secret scan, remote readback and goal closure | `VERIFY.md`, `run/verification/fresh-review.md`, `run/verification/fresh-review-2.md` | DONE |
