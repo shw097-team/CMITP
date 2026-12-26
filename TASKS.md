@@ -25,4 +25,4 @@ Status legend: `TODO`, `DOING`, `DONE`, `BLOCKED`, `SKIPPED`.
 | T14 | T12 | R2 | Local auth/usage GET probe + Owner-authorized minimal billed official `/responses` text-high and two-tool-low smoke; secret never recorded | `openai-go-auth-probe.json`, `official-responses-smoke.json` | DONE |
 | T15 | T13,T14 | R2 | Rewrite canonical R2 report + delta report + cross-comparison; direct config/profile/env/rollback contract | `run/research-report.md`, `direct-revision/research-report.md`, `run/cross-comparison.md` | DONE |
 | T16 | T15 | R2 | Recompile AMBP R2 46 REQ/61 AC/24 WO; update traceability and HOLD gates | `report/ambp-bundle`, `report/traceability.json` | DONE |
-| T17 | T16 | R2 | Audit, delta JIT, manifest, fresh verification, public GitHub push/readback | `run/report-audit.json`, `run/delivery-manifest.json`, `direct-revision/delivery-manifest.json`, `VERIFY.md`, remote commit | DOING |
+| T17 | T16 | R2 | Audit, delta JIT, manifest, fresh verification, public GitHub push/readback | `run/report-audit.json`, `run/delivery-manifest.json`, `direct-revision/delivery-manifest.json`, `VERIFY.md`, remote commit `6ad5ef2` + final status commit | DONE |

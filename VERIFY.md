@@ -55,7 +55,12 @@
 
 - Repository：https://github.com/shw097-team/CMITP （public，main）
 - R1 initial commits 已在遠端：`15ae907` → `ceca9e3` → `5f3869c` → `a87dd3c`。
-- R2 修正報告、direct evidence、Responses smoke、AMBP R2、重建 manifests 與本檔由下一個 R2 commit 推送；推送後以 `git ls-remote`、public clone、remote `manifest-verify`、`report-audit`、`bundle-info` 再驗；最終 commit hash/readback 記於交付回覆。
+- R2 內容 commit：`6ad5ef2cc61327d1a4941fdb2386112c648daa45`（`Correct CMITP v0.1.0 to official OpenCode Go Responses direct`）已推送。
+- 推送後以公開 clone 再驗：local/remote/clone commit 三者一致；clone 288 files、working tree clean；visibility=public/private=false。
+- Remote `manifest-verify`：main exit=0、delta exit=0。
+- Remote strict `report-audit`：main exit=0、delta exit=0。
+- Remote `bundle-info`：revision `2026.12.26-cmitp-v010-r2-direct`、digest `581331f2…dd961d`、file_count=6。
+- 本 VERIFY/PLAN/TASKS 狀態更新是後續 metadata-only status commit；它不改 `run/` 或 `direct-revision/` manifests。
 
 ## 6. 不可宣稱
 
