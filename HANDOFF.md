@@ -11,7 +11,9 @@
 - **Legacy：** baseline A／Owner 手動 fallback only；禁止自動 fallback
 - **Bundle digest：** `05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747`（6 members，scope_state OPEN）
 - **R4 technical commit：** `5ba14087d432c8d5b9f59c4bf90aaa0506e6cd43`（已推 main；fresh public clone readback PASS）
-- **Root manifest：** 355 files / 25,080,808 bytes / `bdf727c15accc4d0d1a37f9ef5039bc1170d4eb0c231c0394fb265e6eb360856`
+- **Root manifest：** 354 files / 25,076,158 bytes / `c438551aa80c6f66d80322f5f6d53efcd9e727356605d40f589ac0fb5c2ebda6`（final hygiene tree）
+- **Session promotion audit：** 所有通過之 R4 artifacts 均為 active/main/manifest；無被誤置 candidate/discard 的已過審項目；未執行產品 qualification 保持 HOLD；冗餘 probe 已刪除，工作樹 clean。
+- **Publication commits：** `5ba1408`（R4 technical admission/evidence）、`a924e2c`（status closeout）；其後 final hygiene/closeout commit 移除冗餘檔並更新 status docs；最終 HEAD 以 `git log -1` 為準。
 
 ## 2. 權威入口
 
@@ -34,6 +36,7 @@
 - 8 份 audits、findings-and-resolution、self-audit、3 輪 fresh-context independent review（最終 PASS）
 - CKRS strict report audits（R4/R3 main/R3 delta）、R3 manifests、R4 ledger validator、secret/PII scan、root manifest verify
 - GitHub push `main` 與 fresh public clone readback；CURRENT status docs 已更新
+- Final promotion audit 與工程衛生：冗餘探索檔已移除、`.gitignore` 補強、manifest 354-file 重建並 verify、工作樹 clean
 
 ## 4. 尚未執行（下游產品施工／Release HOLD）
 

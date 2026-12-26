@@ -35,8 +35,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 355,
-  "total_bytes": 25080808,
+  "file_count": 354,
+  "total_bytes": 25076158,
   "files": [
     {
       "path": ".gitattributes",
@@ -45,8 +45,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 211,
-      "sha256": "833c962815043d24ee21bfc67a8f6f07e3f15d22aa28e21495bc04343fe36ec9"
+      "bytes": 241,
+      "sha256": "aad9428eae8ce4fddbc3abb723d36bdcf559d7fb6c4992fc54fa91c206e387a5"
     },
     {
       "path": "AGENTS.md",
@@ -567,11 +567,6 @@
       "path": "report/r4/evidence/native-cli-tool-probe-write.json",
       "bytes": 4796,
       "sha256": "096d72ef9853d44b4bc4cbdcb2eb00cd47dc2826784fc99ec7a75f5261dc4fc0"
-    },
-    {
-      "path": "report/r4/evidence/native-cli-tool-probe.json",
-      "bytes": 4680,
-      "sha256": "75a87980f33de01a7397ea0350756a992af2360774d0581607657da1f989e2e9"
     },
     {
       "path": "report/r4/evidence/secret-scan.json",

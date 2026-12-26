@@ -12,13 +12,30 @@
 4. **實測與證據**：HTTP direct probe（text low/high/max、two function_call、previous_response_id 400、full-conversation tool-result 200）；隔離 Native Codex CLI 單回合 direct 成功；policy-blocked tool loop 與沙箱網路失敗原樣保留，不升格 Native E2E。
 5. **工具鏈**：AES 1.1.2 / AMBP r20、CKRS 0.9.0、PA Blueprint Compiler 0.6.1、PA FDE Stack 0.5.1；PA compile preflight、bundle validate/bundle-info、candidate import、CKRS audit/manifests、root manifest 全通過。
 6. **安全/隱私**：Owner exact credential 0 命中；active/authored secret 0；PII 0；credential path literal 已移除；3 個 R3 immutable YouTube vendor public-client 常數以 RISK-22/F-26 明示揭露，不輸出值。
-7. **公開交付**：R4 技術 commit `5ba14087d432c8d5b9f59c4bf90aaa0506e6cd43` 已推 `main`；fresh public clone readback 全數通過。
+7. **公開交付**：R4 技術 commit `5ba14087d432c8d5b9f59c4bf90aaa0506e6cd43`、status commit `a924e2c8d6746f94bf22b8f1efd8a8f70fd76adb` 已推 `main`；fresh public clone readback 全數通過。其後本次 hygiene/closeout commit 移除冗餘探索檔並重建 354-file manifest。
 
 ## R4 admission state
 
 - `AMBP/ADMISSION.json`：`ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION`；execution/construction `OPEN`；product `NOT_RELEASED`。
 - R4 bundle digest：`05993897168c0b9396a1d7efeccee3a3be46ec3a8f2b00d6e8a809984aceb747`；candidate import `formal=false`、`scope_state=OPEN`。
-- Root manifest：355 files / 25,080,808 bytes / `bdf727c15accc4d0d1a37f9ef5039bc1170d4eb0c231c0394fb265e6eb360856`。
+- Root manifest（final hygiene tree）：354 files / 25,076,158 bytes / `c438551aa80c6f66d80322f5f6d53efcd9e727356605d40f589ac0fb5c2ebda6`。
+
+## R4 session promotion audit
+
+| 類別 | 結果 |
+|---|---|
+| 通過並已升格 active/main/manifest | R4 master、four PACKs、bundle、candidate import proof、admission、acceptance/trace/tool/risk/oracle ledgers、audits、independent review、evidence、validators、scripts |
+| 本地指定資料夾 | 全部位於 `C:\Projects\Agent_Workspace\CMITP_Workspace\`（`AMBP/`、`report/r4/`、`scripts/`、根文件） |
+| 正確保留為歷史／read-only | R3 bundle/report、R2 direct delta/evidence、`AMBP/history/r3-ADMISSION.json`、`archive/` |
+| 正確未升格（implementation/release HOLD） | CMITP 軟體實作、Desktop/Hermes Native E2E、成功 native tool-result loop/Code Mode/parallel/Subagent/Compaction/Resume、A/B gain、formal J5、product `RELEASED` |
+| 錯誤放入 candidate/discard 的已過審項目 | **無**；R4 active tree 無 candidate/discard 子樹，final manifest 354/354 全數收錄 |
+
+## R4 engineering hygiene
+
+- 刪除冗餘探索證據 `report/r4/evidence/native-cli-tool-probe.json`（未被 admission/source-map/self-audit 引用，且已由 `native-cli-tool-probe-write.json` 覆蓋；原 secret scan receipt 為歷史掃描紀錄，不重寫已封存 evidence）。
+- 清理 `scripts/__pycache__`；`.gitignore` 增加 `.pytest_cache/`、`*.tmp`、`*.bak`、`*~`。
+- `run/` 僅刷新 Git stat 快取，bytes 與 R3 manifest 不變；無 untracked/scratch 殘留；工作樹 clean。
+- 重建並驗證 final root manifest（354 files），`verify` 無 missing/unlisted/hash/bytes mismatch。
 
 ## R4 non-claims / remaining HOLD
 

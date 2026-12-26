@@ -3,6 +3,10 @@ run/.qmd-cache/
 run/.qmd-index/
 __pycache__/
 *.pyc
+.pytest_cache/
+*.tmp
+*.bak
+*~
 .DS_Store
 Thumbs.db
 

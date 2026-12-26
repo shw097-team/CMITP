@@ -18,8 +18,17 @@
 | R4 report audit | strict report audit ok；16 locators / 16 distinct；source coverage 1.0；無 missing dimensions |
 | Ledger validator | ok=true；DAG 42 nodes acyclic；AC/WO/oracle trace 全閉合；active roots 污染字詞 0 |
 | Secret/PII scan | Owner exact hits 0；active/authored secret hits 0；active R4 PII hits 0；3 個 R3 immutable YouTube vendor public-client 常數以 `RISK-22`／`F-26` 揭露，不輸出值 |
-| Root release manifest | `RELEASE-MANIFEST.json`；355 files / 25,080,808 bytes / SHA-256 `bdf727c15accc4d0d1a37f9ef5039bc1170d4eb0c231c0394fb265e6eb360856` |
+| Root release manifest | `RELEASE-MANIFEST.json`；**354 files / 25,076,158 bytes / SHA-256 `c438551aa80c6f66d80322f5f6d53efcd9e727356605d40f589ac0fb5c2ebda6`**；verify ok（pre-hygiene readback 為 355 files；hygiene 移除冗餘 probe 後重建 354 files） |
 | R3 retained manifests | run `7058369f…6ac4`（211 files）exit 0；delta `7f227c2b…b5d14`（38 files）exit 0 |
+
+## R4 promotion audit & engineering hygiene (final)
+
+- **Promotion audit — all passed items active**: R4 master blueprint、four PACKs、acceptance/trace/tool/risk/oracle/future-intents ledgers、compiled bundle、candidate import proof、audits、independent review、direct/native evidence、validators/self-audit、admission 與 scripts 均位於 active tree `report/r4/`／`scripts/`／`AMBP/`，列入 final `RELEASE-MANIFEST.json`，並已在 main 公開。
+- **No passed item left in candidate/discard**: `report/r4` 無 candidate/discard 子樹；`AMBP/ADMISSION.json` 指向 R4 bundle；所有 R4 active files 在 final manifest 中（354/354，無 missing/unlisted/hash/bytes mismatch）。
+- **Correctly held items**: Desktop/Hermes native E2E、成功 native tool-result loop、Code Mode/parallel/Subagent/Compaction/Resume、A/B gain、formal J5、product `RELEASED` 保持 `NOT_RUN/HOLD`，未被誤升格；R3 bundle/report/admission 為 read-only history，不在 active admission 路徑。
+- **Hygiene action**: 刪除未被 admission/source-map/self-audit 綁定且已被 `native-cli-tool-probe-write.json` 取代的重複探索檔 `report/r4/evidence/native-cli-tool-probe.json`；清理 `scripts/__pycache__`；`.gitignore` 補上 `.pytest_cache/`、`*.tmp`、`*.bak`、`*~`；R3 `run/` 僅刷新 stat 快取，bytes 未改。
+- **Working tree hygiene**: 無 untracked/scratch 檔案；`git status` clean；final manifest 係依移除冗餘檔後之 active tree 重建並 verify。
+- **Verification index**: `ledger-validation.json`、`bundle-build-receipt.json`、`ambp-import-root-r4/current.json`、`r3-main-report-audit.json`、`r3-delta-report-audit.json`、`r3-run-manifest-verify.json`、`r3-direct-manifest-verify.json` 為本 session 的 active receipts；`acceptance/outcomes.tsv`、`domain-terms.tsv` 等皆屬 four-PACK acceptance ledgers。
 
 ## R4 native/direct evidence ceiling
 
@@ -32,9 +41,9 @@
 - Repository：https://github.com/shw097-team/CMITP （public / main）
 - R4 technical admission commit：`5ba14087d432c8d5b9f59c4bf90aaa0506e6cd43`（short `5ba1408`）已推送 `main`。
 - Fresh public clone：`git clone --depth 1` 成功；clone HEAD 同一 commit；clone working tree clean。
-- Remote checks all exit 0：`build_release_manifest.py verify`（355/355）；R4 `bundle-info`（digest `05993897…aceb747`）；R4 strict `report-audit`（ok, locators=16, coverage=1.0）；R4 ledger validation（ok, banned terms={}）；R3 run/delta `manifest-verify`。
-- Remote admission readback：`ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION` / execution `OPEN` / construction `OPEN` / product `NOT_RELEASED`；review_passed=true；admission SHA-256 `5420a3ad…3136ab`；root manifest SHA-256 `bdf727c1…360856`。
-- 後續 status-only commit 只更新 `VERIFY.md`／`CLOSEOUT.md`／`HANDOFF.md`／`TASKS.md`；不改變技術 manifest；最新 commit 以 `git log -1` 為準。
+- Pre-hygiene remote readback at commit `a924e2c`：`build_release_manifest.py verify`（355/355）；R4 `bundle-info`（digest `05993897…aceb747`）；R4 strict `report-audit`（ok, locators=16, coverage=1.0）；R4 ledger validation（ok, banned terms={}）；R3 run/delta `manifest-verify`。
+- Remote admission readback：`ADMITTED_FOR_AMBP_EXECUTION_CONSTRUCTION` / execution `OPEN` / construction `OPEN` / product `NOT_RELEASED`；review_passed=true；admission SHA-256 `5420a3ad…3136ab`。
+- Final hygiene/closeout commit：移除冗餘 probe、重建 354-file manifest `c438551a…2ebda6` 並更新 CURRENT status docs；final fresh public clone readback 應以 `git log -1` 所示 HEAD 與該 manifest hash 為準（見最終結案回報）。
 
 ---
 
