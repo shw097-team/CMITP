@@ -80,6 +80,7 @@
 | Initial published commit | `15ae90779c01e96087a2eb3d4dbc69891ef631ce` |
 | Initial readback | `git ls-remote`、public shallow clone（237 files、dirty=0）、`raw.githubusercontent.com` README/report HTTP 200、GitHub API visibility；記於 `run/verification/remote-readback-initial.json` |
 | Final status/verify commit | 本檔/`TASKS.md` 所在後續 commit；推送後以 `git ls-remote` + public clone + raw GET 再驗，結果在最終交付回覆 |
+| Cross-platform byte fidelity | `.gitattributes` 設 `* -text`，停用 Git EOL 轉換；避免 Windows `core.autocrlf` checkout 把 LF 改 CRLF，造成 manifest/bundle hash 假不符。最終以 fresh public clone 重跑 manifest-verify、report-audit、bundle-info 驗證。 |
 | Token handling | 只由 process env 注入授權；未寫入 remote URL、git config、產物或 commit |
 
 ## 8. 不可宣稱清單
