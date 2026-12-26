@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api.github.com/repos/openai/codex/releases?per_page=10",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json; charset=utf-8",
+    "bytes":  3328905,
+    "sha256":  "3d560e049441cc4a820866c566927b3aea2cddfab794a58e753ee9096c69be4a",
+    "body":  "api.github.com_repos_openai_codex_releases_per_page_10.body",
+    "fetched_at":  "2026-12-26T17:59:34.4985764+08:00",
+    "elapsed_ms":  7971,
+    "error":  null
+}

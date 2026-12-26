@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22agentic%20coding%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  56143,
+    "sha256":  "7a9da4092d2cbe2a6493c5f585c85fd94716890f27c7a3f8d9555b84e4933b36",
+    "body":  "export.arxiv.org_api_query_search_query_all_22agentic_20coding_22_start_0_max_results_20_sortBy_submittedDate_.body",
+    "fetched_at":  "2026-12-26T17:58:01.6823202+08:00",
+    "elapsed_ms":  67,
+    "error":  null
+}

@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api.github.com/repos/anomalyco/opencode/issues/76312",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json; charset=utf-8",
+    "bytes":  7309,
+    "sha256":  "10fe63b608d2e66fca1a23ce99cda6a77c5f8c7e4b14b35e4d0c5b9f7c7064d5",
+    "body":  "api.github.com_repos_anomalyco_opencode_issues_76312.body",
+    "fetched_at":  "2026-12-26T18:00:33.0280340+08:00",
+    "elapsed_ms":  428,
+    "error":  null
+}

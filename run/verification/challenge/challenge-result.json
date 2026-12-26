@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "EvidenceChallengeResult",
+  "created_at": "2026-12-26T10:11:29.640831+00:00",
+  "status": "REVISED",
+  "challenge_query": "supports_parallel_tool_calls=false",
+  "challenge_outcome": "COUNTEREXAMPLE_FOUND",
+  "challenge_executed": true,
+  "tested_candidates": 1,
+  "claim_id": "CMP-PARALLEL-CATALOG",
+  "claim_digest": null,
+  "vacuous": false,
+  "challenge_execution_basis": "LOCAL_SOURCE_SCAN_EXECUTED_BY_COMMAND",
+  "prior_conclusion": "Donor catalog supports_parallel_tool_calls=true can be copied to the local OpenCode Go catalog as an established gain.",
+  "revised_conclusion": "Donor catalog supports_parallel_tool_calls=false` can be copied to the local OpenCode Go catalog as an established gain.",
+  "counterexamples": [
+    {
+      "source_id": "LOCAL-CMP-41",
+      "locator": "file:cross-comparison.md:41",
+      "excerpt": "6. **「Parallel/Subagent 是既定增益」→ 降為待證。** 本機 `supports_parallel_tool_calls=false`，且近期 #69386 與 LeanZero Forge 是反證；不能為了符合方案 donor 值直接改 true。",
+      "digest": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+      "text_sha256": "58e50b0048395fc9a374ed3c891a2f3d832e521976798f1c4f36c4cf82d508aa",
+      "source_provenance": {
+        "source_id": "LOCAL-CMP-41",
+        "locator": "file:cross-comparison.md:41",
+        "text_sha256": "58e50b0048395fc9a374ed3c891a2f3d832e521976798f1c4f36c4cf82d508aa",
+        "file_sha256": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+        "provenance_locator": "file:cross-comparison.md:41",
+        "line": 41,
+        "basis": "VERIFIED_FILE_SHA256_AND_LINE"
+      }
+    }
+  ],
+  "revision_basis": "DERIVED_FROM_COUNTEREXAMPLE_LOCATOR:supports_parallel_tool_calls=false`",
+  "raw_query": {
+    "query": "supports_parallel_tool_calls=false",
+    "matched": 1,
+    "matched_source_ids": [
+      "LOCAL-CMP-41"
+    ],
+    "matched_locators": [
+      "file:cross-comparison.md:41"
+    ],
+    "receipt_ref": "challenge-query-49e67c6ffe46f024.json",
+    "receipt_sha256": "abfe639d3446de24204d358f914587db303363f3224f8bc29d4ef6f74cc301e6",
+    "query_exit": 0
+  },
+  "challenge_query_receipt": {
+    "kind": "ChallengeQueryExecution",
+    "query": "supports_parallel_tool_calls=false",
+    "query_sha256": "49e67c6ffe46f0248db421c8c19fe8281254a2ebab0d2b95533208a0b7c2018d",
+    "executed_at": "2026-12-26T10:11:29.640831+00:00",
+    "execution_basis": "LOCAL_SOURCE_SCAN",
+    "matched_source_ids": [
+      "LOCAL-CMP-41"
+    ],
+    "matched_locators": [
+      "file:cross-comparison.md:41"
+    ],
+    "source_text_hashes": {
+      "LOCAL-CMP-41": "58e50b0048395fc9a374ed3c891a2f3d832e521976798f1c4f36c4cf82d508aa"
+    },
+    "receipt_ref": "challenge-query-49e67c6ffe46f024.json",
+    "receipt_sha256": "abfe639d3446de24204d358f914587db303363f3224f8bc29d4ef6f74cc301e6"
+  },
+  "experiment": {
+    "status": "NOT_RUN",
+    "claim_passed": false
+  },
+  "worker_dispute": {
+    "status": "NO_DISPUTE",
+    "resolved_by_vote": false,
+    "values": [],
+    "winner": null
+  }
+}

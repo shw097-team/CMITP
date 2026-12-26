@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api.github.com/repos/anomalyco/opencode/issues/76312/comments",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json; charset=utf-8",
+    "bytes":  15550,
+    "sha256":  "11c2fdcafd3a87bffa5a61ea80589ecf46a11b86702d9e6800998698c91897b4",
+    "body":  "api.github.com_repos_anomalyco_opencode_issues_76312_comments.body",
+    "fetched_at":  "2026-12-26T18:00:33.5308878+08:00",
+    "elapsed_ms":  500,
+    "error":  null
+}

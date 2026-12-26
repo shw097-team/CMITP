@@ -1,0 +1,16 @@
+https://api.github.com/repos/anomalyco/opencode/issues/75994
+https://api.github.com/repos/anomalyco/opencode/issues/75994/comments
+https://api.github.com/repos/anomalyco/opencode/issues/76312
+https://api.github.com/repos/anomalyco/opencode/issues/76312/comments
+https://api.github.com/repos/anomalyco/opencode/issues/76080
+https://api.github.com/repos/anomalyco/opencode/issues/76080/comments
+https://api.github.com/repos/openai/codex/issues/69386
+https://api.github.com/repos/openai/codex/issues/69386/comments
+https://api.github.com/repos/openai/codex/issues/68873
+https://api.github.com/repos/openai/codex/issues/68873/comments
+https://api.github.com/repos/openai/codex/issues/70411
+https://api.github.com/repos/openai/codex/issues/70411/comments
+https://kodus.io/en/deepseek-v4-1-flash-1214-code-review/
+https://old.reddit.com/r/opencode/comments/1ym66tj/opencode_desktop_not_showing_deepseek_v41/
+https://api.github.com/repos/openai/codex/issues/68370
+https://api.github.com/repos/openai/codex/issues/68939

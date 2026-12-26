@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22context%20compaction%22+AND+all:%22agent%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  52335,
+    "sha256":  "3214960591d37710440486af6a9671045fe66e72fcf5ef9ae71ac00e4c0cc8ae",
+    "body":  "export.arxiv.org_api_query_search_query_all_22context_20compaction_22_AND_all_22agent_22_start_0_max_results_2.body",
+    "fetched_at":  "2026-12-26T17:59:49.5938744+08:00",
+    "elapsed_ms":  585,
+    "error":  null
+}

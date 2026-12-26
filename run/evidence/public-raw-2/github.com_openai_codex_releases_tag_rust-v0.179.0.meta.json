@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html; charset=utf-8",
+    "bytes":  294199,
+    "sha256":  "66284a2a736bae85de1fcaea970f6c6df807f3dbeb8b530904e201780fed80db",
+    "body":  "github.com_openai_codex_releases_tag_rust-v0.179.0.body",
+    "fetched_at":  "2026-12-26T17:59:41.6429843+08:00",
+    "elapsed_ms":  1026,
+    "error":  null
+}

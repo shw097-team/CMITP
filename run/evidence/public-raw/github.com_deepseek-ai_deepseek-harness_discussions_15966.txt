@@ -1,0 +1,324 @@
+[Bug] DSH does not fetch latest OpenCode Go's DeepSeek Models · deepseek-ai/deepseek-harness · Discussion #15966 · GitHub
+
+Skip to content
+
+Navigation Menu
+
+Sign in
+
+Products
+
+Platform
+GitHubRepository hosting, code review, and collaboration
+
+CopilotAI coding agent for tasks, projects, and automated work
+
+Build & Ship
+ActionsCI/CD and automation
+
+Code QualityQuality analysis, fixes, and enforcement
+
+CodespacesCloud development environments
+
+Secure
+Code SecurityVulnerability detection and remediation
+
+Secret ProtectionSecret scanning and leak prevention
+
+All Features
+
+Developers
+
+Learn
+Documentation
+
+Training
+
+Certifications
+
+Build
+Build with Copilot
+
+Customize Copilot
+
+Integrations
+
+Explore
+Trending repos
+
+GitHub Sponsors
+
+Developer articles
+
+Changelog
+ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.
+
+Businesses
+
+By Stage
+Enterprises
+
+Small and medium teams
+
+Startups
+
+Nonprofits
+
+By Industry
+Healthcare
+
+Financial services
+
+Manufacturing
+
+Government
+
+See all industries
+
+Evaluate GitHub
+Why GitHub
+
+Customer Stories
+
+Business insights
+
+Trust Center
+
+Add-ons
+GitHub Advanced SecurityEnterprise-grade code security
+
+Copilot for businessEnterprise-grade AI features
+
+Premium SupportEnterprise-grade 24/7 support
+
+Resources
+
+Learn & Connect
+Documentation
+
+Resource center
+
+Blog
+
+Events & webinars
+
+Community Forum
+
+Customer Stories
+
+Integrations
+
+Support
+Customer support
+
+Training
+
+GitHub Status
+
+Company
+About
+
+Partners
+
+Changelog
+
+GitHub Universe
+GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.
+
+Pricing
+
+Search/
+
+Sign in
+Sign up
+Appearance settings
+
+You signed in with another tab or window. Reload to refresh your session.
+You signed out in another tab or window. Reload to refresh your session.
+You switched accounts on another tab or window. Reload to refresh your session.
+
+Dismiss alert
+
+deepseek-ai
+
+deepseek-harness
+
+Repository navigation
+
+Code
+
+Discussions
+
+Security and quality
+
+Insights
+
+More items
+
+[Bug] DSH does not fetch latest OpenCode Go's DeepSeek Models
+
+#15966
+
+Unanswered
+
+AutumnFall-SRP
+
+asked this question in
+Q&A
+
+[Bug] DSH does not fetch latest OpenCode Go's DeepSeek Models
+
+#15966
+
+AutumnFall-SRP
+
+Dec 17, 2026
+·
+2 comments
+
+Return to top
+
+Discussion options
+
+Uh oh!
+
+There was an error while loading. Please reload this page.
+
+Quote reply
+
+AutumnFall-SRP
+
+Dec 17, 2026
+
+DeepSeek released their 1214 model on 14th December, Opencode added it into Go subscription and added Fast version on 15th and 16th December, however official opencode-go provider in DSH still shows only pro and old flash models via fetching (and no fast model presented)
+
+It seems like this issue was mentioned here #14717 and the cause of it is that component earendil-works/pi-ai does not update its list in time and thats why its not fetching
+
+If anyone has any suggestions how to fix it or its @earendil-works/pi-ai thing to be updated please help! (Its really important for us devs to get models on time)
+
+3
+You must be logged in to vote
+
+All reactions
+
+Replies: 
+
+2 comments
+
+Oldest
+
+Newest
+
+Top
+
+Comment options
+
+Uh oh!
+
+There was an error while loading. Please reload this page.
+
+Quote reply
+
+AutumnFall-SRP
+
+Dec 17, 2026
+
+Author
+
+this what happens when i try to add fast model manually via config
+
+1
+You must be logged in to vote
+
+All reactions
+
+0 replies
+
+Comment options
+
+Uh oh!
+
+There was an error while loading. Please reload this page.
+
+Quote reply
+
+PerryLink
+
+Dec 18, 2026
+
+opencode-go 的模型列表来自 pi-ai 静态目录，不会实时抓 OpenCode Go。
+
+packages/llm/llm-pi-ai/package.json:56 依赖 
+@earendil-works/pi-ai 
+^1.10.0；
+adapter.ts:327 用 
+createModels 建目录，
+:378 的 
+snapshot.models.getModels(provider) 直接取 pi-ai 的模型表。仓库里 
+provider-data.generated.ts:36 只生成 opencode-go 的 env/baseURL，没有模型清单，所以 1214 的新模型要等 pi-ai 发版并升依赖，或者在本机配置里手动补 models。
+
+手动补应在 provider 配置的 
+models 数组里，条目至少要有 
+id（
+packages/llm/llm-pi-ai/src/config.ts:359-381 的 
+modelProfile），其余如 
+name/
+contextWindow/
+maxTokens/
+reasoningEfforts 可选；README 的 
+opencode-go/
+acme-gateway 例子（
+:60/:70/:122）就是这种形状。你截图里的手动添加失败，需要看具体配置/报错字段，不能从描述判断。
+
+上游 pi-ai 未更新前，这不是 DSH 的 fetch 逻辑能补的；可以给 pi-ai 提模型清单更新，同时本地用 
+models 覆盖。我只读源码，没有你的配置文件和 OpenCode Go 账号。
+
+1
+You must be logged in to vote
+
+All reactions
+
+0 replies
+
+Sign up for free
+to join this conversation on GitHub.
+Already have an account?
+Sign in to comment
+
+Category
+
+🙏
+
+Q&A
+
+Labels
+
+None yet
+
+2 participants
+
+Footer
+
+© 2026 GitHub, Inc.
+
+Footer navigation
+
+Terms
+
+Privacy
+
+Security
+
+Status
+
+Community
+
+Docs
+
+Contact
+
+Manage cookies
+
+Do not share my personal information
+
+You can’t perform that action at this time.

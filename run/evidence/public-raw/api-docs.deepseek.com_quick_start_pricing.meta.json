@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api-docs.deepseek.com/quick_start/pricing/",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html",
+    "bytes":  29753,
+    "sha256":  "0924836d17b539dcf91b3d1df65b17341e2009b5c90e456b82f11d5a255516e9",
+    "body":  "api-docs.deepseek.com_quick_start_pricing.body",
+    "fetched_at":  "2026-12-26T17:58:00.6309305+08:00",
+    "elapsed_ms":  51,
+    "error":  null
+}

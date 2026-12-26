@@ -1,0 +1,20 @@
+{
+  "claim_id": "CMP-PARALLEL-CATALOG",
+  "prior_conclusion": "Donor catalog supports_parallel_tool_calls=true can be copied to the local OpenCode Go catalog as an established gain.",
+  "challenge_query": "supports_parallel_tool_calls=false",
+  "sources": [
+    {
+      "id": "LOCAL-CMP-41",
+      "source_id": "LOCAL-CMP-41",
+      "locator": "file:cross-comparison.md:41",
+      "digest": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+      "excerpt": "本機 `supports_parallel_tool_calls=false`，且近期 #69386 與 LeanZero Forge 是反證",
+      "authority": "local_readback",
+      "freshness": "2026-12-26",
+      "origin_key": "local-cross-comparison"
+    }
+  ],
+  "experiment": {
+    "status": "NOT_RUN"
+  }
+}

@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://learn.chatgpt.com/docs/changelog?site_locale=en",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html; charset=utf-8",
+    "bytes":  4657703,
+    "sha256":  "73342524fa5baf8c04d4595c73cd0612c522fd292d51ccdf35fefaaa870dfcaa",
+    "body":  "learn.chatgpt.com_docs_changelog_site_locale_en.body",
+    "fetched_at":  "2026-12-26T17:57:59.5753598+08:00",
+    "elapsed_ms":  3002,
+    "error":  null
+}

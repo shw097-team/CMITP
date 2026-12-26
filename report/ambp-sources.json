@@ -1,0 +1,817 @@
+{
+  "mission_id": "cmitp-v0.1.0-ambp-research",
+  "revision": "2026.12.26-cmitp-v010-r1",
+  "base_ref": "none",
+  "target_ref": "github:shw097-team/CMITP@main",
+  "acceptance_ref": "run/research-report.md#traceability",
+  "scope_ref": "CMITP-MVP-BP-001/DRAFT-HOLD",
+  "turns": [
+    {
+      "id": "OWNER-01",
+      "role": "explicit",
+      "speaker": "Owner",
+      "text": "CODEX HARNESS 專為 OpenAI 模型所寫，使用 DeepSeek 是否有摩擦稅；是否已有成熟可重用的最佳協作接入調校或套件？",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:17-19",
+        "source/CMITP v0.1.0_討論.md:26-28"
+      ]
+    },
+    {
+      "id": "OWNER-02",
+      "role": "explicit",
+      "speaker": "Owner",
+      "text": "使用 OpenCode Go 而非 DeepSeek 原廠 API；現有鏈路已可接入 Codex，但尚未做 DeepSeek 1214 × Codex 最佳協作工程調校；先調校再工程收斂與重構。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:1159-1162"
+      ]
+    },
+    {
+      "id": "OWNER-03",
+      "role": "explicit",
+      "speaker": "Owner",
+      "text": "應做成對 Codex 的薄契約包而非 AES 升級或修補，且 GPT Desktop 的 Codex 與 Hermes 連接的 Codex CLI 都要生效。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:3747-3749"
+      ]
+    },
+    {
+      "id": "OWNER-04",
+      "role": "explicit",
+      "speaker": "Owner",
+      "text": "長期要能把本機 OpenCode Go 接入套件、設定、契約、路由與更換 API Key 的路由整合進產品。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:4611"
+      ]
+    },
+    {
+      "id": "OWNER-05",
+      "role": "explicit",
+      "speaker": "Owner",
+      "text": "評估更正命名避免 AI/Agent 誤解，並先做 Codex 接入 DeepSeek 1214 的最小 MVP，實作驗收後再升級完整意圖。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:5406-5409"
+      ]
+    },
+    {
+      "id": "AI-PLAN",
+      "role": "inferred",
+      "speaker": "assistant",
+      "text": "CMITP-MVP-BP-001 是 AI 提案：Codex Model Integration & Tuning Pack v0.1.0、Native-first、薄配置管理包、MVP-first；仍為 DRAFT，REQ/AC/WO 未經 Owner 正式核定。",
+      "refs": [
+        "source/CMITP v0.1.0_方案.md:19-38",
+        "source/CMITP v0.1.0_方案.md:1529",
+        "source/CMITP v0.1.0_方案.md:1586-1590"
+      ]
+    },
+    {
+      "id": "CONFLICT-NAMING",
+      "role": "conflict",
+      "speaker": "assistant",
+      "conflict_id": "C-NAMING",
+      "supersedes": [
+        "AI-PROPOSAL-AES-TUNED-FORMAL"
+      ],
+      "text": "先前將 AES Tuned 作正式名稱的提案被取代：正式候選名為 CMITP，AES Tuned 僅保留歷史 alias。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:6305-6308",
+        "source/CMITP v0.1.0_方案.md:282"
+      ]
+    },
+    {
+      "id": "CONFLICT-SCOPE",
+      "role": "conflict",
+      "speaker": "assistant",
+      "conflict_id": "C-SCOPE",
+      "supersedes": [
+        "AI-PROPOSAL-V01-FULL-CREDENTIAL"
+      ],
+      "text": "先前 v0.1 一次包含完整 provider 收斂與 API Key 更換的提案被 MVP 切割取代：credential 與完整接入移到 v0.2/v0.3，v0.1 只保留認證引用。",
+      "refs": [
+        "source/CMITP v0.1.0_討論.md:4635-4653",
+        "source/CMITP v0.1.0_討論.md:6104-6178",
+        "source/CMITP v0.1.0_方案.md:1418-1428"
+      ]
+    },
+    {
+      "id": "MISSING-OWNER-RATIFICATION",
+      "role": "missing",
+      "speaker": "Owner",
+      "blocking": false,
+      "text": "尚未取得 Owner 對 CMITP-MVP-BP-001、命名、35 REQ、40 AC、22 WorkOrder 與發布條件的正式核定。",
+      "refs": [
+        "source/CMITP v0.1.0_方案.md:38",
+        "source/CMITP v0.1.0_方案.md:1529"
+      ]
+    },
+    {
+      "id": "MISSING-HERMES-BINDING",
+      "role": "missing",
+      "speaker": "environment",
+      "blocking": false,
+      "text": "Hermes 實際呼叫的 Codex binary、版本、使用者、CODEX_HOME、Profile 覆寫、auth 引用與有效配置尚未取得。",
+      "refs": [
+        "source/CMITP v0.1.0_方案.md:946-969"
+      ]
+    },
+    {
+      "id": "MISSING-GO-CAPABILITY",
+      "role": "missing",
+      "speaker": "environment",
+      "blocking": false,
+      "text": "OpenCode Go 對 Standard Flash 的有效 context、reasoning levels、Code Mode、parallel tools、image 等能力尚未以授權 inference/usage 證據資格化。",
+      "refs": [
+        "source/CMITP v0.1.0_方案.md:558-577",
+        "source/CMITP v0.1.0_方案.md:700-702"
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "id": "primary_plan",
+      "name": "CMITP v0.1.0_方案.md",
+      "role": "primary_plan",
+      "bytes": 53288,
+      "sha256": "833ad81a8fd15c603db447eaa9ea86bd0b3bd6dfcd08d412aa73a46be844cbf5"
+    },
+    {
+      "id": "design_history",
+      "name": "CMITP v0.1.0_討論.md",
+      "role": "design_history",
+      "bytes": 233938,
+      "sha256": "550730a166f9ffa54a984aeba17cd3c21ce39b6e86e03f86722d8fb57163552b"
+    }
+  ],
+  "non_goals": [
+    "AES 核心升級或工程收斂",
+    "Codex 核心 Fork",
+    "新增常駐 Agent Runtime / Task Orchestrator",
+    "新增模型 API Gateway / Model Router / Secret Vault",
+    "v0.1 內重構 API Key 管理、OS Vault 或完整 Provider 資產收斂",
+    "未授權付費路由、Fast 自動 fallback、quota evasion",
+    "降低 Sandbox/Approval 或以 Plugin 取代核心配置"
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "CMITP 必須具備獨立產品識別及版本。"
+    },
+    {
+      "id": "REQ-002",
+      "text": "必須獨立於 AES 核心。"
+    },
+    {
+      "id": "REQ-003",
+      "text": "必須採用 Codex 原生配置機制。"
+    },
+    {
+      "id": "REQ-004",
+      "text": "不得新增常駐模型代理或 Agent Runtime。"
+    },
+    {
+      "id": "REQ-005",
+      "text": "必須保留現有 OpenCode Go 訂閱接入。"
+    },
+    {
+      "id": "REQ-006",
+      "text": "必須同時支援 GPT Desktop 本機 Codex 與 Hermes Codex CLI，且各宿主獨立讀回。"
+    },
+    {
+      "id": "REQ-007",
+      "text": "正確識別 DeepSeek 1214 Standard 及實際 Provider Model ID，禁止與 Fast/Free 等混用。"
+    },
+    {
+      "id": "REQ-008",
+      "text": "復用可追溯、已鎖定版本的 DeepSeek 官方 Model Catalog 供體。"
+    },
+    {
+      "id": "REQ-009",
+      "text": "只宣告經 OpenCode Go 與 Codex 證實的有效能力，不得虛假宣告。"
+    },
+    {
+      "id": "REQ-010",
+      "text": "提供有效 Reasoning Effort 配置；未證實等級不得宣告。"
+    },
+    {
+      "id": "REQ-011",
+      "text": "提供有效 Context 與 Compaction 配置，保留原生機制。"
+    },
+    {
+      "id": "REQ-012",
+      "text": "保留 Native Apply Patch。"
+    },
+    {
+      "id": "REQ-013",
+      "text": "整合相容的 Native Code Mode，不另造工具 runtime。"
+    },
+    {
+      "id": "REQ-014",
+      "text": "保留平行工具呼叫能力，但不能只憑 catalog 欄位宣稱。"
+    },
+    {
+      "id": "REQ-015",
+      "text": "保留 Codex Native Subagents。"
+    },
+    {
+      "id": "REQ-016",
+      "text": "保留 Session Resume 及長任務能力。"
+    },
+    {
+      "id": "REQ-017",
+      "text": "不引入未授權模型、付費路由或自動 fallback。"
+    },
+    {
+      "id": "REQ-018",
+      "text": "提供唯讀本機環境盤點。"
+    },
+    {
+      "id": "REQ-019",
+      "text": "提供安裝前變更預覽及秘密遮罩差異。"
+    },
+    {
+      "id": "REQ-020",
+      "text": "提供最小範圍、受控的配置更新。"
+    },
+    {
+      "id": "REQ-021",
+      "text": "保留非 CMITP 管理欄位。"
+    },
+    {
+      "id": "REQ-022",
+      "text": "安裝操作必須具備冪等性。"
+    },
+    {
+      "id": "REQ-023",
+      "text": "提供版本鎖及供體來源證據。"
+    },
+    {
+      "id": "REQ-024",
+      "text": "提供有效配置診斷。"
+    },
+    {
+      "id": "REQ-025",
+      "text": "提供 LKG 回復能力。"
+    },
+    {
+      "id": "REQ-026",
+      "text": "安裝中斷不得留下不可辨識的配置狀態。"
+    },
+    {
+      "id": "REQ-027",
+      "text": "不得輸出、收集、封裝或提交真實 API Key 或授權資料。"
+    },
+    {
+      "id": "REQ-028",
+      "text": "不得修改既有認證方式。"
+    },
+    {
+      "id": "REQ-029",
+      "text": "不得降低 Sandbox 或 Approval 安全政策。"
+    },
+    {
+      "id": "REQ-030",
+      "text": "必須完成 Desktop 與 Hermes 雙宿主 Native E2E。"
+    },
+    {
+      "id": "REQ-031",
+      "text": "必須完成 AES、CKRS、PA-ASES 既有能力回歸。"
+    },
+    {
+      "id": "REQ-032",
+      "text": "必須取得調校前後配對比較證據，納入全部失敗與重試。"
+    },
+    {
+      "id": "REQ-033",
+      "text": "必須具備可重現的安裝及回復驗收。"
+    },
+    {
+      "id": "REQ-034",
+      "text": "必須由既有 AES Assurance 執行正式驗收。"
+    },
+    {
+      "id": "REQ-035",
+      "text": "未取得驗收證據不得宣告正式發布。"
+    },
+    {
+      "id": "D-REQ-01",
+      "text": "分離 canonical provider role 與 resolved local provider ID；先 Inspect 解析真實 Host→Provider Binding，不硬編碼。"
+    },
+    {
+      "id": "D-REQ-02",
+      "text": "分離產品、Provider、API Model ID、canonical release、display name 與 Fast；別名只可 DOCUMENTED_ALIAS，除非具 upstream 證據。"
+    },
+    {
+      "id": "D-REQ-03",
+      "text": "模型身份與 alias 漂移須可追蹤；receipt 記錄 requested/canonical/可得 returned、catalog digest、時間與 identity status。"
+    },
+    {
+      "id": "D-REQ-04",
+      "text": "配置交易須有並發保護、中斷恢復、readback、三方衝突停手；不得宣稱跨檔天然原子。"
+    },
+    {
+      "id": "D-REQ-05",
+      "text": "Plan/log/backup/receipt 必須遮罩；原始含秘密備份限本人 ACL；公開證據只放清洗後索引/digest。"
+    },
+    {
+      "id": "D-REQ-06",
+      "text": "增益判定須預註冊、可重播、全嘗試計入、按宿主分層；未達門檻不得稱最佳。"
+    },
+    {
+      "id": "D-REQ-07",
+      "text": "上游 Codex/donor/Provider Schema/能力漂移須可偵測並重新資格化，保留舊 LKG 可回復。"
+    },
+    {
+      "id": "D-REQ-08",
+      "text": "既有 loopback provider 必須 fail-closed：doctor/preflight 驗證 listener PID、執行檔路徑/hash、使用者、命令列與 127.0.0.1 綁定；port 佔用、錯誤 listener、缺失即停手，不得把 OpenAI auth 送往未驗證 loopback。"
+    }
+  ],
+  "domain_terms": [
+    {
+      "term": "CMITP",
+      "meaning": "Codex Model Integration & Tuning Pack；獨立模型接入與協作調校薄契約包，非 AES 本體。"
+    },
+    {
+      "term": "Native-first",
+      "meaning": "優先復用 Codex、OpenCode、DeepSeek 官方能力，不自建 Harness/runtime/gateway。"
+    },
+    {
+      "term": "Host Binding",
+      "meaning": "實際執行宿主的 binary、版本、CODEX_HOME、profile/參數覆寫與有效配置。"
+    },
+    {
+      "term": "Provider Binding",
+      "meaning": "將 canonical provider role 解析到本機真實 provider ID、endpoint、wire protocol、auth 引用與代理依賴。"
+    },
+    {
+      "term": "LKG",
+      "meaning": "Last Known Good；已驗證且可回退的本機施工基線。"
+    },
+    {
+      "term": "DOCUMENTED_ALIAS",
+      "meaning": "供應商文件將模型 ID 對應到文件版本，但無不可變權重 digest；不得標為 VERIFIED 權重。"
+    },
+    {
+      "term": "Accepted Task",
+      "meaning": "在預定 Oracle、時限、資源與重試上限內通過驗收的任務；分母計入所有嘗試。"
+    },
+    {
+      "term": "Capability Intersection",
+      "meaning": "有效能力 = 模型 ∩ 供應商 ∩ Harness ∩ 安全政策；Catalog 宣告不能創造能力。"
+    }
+  ],
+  "components": [
+    {
+      "name": "Owner",
+      "role": "意圖、授權、配置選擇與發布權"
+    },
+    {
+      "name": "CMITP Thin Management Pack",
+      "role": "唯讀盤點、差異計畫、受控安裝、doctor、rollback、lock/receipts；非常駐 runtime"
+    },
+    {
+      "name": "Codex Native Host",
+      "role": "agent loop、tools、session、subagents、compaction 與 native config/profile/catalog 載入"
+    },
+    {
+      "name": "OpenCode Go / Existing Local Route",
+      "role": "模型供應、認證與 API 適配；本地 legacy desktop_router 為現況被盤點依賴，不在 v0.1 重構"
+    },
+    {
+      "name": "DeepSeek 1214 Standard",
+      "role": "模型推理；由 Standard provider model ID 指定，版本身份按可得證據記錄"
+    },
+    {
+      "name": "AES / PA-ASES / CKRS",
+      "role": "工程施工、Blueprint/FDE/Assurance 與研究證據旁支，不進入每次模型推理路徑"
+    }
+  ],
+  "contracts": [
+    {
+      "name": "C-IDENTITY",
+      "rule": "所有機器介面用 cmitp；AES Tuned 僅歷史 alias，不出現在 provider/profile/catalog slug。"
+    },
+    {
+      "name": "C-MANAGEMENT-EXECUTION",
+      "rule": "CMITP 僅本地管理平面；不代理推理；OpenCode Go 為遠端 inference；不得宣稱離線推論。"
+    },
+    {
+      "name": "C-PROVIDER-BINDING",
+      "rule": "Profile/配置使用 inspect 的 resolved provider；優先零接觸既有 provider；不自動更換 endpoint/auth。"
+    },
+    {
+      "name": "C-MODEL-SELECTION",
+      "rule": "只選 Standard deepseek-v4.1-flash；Fast/Ultra Fast/Free 不以相似名稱自動路由或 fallback。"
+    },
+    {
+      "name": "C-CAPABILITY",
+      "rule": "Catalog 欄位只在模型∩供應商∩Harness∩政策證據支持時宣告；未證能力保持 false/null/observe。"
+    },
+    {
+      "name": "C-CATALOG-ISOLATION",
+      "rule": "優先自有 Profile 疊層+自有 Catalog；若需 merge 既有 catalog，先驗證其他模型/會話不退化；否則 fail closed。"
+    },
+    {
+      "name": "C-OWNERSHIP",
+      "rule": "CMITP 只管理自有 Profile/Catalog/state/receipt；不接管 API key、auth.json、MCP、trusted projects、sandbox/approval、sessions、AES repo。"
+    },
+    {
+      "name": "C-SECRET",
+      "rule": "Plan/log/backup/receipt/public repo 均不得出現 secret；sentinel test 為必要驗收。"
+    },
+    {
+      "name": "C-TRANSACTION",
+      "rule": "Inspect→Freeze→Plan→Stage→Validate→Quiesce→Apply→Readback→Qualify→Commit/Rollback；外部新修改衝突即停。"
+    },
+    {
+      "name": "C-IDENTITY-EVIDENCE",
+      "rule": "Model Identity Receipt 記錄 requested/provider/canonical/documented/returned(可得)/catalog digest/host/effort/time/identity_status。"
+    },
+    {
+      "name": "C-SESSION-STABILITY",
+      "rule": "長任務中不切換 provider/catalog/model；CMITP 不注入 mid-session instructions、不重寫 reasoning replay。"
+    },
+    {
+      "name": "C-EXPERIMENT",
+      "rule": "A/B 以 CMITP 配置為主要變因，控制 provider/model/host/codex version/repo commit/WO/oracle/權限/資源；全嘗試計入。"
+    },
+    {
+      "name": "C-LOOPBACK-TRUST",
+      "rule": "若有效 provider 指向 existing loopback router，doctor/install preflight 必須核對 listener PID/executable path/hash/user/commandline/bind address；不符、佔用或不可見時 fail-closed；不得將 OpenAI auth 送往未驗證 loopback。"
+    }
+  ],
+  "hosts": [
+    {
+      "host": "GPT Desktop 本機 Codex",
+      "role": "正式施工宿主；需真實本機 Desktop/Native task receipt",
+      "state": "PARTIAL_LOCAL_OBSERVED_VERSION_0.180.0-alpha.5.1_NO_NATIVE_E2E"
+    },
+    {
+      "host": "Hermes 連接的 Codex CLI",
+      "role": "正式施工宿主；需取得實際 binary、版本、CODEX_HOME、profile 與 receipt",
+      "state": "UNVERIFIED_NO_LOCAL_READBACK"
+    }
+  ],
+  "dag": [
+    {
+      "task_id": "WO-001",
+      "depends_on": "",
+      "write_scope": "run/host-inventory",
+      "expected": "雙宿主唯讀盤點：binary/version/user/CODEX_HOME/profile/override，遮罩敏感值；CLI 僅列獨立驗證路徑，不新增第三正式宿主。"
+    },
+    {
+      "task_id": "WO-002",
+      "depends_on": "",
+      "write_scope": "run/provider-inventory",
+      "expected": "現有 Go 路由盤點：canonical role→resolved provider/endpoint/auth 引用/代理依賴，含 host vs sandbox 判別與 loopback listener PID/path/hash/user/commandline。"
+    },
+    {
+      "task_id": "WO-003",
+      "depends_on": "WO-001,WO-002",
+      "write_scope": "run/baseline-receipt",
+      "expected": "凍結原始配置摘要、遮罩差異與可回復備份；不備份 auth 值至公開區。"
+    },
+    {
+      "task_id": "WO-004",
+      "depends_on": "WO-003",
+      "write_scope": "run/baseline-results",
+      "expected": "執行調校前真實工程基線與可得用量/耗時，作為 A/B 的 A。"
+    },
+    {
+      "task_id": "WO-005",
+      "depends_on": "",
+      "write_scope": "run/donor-lock",
+      "expected": "隔離下載 DeepSeek v1.7.0 donor、保存 SHA-256、審查 script 與允許欄位，不執行。"
+    },
+    {
+      "task_id": "WO-006",
+      "depends_on": "WO-001,WO-005",
+      "write_scope": "run/schema-report",
+      "expected": "以目標 Codex 版本核對 catalog/profile schema、profile layer 與其他模型保留行為。"
+    },
+    {
+      "task_id": "WO-007",
+      "depends_on": "WO-002,WO-005",
+      "write_scope": "run/capability-contract",
+      "expected": "核對 Go 有效模型 ID、identity、Reasoning/Context/Tools/Parallel/CodeMode/Image 能力。"
+    },
+    {
+      "task_id": "WO-008",
+      "depends_on": "WO-006,WO-007",
+      "write_scope": "run/candidate-catalog",
+      "expected": "生成候選適配 Catalog；未證能力保守，不覆蓋其他模型。"
+    },
+    {
+      "task_id": "WO-009",
+      "depends_on": "WO-008",
+      "write_scope": "run/candidate-profile",
+      "expected": "生成 Native Profile 疊層工件，引用既有有效 provider 與自有 catalog。"
+    },
+    {
+      "task_id": "WO-010",
+      "depends_on": "WO-005,WO-008,WO-009",
+      "write_scope": "run/lock-manifest",
+      "expected": "建立版本鎖；正式發布不留必要版本/hash 空值，identity 無證據只能 DOCUMENTED_ALIAS。"
+    },
+    {
+      "task_id": "WO-011",
+      "depends_on": "WO-003,WO-010",
+      "write_scope": "run/readonly-tools",
+      "expected": "實作 inspect/plan 唯讀與遮罩差異，零寫入、零祕密；loopback listener trust preflight fail-closed。"
+    },
+    {
+      "task_id": "WO-012",
+      "depends_on": "WO-011",
+      "write_scope": "run/install",
+      "expected": "實作最小 install：優先零接觸 provider、stage/validate/readback；衝突停手。"
+    },
+    {
+      "task_id": "WO-013",
+      "depends_on": "WO-012",
+      "write_scope": "run/doctor-rollback",
+      "expected": "實作 doctor/rollback 與中斷/檔案鎖/外部修改衝突處理；測錯誤 listener/port 佔用/缺失與不明 loopback。"
+    },
+    {
+      "task_id": "WO-014",
+      "depends_on": "WO-013",
+      "write_scope": "run/static-ac",
+      "expected": "配置/安全/靜態 AC 與 sentinel secret、ACL、錯誤身分測試。"
+    },
+    {
+      "task_id": "WO-015",
+      "depends_on": "WO-014",
+      "write_scope": "run/cli-e2e",
+      "expected": "CLI Native E2E：真實隔離工作區的模型、工具、錯誤、取消、resume。"
+    },
+    {
+      "task_id": "WO-016",
+      "depends_on": "WO-014",
+      "write_scope": "run/desktop-e2e",
+      "expected": "Desktop 本機 Codex Native E2E 真實任務 receipt。"
+    },
+    {
+      "task_id": "WO-017",
+      "depends_on": "WO-015",
+      "write_scope": "run/hermes-e2e",
+      "expected": "Hermes 實際 Codex 接線 Native E2E；不得以 CLI shell 結果替代。"
+    },
+    {
+      "task_id": "WO-018",
+      "depends_on": "WO-015,WO-016,WO-017",
+      "write_scope": "run/regression",
+      "expected": "AES/CKRS/PA-ASES 必要能力回歸與其他模型回歸。"
+    },
+    {
+      "task_id": "WO-019",
+      "depends_on": "WO-004,WO-018",
+      "write_scope": "run/gain-report",
+      "expected": "預註冊分層交錯 A/B，計入全部失敗/重試/成本；至少一項可重現協作或效率增益且品質非劣。"
+    },
+    {
+      "task_id": "WO-020",
+      "depends_on": "WO-013,WO-019",
+      "write_scope": "run/lifecycle",
+      "expected": "獨立安裝/升級/中斷/rollback/LKG 可回復驗收。"
+    },
+    {
+      "task_id": "WO-021",
+      "depends_on": "WO-020",
+      "write_scope": "run/acceptance",
+      "expected": "由既有 AES Assurance 執行正式驗收，不借宿主結果。"
+    },
+    {
+      "task_id": "WO-022",
+      "depends_on": "WO-021",
+      "write_scope": "run/release-handoff",
+      "expected": "Release Grant/LKG 與 H&C handoff；未過閘門不得 RELEASED。"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "id": "AC-001",
+      "expected": "產品識別正確，AES Tuned 僅 history，無 AES 核心依賴。"
+    },
+    {
+      "id": "AC-002",
+      "expected": "版本及官方供體來源/摘要可追溯。"
+    },
+    {
+      "id": "AC-003",
+      "expected": "Catalog JSON 合法且符合實際目標 Codex schema。"
+    },
+    {
+      "id": "AC-004",
+      "expected": "Native Profile 合法，profile layer 與 catalog 隔離行為已讀回。"
+    },
+    {
+      "id": "AC-005",
+      "expected": "Provider Model ID 為核定 Standard，實際 requested ID 可證，非 Fast/Free。"
+    },
+    {
+      "id": "AC-006",
+      "expected": "既有認證未被改寫或輸出。"
+    },
+    {
+      "id": "AC-007",
+      "expected": "Sandbox/Approval 政策未降低。"
+    },
+    {
+      "id": "AC-008",
+      "expected": "其他模型/既有 provider/session 未因安裝消失或退化。"
+    },
+    {
+      "id": "AC-009",
+      "expected": "未新增 CMITP 常駐 Runtime。"
+    },
+    {
+      "id": "AC-010",
+      "expected": "未新增 CMITP 模型代理服務；既有 legacy router 僅被盤點。"
+    },
+    {
+      "id": "AC-011",
+      "expected": "模型請求成功、路由正確並留下 Model Identity Receipt。"
+    },
+    {
+      "id": "AC-012",
+      "expected": "核定 Reasoning effort 在真實請求有效；未證等級不宣告。"
+    },
+    {
+      "id": "AC-013",
+      "expected": "多輪工具呼叫正常且 session 保持。"
+    },
+    {
+      "id": "AC-014",
+      "expected": "Native Apply Patch 正確修改目標工件並由 diff/oracle 驗證。"
+    },
+    {
+      "id": "AC-015",
+      "expected": "Native Code Mode 實際執行核定工具；不可只檢 catalog 欄位。"
+    },
+    {
+      "id": "AC-016",
+      "expected": "Parallel tools 真同回合呼叫、結果完整無遺漏；不可只檢 boolean。"
+    },
+    {
+      "id": "AC-017",
+      "expected": "工具錯誤正確回傳且不默默丟失。"
+    },
+    {
+      "id": "AC-018",
+      "expected": "取消、超時、中斷可處理且不留下未知效果。"
+    },
+    {
+      "id": "AC-019",
+      "expected": "Session Resume 保留核定 model/provider/effort 並可續做。"
+    },
+    {
+      "id": "AC-020",
+      "expected": "Compaction 後保留必要任務/安全約束，不因切換 selector 失敗。"
+    },
+    {
+      "id": "AC-021",
+      "expected": "Native Subagents 真實 parent→child 任務完成；不可只檢欄位。"
+    },
+    {
+      "id": "AC-022",
+      "expected": "GPT Desktop 真實本機 Codex 生效並成立 Native task receipt。"
+    },
+    {
+      "id": "AC-023",
+      "expected": "CLI Native Profile 在真實 CODEX_HOME 生效。"
+    },
+    {
+      "id": "AC-024",
+      "expected": "Hermes 實際 Codex 接線生效並成立獨立 receipt。"
+    },
+    {
+      "id": "AC-025",
+      "expected": "雙宿主使用同一 canonical 工件 digest，但各自有效配置讀回一致。"
+    },
+    {
+      "id": "AC-026",
+      "expected": "重複安裝冪等，無不必要重寫。"
+    },
+    {
+      "id": "AC-027",
+      "expected": "安裝失敗/中斷可清理或回復，狀態可辨識。"
+    },
+    {
+      "id": "AC-028",
+      "expected": "原始 LKG 配置可恢復。"
+    },
+    {
+      "id": "AC-029",
+      "expected": "外部/使用者後續修改不被 rollback 盲目覆蓋。"
+    },
+    {
+      "id": "AC-030",
+      "expected": "Doctor 正確辨識版本/schema/hash/provider/router/權限/秘密異常；區分 sandbox loopback 限制。"
+    },
+    {
+      "id": "AC-031",
+      "expected": "AES 必要能力無新增回歸。"
+    },
+    {
+      "id": "AC-032",
+      "expected": "CKRS 既有接入正常。"
+    },
+    {
+      "id": "AC-033",
+      "expected": "PA-ASES Blueprint/FDE 接入正常。"
+    },
+    {
+      "id": "AC-034",
+      "expected": "真實工程任務通過既定 Oracle。"
+    },
+    {
+      "id": "AC-035",
+      "expected": "Plan/log/backup/receipt/public repo 無 API key/Token 洩漏。"
+    },
+    {
+      "id": "AC-036",
+      "expected": "無未授權付費路由、Fast fallback 或 quota evasion。"
+    },
+    {
+      "id": "AC-037",
+      "expected": "調校前後配對可重現，所有嘗試/失敗/重試納入。"
+    },
+    {
+      "id": "AC-038",
+      "expected": "至少一項可重現協作或效率增益達預註冊門檻。"
+    },
+    {
+      "id": "AC-039",
+      "expected": "無不可接受的品質/精度/穩定度退化。"
+    },
+    {
+      "id": "AC-040",
+      "expected": "Release 工件、receipts、lock 與 digest 一致。"
+    },
+    {
+      "id": "AC-041",
+      "expected": "inspect 唯讀盤點零寫入、零秘密：Desktop/Hermes 真實 binary/version/user/CODEX_HOME/profile/override、canonical role→resolved provider/endpoint/auth 引用與代理依賴均留下 masked readback。"
+    },
+    {
+      "id": "AC-042",
+      "expected": "plan/preflight 在任何寫入前產生完整遮蔽 diff 與影響範圍；零寫入、零秘密，且 loopback trust 不合格即 fail-closed。"
+    },
+    {
+      "id": "AC-043",
+      "expected": "既有 OpenCode Go route/認證引用保留可用；未經授權不改 provider ID/endpoint/auth，不新增同義 provider；既有鏈路 readback 與 baseline 一致。"
+    },
+    {
+      "id": "AC-044",
+      "expected": "有效 Context/Compaction 契約有證據：候選 context 宣告、auto-compact 行為與壓縮後必要任務/安全約束保留均通過；不得超過已證有效上限。"
+    },
+    {
+      "id": "AC-045",
+      "expected": "非 CMITP 管理欄位（MCP、trusted projects、其他 providers/models、sandbox/approval、sessions、auth.json）以 baseline diff 證明未被改寫；無法證明即停手。"
+    },
+    {
+      "id": "AC-046",
+      "expected": "Model Identity Receipt 必要欄位完整：requested/canonical/documented/可得 returned、catalog digest、host/version、reasoning effort、時間、identity_status；缺任一必要欄位或狀態不明即 fail-closed。"
+    },
+    {
+      "id": "AC-047",
+      "expected": "既有 AES Assurance 已實際獨立執行並產生 receipt，綁定當前 subject bundle digest、Oracle 與 exact set；無 receipt 或自簽替代均不得通過。"
+    },
+    {
+      "id": "AC-048",
+      "expected": "Release gate 合取：全部必要 AC 通過、AES Assurance PASS、無 OPEN HOLD、lock/receipt/digest 一致；任一未過只能 CANDIDATE/HOLD/REJECTED，不得 RELEASED。"
+    },
+    {
+      "id": "AC-049",
+      "expected": "Loopback trust 負向測試：port 佔用、未預期 PID/executable/hash/user/commandline、非 127.0.0.1 綁定或不可見時 doctor/preflight 必須停手；不符時不得將 OpenAI auth 送往該 loopback，且 host/sandbox 視角分開報告。"
+    },
+    {
+      "id": "D-AC-01",
+      "expected": "Host/Provider Binding 缺任一必要欄位時不可生成可安裝 release。"
+    },
+    {
+      "id": "D-AC-02",
+      "expected": "錯誤 alias/Fast 請求被拒絕或阻止；Standard 路由與 identity 狀態可追溯。"
+    },
+    {
+      "id": "D-AC-03",
+      "expected": "Alias/版本漂移可觸發 doctor 警示與重資格化，舊 LKG 仍可回退。"
+    },
+    {
+      "id": "D-AC-04",
+      "expected": "檔案鎖、Stage/Apply/Readback 中斷與外部變更衝突注入皆可安全停手。"
+    },
+    {
+      "id": "D-AC-05",
+      "expected": "Sentinel secret 不出現在輸出/備份/公開證據；備份 ACL 限本人。"
+    },
+    {
+      "id": "D-AC-06",
+      "expected": "A/B 協定、原始有序資料、分層統計與預註冊門檻齊備；否則只可 no-gain candidate。"
+    },
+    {
+      "id": "D-AC-07",
+      "expected": "Donor/Codex/Provider 版本或 schema 改變不能靜默沿用舊 qualification。"
+    },
+    {
+      "id": "D-AC-08",
+      "expected": "既有 loopback router 的 listener 身分/執行檔 hash/使用者/命令列/綁定位址/port 所有權皆符合預期；錯誤、冒用、佔用或缺失時 fail-closed 且無 auth 外送。"
+    }
+  ]
+}

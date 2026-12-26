@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22parallel%20tool%20calls%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  32346,
+    "sha256":  "799803c9cb815e9546637dfcede7ea14ec9b901cda1c0ecc238ce636d7978786",
+    "body":  "export.arxiv.org_api_query_search_query_all_22parallel_20tool_20calls_22_start_0_max_results_20_sortBy_submitt.body",
+    "fetched_at":  "2026-12-26T17:59:50.0582828+08:00",
+    "elapsed_ms":  461,
+    "error":  null
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "kind": "RootDiscoverySnapshot",
+  "at": "2026-12-26T09:55:14.520119+00:00",
+  "scope_id": "cmitp-v010-source-docs",
+  "query": "15966",
+  "roots": [
+    {
+      "root_id": "cmitp-plan",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached primary design plan",
+      "evidence_ref": "user-message:attached-plan",
+      "kind": "authorized_attachment_primary",
+      "enabled": true,
+      "authorized": true,
+      "query": "15966",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 2,
+      "locators": [
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 130,
+          "column": 23
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 132,
+          "column": 243
+        }
+      ],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 2,
+      "locators_truncated": false
+    },
+    {
+      "root_id": "cmitp-discussion",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached design discussion",
+      "evidence_ref": "user-message:attached-discussion",
+      "kind": "authorized_attachment_supporting",
+      "enabled": true,
+      "authorized": true,
+      "query": "15966",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 5,
+      "locators": [
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1331,
+          "column": 48
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1333,
+          "column": 287
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 5463,
+          "column": 76
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 5470,
+          "column": 116
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 5474,
+          "column": 401
+        }
+      ],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 5,
+      "locators_truncated": false
+    }
+  ]
+}

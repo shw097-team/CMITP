@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22software%20engineering%22+AND+all:%22LLM%20agents%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  54203,
+    "sha256":  "476168a22b33eed1a77ff7f17a237421736106f500db280c45183b8ab2c7d2be",
+    "body":  "export.arxiv.org_api_query_search_query_all_22software_20engineering_22_AND_all_22LLM_20agents_22_start_0_max_.body",
+    "fetched_at":  "2026-12-26T17:59:51.2453533+08:00",
+    "elapsed_ms":  683,
+    "error":  null
+}

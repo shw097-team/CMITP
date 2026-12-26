@@ -1,0 +1,151 @@
+DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort | DeepSeek API Docs
+
+Skip to main content
+
+The Search API now supports image search: text-to-image and image-to-image search. Click to view the guide.
+
+DeepSeek API Docs
+
+Resources
+Integrations
+
+API Status
+
+FAQ
+
+English
+English
+
+ä¸­æï¼ä¸­å½ï¼
+
+DeepSeek Platformä¸­
+
+Quick StartAPI GuidesAPI ReferenceNewsChange Log
+
+DeepSeek-V4.1-Flash-1214 Release 2026/12/14
+
+DeepSeek Full-Suite App API Release 2026/11/13
+
+DeepSeek-V4.1-Flash-1017 Release 2026/10/17
+
+DeepSeek-V4.1-Flash Release 2026/09/10
+
+DeepSeek-V4-Flash-Vision-Exp Release 2026/08/21
+
+DeepSeek-V4-Pro GA Release 2026/08/13
+
+DeepSeek-V4 Preview Release 2026/04/24
+
+DeepSeek-V3.2 Release 2025/12/01
+
+DeepSeek-V3.2-Exp Release 2025/09/29
+
+DeepSeek V3.1 Update 2025/09/22
+
+DeepSeek V3.1 Release 2025/08/21
+
+DeepSeek-R1-0528 Release 2025/05/28
+
+DeepSeek-V3-0324 Release 2025/03/25
+
+DeepSeek-R1 Release 2025/01/20
+
+DeepSeek APP 2025/01/15
+
+Introducing DeepSeek-V3 2024/12/26
+
+DeepSeek-V2.5-1210 Release 2024/12/10
+
+DeepSeek-R1-Lite Release 2024/11/20
+
+DeepSeek-V2.5 Release 2024/09/05
+
+Context Caching is Available 2024/08/02
+
+New API Features 2024/07/25
+
+DeepSeek-V4.1-Flash-1214 Release 2026/12/14
+
+On this page
+
+Copy MarkdownCopy Markdown
+
+Open Markdown
+
+DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort
+
+ð DeepSeek-V4.1-Flash-1214 is here!â
+
+More autonomy. Less effort.
+
+Now live across Web, App & API, with stronger agentic capabilities and faster task completion. API calls remain unchanged.
+
+V4.1-Flash-1214 systematically addresses key limitations of its predecessor and dramatically reduces end-to-end task time through parallel tool calls at comparable output lengths. On benchmarks, it now rivals open-source models several times its size in overall performance, though a gap remains with leading proprietary models.
+
+As shown, the performanceâwall-clock time Pareto frontier improves significantly on coding (DeepSWE v1.1) and long-horizon (Terminal-Bench 4.1) tasks.
+
+ð¥ï¸ Computer Use Agent: Let DeepSeek take the wheelâ
+
+V4.1-Flash-1214 brings major improvements to long-horizon computer use.
+
+With the right agent framework, permissions and clear instructions, it can read your screen, operate your computer in the background and complete complex tasks for you.
+
+ð Setup guide: API Guides - Computer Use
+
+â¨ Vibe coding, leveled upâ
+
+From a simple idea to a complete project, V4.1-Flash-1214 takes another step forward.
+
+With minimal prompting and just a few references, it can now recreate complex, dynamic scenes from videos in 3D.
+
+ð¬ Building towards recursive self-improvementâ
+
+V4.1-Flash-1214 strengthens key capabilities needed for its own training, including kernel development and framework design.
+
+To measure these capabilities, we built two internal benchmarks:
+
+ð¹ Internal-RSI-Infra-Bench covers distributed parallelism & communication, RL infrastructure, agent harness development, fault-tolerant storage, and failure diagnosis & performance troubleshooting in large-scale clusters.
+
+ð¹ Internal-Ascend-Kernel-Bench specifically evaluates the ability to write complex kernels for Ascend 950DT accelerators.
+
+Here's how V4.1-Flash-1214 performs on these self-training tasks.
+
+ð Open source, as always.â
+
+DeepSeek-V4.1-Flash-1214 is now available on:
+
+ð¤ Hugging Face: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+
+ð¹ ModelScope: https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214
+
+Happy building! ð³
+
+Next
+
+The full DeepSeek App experience, now via API
+
+ð DeepSeek-V4.1-Flash-1214 is here!
+
+ð¥ï¸ Computer Use Agent: Let DeepSeek take the wheel
+
+â¨ Vibe coding, leveled up
+
+ð¬ Building towards recursive self-improvement
+
+ð Open source, as always.
+
+WeChat Official Account
+
+Community
+
+Email
+
+Discord
+
+Twitter
+
+More
+
+GitHub
+
+Copyright Â© 2026 DeepSeek, Inc.

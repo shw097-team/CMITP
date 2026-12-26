@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22KV%20cache%22+AND+all:%22agent%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  51817,
+    "sha256":  "1ebd0239599e1aa5e23ae68b319bb104189b269c91c75f0ea28fff471f71cdda",
+    "body":  "export.arxiv.org_api_query_search_query_all_22KV_20cache_22_AND_all_22agent_22_start_0_max_results_20_sortBy_s.body",
+    "fetched_at":  "2026-12-26T17:59:51.9445277+08:00",
+    "elapsed_ms":  696,
+    "error":  null
+}

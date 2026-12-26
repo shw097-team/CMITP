@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<link rel="preload" href="https://kodus.io/wp-content/themes/kodus-child/assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://kodus.io/wp-content/themes/kodus-child/assets/fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="kodus-fonts">@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://kodus.io/wp-content/themes/kodus-child/assets/fonts/Inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://kodus.io/wp-content/themes/kodus-child/assets/fonts/Inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://kodus.io/wp-content/themes/kodus-child/assets/fonts/JetBrainsMono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://kodus.io/wp-content/themes/kodus-child/assets/fonts/JetBrainsMono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Kodus Pixel';src:url(data:font/woff2;base64,d09GMgABAAAAAA54AAoAAAAASGgAAA4qAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAg3wK9FDeagE2AiQDhGQLgjQABCAFgXAHjAwbnztVpGeTroaICtLBBP9/TG6MgSeqZT+EQFY37w7eJCpTkn2mUNhtiIZOBgp33XvCy7fiNeTn2hKJ5W9woUBH7abAHKTR8WeLqpBGNY8xD2LZ9RYPX/v9zr273zCt2r1aJGlIlMD0VwLildIYUtDEUNpezG2K+Mx/7piFIpEjdUImJg7X9DowAsjNvZyiFIlTAJAThsBm+OZQUzNXkyFFo1gcg4Uxbjtllc8fAFD+H2D72kKxUMDi4XmGLcP2ly0Um/sDwdCaobfV1Q21tSkuR3nkkB+OIPJIBhEHkRAydCodomPDWGH8KEcrm1m3BoF3WgP23fsT2ZBU5xAS9cbtfy0taY/COaSMTGDEZiESut368yz1hPKOwkbtXUZaXwzzp6dHrdWFFKHhUacIDZi5AUsBINcRZEC4Ier3Optym4RyRmVwXUg+1vHn3qMd/aCPRyNUWlMYg8QiDAqP9QiFkILNt9mPEiDtjZu6jhDCFo5wlINOSfnad/5e1Pw0tY/w8HgHA7es8A6/Gfmj1V/tL9QPaG9ZdkVKPWuv1BcajTZ3EPH/X7kHEFi5jbe1UKrcPX3+MknRHd/YXmFBAg0s8Mxfa1YUtj528hcRymXV8iC/gwERVJXJP4Q2bxy39/Zm719o8ruF8Lv/6ztqIM7ma+z39v4vNNsN6BiEmIip3f+3cOcaNGoVRyrTa+miCy8G06azs40nMDydIRACpsgQacBCsMUEDo7Lk0jhMg+Fy3RgamRiJlcQLZUqMhZjTFWboykoCyuNVudbrdUbm1az3el1+4PVaDieTL3z2WLp9wWCoXUkHI0l4slUJZPO5vLFUv6AZT5PKAA8ALEDiXnI4itYPgWwoF6zQGFQp4opH0OY0Pwl1yv8AIRC3DOIVVWMObM4Es5AjSk2OEPciTfgR4O2CQ0wIEjaj72YrVC+XhALDzY7ZsLDvNv22a2NpMqZxQhu2Tcu1H308j53DGZclX8M0b9PZe8snexMQAJwugnSg8AXRpidt7BI4P7Y60or8DPACMeGkIh4PTqbavgAmnErtABIhFWVAJEgJPwpgJlCI4cu8pkJQsIXAMH6PQVe7skDJ0N8FRKeRq63fT0H+4voeL5BD7WOgX7PPtSh5Ch2AaEtqnpdK+gm1k8WCO6R6klhekwavQVxSJC7PlH+iTGqZtsooS2yHkonFhmjfkOuSDcnFl3L4VSpSI1gmb1xuDUqTQeOqjhUxc9DV2lSpvRGST5JPcJUg7vLMtIJmZxIruq9Dp2rqT2UPHigS9Eyi0TMNlp3O5JCNIjYk4OCrXKTsOqNqCnMDpw8wgkq8f5csOj6JDy1GYl4yYcojQcZQbZJ/d9n1CwSdFLWGYiZkJMEslIqo0DBwzkM87NaKugIg7csLPd40eiiXfUQYrQ+lZVbMm2/d9nUupODMcGHVFgnApNNpUyDMpKKWotIR26EP8zUCUhylWHDkHRDliK7jVEcRsk2yz43g70H4Ejuy3SBwksZTaMcY3K6x91klArOThD7t4dQLLT7jpxSGWntSONzpmDqQBMYjurWUiPTMH2HvPR7K9YP7QtNsBl6slXVSGFX5qp4MjUHBzkFjCnlP8YJNAtgxJiaw0RXRwTf5TTaJGTgJruFJxogLaVQ5nKJQZleNttfzoXlUzHqabaR1oD8amowEfLfSRF5e6lkQoehqi/IWHSgaQm178HoglMMN6PnTq+HGFjSoQXNTVqMpIVzskBhGZLI7cMy26rtQYuozhc5KSrOxjNkl5lZ60QD3CIesk6rGGn3HOCx9kHnKbEi41I+/EJF6F0pzsNyE/kY6Ow1MiajNodFXeIDJ3HBEMJwymeOyKboyyDkY6zUOMzW8szfWaTFahNWt4F9IueJ1CjTj+84SkNKa5Wu32dj4EO9II2K/VOIb0Pl322jI06a4POoFEyrXk13wSG9ziaVaUmqTLoUCn1H3scXyt6OeoWUubJLpHdYbW5jbIPNqxJchIaNKB0tD9+5CJbFwH7x049JdF2xGNECVssX09FtJIbj1WByjNkmbSxmINC6N2IJoTVlm45OPAqcX5MFV8Jla8GFG+JlO72lQ9AzPvfcD3/z7rsgXsX1jCSAWcP2akdytQkL9sHHdVEQKzFY6MrW6UY3h7AzE0jPbUi7Vx2CVBJJL6qU6qWFsCwmgJeoUYZTjWyU6NhMXV6sTI0De5mD3OomZK4DN8pGcjKWMufFD2xmAXqjZr7J5wY4YbwKZiK6tShXSPCXI/ITTvdYfG0UyI2XT2ghP9VUxOKI7uYMi4BsTXYGYzqmcVFCw3nxC1hpDGyUsCdysAcz2DOElhNf0YArHcRpdhOAzMQlMBTFsFn3uVUpO0r6pHZgUsea6rECO1qYc825nmNZ5kSz/HKCMbOcpHAv0WKNONdx5n1YGTn7WWdXOBNy7AsMOTdlvxihTp/YqAy5V4Vs2c2NdxbZbb/A36EsFjR/SWMrUPfbuDwMIRlw9E6IzukUq9A7WtGGtXAO2KFgGGJ2Kp4LRiqch7TLvRaP5jrZ4OPjnGzAkL8NjZYZ+zsVIZz0uvAGMfq/6sN9wiG8jyidYzt0vwComIzQk3+XfYfuPaAAQNrYTDuLezA3niHyGmY7qP/9/H4ipyf3SnYv/MMamSF9SSgaJ/gOCoFAgfAesP2U7ABA9l8p8IYC9AKQcTmUfuiZ+NuGSAoDcHaUxzp5A5Eft/umfVMQWndktwYPUtiS4jxhm33aMldC0wQ+0dwgENgsljapObxwZr8iVPLdYVfN/w+QWjcywiwFUJsJQGm6mTm3Jwo3UxCvOpmL/bpgaUUcQ5EKe0O0wVx68lEnMM/ZzszzlYmYgBGSQVviJu0BAZDWZ0OAzImdBoNOoiRgus4kbZVB9yaxKsa1QlwbXzMGkWBMAkBTWitmOKEekiFFZV4kKakj/Q7nWmxR3iiIgJhvI0znOttbwlLy73PgadgOqzmS6qYSrUa+pry1uaMp1NBFoEQPkA2FDE+Zc9rpUuexdeYVwsgv+DNF8JcZfJDpR0VE6dMW+tWIF6iGj5JcoSuDqtleZJdzYDpZTk4LZHj6s/SzCUD3UeZjD4qXquJvND74SP2X7joESU9Mhz6mHE3lY0HEQlaGHjpE6dAg89wMZ5XwUkUW1k/m+vaWABpZkRj83nU02oxY/tWaN/TpDuDO4vFS5vE7bhKB1jN3HrmLRXke/MxuDMpKGB02cc8Kgdcrz19QJWMAgEnrIOsbCuAIiZ/ODLys9rqyCoDPvjouwX27rYTkrjaigz94DoBRyCd+xt4VWhzbeATk5oz6Xdmyo6UrHjJ924YUE7m6loCcDjaV5hrI0B7C9XoCUB/4NbOPWgmxvfaUJEEmxMmXNymPzfVoHW/epHID0SQBQYj4k6lBRQ1dj7dnLlFP6ymOcHPVGsld9+k1rcveGS+17tc+jT3v+23XMKGmpINWEi9BqiRHQbzHyEwQ8BGZF6zEIxslNzUVqOb+ZdlBeTbtMKsh1MJP93HsLZqx14Ks6VXVGO7svVyGt3g/ZZ86oxqh1CuJ+NM9phrg5/RWBd6S+XWVmNrWSI1BcK4tTdQcHM9N06irdchb42zuU/2wgl0z5WUHNgcwkGarPQvWINdj+/ZDEF3UqKd96eX88LGAZMiHgSOzoDi1rRCeo2Xv6kXGS5fueqyZKs8cC1Tf9gr6oSlTx6eFHLzbzGYnAayPikzXzUUpjN6eN0AKuamihYmQxZBv2IengsCgTUEsmABsFRefFY8QOuz23obD0YXhy3E4neVtMOtFaxrvP1sw9pw1fc/ZgWRPRT/nvblVmWBrQdh9LmcbMGRrQ8RMaHELqmJwRfp0i7j7jgL9YXvp7755wNM/VqZW3xhRHoub5ciolutqJZJ2VpQ9bs1kT2WWyrhFP+zLymnoxM4lC15RwMwjfnD6gn9N5DNQ8Ud6SWdYjFg8H7dgP7jQpxa/ZrjvR4AV5cWafe32ih0VyVNJbH4DQlCEaxfm5oL9hkuYxm+8mTR37wa2QTrNO4Od35Szudg7CfdHl1fovg5XzywD/i63/TVq6AZHkeT0JxyfA1Vc2PvWQwLRpRyFCnY/SEIFX604ajuEdqJQgqOKQY78Brk+AUok5honGCFlaBzhKmQpYBzJqeCoBMYQ70RwjIOsHLsjlx5uUUQSn7UzJMmWfwRxqzhL7REv59AZO1NzXE9td8WC4BZl73oWgr1IAeoeYxaGYtJpldJ87QcX9t9Ie+v6TtA8b4DvPow3TiPvHNjcFXX2fOyyWgtLlXdpyvUfP70ScqWT1P8Kt/yzu+PgF49+FKL8v/LaP+h+Bcw/fjnMNy9+Xr7mb54LRbmkJVHnLAl2WRHnHlEJ50Hkod83TlF/z7mMX45biIKbV1qIXUKJXlX14b9eItHYMLNlxwPO6BQLgz0HHqLQGCwOTyCSyBQqjc4ATBabw+XxBUKRWCKVyRVKlVqj1emtbWzt7B0cnZzRMTCxsHFw8fAJCImISUjJyCkoqahpaOnoGRiZmFlY2dg5OLm4eXj5+AUEhYRFRMXEJSSlpGVk5eQVFJWUVVRhNXUNTS1tHV09fQNDI2MTUzNzC0sraxvbTZ+/S6Ror1qpfoaVVhc+CsQ04B6miIRPvJyvLNRwavCshNUHFQrlNoqRlJwaIZh44AAn5IUxEKTh3On4qYelI7gmKcOHEMAAQTGcIKUCAzzvMCxfETXs/wmxVSTrU7GIa2UyQFjXsoqPY6jRGsJzKQdU8jURHf6kGyPnAUTY0eukXKsbcdyGAIJSJI9mGU6+fgEohvMomhFuDAQQlCJ5NMtw8nUFoBjOo2gm6S1xMvDAwgA=) format('woff2');font-weight:100 900;font-style:normal;font-display:block;size-adjust:138%;} html:root{--font-pixel:'Kodus Pixel',Georgia,serif;} html :is( .builders-cta__title,.chat__metric-value,.cust-hero__title,.cust-logos__title,.dossier-header__title,.hero__title,.lp-byo__calc-cell-amount,.lp-byo__flow-arrow strong,.lp-byo__flow-payoff-amount,.lp-byo__receipt-total strong,.lp-byo__risk-num,.lp-byo__savings-amount,.lp-hk__h,.lp-hk__req-head,.lp-hk__title,.lp-hw__h,.lp-hw__title,.lp-pol__cat-h,.lp-pol__how-h,.lp-pol__risk-num,.lp-pol__use-h,.lp-shp__bnd-num,.lp-shp__def-text,.lp-shp__final-title,.lp-shp__hero-title,.lp-shp__title,.pixel-btn,.pixel-cta__title,.roi-cta__title,.roi-hero__title,.section-title,.soc__climb-end b,.soc__divider-h,.soc__final-title,.soc__hero-title,.soc__open-h,.soc__open-num,.soc__open-stat b,.soc__rail a i,.soc__stat-n,.soc__toc-num,.soc__toc-title,.token-info__title ){line-height:normal;}</style>
+<script>document.fonts&&document.fonts.load&&document.fonts.load('1em "Kodus Pixel"');</script>
+<style id="kodus-critical">.wrapper-content__inner h1,.wrapper-content__inner h2{color:#fff;font-family:'JetBrains Mono',monospace;margin:1.5em 0 .5em}.wrapper-content__inner h2{font-size:1.5rem}.wrapper-content__inner table{width:100%;border-collapse:collapse;margin:1.5em 0}.wrapper-content__inner th{border:1px solid rgba(255,255,255,.1);padding:8px 12px;text-align:left;background:rgba(255,255,255,.05);color:#fff}.entry-body h2{scroll-margin-top:96px}:root{--color-bg:#101019;--color-card-lv1:#181825;--color-card-lv2:#202032;--color-card-lv3:#30304B;--color-text:#F3F3F7;--color-text-muted:#CDCDDF;--color-text-dim:#F3F3F780;--color-primary:#F8B76D;--color-primary-dark:#443024;--color-secondary:#C9BBF2;--color-secondary-dark:#312B4B;--color-tertiary:#FDBFBF;--color-tertiary-dark:#592830;--color-success:#42BE65;--color-info:#5190FF;--color-alert:#F2C631;--color-warning:#FF8B40;--color-danger:#FA5867;--font-mono:'JetBrains Mono','Fira Code',monospace;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;--font-pixel:'Press Start 2P',monospace;--container-max:1200px;--section-padding:120px;--border-radius:12px;--border-radius-sm:8px;--border-radius-xs:4px}*,::after,::before{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}body{font-family:var(--font-sans);background-color:var(--color-bg);color:var(--color-text);line-height:1.6;overflow-x:hidden;position:relative}a{color:inherit;text-decoration:none}ul{list-style:none}img{max-width:100%;display:block}button{font-family:inherit;border:none;background:0 0;color:inherit}.container{width:100%;max-width:var(--container-max);margin:0 auto;padding:0 24px}.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:6px;font-family:var(--font-mono);font-size:.85rem;font-weight:600;white-space:nowrap;position:relative;text-transform:uppercase;letter-spacing:.5px}.btn--primary{background:linear-gradient(180deg,#ffca8a 0,var(--color-primary) 100%);color:var(--color-bg);border:1px solid #c4863a;border-bottom:4px solid #c4863a;box-shadow:0 4px 0 0 #8b5a1b,0 6px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);text-shadow:0 1px 0 rgba(255,255,255,.15)}.btn--outline-light{background:linear-gradient(180deg,var(--color-card-lv3) 0,var(--color-card-lv2) 100%);color:var(--color-text);border:1px solid var(--color-card-lv3);border-bottom:4px solid #1a1a2e;box-shadow:0 4px 0 0 #0d0d15,0 6px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}.btn--github{background:var(--color-card-lv2);color:var(--color-text);border:1px solid var(--color-card-lv3);font-size:.8rem}.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(16,16,25,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-card-lv2)}body:has(.announce-bar:not([hidden])) .hero{padding-top:calc(64px + 40px + var(--section-padding))}.nav{display:flex;align-items:center;justify-content:space-between;height:64px}.nav__logo{display:flex;align-items:center;gap:10px}.nav__logo-img{height:28px;width:auto}.nav__links{display:flex;align-items:center;gap:32px}.nav__link{font-family:var(--font-mono);font-size:.85rem;color:var(--color-text-muted)}.nav__link--external::after{content:'';display:inline-block;width:10px;height:10px;margin-left:4px;background:currentColor;opacity:.4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 1.5H10.5V8.5M10 2L1.5 10.5' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 1.5H10.5V8.5M10 2L1.5 10.5' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:middle}.nav__dropdown{position:relative}.nav__dropdown-menu{position:absolute;top:100%;left:0;background:var(--color-card-lv2);border:1px solid var(--color-card-lv3);border-radius:var(--border-radius-sm);padding:14px;min-width:772px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;opacity:0;visibility:hidden;transform:translateY(10px);z-index:1000;box-shadow:0 16px 40px rgba(0,0,0,.6)}@media (min-width:1081px) and (max-width:1180px){.nav__dropdown-menu{min-width:340px;width:340px;grid-template-columns:1fr;gap:2px}}.nav__dropdown-menu li{display:block}.nav__dropdown-menu a{display:flex;align-items:flex-start;gap:12px;padding:13px;height:100%;border-radius:var(--border-radius-xs);font-family:var(--font-mono);font-size:.8rem;color:var(--color-text-muted);text-decoration:none}.nav__item-icon{flex-shrink:0;width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--color-card-lv3);border:1px solid var(--color-card-lv3);border-radius:var(--border-radius-xs);color:var(--color-primary)}.nav__item-icon svg{width:18px;height:18px}.nav__item-text{display:block}.nav__item-title{display:block;font-weight:600;color:var(--color-text);margin-bottom:4px}.nav__item-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.72rem;color:var(--color-text-muted);font-weight:400;line-height:1.5}.nav__dropdown-menu a.nav__item--featured{background:rgba(248,183,109,.05);box-shadow:inset 0 0 0 1px rgba(248,183,109,.3)}.nav__item-tag{display:block;font-family:var(--font-mono);font-size:.56rem;letter-spacing:1px;text-transform:uppercase;color:var(--color-primary);margin-bottom:4px}.nav__chevron{font-size:.65rem;margin-left:2px}@media (max-width:1080px){.nav__dropdown-menu{position:static;opacity:1;visibility:visible;transform:none;background:0 0;border:none;box-shadow:none;padding:2px 0 6px 8px;min-width:0;display:none}.nav__dropdown-menu .nav__item-desc,.nav__dropdown-menu .nav__item-tag{display:none}.nav__dropdown-menu .nav__item-icon{width:28px;height:28px}.nav__dropdown-menu a{padding:9px 8px;gap:11px;height:auto}.nav__dropdown-menu a.nav__item--featured{background:0 0;box-shadow:none}}.nav__actions{display:flex;align-items:center;gap:12px}.nav__hamburger{display:none;flex-direction:column;gap:5px;padding:4px}.nav__hamburger span{width:24px;height:2px;background:var(--color-text);border-radius:2px}body::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(248,183,109,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(248,183,109,.03) 1px,transparent 1px);background-size:60px 60px;z-index:-1;height:100%}@media (max-width:1080px){.nav__links{display:none}.nav__hamburger{display:flex}.nav__actions{gap:10px;margin-left:auto;margin-right:14px}.nav__actions .btn--github,.nav__actions .btn--outline-light{display:none}.nav__actions .btn--primary{display:inline-flex;font-size:.78rem;padding:8px 14px}}.wrapper-content{padding:80px 0 60px;min-height:60vh;background:var(--bg-dark,#0a0a1a);color:#e0e0e0}.wrapper-content__inner{max-width:800px;margin:0 auto;padding:0 24px;font-family:Inter,sans-serif;font-size:16px;line-height:1.7}.wrapper-content__inner h1{color:#fff;font-family:'JetBrains Mono',monospace;margin:.5em 0;font-size:2rem}.wrapper-content__inner p{margin:0 0 1em}.wrapper-content__inner a{color:var(--color-primary);text-decoration:underline}.wrapper-content__inner img{max-width:100%;height:auto;border-radius:4px}@media (max-width:768px){:root{--section-padding:80px}body{overflow-x:hidden}.wrapper-content__inner{padding:0 16px;font-size:15px}.wrapper-content__inner h1{font-size:1.5rem}}.entry-header{text-align:center;padding:40px 0 24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px}.entry-meta{display:flex;align-items:center;justify-content:center;gap:12px;font-size:.8rem;color:#a0a0b0;font-family:'JetBrains Mono',monospace;margin-bottom:12px}.entry-category{color:var(--color-primary);text-decoration:none;text-transform:uppercase;font-size:.7rem;letter-spacing:.05em}.entry-title{font-family:'JetBrains Mono',monospace;font-size:2rem;line-height:1.3;color:#fff;margin:0 0 16px}.entry-author{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.875rem;color:#a0a0b0}.entry-author img{border-radius:50%;width:40px;height:40px}.entry-featured{margin:0 0 32px;border-radius:8px;overflow:hidden}.entry-featured img{width:100%;height:auto;display:block}.entry-body{margin-bottom:40px}@media (max-width:768px){.entry-title{font-size:1.4rem}}.nav__group-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}.nav__group-label{display:block;font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);padding:0 10px 10px}@media (min-width:1081px){.nav__dropdown-menu{min-width:880px;padding:0;gap:0;grid-template-columns:1.25fr 1fr 1fr;overflow:hidden;left:50%;transform:translate(-50%,10px);box-shadow:0 24px 48px rgba(0,0,0,.45)}.nav__dropdown-menu .nav__group{padding:18px 12px 14px}.nav__dropdown-menu .nav__group+.nav__group{border-left:1px solid var(--color-card-lv3)}.nav__dropdown-menu a{align-items:center;gap:12px;padding:9px 10px;font-family:var(--font-sans)}.nav__item-icon{width:30px;height:30px;border:none}.nav__item-icon svg{width:16px;height:16px}.nav__item-title{font-family:var(--font-sans);font-size:.86rem;font-weight:600;margin-bottom:2px}.nav__item-desc{font-family:var(--font-sans);font-size:.76rem;line-height:1.4}.nav__dropdown-menu a.nav__item--featured{display:block;padding:16px 14px;margin-bottom:8px;background:var(--color-card-lv1);box-shadow:inset 0 0 0 1px var(--color-card-lv3)}.nav__dropdown-menu a.nav__item--featured .nav__item-icon{margin-bottom:14px;background:var(--color-primary);color:var(--color-bg)}.nav__dropdown-menu a.nav__item--featured .nav__item-title{font-family:var(--font-pixel);font-weight:400;font-size:1.05rem;line-height:normal;margin-bottom:6px}.nav__dropdown-menu a.nav__item--featured .nav__item-desc{-webkit-line-clamp:3}}@media (min-width:1081px) and (max-width:1180px){.nav__dropdown-menu{min-width:360px;width:360px;grid-template-columns:1fr;left:0;transform:translateY(10px)}.nav__dropdown-menu .nav__group+.nav__group{border-left:none;border-top:1px solid var(--color-card-lv3)}}@media (max-width:1080px){.nav__group-label{padding:10px 8px 4px;font-size:.58rem}}</style>
+
+	<!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>DeepSeek V4.1 Flash 1214: Is It Better for Code Review?</title>
+	<meta name="description" content="A closer look at DeepSeek V4.1 Flash 1214 for code review, including bug detection, precision, inference costs, and the impact of specialist agents." />
+	<link rel="canonical" href="https://kodus.io/en/deepseek-v4-1-flash-1214-code-review/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="DeepSeek V4.1 Flash 1214: Is It Better for Code Review?" />
+	<meta property="og:description" content="A closer look at DeepSeek V4.1 Flash 1214 for code review, including bug detection, precision, inference costs, and the impact of specialist agents." />
+	<meta property="og:url" content="https://kodus.io/en/deepseek-v4-1-flash-1214-code-review/" />
+	<meta property="og:site_name" content="Kodus" />
+	<meta property="article:published_time" content="2026-12-15T10:00:00+00:00" />
+	<meta property="article:modified_time" content="2026-12-21T13:17:29+00:00" />
+	<meta property="og:image" content="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover.png" />
+	<meta property="og:image:width" content="1600" />
+	<meta property="og:image:height" content="900" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="author" content="Edvaldo Freitas" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="Edvaldo Freitas" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="14 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/#article","isPartOf":{"@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/"},"author":{"name":"Edvaldo Freitas","@id":"https:\/\/kodus.io\/en\/#\/schema\/person\/f521c6a7794e593562c9433f2a2e4500"},"headline":"DeepSeek V4.1 Flash 1214: Is It Better for Code Review?","datePublished":"2026-12-15T10:00:00+00:00","dateModified":"2026-12-21T13:17:29+00:00","mainEntityOfPage":{"@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/"},"wordCount":2821,"publisher":{"@id":"https:\/\/kodus.io\/en\/#organization"},"image":{"@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/#primaryimage"},"thumbnailUrl":"https:\/\/kodus.io\/wp-content\/uploads\/2026\/12\/deepseek-v4-1-flash-1214-code-review-cover.png","articleSection":["AI &amp; LLMs","Code Review"],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/","url":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/","name":"DeepSeek V4.1 Flash 1214: Is It Better for Code Review?","isPartOf":{"@id":"https:\/\/kodus.io\/en\/#website"},"primaryImageOfPage":{"@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/#primaryimage"},"image":{"@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/#primaryimage"},"thumbnailUrl":"https:\/\/kodus.io\/wp-content\/uploads\/2026\/12\/deepseek-v4-1-flash-1214-code-review-cover.png","datePublished":"2026-12-15T10:00:00+00:00","dateModified":"2026-12-21T13:17:29+00:00","description":"A closer look at DeepSeek V4.1 Flash 1214 for code review, including bug detection, precision, inference costs, and the impact of specialist agents.","breadcrumb":{"@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/#primaryimage","url":"https:\/\/kodus.io\/wp-content\/uploads\/2026\/12\/deepseek-v4-1-flash-1214-code-review-cover.png","contentUrl":"https:\/\/kodus.io\/wp-content\/uploads\/2026\/12\/deepseek-v4-1-flash-1214-code-review-cover.png","width":1600,"height":900,"caption":"Kody, the Kodus mascot, as a scuba diver swimming below a whale, next to the title DeepSeek V4.1 Flash 1214"},{"@type":"BreadcrumbList","@id":"https:\/\/kodus.io\/en\/deepseek-v4-1-flash-1214-code-review\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/kodus.io\/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https:\/\/kodus.io\/blog\/"},{"@type":"ListItem","position":3,"name":"DeepSeek V4.1 Flash 1214: Is It Better for Code Review?"}]},{"@type":"WebSite","@id":"https:\/\/kodus.io\/en\/#website","url":"https:\/\/kodus.io\/en\/","name":"Kodus","description":"AI Code Review Open Source","publisher":{"@id":"https:\/\/kodus.io\/en\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/kodus.io\/en\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/kodus.io\/en\/#organization","name":"Kodus","url":"https:\/\/kodus.io\/en\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/kodus.io\/en\/#\/schema\/logo\/image\/","url":"https:\/\/kodus.io\/wp-content\/uploads\/2023\/11\/Kodus-ColoredBackground.png","contentUrl":"https:\/\/kodus.io\/wp-content\/uploads\/2023\/11\/Kodus-ColoredBackground.png","width":1080,"height":1080,"caption":"Kodus"},"image":{"@id":"https:\/\/kodus.io\/en\/#\/schema\/logo\/image\/"},"sameAs":["https:\/\/www.linkedin.com\/company\/kodustech\/","https:\/\/twitter.com\/kodustech","https:\/\/github.com\/kodustech","https:\/\/discord.gg\/TFZBRk9fT6"]},{"@type":"Person","@id":"https:\/\/kodus.io\/en\/#\/schema\/person\/f521c6a7794e593562c9433f2a2e4500","name":"Edvaldo Freitas","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/kodus.io\/wp-content\/uploads\/2025\/06\/cropped-5F188476-8834-4E41-9C8B-AB582507A27C-96x96.png","url":"https:\/\/kodus.io\/wp-content\/uploads\/2025\/06\/cropped-5F188476-8834-4E41-9C8B-AB582507A27C-96x96.png","contentUrl":"https:\/\/kodus.io\/wp-content\/uploads\/2025\/06\/cropped-5F188476-8834-4E41-9C8B-AB582507A27C-96x96.png","caption":"Edvaldo Freitas"},"description":"Edvaldo leads Growth at Kodus, where he helps engineering teams adopt AI across their development and code review workflows, with a focus on increasing speed without compromising software quality. For more than six years, he has been creating content focused on software development and technology. During that time, he has written about AI in software engineering, AI code review, developer tools, developer productivity, and code quality. His work includes in-depth articles, educational content, market analysis, research, and data-driven resources designed to help developers and engineering leaders understand new technologies and apply them in practical ways across their development workflows. At Kodus, he also closely follows how AI is changing the way software is written, reviewed, and shipped, turning data, benchmarks, and insights from engineering teams into content about the future of software development.","url":"https:\/\/kodus.io\/en\/author\/edvaldo-freitas\/"}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//analytics.crawlconsole.com' />
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel="alternate" type="application/rss+xml" title="Kodus &raquo; Feed" href="https://kodus.io/en/feed/" />
+<link rel="preload" as="image" fetchpriority="high" href="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-1024x576.png" imagesrcset="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-1024x576.png 1024w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-300x169.png 300w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-768x432.png 768w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-1536x864.png 1536w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover.png 1600w" imagesizes="(max-width: 784px) calc(100vw - 32px), 752px">
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://kodus.io/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fkodus.io%2Fen%2Fdeepseek-v4-1-flash-1214-code-review%2F&#038;lang=en" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://kodus.io/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fkodus.io%2Fen%2Fdeepseek-v4-1-flash-1214-code-review%2F&#038;format=xml&#038;lang=en" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<link rel="stylesheet" id="kodus-retro-css" href="https://kodus.io/wp-content/themes/kodus-child/assets/css/kodus-retro.css?ver=1790366110" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="https://kodus.io/wp-content/themes/kodus-child/assets/css/kodus-retro.css?ver=1790366110"></noscript>
+<style id="kodus-toc-inline">.kt { --kt-border: #30304B; --kt-bg: #13131e; --kt-bar: #181825; position: fixed; z-index: 90; top: 110px; left: max(16px, calc(50% - 376px - 300px)); width: 268px; font-family: var(--font-mono); color: var(--color-text-dim); background: var(--kt-bg); border: 1px solid var(--kt-border); border-radius: 10px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); opacity: 0; pointer-events: none; transition: opacity .2s; } .kt.is-on { opacity: 1; pointer-events: auto; } .kt.is-closed { display: none; } .kt__bar { display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 12px; background: var(--kt-bar); border-bottom: 1px solid var(--kt-border); border-radius: 10px 10px 0 0; user-select: none; } .kt__dots { display: flex; gap: 6px; flex: none; } .kt__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--kt-border); } .kt__name { flex: 1; min-width: 0; font-size: .68rem; letter-spacing: .5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kt__name b { color: var(--color-primary); font-weight: 400; } .kt__sec { display: none; } .kt.is-min .kt__sec { display: inline; color: var(--color-text); } .kt.is-min .kt__path { display: none; } .kt__btn { flex: none; width: 22px; height: 20px; display: grid; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 4px; background: none; color: var(--color-text-dim); font: inherit; font-size: .8rem; line-height: 1; cursor: pointer; } .kt__btn:hover { color: var(--color-text); border-color: var(--kt-border); background: #202032; } .kt__body { padding: 12px 6px 10px 12px; max-height: calc(100vh - 330px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--kt-border) transparent; } .kt.is-min .kt__body { display: none; } .kt__cmd { font-size: .7rem; margin: 0 0 10px; color: var(--color-text-dim); } .kt__cmd b { color: var(--color-primary); font-weight: 400; } .kt ol { list-style: none; margin: 0; padding: 0; } .kt li { margin: 0; } .kt ol a { display: flex; gap: 8px; padding: 5px 8px 5px 0; border-radius: 4px; color: var(--color-text-dim); font-size: .74rem; line-height: 1.45; text-decoration: none !important; } .kt ol a::before { content: ''; flex: none; width: 10px; color: var(--color-primary); } .kt ol a:hover { color: var(--color-text); } .kt ol a.is-done { color: #F3F3F755; } .kt ol a.is-active { color: var(--color-text); } .kt ol a.is-active::before { content: '>'; } .kt ol a.is-active .kt__n { color: var(--color-primary); opacity: 1; } .kt__n { flex: none; opacity: .7; } .kt__sum { padding: 10px 12px 12px; border-top: 1px solid var(--kt-border); } .kt__sum .kt__cmd { margin: 0 0 8px; } .kt.is-min .kt__sum { display: none; } .kt__ais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .kt__ai { display: grid; place-items: center; height: 32px; border: 1px solid var(--kt-border); border-radius: 6px; background: #181825; color: #F3F3F7B3; text-decoration: none !important; } .kt__ai:hover { color: var(--color-primary); border-color: var(--color-primary); } .kt__ai i { display: block; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; } .kt__ai[data-ai="chatgpt"] i { width: 19px; height: 19px; } .kt__foot { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--kt-border); font-size: .66rem; } .kt__track { flex: 1; height: 3px; background: #202032; border-radius: 2px; overflow: hidden; } .kt__fill { display: block; height: 100%; width: 0; background: var(--color-primary); } .kt-scrim { position: fixed; inset: 0; z-index: 9998; background: rgba(8, 8, 14, .7); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .2s; } .kt-scrim.is-on { opacity: 1; pointer-events: auto; } .kt.is-max { z-index: 9999; top: 50%; left: 50%; width: min(720px, 92vw); transform: translate(-50%, -50%); } .kt.is-max .kt__body { max-height: 70vh; padding: 18px 10px 14px 18px; } .kt.is-max ol a { font-size: .88rem; padding: 7px 8px 7px 0; } .kt.is-max .kt__sum { padding: 12px 18px 14px; } .kt-tab { position: fixed; z-index: 90; top: 110px; left: max(16px, calc(50% - 376px - 300px)); display: none; align-items: center; gap: 8px; padding: 8px 12px; font-family: var(--font-mono); font-size: .7rem; color: var(--color-text-dim); background: #13131e; border: 1px solid #30304B; border-radius: 8px; box-shadow: 0 10px 24px rgba(0, 0, 0, .4); cursor: pointer; } .kt-tab.is-on { display: flex; } .kt-tab:hover { color: var(--color-text); border-color: var(--color-primary); } .kt-tab b { color: var(--color-primary); font-weight: 400; } .kt-tab__pos { opacity: .6; } .entry-body h2 { scroll-margin-top: 96px; } @media (max-width: 1279px) { .kt:not(.is-max) { top: auto; bottom: 20px; left: 16px; width: min(340px, calc(100vw - 100px)); } .kt:not(.is-max) .kt__body { max-height: 50vh; } .kt-tab { top: auto; bottom: 20px; left: 16px; } } @media (max-width: 767px) { .kt.is-max [data-act="min"], .kt.is-max [data-act="max"] { display: none; } }</style>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://kodus.io/xmlrpc.php?rsd" />
+<meta name="generator" content="Site Kit by Google 1.194.0" /><!-- Google Tag Manager -->
+
+<!-- End Google Tag Manager -->
+
+<style>
+/* kodus button */
+.ui-button {
+	position: relative;
+}
+
+.ui-button a {
+	width: 100%;
+}
+
+.ui-button:before {
+	content: "";
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	border-radius: 30px;
+	background: linear-gradient(89deg, #6A57A4 10%, #EF4C4B 36%, #F59220 100%);
+}
+	
+.text-highlight {
+	color: #fff; font-weight: 500;
+}
+/* End - kodus button */
+</style>
+
+
+<style>
+.cpel-switcher__list {
+	background: #18182530 !important;
+	border: 1px solid #18182530;
+	border-radius: 10px;
+}
+.cpel-switcher__list a:hover {
+	background: #30304B !important;
+}
+
+.cpel-switcher--layout-dropdown .cpel-switcher__toggle--on+.cpel-switcher__list {
+	background: #202032 !important;
+	border: 1px solid #30304B;
+}
+	
+@media (max-width: 1024px) {
+	.elementor-25308 .elementor-element.elementor-element-73ec4ffe .elementor-nav-menu--main > .elementor-nav-menu > li > .elementor-nav-menu--dropdown, .elementor-25308 .elementor-element.elementor-element-73ec4ffe .elementor-nav-menu__container.elementor-nav-menu--dropdown {
+        margin: 15px 10px 10px 10px !important;
+        border-radius: 20px;
+	}
+	
+	.elementor-nav-menu li a {
+		padding: 12px 20px !important;
+	}
+	
+}
+</style>
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<meta name="redi-version" content="1.4.1" />
+
+<link rel="alternate" hreflang="x-default" href="https://kodus.io/en/deepseek-v4-1-flash-1214-code-review/">
+
+<link rel="icon" href="https://kodus.io/wp-content/uploads/2023/01/cropped-Untitled-3-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://kodus.io/wp-content/uploads/2023/01/cropped-Untitled-3-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://kodus.io/wp-content/uploads/2023/01/cropped-Untitled-3-180x180.png" />
+<meta name="msapplication-TileImage" content="https://kodus.io/wp-content/uploads/2023/01/cropped-Untitled-3-270x270.png" />
+<script id="kodus-tags">(function(w,d){w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){w.dataLayer.push(arguments);};if(!w.fbq){var n=w.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);};if(!w._fbq)w._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}w.fbq('init','1152094854208621');w.fbq('track','PageView');var started=false,evs=['scroll','pointerdown','pointermove','touchstart','keydown','wheel'];function add(src){var s=d.createElement('script');s.async=true;s.src=src;d.head.appendChild(s);}function start(){if(started)return;started=true;evs.forEach(function(e){w.removeEventListener(e,start,{passive:true});});w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});add('https://www.googletagmanager.com/gtm.js?id=GTM-KN2J57G');add('https://connect.facebook.net/en_US/fbevents.js');}w.kodusStartTags=start;evs.forEach(function(e){w.addEventListener(e,start,{passive:true});});function idle(){setTimeout(function(){(w.requestIdleCallback||function(f){setTimeout(f,1);})(start,{timeout:2000});},5000);}if(d.readyState==='complete')idle();else w.addEventListener('load',idle);})(window,document);</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1152094854208621&amp;ev=PageView&amp;noscript=1"></noscript>
+</head>
+<body data-rsssl=1 class="wp-singular post-template-default single single-post postid-36255 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-twentytwentythree wp-child-theme-kodus-child elementor-default elementor-kit-7339 elementor-page-22070">
+		<!-- Google Tag Manager (noscript) snippet added by Site Kit -->
+		
+		<!-- End Google Tag Manager (noscript) snippet added by Site Kit -->
+		<script id="kodus-cal">(function(w,d){var src='https://cal.com/embed.js',loading=false,ready=false,cbs=[];function p(a,ar){a.q.push(ar);}w.Cal=w.Cal||function(){var cal=w.Cal,ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];cal.loaded=true;}if(ar[0]==='init'){var api=function(){p(api,arguments);};var ns=ar[1];api.q=api.q||[];typeof ns==='string'?(cal.ns[ns]=api)&&p(api,ar):p(cal,ar);return;}p(cal,ar);};function load(cb){if(cb)cbs.push(cb);if(ready){while(cbs.length)cbs.shift()();return;}if(loading)return;loading=true;var s=d.createElement('script');s.async=true;s.src=src;s.onload=function(){ready=true;while(cbs.length)cbs.shift()();};d.head.appendChild(s);}function calEl(t){return t&&t.closest?t.closest('[data-cal-link]'):null;}w.Cal('init');['pointerover','touchstart','focusin'].forEach(function(e){d.addEventListener(e,function(ev){if(calEl(ev.target))load();},{passive:true});});d.addEventListener('click',function(ev){var el=calEl(ev.target);if(!el||ready)return;ev.preventDefault();ev.stopImmediatePropagation();load(function(){setTimeout(function(){el.click();},0);});},true);})(window,document);</script>
+
+<style>
+/* kodus navbar */	
+.navbar {
+	width: 100% !important;
+	overflow: visible;
+}
+	
+.nav-link .elementor-button-text:hover{
+    text-shadow: 0px 4px 20px rgba(255, 255, 255, 0.4);
+}
+
+.hamburger-menu.active {
+    filter: brightness(1.2);
+}
+
+@media (max-width: 1024px) {
+    .menu-items {
+        position: fixed;
+        left: -250px;
+        max-width: max-content;
+        overflow: hidden;
+        z-index: 999;
+        background: var(--e-global-color-f6c172a);
+        transition: all 300ms ease-in-out;
+    }
+    
+    .menu-items.active {
+        display: flex;
+        left: 0px;
+        max-width: max-content !important;
+    }
+    
+    .menu-items .elementor-widget-wrap {
+        display: flex;
+        overflow: auto;
+        width: 250px;
+				height: 100vh;
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        align-content: flex-start !important;
+        padding: 10px 25px 30px 25px !important;
+				gap: 20px;
+    }
+    
+    .menu-items .elementor-widget-wrap .elementor-widget:not(.kbutton) {
+        width: 100%;
+    }
+    
+    .menu-items .elementor-widget-theme-site-logo {
+        overflow: hidden;
+    }
+    
+    .menu-items .elementor-widget-theme-site-logo .elementor-widget-container {
+        margin-left: -15px;
+    }
+    
+    .menu-items .nav-link a {
+        padding: 15px 5px;
+        width: 100% !important;
+        text-align: start;
+    }
+}
+/* kodus navbar - End */	
+</style>
+
+
+<!-- This site is converting visitors into subscribers and customers with OptinMonster - https://optinmonster.com -->
+
+<!-- / OptinMonster -->
+
+  <!-- SVG sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <symbol id="bug-shape" viewBox="0 0 11 8">
+      <rect x="1" y="0" width="1" height="1" fill="currentColor"/>
+      <rect x="9" y="0" width="1" height="1" fill="currentColor"/>
+      <rect x="2" y="1" width="1" height="1" fill="currentColor"/>
+      <rect x="8" y="1" width="1" height="1" fill="currentColor"/>
+      <rect x="1" y="2" width="9" height="1" fill="currentColor"/>
+      <rect x="0" y="3" width="2" height="1" fill="currentColor"/>
+      <rect x="3" y="3" width="5" height="1" fill="currentColor"/>
+      <rect x="9" y="3" width="2" height="1" fill="currentColor"/>
+      <rect x="0" y="4" width="11" height="1" fill="currentColor"/>
+      <rect x="0" y="5" width="1" height="1" fill="currentColor"/>
+      <rect x="2" y="5" width="7" height="1" fill="currentColor"/>
+      <rect x="10" y="5" width="1" height="1" fill="currentColor"/>
+      <rect x="0" y="6" width="1" height="1" fill="currentColor"/>
+      <rect x="2" y="6" width="1" height="1" fill="currentColor"/>
+      <rect x="8" y="6" width="1" height="1" fill="currentColor"/>
+      <rect x="10" y="6" width="1" height="1" fill="currentColor"/>
+      <rect x="3" y="7" width="2" height="1" fill="currentColor"/>
+      <rect x="6" y="7" width="2" height="1" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+
+  <!-- ========== HEADER / NAV ========== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="https://kodus.io/en/" class="nav__logo">
+        <img src="https://kodus.io/wp-content/themes/kodus-child/assets/img/opt/kodus_dark-162.webp" srcset="https://kodus.io/wp-content/themes/kodus-child/assets/img/opt/kodus_dark-162.webp 2x, https://kodus.io/wp-content/themes/kodus-child/assets/img/kodus_dark.webp 3x" alt="Kodus" class="nav__logo-img" loading="eager" width="81" height="28">
+      </a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="https://docs.kodus.io/how_to_use/en/overview" class="nav__link nav__link--external" target="_blank" rel="noopener">Docs</a></li>
+        <li><a href="https://discord.gg/TFZBRk9fT6" class="nav__link nav__link--external" target="_blank" rel="noopener">Community</a></li>
+        <li class="nav__dropdown">
+          <a href="#" class="nav__link">Resources <span class="nav__chevron">&#9662;</span></a>
+          <ul class="nav__dropdown-menu">
+            <li class="nav__group">
+              <span class="nav__group-label">Research</span>
+              <ul class="nav__group-list">
+                <li>
+                  <a href="https://kodus.io/data/" class="nav__item--featured">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-tag">New research</span>
+                    <span class="nav__item-title">State of AI Code Review 2026</span>
+                    <span class="nav__item-desc">180k AI review suggestions, analyzed.</span>
+                  </span>
+                </a>
+                </li>
+                <li>
+                  <a href="https://kodus.io/benchmark-ai-code-review/">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">AI code review tools benchmark</span>
+                    <span class="nav__item-desc">AI review tools, compared on real PRs.</span>
+                  </span>
+                </a>
+                </li>
+                <li>
+                  <a href="https://codereviewbench.com/">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">Code Review Bench</span>
+                    <span class="nav__item-desc">LLMs scored on real PR diffs.</span>
+                  </span>
+                </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav__group">
+              <span class="nav__group-label">Learn</span>
+              <ul class="nav__group-list">
+                <li>
+                  <a href="https://kodus.io/en/insights-en/">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">Blog</span>
+                    <span class="nav__item-desc">Notes on AI review and eng quality.</span>
+                  </span>
+                </a>
+                </li>
+                <li>
+                  <a href="https://docs.kodus.io/how_to_use/en/security/data_usage">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">Security</span>
+                    <span class="nav__item-desc">How we handle your code and keys.</span>
+                  </span>
+                </a>
+                </li>
+                <li>
+                  <a href="https://docs.kodus.io/changelog">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">Changelog</span>
+                    <span class="nav__item-desc">What shipped, release by release.</span>
+                  </span>
+                </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav__group">
+              <span class="nav__group-label">Evaluate</span>
+              <ul class="nav__group-list">
+                <li>
+                  <a href="https://kodus.io/customers/">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">Customers</span>
+                    <span class="nav__item-desc">Teams running Kody every day.</span>
+                  </span>
+                </a>
+                </li>
+                <li>
+                  <a href="https://kodus.io/self-hosted-ai-code-review/">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">Self-hosted AI code review</span>
+                    <span class="nav__item-desc">Run Kodus on your own infrastructure.</span>
+                  </span>
+                </a>
+                </li>
+                <li>
+                  <a href="https://kodus.io/byo-llm-code-review/">
+                  <span class="nav__item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14.5 8.5l2.5 2.5"/></svg>
+                  </span>
+                  <span class="nav__item-text">
+                    <span class="nav__item-title">BYO LLM code review</span>
+                    <span class="nav__item-desc">Your model, your key, zero markup.</span>
+                  </span>
+                </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="https://kodus.io/pricing/" class="nav__link">Pricing</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <a href="https://github.com/kodustech/kodus-ai" target="_blank" rel="noopener noreferrer" class="btn btn--github" id="navGithubStarsBtn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span id="ghStars">--</span>
+        </a>
+        <a href="https://app.kodus.io/sign-in" class="btn btn--outline-light" id="navLoginBtn">Login</a>
+        <a href="https://app.kodus.io/sign-up" class="btn btn--primary" id="navStartFreeTrialBtn">Start Free Trial</a>
+      </div>
+
+      <button class="nav__hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+<main class="wrapper-content">
+  <div class="wrapper-content__inner entry-content">
+        <header class="entry-header">
+      <div class="entry-meta">
+                  <a href="https://kodus.io/en/genai/" class="entry-category">AI &amp; LLMs</a>
+                <time datetime="2026-12-15T07:00:00-03:00">15 de December de 2026</time>
+      </div>
+      <h1 class="entry-title">DeepSeek V4.1 Flash 1214: Is It Better for Code Review?</h1>
+      <div class="entry-author">
+        <img loading="lazy" alt='Avatar photo' src='https://kodus.io/wp-content/uploads/2025/06/cropped-5F188476-8834-4E41-9C8B-AB582507A27C-40x40.png' srcset='https://kodus.io/wp-content/uploads/2025/06/cropped-5F188476-8834-4E41-9C8B-AB582507A27C-80x80.png 2x' class='avatar avatar-40 photo' height='40' width='40' decoding='async'/>        <span>Edvaldo Freitas</span>
+      </div>
+    </header>
+
+          <figure class="entry-featured">
+        <img width="1024" height="576" src="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-1024x576.png" class="attachment-large size-large wp-post-image" alt="Kody, the Kodus mascot, as a scuba diver swimming below a whale, next to the title DeepSeek V4.1 Flash 1214" decoding="sync" srcset="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-1024x576.png 1024w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-300x169.png 300w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-768x432.png 768w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover-1536x864.png 1536w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-code-review-cover.png 1600w" sizes="(max-width: 784px) calc(100vw - 32px), 752px" loading="eager" fetchpriority="high" />      </figure>
+    
+    <div class="entry-body">
+      
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 is the latest version of DeepSeek&#8217;s Flash model, with improvements primarily focused on agentic tasks and tool use. But how do these changes translate into code review performance?</p>
+
+
+
+<p class="wp-block-paragraph">In our tests at Kodus, the 1214 release ranked fourth in Balanced mode and third in Heavy mode among <a href="https://kodus.io/en/best-llms-for-code-review/">the 17 models in our benchmark</a>. Compared to the 1017 release, it found up to 20.4% more bugs, although its precision was lower.</p>
+
+
+
+<p class="wp-block-paragraph">One of the findings that stood out to me was the difference between the bugs identified by each version. The update improved overall coverage but also missed issues that the previous model could detect, despite retaining the same API model ID and pricing per token.</p>
+
+
+
+<p class="wp-block-paragraph">In this article, I&#8217;ll break down DeepSeek V4.1 Flash 1214&#8217;s code review performance, comparing its bug detection capabilities, precision, and costs against its previous version and other leading LLMs. I&#8217;ll also look at how specialist agents affect its performance.</p>
+
+
+
+<h2 class="wp-block-heading" id="tldr">TL;DR</h2>
+
+
+
+<ul class="wp-block-list">
+<li>DeepSeek V4.1 Flash 1214 ranked fourth out of 17 models in Balanced mode and third in Heavy mode based on the F2 score.</li>
+
+<li>It found 92 out of 245 confirmed bugs in Balanced mode and 124 in Heavy mode.</li>
+
+<li>Compared to the 1017 release, it found 13.6% more bugs in Balanced mode and 20.4% more in Heavy mode, although the sample size does not establish a statistically significant improvement.</li>
+
+<li>Precision dropped from 71.7% to 66.2% in Balanced mode and from 60.6% to 59.6% in Heavy mode.</li>
+
+<li>The average cost per PR was $0.136 in Balanced mode and $0.322 in Heavy mode.</li>
+
+<li>Despite finding more bugs overall, the new release missed issues that the previous version had identified.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading" id="whats-new-in-deepseek-v4-1-flash-1214">What&#8217;s new in DeepSeek V4.1 Flash 1214?</h2>
+
+
+
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 is an update to <a href="https://kodus.io/en/deepseek-vs-claude/">DeepSeek V4.1 Flash</a> that replaces the 1017 release in DeepSeek&#8217;s official API. The model ID remains <code>deepseek-flash</code>, and pricing per token is unchanged.</p>
+
+
+
+<p class="wp-block-paragraph">The main improvements announced by DeepSeek focus on agentic tasks, including:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Parallel tool calls.</li>
+
+<li>Reduced task execution time through parallelism.</li>
+
+<li>Improved computer use capabilities.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">These changes are promising for applications that rely on AI agents, but they don&#8217;t necessarily mean the model has gotten better at code review. Our benchmark does not directly evaluate these capabilities.</p>
+
+
+
+<p class="wp-block-paragraph">Another important detail is that the <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek V4.1 Flash 1214 model weights are available on Hugging Face under the MIT license</a>, just like those of the previous release.</p>
+
+
+
+<p class="wp-block-paragraph">This allows teams to run specific versions of the model on their own infrastructure or through inference providers, without relying entirely on updates to the official API.</p>
+
+
+
+<h2 class="wp-block-heading" id="how-we-tested-deepseek-v4-1-flash-1214">How we tested DeepSeek V4.1 Flash 1214</h2>
+
+
+
+<p class="wp-block-paragraph">We followed the same methodology used for the other models in Code Review Bench, keeping the pull requests, confirmed bugs, and review configurations consistent.</p>
+
+
+
+<p class="wp-block-paragraph">The benchmark includes:</p>
+
+
+
+<ul class="wp-block-list">
+<li>30 real-world pull requests from open-source projects.</li>
+
+<li>245 previously identified and confirmed bugs.</li>
+
+<li>17 language models.</li>
+
+<li>Five programming languages.</li>
+
+<li>Two code review configurations: Balanced and Heavy.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">The pull requests were selected from five projects:</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Project</th><th>Language</th><th>Pull requests</th></tr></thead><tbody><tr><td>Cal.com</td><td>TypeScript</td><td>6</td></tr><tr><td>Discourse</td><td>Ruby</td><td>6</td></tr><tr><td>Grafana</td><td>Go</td><td>6</td></tr><tr><td>Keycloak</td><td>Java</td><td>6</td></tr><tr><td>Sentry</td><td>Python</td><td>6</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">All pull requests had already been merged. Bugs were confirmed through subsequent fixes, the removal of code associated with the issue, or by reproducing the incorrect behavior.</p>
+
+
+
+<p class="wp-block-paragraph">We used an LLM as a judge to match code review comments against this set of confirmed bugs.</p>
+
+
+
+<h3 class="wp-block-heading">How we evaluate code review quality</h3>
+
+
+
+<p class="wp-block-paragraph">We primarily use three metrics to evaluate code review quality:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Recall:</strong> The percentage of confirmed bugs the model successfully identifies.</li>
+
+<li><strong>Precision:</strong> The percentage of review comments that correspond to confirmed bugs.</li>
+
+<li><strong>F2 score:</strong> A metric that combines recall and precision, placing greater weight on bug detection.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">We chose F2 as our primary ranking metric because, in code review, missing a bug can have a greater impact than posting a comment a developer needs to dismiss.</p>
+
+
+
+<h3 class="wp-block-heading">Review configurations: Balanced and Heavy</h3>
+
+
+
+<p class="wp-block-paragraph">We tested DeepSeek V4.1 Flash 1214 using two code review configurations:</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Mode</th><th>Configuration</th></tr></thead><tbody><tr><td>Balanced</td><td>A single generalist agent responsible for reviewing the code.</td></tr><tr><td>Heavy</td><td>A generalist agent combined with specialist agents.</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">The 1017 release was evaluated using the same reasoning configuration, allowing for a more consistent comparison between the two model versions.</p>
+
+
+
+<h2 class="wp-block-heading" id="deepseek-v4-1-flash-1214-code-review-benchmark-results">DeepSeek V4.1 Flash 1214: code review benchmark results</h2>
+
+
+
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 found 92 out of 245 confirmed bugs in Balanced mode, ranking fourth out of the 17 models evaluated by F2 score, behind <a href="https://kodus.io/en/gpt-astra-code-review/">GPT-6.3 Astra</a>, Kimi K3.1 Pro, and <a href="https://kodus.io/en/muse-ember-code-review/">Muse Ember 1.1</a>.</p>
+
+
+
+<p class="wp-block-paragraph">In Heavy mode, the model found 124 bugs and moved up to third place, overtaking Muse Ember 1.1 in the F2 rankings.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Metric</th><th>Balanced</th><th>Heavy</th></tr></thead><tbody><tr><td>Bugs found</td><td>92 of 245</td><td>124 of 245</td></tr><tr><td>Recall</td><td>37.6%</td><td>50.6%</td></tr><tr><td>95% recall confidence interval</td><td>29.5% to 47.6%</td><td>43.4% to 59.3%</td></tr><tr><td>Precision</td><td>66.2%</td><td>59.6%</td></tr><tr><td>Comments posted</td><td>139</td><td>208</td></tr><tr><td>F2 score</td><td>41.1</td><td>52.2</td></tr><tr><td>Ranking</td><td>4th of 17</td><td>3rd of 17</td></tr><tr><td>Cost per PR</td><td>$0.136</td><td>$0.322</td></tr><tr><td>Cost per bug found</td><td>$0.044</td><td>$0.078</td></tr></tbody></table></figure>
+
+
+
+<h3 class="wp-block-heading">DeepSeek V4.1 Flash 1214 vs. Muse Ember 1.1</h3>
+
+
+
+<p class="wp-block-paragraph">One interesting finding comes from comparing DeepSeek with Muse Ember 1.1 in Heavy mode.</p>
+
+
+
+<p class="wp-block-paragraph">Both models found exactly the same number of bugs, but DeepSeek got there with 208 comments, while Muse Ember posted 259.</p>
+
+
+
+<p class="wp-block-paragraph">This matters because the quality of a code reviewer isn&#8217;t just about how many issues it finds. It&#8217;s also about how much work it creates for the developers who need to evaluate its suggestions.</p>
+
+
+
+<p class="wp-block-paragraph">In this case, DeepSeek achieved 59.6% precision, compared to 47.9% for Muse Ember.</p>
+
+
+
+<p class="wp-block-paragraph">The full results are available on the <a href="https://codereviewbench.com/model/deepseek-v4.1-flash-1214">DeepSeek V4.1 Flash 1214 page on Code Review Bench</a>. The numbers in this article come from gold v10 (245 confirmed bugs, 17 models).</p>
+
+
+
+<h2 class="wp-block-heading" id="deepseek-v4-1-flash-1214-vs-1017-performance-comparison">DeepSeek V4.1 Flash 1214 vs. 1017: performance comparison</h2>
+
+
+
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 found more bugs than the 1017 release in both code review configurations. However, its precision was lower.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Metric</th><th>1017</th><th>1214</th><th>Change</th></tr></thead><tbody><tr><td>Bugs found (Balanced)</td><td>81</td><td>92</td><td>+13.6%</td></tr><tr><td>Bugs found (Heavy)</td><td>103</td><td>124</td><td>+20.4%</td></tr><tr><td>Precision (Balanced)</td><td>71.7%</td><td>66.2%</td><td>-5.5 pp</td></tr><tr><td>Precision (Heavy)</td><td>60.6%</td><td>59.6%</td><td>-1 pp</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Looking at the number of bugs found alone, the update seems like a step forward. But what stood out to me was how different the sets of bugs identified by the two versions were.</p>
+
+
+
+<h3 class="wp-block-heading">Which bugs did the new version find, and which did it miss?</h3>
+
+
+
+<figure class="wp-block-image size-full"><img width="1600" height="1000" loading="lazy" decoding="async" src="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-found.png" alt="Venn diagram of the bugs found by DeepSeek V4.1 Flash 1017 and 1214 in Balanced mode: 19 only by 1017, 62 by both and 30 only by 1214" class="wp-image-36252" srcset="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-found.png 1600w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-found-300x188.png 300w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-found-1024x640.png 1024w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-found-768x480.png 768w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-found-1536x960.png 1536w" sizes="(max-width: 1600px) 100vw, 1600px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Of the 92 bugs found by the 1214 release in Balanced mode, only 62 had also been identified by the 1017 release.</p>
+
+
+
+<p class="wp-block-paragraph">That means:</p>
+
+
+
+<ul class="wp-block-list">
+<li>30 bugs were found exclusively by the 1214 release.</li>
+
+<li>19 bugs were found exclusively by the 1017 release.</li>
+
+<li>62 bugs were found by both versions.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">We observed a similar pattern in Heavy mode.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Bugs found</th><th>Balanced</th><th>Heavy</th></tr></thead><tbody><tr><td>By both versions</td><td>62</td><td>85</td></tr><tr><td>Only by 1214</td><td>30</td><td>39</td></tr><tr><td>Only by 1017</td><td>19</td><td>18</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">In other words, roughly a third of the bugs identified by the new version in Balanced mode had not been found by the previous release.</p>
+
+
+
+<p class="wp-block-paragraph">At the same time, the 1214 release missed nearly a quarter of the bugs that the 1017 release had identified.</p>
+
+
+
+<figure class="wp-block-image size-full"><img width="1600" height="1000" loading="lazy" decoding="async" src="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-by-severity.png" alt="Bugs gained and lost from DeepSeek V4.1 Flash 1017 to 1214, by severity, in Balanced and Heavy modes" class="wp-image-36253" srcset="https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-by-severity.png 1600w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-by-severity-300x188.png 300w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-by-severity-1024x640.png 1024w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-by-severity-768x480.png 768w, https://kodus.io/wp-content/uploads/2026/12/deepseek-v4-1-flash-1214-vs-1017-bugs-by-severity-1536x960.png 1536w" sizes="(max-width: 1600px) 100vw, 1600px" /></figure>
+
+
+
+<p class="wp-block-paragraph">Most of these differences involve medium- and high-severity bugs. In Heavy mode, one of the bugs the new version missed was critical.</p>
+
+
+
+<h3 class="wp-block-heading">Is the improvement in bug detection statistically significant?</h3>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s important to note that the confidence intervals for both versions overlap in Balanced and Heavy modes. With a sample of 30 pull requests, these results are not sufficient to establish a statistically significant improvement in recall.</p>
+
+
+
+<p class="wp-block-paragraph">There is also natural variability in LLM outputs. Even when using the same model, running two code reviews on the same pull request can produce different results.</p>
+
+
+
+<p class="wp-block-paragraph">For that reason, we cannot attribute all of these differences to the model update alone.</p>
+
+
+
+<p class="wp-block-paragraph">Still, the results raise an important point for teams using AI for code review: <strong>a model update can change not only how many bugs are found, but also which issues are identified.</strong></p>
+
+
+
+<p class="wp-block-paragraph">We&#8217;ve made the <a href="https://codereviewbench.com/compare/deepseek-v4.1-flash-1214-vs-deepseek-v4.1-flash">full comparison between DeepSeek V4.1 Flash 1214 and 1017</a> available, including the individual bugs found by each version.</p>
+
+
+
+<h2 class="wp-block-heading" id="deepseek-v4-1-flash-1214-performance-analysis">DeepSeek V4.1 Flash 1214 performance analysis</h2>
+
+
+
+<h3 class="wp-block-heading">Bug detection by severity</h3>
+
+
+
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 achieved higher recall when detecting high-severity bugs than when identifying medium-severity issues.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Severity</th><th>Confirmed bugs</th><th>Balanced recall</th><th>Heavy recall</th></tr></thead><tbody><tr><td>Critical</td><td>4</td><td>75%</td><td>25%</td></tr><tr><td>High</td><td>85</td><td>52.9%</td><td>61.2%</td></tr><tr><td>Medium</td><td>149</td><td>29.5%</td><td>47.7%</td></tr><tr><td>Low</td><td>7</td><td>0%</td><td>0%</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">In Balanced mode, the model found 45 out of 85 high-severity bugs. With specialist agents in Heavy mode, that number increased to 52.</p>
+
+
+
+<p class="wp-block-paragraph">The largest relative improvement came from medium-severity bugs, where recall increased from 29.5% to 47.7%.</p>
+
+
+
+<p class="wp-block-paragraph">However, we saw a different pattern with critical bugs. Balanced mode identified three of the four critical bugs in the benchmark, while Heavy mode found only one.</p>
+
+
+
+<p class="wp-block-paragraph">With just four critical bugs in our dataset, it would be premature to conclude that Balanced mode is better at detecting these types of issues.</p>
+
+
+
+<p class="wp-block-paragraph">What the results do show is that adding specialist agents improves overall coverage but doesn&#8217;t guarantee that every bug found by a simpler review configuration will also be detected by a more advanced one.</p>
+
+
+
+<h3 class="wp-block-heading">Performance by programming language</h3>
+
+
+
+<p class="wp-block-paragraph">We also analyzed how the model performed across the five programming languages included in the benchmark.</p>
+
+
+
+<p class="wp-block-paragraph">The following results are from Balanced mode.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Language</th><th>Bugs found</th><th>Recall</th><th>Precision</th></tr></thead><tbody><tr><td>Go</td><td>15 of 25</td><td>60.0%</td><td>71.4%</td></tr><tr><td>Java</td><td>15 of 38</td><td>39.5%</td><td>60.0%</td></tr><tr><td>TypeScript</td><td>30 of 78</td><td>38.5%</td><td>79.0%</td></tr><tr><td>Python</td><td>11 of 30</td><td>36.7%</td><td>52.4%</td></tr><tr><td>Ruby</td><td>21 of 74</td><td>28.4%</td><td>61.8%</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Go had the highest recall, with 60% of confirmed bugs identified. TypeScript achieved the highest precision, with 79% of review comments matching confirmed bugs.</p>
+
+
+
+<p class="wp-block-paragraph">Python had the lowest precision, with nearly half of its review comments pointing to issues that did not match our set of confirmed bugs.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s worth noting that each language is represented by just six pull requests from a single project.</p>
+
+
+
+<p class="wp-block-paragraph">These results therefore reflect both the model&#8217;s performance with a particular language and the characteristics of the codebase being reviewed. They are not enough to conclude that DeepSeek is inherently better at reviewing Go or worse at reviewing Python.</p>
+
+
+
+<h3 class="wp-block-heading">Performance by pull request size</h3>
+
+
+
+<p class="wp-block-paragraph">We also wanted to understand whether DeepSeek V4.1 Flash 1214 becomes less effective at finding bugs as pull requests get larger.</p>
+
+
+
+<p class="wp-block-paragraph">In Balanced mode, the results were:</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>PR size</th><th>Recall</th></tr></thead><tbody><tr><td>Small</td><td>45.5%</td></tr><tr><td>Medium</td><td>32.6%</td></tr><tr><td>Large</td><td>42.3%</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">We did not observe a consistent decline in recall as PR size increased.</p>
+
+
+
+<p class="wp-block-paragraph">Large pull requests performed almost as well as small ones, while medium-sized PRs had the lowest recall.</p>
+
+
+
+<p class="wp-block-paragraph">Since the benchmark includes only six large PRs and ten small ones, we&#8217;d need a larger sample to determine whether this pattern holds across other projects.</p>
+
+
+
+<h2 class="wp-block-heading" id="how-specialist-agents-affect-deepseeks-performance">How specialist agents affect DeepSeek&#8217;s performance</h2>
+
+
+
+<p class="wp-block-paragraph">In Heavy mode, nine specialist agents work in parallel alongside the generalist agent. Among the 17 models we evaluated, DeepSeek V4.1 Flash 1214 saw one of the largest improvements in bug detection coverage from this configuration.</p>
+
+
+
+<p class="wp-block-paragraph">Recall increased from 37.6% in Balanced mode to 50.6% in Heavy mode, a gain of 13.1 percentage points, above the average improvement of 8.5 points across the models evaluated. Only <a href="https://kodus.io/en/amazon-ergo-vs-claude/">Amazon Ergo 1.0</a> saw a larger increase, at 14.7 percentage points.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Metric</th><th>Balanced</th><th>Heavy</th></tr></thead><tbody><tr><td>Bugs found</td><td>92</td><td>124</td></tr><tr><td>Recall</td><td>37.6%</td><td>50.6%</td></tr><tr><td>Precision</td><td>66.2%</td><td>59.6%</td></tr><tr><td>Comments posted</td><td>139</td><td>208</td></tr><tr><td>Cost per PR</td><td>$0.136</td><td>$0.322</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Looking at the individual bugs, we found that Heavy mode identified 47 issues that Balanced mode had missed, 11 of which were high-severity bugs. On the other hand, it missed 15 bugs identified by Balanced mode, including two of the three critical bugs.</p>
+
+
+
+<p class="wp-block-paragraph">This increase in coverage came with a 6.6-percentage-point drop in precision, roughly 50% more comments, and a 2.37x increase in cost per review.</p>
+
+
+
+<p class="wp-block-paragraph">Even so, the cost was one of the things that stood out to me. Despite using nine additional specialist agents, DeepSeek cost less than half as much as Claude Opus 5.5 running with a single generalist agent ($0.715 per PR). It also ranked among the five least expensive models in Heavy mode.</p>
+
+
+
+<p class="wp-block-paragraph">In practice, I&#8217;d prioritize Heavy mode for higher-risk PRs, where broader coverage may justify the additional cost and higher volume of comments. For everyday PRs, Balanced mode remains a solid option, particularly because of its higher precision and lower review costs.</p>
+
+
+
+<h2 class="wp-block-heading" id="how-much-does-deepseek-v4-1-flash-1214-cost-for-code-review">How much does DeepSeek V4.1 Flash 1214 cost for code review?</h2>
+
+
+
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 remains one of the least expensive models in our benchmark.</p>
+
+
+
+<p class="wp-block-paragraph">A review cost an average of $0.136 in Balanced mode and $0.322 in Heavy mode.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Cost metric</th><th>Balanced</th><th>Heavy</th></tr></thead><tbody><tr><td>Average cost per PR</td><td>$0.136</td><td>$0.322</td></tr><tr><td>Total cost for 30 PRs</td><td>$4.07</td><td>$9.65</td></tr><tr><td>Cost per bug found</td><td>$0.044</td><td>$0.078</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Heavy mode cost approximately 2.37x as much per review while finding 34.8% more bugs.</p>
+
+
+
+<p class="wp-block-paragraph">This is an important consideration for teams deciding whether to use more advanced review configurations on every pull request or reserve them for higher-risk changes.</p>
+
+
+
+<figure class="wp-block-image size-full"><img width="1600" height="1000" loading="lazy" decoding="async" src="https://kodus.io/wp-content/uploads/2026/12/llms-code-review-bugs-vs-cost-heavy-17-models.png" alt="Scatter plot of the 17 LLMs in Heavy mode, with bugs found on the vertical axis and cost per review on a logarithmic horizontal axis; DeepSeek V4.1 Flash 1214 is highlighted next to Muse Ember 1.1" class="wp-image-36254" srcset="https://kodus.io/wp-content/uploads/2026/12/llms-code-review-bugs-vs-cost-heavy-17-models.png 1600w, https://kodus.io/wp-content/uploads/2026/12/llms-code-review-bugs-vs-cost-heavy-17-models-300x188.png 300w, https://kodus.io/wp-content/uploads/2026/12/llms-code-review-bugs-vs-cost-heavy-17-models-1024x640.png 1024w, https://kodus.io/wp-content/uploads/2026/12/llms-code-review-bugs-vs-cost-heavy-17-models-768x480.png 768w, https://kodus.io/wp-content/uploads/2026/12/llms-code-review-bugs-vs-cost-heavy-17-models-1536x960.png 1536w" sizes="(max-width: 1600px) 100vw, 1600px" /></figure>
+
+
+
+<h3 class="wp-block-heading">Cost per review: DeepSeek vs. other LLMs</h3>
+
+
+
+<p class="wp-block-paragraph">In Balanced mode, here&#8217;s how DeepSeek V4.1 Flash 1214 compared to other models in our benchmark:</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Model</th><th>Bugs found</th><th>Cost per PR</th><th>Cost per bug found</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash 1214</td><td>92</td><td>$0.136</td><td>$0.044</td></tr><tr><td>Muse Ember 1.1</td><td>103</td><td>$0.064</td><td>$0.019</td></tr><tr><td>Kimi K3.1 Pro</td><td>127</td><td>$1.244</td><td>$0.294</td></tr><tr><td>Claude Opus 5.5</td><td>73</td><td>$0.715</td><td>$0.294</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">Muse Ember 1.1 remains a compelling option when the main goal is to reduce review costs. In Balanced mode, it found more bugs than DeepSeek at less than half the cost.</p>
+
+
+
+<p class="wp-block-paragraph">Things get more interesting in Heavy mode.</p>
+
+
+
+<p class="wp-block-paragraph">Both models found 124 bugs, but DeepSeek posted 51 fewer comments across the 30 pull requests. The trade-off was an additional cost of approximately $0.18 per review.</p>
+
+
+
+<p class="wp-block-paragraph">Meanwhile, Kimi K3.1 Pro found 15 more bugs than DeepSeek in Heavy mode but cost roughly seven times as much per PR.</p>
+
+
+
+<p class="wp-block-paragraph">These differences help explain why choosing a model for code review involves more than looking at its benchmark ranking or price per million tokens.</p>
+
+
+
+<h3 class="wp-block-heading">How token caching reduces code review costs</h3>
+
+
+
+<p class="wp-block-paragraph">A significant factor behind DeepSeek V4.1 Flash 1214&#8217;s low review costs is its pricing for cached input tokens.</p>
+
+
+
+<figure class="wp-block-table"><table><thead><tr><th>Token type</th><th>Price per million tokens</th></tr></thead><tbody><tr><td>Cached input</td><td>$0.006</td></tr><tr><td>Uncached input</td><td>$0.30</td></tr><tr><td>Output</td><td>$1.20</td></tr></tbody></table></figure>
+
+
+
+<p class="wp-block-paragraph">During our Balanced mode tests, the model processed 67.6 million input tokens, of which 63.6 million were cache reads.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s approximately 94% of all input tokens.</p>
+
+
+
+<p class="wp-block-paragraph">As a result, despite the substantial amount of context processed, output tokens accounted for most of the review costs.</p>
+
+
+
+<p class="wp-block-paragraph">It&#8217;s another example of how pricing per token, when viewed in isolation, doesn&#8217;t necessarily reflect the actual cost of using a model for code review.</p>
+
+
+
+<h2 class="wp-block-heading" id="when-to-use-deepseek-v4-1-flash-1214-for-code-review">When to use DeepSeek V4.1 Flash 1214 for code review</h2>
+
+
+
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 is a competitive option for code review, particularly because of its balance between bug detection, precision, and inference costs in Heavy mode.</p>
+
+
+
+<p class="wp-block-paragraph">Based on our benchmark results:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>To minimize costs:</strong> Muse Ember 1.1 had a lower cost per review and found more bugs in Balanced mode.</li>
+
+<li><strong>To balance coverage and comment volume:</strong> DeepSeek V4.1 Flash 1214 offered a compelling combination in Heavy mode.</li>
+
+<li><strong>To maximize bug detection:</strong> Models like Kimi K3.1 Pro found more issues, but at a significantly higher cost.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Compared to the 1017 release, I wouldn&#8217;t consider the update an improvement across the board. The increase in bug detection is promising, but the lower precision and differences in which bugs were identified also need to be taken into account.</p>
+
+
+
+<p class="wp-block-paragraph">For me, the main takeaway from this comparison is that benchmark rankings only tell part of the story.</p>
+
+
+
+<p class="wp-block-paragraph">Two models can find the same number of bugs while creating very different experiences for the developers reviewing their comments. Likewise, a newer version can find more issues without necessarily preserving the coverage of the previous release.</p>
+
+
+
+<p class="wp-block-paragraph">That&#8217;s why I think it&#8217;s important to look beyond how many bugs a model finds and consider which bugs it identifies, how much noise it generates, and what it actually costs to use it day to day.</p>
+
+
+
+<p class="wp-block-paragraph">You can explore the full results, compare all 17 models, and examine the review comments for each pull request on <a href="https://codereviewbench.com/">Code Review Bench</a>.</p>
+
+
+
+<!-- Kodus CTA card v2 (2026-12-18). Paste this whole block into a WordPress "Custom HTML" block. -->
+<div class="kcta2"><style>
+    @font-face{font-family:"KodusPixel";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
+    .kcta2{--bg:#101019;--card:#171724;--bar:#1d1d2c;--line:#30304b;--txt:#f3f3f7;--muted:#a9a8be;--icon:#77768f;--or:#f8b76d;
+      position:relative;max-width:780px;margin:40px auto;padding:22px;box-sizing:border-box;border-radius:6px;
+      background-color:transparent;background-image:radial-gradient(#2c2b44 1.2px,transparent 1.4px);background-size:8px 8px;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+    .kcta2 *{box-sizing:border-box}
+    .kcta2 .k-corner{position:absolute;width:20px;height:20px;border-color:var(--or);border-style:solid;border-width:0}
+    .kcta2 .k-tl{top:8px;left:8px;border-top-width:3px;border-left-width:3px}
+    .kcta2 .k-tr{top:8px;right:8px;border-top-width:3px;border-right-width:3px}
+    .kcta2 .k-bl{bottom:8px;left:8px;border-bottom-width:3px;border-left-width:3px}
+    .kcta2 .k-br{bottom:8px;right:8px;border-bottom-width:3px;border-right-width:3px}
+    .kcta2 .k-win{background:rgba(23,23,36,.55);backdrop-filter:blur(1px);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+    .kcta2 .k-bar{display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;background:rgba(29,29,44,.85);border-bottom:1px solid var(--line)}
+    .kcta2 .k-bar i{display:block;width:10px;height:10px;background:#46466a}
+    .kcta2 .k-bar i:nth-child(3){background:var(--or)}
+    .kcta2 .k-bar span{margin-left:auto;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;color:var(--icon);text-transform:uppercase}
+    .kcta2 .k-body{display:flex;gap:28px;align-items:center;padding:26px 30px 28px}
+    .kcta2 .k-img{flex:0 0 210px;width:210px;height:auto;image-rendering:pixelated}
+    .kcta2 .k-title{margin:0 0 10px;font-family:"KodusPixel",ui-monospace,Menlo,monospace;font-weight:400;font-size:30px;line-height:1.15;color:var(--txt);letter-spacing:.01em}
+    .kcta2 .k-eyebrow{margin:0 0 10px;font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+    .kcta2 .k-title em{display:block;font-style:normal;color:var(--or)}
+    .kcta2 .k-sub{margin:0 0 20px;font-size:15px;line-height:1.55;color:var(--muted)}
+    .kcta2 .k-btn{display:inline-block;background:var(--or);color:#101019 !important;text-decoration:none !important;font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace !important;
+      letter-spacing:.04em;padding:12px 18px !important;margin:0 !important;border-radius:3px;box-shadow:4px 4px 0 #7a5530;transition:transform .12s ease,box-shadow .12s ease}
+    .kcta2 .k-btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #7a5530}
+    .kcta2 .k-works{display:flex;align-items:center;gap:16px;margin-top:22px;color:var(--icon)}
+    .kcta2 .k-works-label{font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase}
+    .kcta2 .k-works svg{width:20px;height:20px;display:block}
+    @media (max-width:560px){.kcta2{padding:14px}.kcta2 .k-body{flex-direction:column;text-align:center;padding:22px}
+      .kcta2 .k-img{flex-basis:auto;width:180px}.kcta2 .k-title{font-size:25px}.kcta2 .k-works{justify-content:center;flex-wrap:wrap}}
+  .kcta2 .k-btn{display:inline-block;background:linear-gradient(180deg,#ffca8a 0%,#f8b76d 100%)!important;color:#101019!important;text-decoration:none!important;
+ font:500 12.5px/1 "JetBrains Mono","Fira Code",ui-monospace,Menlo,monospace!important;text-transform:uppercase;letter-spacing:.5px!important;padding:12px 16px!important;margin:0!important;border-radius:6px;
+ border:solid #c4863a;border-width:1px 1px 4px;box-shadow:0 4px 0 #8b5a1b,0 6px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);text-shadow:0 1px 0 rgba(255,255,255,.15);transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+ .kcta2 .k-btn:hover{background:linear-gradient(180deg,#ffd8a8 0%,#ffca8a 100%)!important;transform:translateY(-1px);box-shadow:0 5px 0 #8b5a1b,0 8px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+ .kcta2 .k-btn:active{transform:translateY(3px);border-bottom-width:1px;box-shadow:0 1px 0 #8b5a1b,0 2px 4px rgba(0,0,0,.3),inset 0 1px 2px rgba(0,0,0,.15)}
+ .kcta2 .k-title em::after{content:"";display:inline-block;width:.45em;height:.85em;margin-left:.15em;vertical-align:-.08em;background:#f8b76d;animation:kblink 1.1s steps(1) infinite}
+ @keyframes kblink{50%{opacity:0}}
+ .kcta2 .k-corner{transition:transform .25s ease}
+ .kcta2:hover .k-tl{transform:translate(-3px,-3px)}.kcta2:hover .k-tr{transform:translate(3px,-3px)}.kcta2:hover .k-bl{transform:translate(-3px,3px)}.kcta2:hover .k-br{transform:translate(3px,3px)}
+ @media (prefers-reduced-motion:reduce){.kcta2 .k-title em::after{animation:none}.kcta2 .k-corner,.kcta2 .k-btn{transition:none}}</style>
+  <span class="k-corner k-tl"></span><span class="k-corner k-tr"></span><span class="k-corner k-bl"></span><span class="k-corner k-br"></span>
+  <div class="k-win">
+    <div class="k-bar"><i></i><i></i><i></i><span>Kodus Â· AI code review</span></div>
+    <div class="k-body">
+      <picture class="k-img">
+<source type="image/webp" srcset="https://kodus.io/wp-content/uploads/2026/11/kody-review-scaled.png.webp"/>
+<img decoding="async" src="https://kodus.io/wp-content/uploads/2026/11/kody-review-scaled.png" alt="Kody, the Kodus mascot, reviewing code at a computer" width="210" loading="lazy"/>
+</picture>
+
+      <div>
+        <p class="k-eyebrow">DeepSeek V4.1 Flash 1214</p>
+        <p class="k-title">Run this model<em>on your own PRs</em></p>
+        <p class="k-sub">Bring your own API key, choose your preferred model, and pay for tokens with zero markup.</p>
+        <a class="k-btn" href="https://app.kodus.io/sign-up?utm_source=blog&#038;utm_medium=cta-card&#038;utm_campaign=deepseek-v4-1-flash-1214-code-review&#038;utm_content=try-kodus-free">Try Kodus for free</a>
+        <div class="k-works"><span class="k-works-label">Works with</span><span aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span>
+        <span aria-label="GitLab" title="GitLab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 01-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 014.82 2a.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0118.6 2a.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.51L23 13.45a.84.84 0 01-.35.94z"/></svg></span>
+        <span aria-label="Bitbucket" title="Bitbucket"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.65 3A1 1 0 001.66 4.18l2.75 17.63a1.36 1.36 0 001.33 1.14h12.9a1 1 0 001-.85l2.75-17.92A1 1 0 0021.35 3zm11.59 12.83H9.84L8.9 9.57h6.28z"/></svg></span>
+        <span aria-label="Azure DevOps" title="Azure DevOps"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 8.877L2.247 5.91l8.405-3.416V.022l7.37 5.393L2.966 8.338v8.225L0 15.707zm24-4.45v14.651l-5.753 4.9-9.303-3.057v3.056l-5.978-7.416 15.057 1.98V2.244z"/></svg></span>
+        <span aria-label="Forgejo / Gitea" title="Forgejo / Gitea"><svg viewBox="0 0 212 212" fill="none" stroke="currentColor"><g transform="translate(6,6)"><path d="M58 168 v-98 a50 50 0 0 1 50-50 h20" stroke-width="25"/><path d="M58 168 v-30 a50 50 0 0 1 50-50 h20" stroke-width="25"/><circle cx="142" cy="20" r="18" stroke-width="15"/><circle cx="142" cy="88" r="18" stroke-width="15"/><circle cx="58" cy="180" r="18" stroke-width="15"/></g></svg></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<h2 class="wp-block-heading" id="faq">FAQ</h2>
+
+
+
+<h3 class="wp-block-heading">Is DeepSeek V4.1 Flash 1214 good for code review?</h3>
+
+
+
+<p class="wp-block-paragraph">Yes. In Code Review Bench, DeepSeek V4.1 Flash 1214 ranked fourth out of 17 models in Balanced mode and third in Heavy mode based on the F2 score. The model found up to 124 out of 245 confirmed bugs, at an average cost of $0.322 per pull request in Heavy mode.</p>
+
+
+
+<h3 class="wp-block-heading">Is DeepSeek V4.1 Flash 1214 better than the 1017 release?</h3>
+
+
+
+<p class="wp-block-paragraph">The 1214 release found 13.6% more bugs in Balanced mode and 20.4% more in Heavy mode. However, it had lower precision and missed some bugs that the previous release had identified. The results are not sufficient to establish a statistically significant improvement in recall.</p>
+
+
+
+<h3 class="wp-block-heading">How much does DeepSeek V4.1 Flash 1214 cost?</h3>
+
+
+
+<p class="wp-block-paragraph">In our benchmark of 30 real-world pull requests, DeepSeek V4.1 Flash 1214 cost an average of $0.136 per review in Balanced mode and $0.322 in Heavy mode. Costs may vary depending on PR size, the amount of context processed, cache usage, and the review agent configuration.</p>
+
+
+
+<h3 class="wp-block-heading">How do I use DeepSeek V4.1 Flash 1214 through the API?</h3>
+
+
+
+<p class="wp-block-paragraph">The 1214 release is available through DeepSeek&#8217;s official API using the <code>deepseek-flash</code> model ID. To use a specific version of the model, you&#8217;ll need an inference provider that offers that release separately or host the model weights on your own infrastructure.</p>
+
+
+
+<h3 class="wp-block-heading">Is DeepSeek V4.1 Flash 1214 open source?</h3>
+
+
+
+<p class="wp-block-paragraph">DeepSeek V4.1 Flash 1214 is an <a href="https://kodus.io/en/open-source-llms-for-code-review/">open-weight model</a> available on Hugging Face under the MIT license. This allows teams to download, host, and use its model weights under the terms of the license without relying exclusively on DeepSeek&#8217;s official API.</p>
+
+
+
+<h3 class="wp-block-heading">DeepSeek V4.1 Flash 1214 vs. Muse Ember 1.1: which is better for code review?</h3>
+
+
+
+<p class="wp-block-paragraph">Muse Ember 1.1 had a lower cost per review and found more bugs in Balanced mode. In Heavy mode, both models found 124 bugs, but DeepSeek achieved higher precision: 59.6% compared to 47.9% for Muse Ember.</p>
+
+
+
+<h3 class="wp-block-heading">How do I use DeepSeek V4.1 Flash 1214 with Kodus?</h3>
+
+
+
+<p class="wp-block-paragraph">Kodus supports DeepSeek models through <a href="https://kodus.io/byo-llm-code-review/">your own API key</a> and OpenAI-compatible endpoints. You can also configure different models per repository or directory, including versions hosted on your own infrastructure.</p>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is DeepSeek V4.1 Flash 1214 good for code review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In Code Review Bench, DeepSeek V4.1 Flash 1214 ranked fourth out of 17 models in Balanced mode and third in Heavy mode based on the F2 score. The model found up to 124 out of 245 confirmed bugs, at an average cost of $0.322 per pull request in Heavy mode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DeepSeek V4.1 Flash 1214 better than the 1017 release?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 1214 release found 13.6% more bugs in Balanced mode and 20.4% more in Heavy mode. However, it had lower precision and missed some bugs that the previous release had identified. The results are not sufficient to establish a statistically significant improvement in recall."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does DeepSeek V4.1 Flash 1214 cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In our benchmark of 30 real-world pull requests, DeepSeek V4.1 Flash 1214 cost an average of $0.136 per review in Balanced mode and $0.322 in Heavy mode. Costs may vary depending on PR size, the amount of context processed, cache usage, and the review agent configuration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use DeepSeek V4.1 Flash 1214 through the API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 1214 release is available through DeepSeek's official API using the deepseek-flash model ID. To use a specific version of the model, you'll need an inference provider that offers that release separately or host the model weights on your own infrastructure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DeepSeek V4.1 Flash 1214 open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DeepSeek V4.1 Flash 1214 is an open-weight model available on Hugging Face under the MIT license. This allows teams to download, host, and use its model weights under the terms of the license without relying exclusively on DeepSeek's official API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DeepSeek V4.1 Flash 1214 vs. Muse Ember 1.1: which is better for code review?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Muse Ember 1.1 had a lower cost per review and found more bugs in Balanced mode. In Heavy mode, both models found 124 bugs, but DeepSeek achieved higher precision: 59.6% compared to 47.9% for Muse Ember."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use DeepSeek V4.1 Flash 1214 with Kodus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kodus supports DeepSeek models through your own API key and OpenAI-compatible endpoints. You can also configure different models per repository or directory, including versions hosted on your own infrastructure."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </div>
+
+    
+    <nav class="post-navigation">
+                    <a href="https://kodus.io/en/gpt-astra-code-review/" class="post-navigation__link post-navigation__prev">
+          <span class="post-navigation__label">&larr; Previous</span>
+          <span class="post-navigation__title">GPT-6.3 Astra for Code Review: Benchmark Results</span>
+        </a>
+                    <a href="https://kodus.io/en/gpt-astra-vs-claude/" class="post-navigation__link post-navigation__next">
+          <span class="post-navigation__label">Next &rarr;</span>
+          <span class="post-navigation__title">GPT-6.3 Astra vs. Claude Opus 5.5 for code review: 2x the bugs, 5.9x the cost</span>
+        </a>
+          </nav>
+
+      </div>
+</main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__brand">
+        <a href="https://kodus.io/en/" class="nav__logo">
+          <img loading="lazy" src="https://kodus.io/wp-content/themes/kodus-child/assets/img/opt/kodus_dark-162.webp" srcset="https://kodus.io/wp-content/themes/kodus-child/assets/img/opt/kodus_dark-162.webp 2x, https://kodus.io/wp-content/themes/kodus-child/assets/img/kodus_dark.webp 3x" alt="Kodus" class="nav__logo-img" width="81" height="28">
+        </a>
+        <p class="footer__tagline">The Open Source Alternative to CodeRabbit</p>
+      </div>
+      <div class="footer__columns">
+        <div class="footer__col">
+          <p class="footer__col-title">Legal & Contact</p>
+          <ul class="footer__col-list">
+            <li><a href="https://kodus.io/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://kodus.io/terms-of-use/">Terms of Use</a></li>
+            <li><a href="https://kodus.io/en/dpa/">DPA</a></li>
+            <li><a href="mailto:support@kodus.io">support@kodus.io</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Meet Kody</p>
+          <ul class="footer__col-list">
+            <li><a href="https://kodus.io/pricing/">Pricing</a></li>
+            <li><a href="https://kodus.io/customers/">Customers</a></li>
+            <li><a href="https://kodus.io/byo-llm-code-review/">BYOK LLM code review</a></li>
+            <li><a href="https://kodus.io/self-hosted-ai-code-review/">Self-hosted AI code review</a></li>
+            <li><a href="https://docs.kodus.io/how_to_use/en/security/data_usage">Security</a></li>
+            <li><a href="https://trust.kodus.io/">Trust Center</a></li>
+            <li><a href="https://status.kodus.io/">Status Kodus</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Resources</p>
+          <ul class="footer__col-list">
+            <li><a href="https://kodus.io/en/insights-en/">Blog</a></li>
+            <li><a href="https://docs.kodus.io/how_to_use/en/overview">Docs</a></li>
+            <li><a href="https://docs.kodus.io/changelog">Changelog</a></li>
+            <li><a href="https://discord.gg/TFZBRk9fT6">Support Discord</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Helpful Links</p>
+          <ul class="footer__col-list">
+            <li><a href="https://kodus.io/benchmark-ai-code-review/">AI Code Review Tools Benchmarks</a></li>
+            <li><a href="https://codereviewbench.com/">LLMs Performance Benchmark</a></li>
+            <li><a href="https://kodus.io/data/">State of AI Code Review 2026</a></li>
+            <li><a href="https://ai-skills.io/">Agent Skills Library</a></li>
+            <li><a href="https://kodus.io/how-software-engineering-teams-are-using-ai-to-be-more-effective/">White Paper</a></li>
+            <li><a href="https://kodus.io/kodus-vs-coderabbit/">Kodus vs Coderabbit</a></li>
+            <li><a href="https://kodus.io/kodus-vs-cursor-bugbot/">Kodus vs BugBot</a></li>
+            <li><a href="https://kodus.io/kodus-vs-github-copilot/">Kodus vs Copilot</a></li>
+            <li><a href="https://kodus.io/kodus-vs-claude/">Kodus vs Claude</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Our Network</p>
+          <div class="footer__social">
+            <a href="https://www.linkedin.com/company/kodustech/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://twitter.com/kodustech" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="X (Twitter)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://github.com/kodustech" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="GitHub">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </a>
+            <a href="https://discord.gg/TFZBRk9fT6" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Discord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Kodus. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/kodus-child/*","/wp-content/themes/twentytwentythree/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<style id="wp-block-paragraph-inline-css">
+.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
+/*# sourceURL=https://kodus.io/wp-includes/blocks/paragraph/style.min.css */
+</style>
+<style id="wp-block-heading-inline-css">
+h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
+/*# sourceURL=https://kodus.io/wp-includes/blocks/heading/style.min.css */
+</style>
+<style id="wp-block-list-inline-css">
+ol,ul{box-sizing:border-box}:root :where(.wp-block-list.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}
+/*# sourceURL=https://kodus.io/wp-includes/blocks/list/style.min.css */
+</style>
+<style id="wp-block-table-inline-css">
+.wp-block-table{overflow-x:auto}.wp-block-table table{border-collapse:collapse;width:100%}.wp-block-table thead{border-bottom:3px solid}.wp-block-table tfoot{border-top:3px solid}.wp-block-table td,.wp-block-table th{border:1px solid;padding:.5em}.wp-block-table .has-fixed-layout{table-layout:fixed;width:100%}.wp-block-table .has-fixed-layout td,.wp-block-table .has-fixed-layout th{overflow-wrap:anywhere;word-break:normal}.wp-block-table.aligncenter,.wp-block-table.alignleft,.wp-block-table.alignright{display:table;width:auto}.wp-block-table.aligncenter td,.wp-block-table.aligncenter th,.wp-block-table.alignleft td,.wp-block-table.alignleft th,.wp-block-table.alignright td,.wp-block-table.alignright th{overflow-wrap:anywhere;word-break:normal}.wp-block-table .has-subtle-light-gray-background-color{background-color:#f3f4f5}.wp-block-table .has-subtle-pale-green-background-color{background-color:#e9fbe5}.wp-block-table .has-subtle-pale-blue-background-color{background-color:#e7f5fe}.wp-block-table .has-subtle-pale-pink-background-color{background-color:#fcf0ef}.wp-block-table.is-style-stripes{background-color:transparent;border-collapse:inherit;border-spacing:0}.wp-block-table.is-style-stripes tbody tr:nth-child(odd){background-color:#f0f0f0}.wp-block-table.is-style-stripes.has-subtle-light-gray-background-color tbody tr:nth-child(odd){background-color:#f3f4f5}.wp-block-table.is-style-stripes.has-subtle-pale-green-background-color tbody tr:nth-child(odd){background-color:#e9fbe5}.wp-block-table.is-style-stripes.has-subtle-pale-blue-background-color tbody tr:nth-child(odd){background-color:#e7f5fe}.wp-block-table.is-style-stripes.has-subtle-pale-pink-background-color tbody tr:nth-child(odd){background-color:#fcf0ef}.wp-block-table.is-style-stripes td,.wp-block-table.is-style-stripes th{border-color:transparent}.wp-block-table.is-style-stripes{border-bottom:1px solid #f0f0f0}.wp-block-table .has-border-color td,.wp-block-table .has-border-color th,.wp-block-table .has-border-color tr,.wp-block-table .has-border-color>*{border-color:inherit}.wp-block-table table[style*=border-top-color] tr:first-child,.wp-block-table table[style*=border-top-color] tr:first-child td,.wp-block-table table[style*=border-top-color] tr:first-child th,.wp-block-table table[style*=border-top-color]>*,.wp-block-table table[style*=border-top-color]>* td,.wp-block-table table[style*=border-top-color]>* th{border-top-color:inherit}.wp-block-table table[style*=border-top-color] tr:not(:first-child){border-top-color:currentColor}.wp-block-table table[style*=border-right-color] td:last-child,.wp-block-table table[style*=border-right-color] th,.wp-block-table table[style*=border-right-color] tr,.wp-block-table table[style*=border-right-color]>*{border-right-color:inherit}.wp-block-table table[style*=border-bottom-color] tr:last-child,.wp-block-table table[style*=border-bottom-color] tr:last-child td,.wp-block-table table[style*=border-bottom-color] tr:last-child th,.wp-block-table table[style*=border-bottom-color]>*,.wp-block-table table[style*=border-bottom-color]>* td,.wp-block-table table[style*=border-bottom-color]>* th{border-bottom-color:inherit}.wp-block-table table[style*=border-bottom-color] tr:not(:last-child){border-bottom-color:currentColor}.wp-block-table table[style*=border-left-color] td:first-child,.wp-block-table table[style*=border-left-color] th,.wp-block-table table[style*=border-left-color] tr,.wp-block-table table[style*=border-left-color]>*{border-left-color:inherit}.wp-block-table table[style*=border-style] td,.wp-block-table table[style*=border-style] th,.wp-block-table table[style*=border-style] tr,.wp-block-table table[style*=border-style]>*{border-style:inherit}.wp-block-table table[style*=border-width] td,.wp-block-table table[style*=border-width] th,.wp-block-table table[style*=border-width] tr,.wp-block-table table[style*=border-width]>*{border-style:inherit;border-width:inherit}
+/*# sourceURL=https://kodus.io/wp-includes/blocks/table/style.min.css */
+</style>
+<style id="wp-block-image-inline-css">
+.wp-block-image>a,.wp-block-image>figure>a{color:inherit;display:inline-block}.wp-block-image img{box-sizing:border-box;height:auto;max-width:100%;vertical-align:bottom}@media not (prefers-reduced-motion){.wp-block-image img.hide{visibility:hidden}.wp-block-image img.show{animation:show-content-image .4s}}.wp-block-image[style*=border-radius] img,.wp-block-image[style*=border-radius]>a{border-radius:inherit}.wp-block-image.has-custom-border img{box-sizing:border-box}.wp-block-image.aligncenter{text-align:center}.wp-block-image.alignfull>a,.wp-block-image.alignwide>a{width:100%}.wp-block-image.alignfull img,.wp-block-image.alignwide img{height:auto;width:100%}.wp-block-image .aligncenter,.wp-block-image .alignleft,.wp-block-image .alignright,.wp-block-image.aligncenter,.wp-block-image.alignleft,.wp-block-image.alignright{display:table}.wp-block-image .aligncenter>figcaption,.wp-block-image .alignleft>figcaption,.wp-block-image .alignright>figcaption,.wp-block-image.aligncenter>figcaption,.wp-block-image.alignleft>figcaption,.wp-block-image.alignright>figcaption{caption-side:bottom;display:table-caption}.wp-block-image .alignleft{float:left;margin:.5em 1em .5em 0}.wp-block-image .alignright{float:right;margin:.5em 0 .5em 1em}.wp-block-image .aligncenter{margin-left:auto;margin-right:auto}.wp-block-image :where(figcaption){margin-bottom:1em;margin-top:.5em}.wp-block-image.is-style-circle-mask img{border-radius:9999px}@supports (mask-image:none) or (-webkit-mask-image:none){.wp-block-image.is-style-circle-mask img{border-radius:0;mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50'/%3E%3C/svg%3E");mask-mode:alpha;mask-position:center;mask-repeat:no-repeat;mask-size:contain}}:root :where(.wp-block-image.is-style-rounded img,.wp-block-image .is-style-rounded img){border-radius:9999px}.wp-block-image figure{margin:0}.wp-lightbox-container{display:flex;flex-direction:column;position:relative}.wp-lightbox-container img{cursor:zoom-in}.wp-lightbox-container:has(img:hover) button{opacity:1}.wp-lightbox-container button{align-items:center;backdrop-filter:blur(16px) saturate(180%);background-color:rgba(90,90,90,.25);border:none;border-radius:4px;cursor:zoom-in;display:flex;height:20px;justify-content:center;opacity:0;padding:0;position:absolute;right:16px;text-align:center;top:16px;width:20px;z-index:100}@media not (prefers-reduced-motion){.wp-lightbox-container button{transition:opacity .2s ease}}.wp-lightbox-container button:focus-visible{outline:3px auto rgba(90,90,90,.25);outline:3px auto -webkit-focus-ring-color;outline-offset:3px}.wp-lightbox-container button:hover{cursor:pointer;opacity:1}.wp-lightbox-container button:focus{opacity:1}.wp-lightbox-container button:focus,.wp-lightbox-container button:hover,.wp-lightbox-container button:not(:hover):not(:active):not(.has-background){background-color:rgba(90,90,90,.25);border:none}.wp-lightbox-overlay{box-sizing:border-box;cursor:zoom-out;height:100vh;left:0;overflow:hidden;position:fixed;top:0;visibility:hidden;width:100%;z-index:100000}.wp-lightbox-overlay .wp-lightbox-close-button{align-items:center;cursor:pointer;display:flex;font-family:inherit;gap:8px;justify-content:center;line-height:1;min-height:40px;min-width:40px;padding:0 4px;position:absolute;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 16px);z-index:5000000}.wp-lightbox-overlay .wp-lightbox-close-button:focus,.wp-lightbox-overlay .wp-lightbox-close-button:hover,.wp-lightbox-overlay .wp-lightbox-close-button:not(:hover):not(:active):not(.has-background){background:none;border:none}.wp-lightbox-overlay .wp-lightbox-close-button:has(.wp-lightbox-close-text:not([hidden])) .wp-lightbox-close-icon svg{height:1em;width:1em}.wp-lightbox-overlay .wp-lightbox-close-icon svg{display:block}.wp-lightbox-overlay .wp-lightbox-navigation-button-next,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev{align-items:center;bottom:16px;cursor:pointer;display:flex;font-family:inherit;gap:4px;justify-content:center;line-height:1;min-height:40px;min-width:40px;padding:0 8px;position:absolute;z-index:2000002}.wp-lightbox-overlay .wp-lightbox-navigation-button-next[hidden],.wp-lightbox-overlay .wp-lightbox-navigation-button-prev[hidden]{display:none}@media (min-width:960px){.wp-lightbox-overlay .wp-lightbox-navigation-button-next,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev{bottom:50%;transform:translateY(-50%)}}.wp-lightbox-overlay .wp-lightbox-navigation-button-next:focus,.wp-lightbox-overlay .wp-lightbox-navigation-button-next:hover,.wp-lightbox-overlay .wp-lightbox-navigation-button-next:not(:hover):not(:active):not(.has-background),.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:focus,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:hover,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:not(:hover):not(:active):not(.has-background){background:none;border:none;padding:0 8px}.wp-lightbox-overlay .wp-lightbox-navigation-button-next:has(.wp-lightbox-navigation-text:not([hidden])) .wp-lightbox-navigation-icon svg,.wp-lightbox-overlay .wp-lightbox-navigation-button-prev:has(.wp-lightbox-navigation-text:not([hidden])) .wp-lightbox-navigation-icon svg{display:block;height:1.5em;width:1.5em}.wp-lightbox-overlay .wp-lightbox-navigation-button-prev{left:calc(env(safe-area-inset-left) + 16px)}.wp-lightbox-overlay .wp-lightbox-navigation-button-next{right:calc(env(safe-area-inset-right) + 16px)}.wp-lightbox-overlay .wp-lightbox-navigation-icon svg{vertical-align:middle}.wp-lightbox-overlay .lightbox-image-container{cursor:default;height:var(--wp--lightbox-container-height);left:50%;overflow:hidden;position:absolute;top:50%;transform:translate(calc(-50% + var(--wp--lightbox-drag-offset, 0px)),-50%);transform-origin:top left;width:var(--wp--lightbox-container-width);z-index:2000001}.wp-lightbox-overlay .wp-block-image{align-items:center;box-sizing:border-box;display:flex;height:100%;justify-content:center;margin:0;position:relative;transform-origin:0 0;width:100%;z-index:3000000}.wp-lightbox-overlay .wp-block-image img{height:var(--wp--lightbox-image-height);min-height:var(--wp--lightbox-image-height);min-width:var(--wp--lightbox-image-width);width:var(--wp--lightbox-image-width)}.wp-lightbox-overlay .wp-block-image figcaption{display:none}.wp-lightbox-overlay .lightbox-thumbnail-container{--wp--lightbox-image-width:var(--wp--lightbox-thumbnail-width);--wp--lightbox-image-height:var(--wp--lightbox-thumbnail-height)}.wp-lightbox-overlay button{background:none;border:none}.wp-lightbox-overlay .scrim{background-color:#fff;height:100%;opacity:.9;position:absolute;width:100%;z-index:2000000}.wp-lightbox-overlay.active{visibility:visible}@media not (prefers-reduced-motion){.wp-lightbox-overlay.active{animation:turn-on-visibility .25s both}.wp-lightbox-overlay.active img{animation:turn-on-visibility .35s both}.wp-lightbox-overlay.show-closing-animation:not(.active){animation:turn-off-visibility .35s both}.wp-lightbox-overlay.show-closing-animation:not(.active) img{animation:turn-off-visibility .25s both}.wp-lightbox-overlay.zoom.active{animation:none;opacity:1;visibility:visible}.wp-lightbox-overlay.zoom.active .lightbox-image-container{animation:lightbox-zoom-in .4s}.wp-lightbox-overlay.zoom.active .lightbox-image-container img{animation:none}.wp-lightbox-overlay.zoom.active .scrim{animation:turn-on-visibility .4s forwards}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active){animation:none}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .lightbox-image-container{animation:lightbox-zoom-out .4s}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .lightbox-image-container img{animation:none}.wp-lightbox-overlay.zoom.show-closing-animation:not(.active) .scrim{animation:turn-off-visibility .4s forwards}}@keyframes show-content-image{0%{visibility:hidden}99%{visibility:hidden}to{visibility:visible}}@keyframes turn-on-visibility{0%{opacity:0}to{opacity:1}}@keyframes turn-off-visibility{0%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}to{opacity:0;visibility:hidden}}@keyframes lightbox-zoom-in{0%{clip-path:var(--wp--lightbox-initial-clip);transform:translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale))}to{clip-path:inset(0);transform:translate(-50%,-50%) scale(1)}}@keyframes lightbox-zoom-out{0%{clip-path:inset(0);transform:translate(-50%,-50%) scale(1);visibility:visible}99%{visibility:visible}to{clip-path:var(--wp--lightbox-initial-clip);transform:translate(calc((-100vw + var(--wp--lightbox-scrollbar-width))/2 + var(--wp--lightbox-initial-left-position)),calc(-50vh + var(--wp--lightbox-initial-top-position))) scale(var(--wp--lightbox-scale));visibility:hidden}}
+/*# sourceURL=https://kodus.io/wp-includes/blocks/image/style.min.css */
+</style>
+<script id="pll_cookie_script-js-after">
+(function() {
+				var expirationDate = new Date();
+				expirationDate.setTime( expirationDate.getTime() + 31536000 * 1000 );
+				document.cookie = "pll_language=en; expires=" + expirationDate.toUTCString() + "; path=/; secure; SameSite=Lax";
+			}());
+
+//# sourceURL=pll_cookie_script-js-after
+</script>
+<script id="rocket-browser-checker-js-after">
+"use strict";var _createClass=function(){function defineProperties(target,props){for(var i=0;i<props.length;i++){var descriptor=props[i];descriptor.enumerable=descriptor.enumerable||!1,descriptor.configurable=!0,"value"in descriptor&&(descriptor.writable=!0),Object.defineProperty(target,descriptor.key,descriptor)}}return function(Constructor,protoProps,staticProps){return protoProps&&defineProperties(Constructor.prototype,protoProps),staticProps&&defineProperties(Constructor,staticProps),Constructor}}();function _classCallCheck(instance,Constructor){if(!(instance instanceof Constructor))throw new TypeError("Cannot call a class as a function")}var RocketBrowserCompatibilityChecker=function(){function RocketBrowserCompatibilityChecker(options){_classCallCheck(this,RocketBrowserCompatibilityChecker),this.passiveSupported=!1,this._checkPassiveOption(this),this.options=!!this.passiveSupported&&options}return _createClass(RocketBrowserCompatibilityChecker,[{key:"_checkPassiveOption",value:function(self){try{var options={get passive(){return!(self.passiveSupported=!0)}};window.addEventListener("test",null,options),window.removeEventListener("test",null,options)}catch(err){self.passiveSupported=!1}}},{key:"initRequestIdleCallback",value:function(){!1 in window&&(window.requestIdleCallback=function(cb){var start=Date.now();return setTimeout(function(){cb({didTimeout:!1,timeRemaining:function(){return Math.max(0,50-(Date.now()-start))}})},1)}),!1 in window&&(window.cancelIdleCallback=function(id){return clearTimeout(id)})}},{key:"isDataSaverModeOn",value:function(){return"connection"in navigator&&!0===navigator.connection.saveData}},{key:"supportsLinkPrefetch",value:function(){var elem=document.createElement("link");return elem.relList&&elem.relList.supports&&elem.relList.supports("prefetch")&&window.IntersectionObserver&&"isIntersecting"in IntersectionObserverEntry.prototype}},{key:"isSlowConnection",value:function(){return"connection"in navigator&&"effectiveType"in navigator.connection&&("2g"===navigator.connection.effectiveType||"slow-2g"===navigator.connection.effectiveType)}}]),RocketBrowserCompatibilityChecker}();
+//# sourceURL=rocket-browser-checker-js-after
+</script>
+<script id="rocket-preload-links-js-extra">
+var RocketPreloadLinksConfig = {"excludeUris":"/(?:.+/)?feed(?:/(?:.+/?)?)?$|/(?:.+/)?embed/|/(index\\.php/)?wp\\-json(/.*|$)|/refer/|/go/|/recommend/|/recommends/","usesTrailingSlash":"1","imageExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php","fileExt":"jpg|jpeg|gif|png|tiff|bmp|webp|avif|pdf|doc|docx|xls|xlsx|php|html|htm","siteUrl":"https://kodus.io","onHoverDelay":"100","rateThrottle":"3"};
+//# sourceURL=rocket-preload-links-js-extra
+</script>
+<script id="rocket-preload-links-js-after">
+(function() {
+"use strict";var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(e){return typeof e}:function(e){return e&&"function"==typeof Symbol&&e.constructor===Symbol&&e!==Symbol.prototype?"symbol":typeof e},e=function(){function i(e,t){for(var n=0;n<t.length;n++){var i=t[n];i.enumerable=i.enumerable||!1,i.configurable=!0,"value"in i&&(i.writable=!0),Object.defineProperty(e,i.key,i)}}return function(e,t,n){return t&&i(e.prototype,t),n&&i(e,n),e}}();function i(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var t=function(){function n(e,t){i(this,n),this.browser=e,this.config=t,this.options=this.browser.options,this.prefetched=new Set,this.eventTime=null,this.threshold=1111,this.numOnHover=0}return e(n,[{key:"init",value:function(){!this.browser.supportsLinkPrefetch()||this.browser.isDataSaverModeOn()||this.browser.isSlowConnection()||(this.regex={excludeUris:RegExp(this.config.excludeUris,"i"),images:RegExp(".("+this.config.imageExt+")$","i"),fileExt:RegExp(".("+this.config.fileExt+")$","i")},this._initListeners(this))}},{key:"_initListeners",value:function(e){-1<this.config.onHoverDelay&&document.addEventListener("mouseover",e.listener.bind(e),e.listenerOptions),document.addEventListener("mousedown",e.listener.bind(e),e.listenerOptions),document.addEventListener("touchstart",e.listener.bind(e),e.listenerOptions)}},{key:"listener",value:function(e){var t=e.target.closest("a"),n=this._prepareUrl(t);if(null!==n)switch(e.type){case"mousedown":case"touchstart":this._addPrefetchLink(n);break;case"mouseover":this._earlyPrefetch(t,n,"mouseout")}}},{key:"_earlyPrefetch",value:function(t,e,n){var i=this,r=setTimeout(function(){if(r=null,0===i.numOnHover)setTimeout(function(){return i.numOnHover=0},1e3);else if(i.numOnHover>i.config.rateThrottle)return;i.numOnHover++,i._addPrefetchLink(e)},this.config.onHoverDelay);t.addEventListener(n,function e(){t.removeEventListener(n,e,{passive:!0}),null!==r&&(clearTimeout(r),r=null)},{passive:!0})}},{key:"_addPrefetchLink",value:function(i){return this.prefetched.add(i.href),new Promise(function(e,t){var n=document.createElement("link");n.rel="prefetch",n.href=i.href,n.onload=e,n.onerror=t,document.head.appendChild(n)}).catch(function(){})}},{key:"_prepareUrl",value:function(e){if(null===e||"object"!==(void 0===e?"undefined":r(e))||!1 in e||-1===["http:","https:"].indexOf(e.protocol))return null;var t=e.href.substring(0,this.config.siteUrl.length),n=this._getPathname(e.href,t),i={original:e.href,protocol:e.protocol,origin:t,pathname:n,href:t+n};return this._isLinkOk(i)?i:null}},{key:"_getPathname",value:function(e,t){var n=t?e.substring(this.config.siteUrl.length):e;return n.startsWith("/")||(n="/"+n),this._shouldAddTrailingSlash(n)?n+"/":n}},{key:"_shouldAddTrailingSlash",value:function(e){return this.config.usesTrailingSlash&&!e.endsWith("/")&&!this.regex.fileExt.test(e)}},{key:"_isLinkOk",value:function(e){return null!==e&&"object"===(void 0===e?"undefined":r(e))&&(!this.prefetched.has(e.href)&&e.origin===this.config.siteUrl&&-1===e.href.indexOf("?")&&-1===e.href.indexOf("#")&&!this.regex.excludeUris.test(e.href)&&!this.regex.images.test(e.href))}}],[{key:"run",value:function(){"undefined"!=typeof RocketPreloadLinksConfig&&new n(new RocketBrowserCompatibilityChecker({capture:!0,passive:!0}),RocketPreloadLinksConfig).init()}}]),n}();t.run();
+}());
+
+//# sourceURL=rocket-preload-links-js-after
+</script>
+<script id="kodus-retro-js-extra">
+var kodusData = {"ghStars":"1761"};
+//# sourceURL=kodus-retro-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="kodus-retro-js" src="https://kodus.io/wp-content/themes/kodus-child/assets/js/kodus-retro.js?ver=1797689828"></script>
+<script data-wp-strategy="defer" defer id="kodus-terminal-js" src="https://kodus.io/wp-content/themes/kodus-child/assets/js/kodus-terminal.js?ver=1783966907"></script>
+<script id="kodus-toc-js-extra">
+var kodusToc = {"lang":"en","img":"https://kodus.io/wp-content/themes/kodus-child/assets/img/ai/","minHeadings":"4"};
+//# sourceURL=kodus-toc-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="kodus-toc-js" src="https://kodus.io/wp-content/themes/kodus-child/assets/js/kodus-toc.js?ver=1797611858"></script>
+</body>
+</html>
+
+<!-- This website is like a Rocket, isn't it? Performance optimized by WP Rocket. Learn more: https://wp-rocket.me - Debug: cached@1798241045 -->

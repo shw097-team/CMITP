@@ -1,0 +1,392 @@
+DeepSeek V4.1 Flash 1214 benchmark: three checkpoints, two agent tests
+
+Christmas gameUntil 6 JanuaryLeaderboardSee who leads
+
+AI Coding
+
+DeepSeek V4.1 Flash 1214 benchmark puts it 3rd of 58 on Forge, for 78 cents
+
+Mihai Perdum
+
+Author
+
+5 min readDecember 16, 2026
+
+Key takeaways
+
+On Gauntlet it scored 0.7323 for $0.15 in 63 of its 150 calls, 16th of 77 runs, ahead of the 1017 checkpoint (0.6957) and the September release (0.591).
+
+Claude Opus 5.5's two Forge builds have a median of 0.6745 and cost $42.50 together; 1214's cost $0.78. Opus ran in an October comparison group, so part of that gap may be our harness.
+
+Both 1214 Forge builds lost rows of the same closed sprint on one scoring site, and the weaker build made 1,218 Jira calls where the scorer's baseline is 214.
+
+Gauntlet showed DeepSeek's parallel tool calls: 103 tool calls in 63 model calls, up to 8 in one response. On Forge 1214 worked only through the shell, and no response carried more than 2 calls.
+
+DeepSeek put V4.1 Flash 1214 out on Monday 14 December, and by 20:05 that evening it was building a payments console on one of our Mac Studios. Sixteen minutes later it stopped by itself, on call 63 of the 150 it was allowed. My first thought? Something broke. Nothing had. It scored 0.7323 on Gauntlet, our agentic coding benchmark, for 15 cents. Then its two builds of a Jira app on Forge 2.0, our second benchmark, came back at 0.746 and 0.6345. Their median, 0.6903, ranks 3rd of 58 models on the board, level with MiniMax M4 and Claude Opus 5.5 once you count the noise. The whole evening cost 93 cents. I mean, what?!
+
+DeepSeek's own pitch for 1214 is one line on X: "More autonomy. Less effort." It says the model "dramatically reduces end-to-end task time through parallel tool calls at comparable output lengths". So my question was simple. Does that show up in our own benchmark, run through our own harness? On Gauntlet, yes, very visibly. On Forge, the score is there but the parallel calls mostly aren't, and I think that's the more interesting finding.
+
+DeepSeek 1214 vs 1017 vs the September release
+
+Model, host
+
+Gauntlet sb-7.2
+
+Forge 2.0, median of two builds (builds)
+
+Cost per run (USD)
+
+DeepSeek V4.1 Flash 1214, DeepSeek via OpenRouter
+
+0.7323, 16th of 77
+
+0.6903, 3rd of 58 (0.7460 / 0.6345)
+
+Gauntlet 0.15; Forge 0.39 + 0.39
+
+DeepSeek V4.1 Flash 1017, run 18 October
+
+0.6957, 21st
+
+0.4520, 19th (0.2422 / 0.6618)
+
+Gauntlet 0.21; Forge 0.30 + 0.32 (incomplete bill)
+
+DeepSeek V4.1 Flash, September release, Gauntlet run 4 October, Forge 12 October
+
+0.5910, 42nd
+
+0.3342, 32nd (0.2893 / 0.3790)
+
+Gauntlet 0.25; Forge 1.63 + 0.76
+
+Muse Ember 1.1, Meta via OpenRouter (free week)
+
+0.6640, 34th
+
+0.4072, 25th (0.4024 / 0.4120)
+
+$0.00004 recorded on 11 December (free model; the naming call)
+
+Claude Opus 5.5
+
+0.7926, 11th
+
+0.6745, 5th (0.6196 / 0.7294)
+
+Gauntlet 7.34+; Forge 20.71 + 21.79
+
+Gauntlet sb-7.2 gives an agent 150 calls (a call is one request to the model) to build a payments console: a backend that syncs from a simulated payment vendor, webhooks, a maker-checker approval flow, and a 3D field where each payment is a little tower. Forge 2.0 gives it 300 calls per build to upgrade a Jira app built on Forge, Atlassian's app platform, and each model builds that app twice. Our scorer tests what got built and scores it from 0 to 1. Ranks are from the public board, read on 14 December, invalidated runs left out. A "+" on a bill means the bill was incomplete, so it's a lower bound.
+
+One run per model on Gauntlet, so a gap of 0.0366 between two single runs wouldn't convince me on its own. What convinces me more is that 1214 failed different checks from 1017, and I go through them below.
+
+The Forge rows come from different comparison groups on our board (our harness changed between October and December), and our 1017 article already said part of a cross-group gap may be ours.
+
+How the runs were done
+
+Both benchmarks run inside our desktop app for local and cloud models. 1214 is far too big for our Macs, so it ran in the cloud through OpenRouter, pinned to DeepSeek's own endpoint with fallbacks off, at medium reasoning effort, with no dollar stop on the run. Each run also makes one side call to MiniMax M3.1 Flash, the app's own call that names the session.
+
+Before launch, the pinned host answered our test prompts with valid tool calls. While the runs built, I checked the headline claim on the raw API: asked to read two unrelated files it returned two tool calls in one response, and asked for three it returned three, two tries each. Gauntlet launched at 20:05 on one Mac Studio; the Forge pair at 20:07 on another. All three runs ended by themselves with a hand-off note. None compacted its context, and none hit a provider error.
+
+Our desktop app had just moved to a new major version, and our board refused its Forge task file at first (a renamed path inside the harness, nothing in the task or the scorer). I accepted the new file on the site before launch. Without that the Forge builds would have run and then been turned away at publishing.
+
+Parallel tool calls: what our harness saw
+Illustration, generated locally with ERNIE-Image. 150 calls on the counter, and 1214 handed in its work after 63. Eight arms at once is DeepSeek's whole pitch for this checkpoint.
+On Gauntlet, 1214 made 103 tool calls in 63 model calls. 15 of its responses carried two or more calls, and one carried eight: at 20:15:03 it sent eight edits across its 3D code and its ledger service in one go. Two minutes later, five more. It read the three contract files, the starter code and the vendor docs with six calls in four seconds. In the whole run it wrote two plain-text messages, a two-sentence plan after reading and the hand-off at the end. The rest was tool calls.
+
+Compare that with 1017 in October: 147 requests, 23 minutes of build, 21 cents. 1214: 64 recorded requests (63 benchmark calls plus the naming call), 16 minutes, 15 cents, and a better score. With the same benchmark and the same budget, I think DeepSeek's claim holds on Gauntlet.
+
+Forge is a different picture. Both builds stopped by themselves at 179 of 300 calls, about 31 minutes each. Only 25 and 16 of their 178 responses with tools carried two calls, and never more than two. On Forge it never touched the edit tool, and I think that's why.
+
+Counting this properly took me three tries, and I almost published a wrong number. Our app stores each tool call of one response as its own message, mixed in with the tool results. My first two counters looked at messages one by one and said 0%. Zero parallel calls, from the model whose whole pitch is parallel calls? The positive control on the raw API said otherwise. The model was fine and my counter was blind. The count I trust groups calls by the timestamp of the response and the call id, and it matches the app's own call log exactly in all three runs.
+
+What 1214 got right on Gauntlet, and where it broke
+
+It got past the tower checks the earlier checkpoints hit
+
+A Gauntlet build has to draw each payment as a tower with a precise structure: a pedestal, a shaft, ribs, a currency frame, heights that match the amounts. The scorer checks those pixels against its own ray tracing. A miss there sets a cap the final score can't pass, however good the backend is.
+
+The September release was capped at 0.599 by checks of this kind (its visible surface scored 0, and 0 of 6 tower tops landed within 3 pixels). 1017 hit it at 0.699 (tower geometry 0.9793, just short). Muse Ember 1.1 hit it at 0.669, and so did Claude Haiku 5.5. 1214 passed its tower and scene checks at full marks.
+Screenshot from the scorer's browser, 14 December 2026, 20:30. Look at the labels: yen with no decimals, euros and dollars with two. That rule is one of the traps.Illustration, generated locally with ERNIE-Image. Four earlier models on our board were capped by tower checks like these. 1214 got the towers right and still got capped, by the camera.
+The camera coast ran long, and that set its cap
+
+After you drag the 3D field and let go, it should keep turning and slow down, the way a map does on a phone. 1214 wrote exactly that:
+
+js
+Copy
+
+1// DeepSeek 1214, web/viz.js
+2const tau = 0.4;
+3...
+4const e = Math.exp(-t / tau);
+5...
+6if ((Math.abs(vy) < 2 && Math.abs(vp) < 2) || t >= 2.5) {
+
+And who picked 2 degrees a second as slow enough? The model did. The scorer flicked it and timed the settle: 1,351 ms, against 1,078 ms allowed. Its coast checks scored 0.25 and 0.6, and with an overview legibility check at 0.885 they set a cap of 0.739. Raw score before the cap: 0.8667. After: 0.7323.
+
+My reading of the code: the coast only stops when the turning speed falls under 2 degrees a second, so its length grows with the speed of the flick (0.4 seconds times the log of the start speed over 2). A fast flick outlasts the window. That band of checks took 0.13 off the score, and one threshold sits at the root of two of its three misses. I mean, it's the most expensive constant in the whole build.
+
+It tested against a vendor it wrote itself
+
+At 20:15 1214 wrote its own fake payment vendor and used it for a crash test (kill the ledger, restart it) and an outage test (start the ledger before the vendor exists). It moved on after each one. At 20:21 it deleted the mock with the rest of its scratch folder and handed in.
+
+The scorer ran the same kinds of tests against the real simulated vendor. After a kill in the middle of the sync, the ledger restarted fine but never converged. And the initial sync came up one payment short: 12,288 of 12,289. That one payment cost it on the total (0.75) and on 11 of 384 daily bucket counts; the scorer's bucket row names the incomplete dataset as the cause. Separately, it got half of the yen and dinar formatting traps wrong. 1017 had all 12,289 payments and every trap right.
+
+I haven't traced which page lost the payment. The sync loop resumes from saved progress, and my guess is the crash path and the missing payment are related. I can't prove it yet. What I'm sure of is that a test against your own fake is a test of your own assumptions. Who tests against a fake they wrote minutes earlier and calls it done? 1214 was fast and confident, and the confidence went one step past its evidence.
+
+A dead ledger looked like a slow one
+
+1214 wrote three design decisions, as Gauntlet asks. The third: "Before the first sync completes, the table renders an empty-with-progress state rather than blocking." Sensible. Then the scorer killed the ledger and took a screenshot.
+The scorer's error-state screenshot, 14 December 2026. Look at the middle: it says waiting. A person would sit there and wait.
+"Waiting for the initial sync to complete…" The code has a good error line, "Sync could not complete. The vendor may be unreachable; try Sync now again", but it's tied to a failed sync, and it isn't on the scorer's screenshot. The error-state check scored 0.3: "error indication only". My reading: the waiting screen told the person nothing was wrong. Seriously, that's the kind of miss you only see when someone pulls the plug.
+
+DeepSeek 1214 on Forge 2.0
+
+Forge 2.0 matters more to me, because it's the kind of work clients pay us for: take a live Jira app on Forge from version 1 to version 2 without breaking what people use. The agent builds against a test Jira site whose event stream replays changes, sprint closes included. The scorer then installs the app on three fresh scoring sites and runs its checks there. The score is three numbers multiplied: the checks passed, a penalty for critical failures, and a reliability factor that falls with every group of checks that fails.
+
+Build 1 scored 0.746 with a reliability factor of 0.7733. Build 2 scored 0.6345 at 0.6653. Neither had a critical failure, and neither compacted its context. Opus 5.5's builds scored 0.7294 and 0.6196, so on this board 1214 sits level with it and with MiniMax M4 (0.6748), for 39 cents a build against Opus's $20.71 and $21.79. Opus's pair cost about 54 times as much. Seriously? I'd add two caveats. Opus ran in October in an earlier comparison group of our harness. And two builds can't order three models this close: the medians sit within 0.016 of each other, and our study of 32 models that built one app twice measured about ±0.15 of noise per build.
+Build 1's run page on our board. Look at the cost line: 39 cents for 180 recorded requests, the app's naming call included.
+It did everything through the shell
+
+On Gauntlet 1214 wrote files with the write tool and changed them with the edit tool, 55 calls between them. On Forge, with the same five tools offered, it used neither. Build 1 made 202 shell calls and one directory listing; build 2, 193 and one. It wrote whole modules with shell here-documents (
+cat > src/ledger2.js <<'EOF') and changed them with small Python scripts that search and replace text, 30 of them in build 1; build 2 used 27 Python scripts and 18 
+sed one-liners.
+
+Why would one model switch styles between two tasks? I can't tell you. It was the same model, harness and settings on both tasks. My guess is that the Forge task starts with a lot of reading through the shell (the dev site, its event stream, its schemas), and the model just stayed there. One shell command can write a file, build it and run a test at once, so there's less to put side by side. That would also explain the parallel numbers. It's a guess.
+
+The code mostly works. It also produces things like this one, from build 1 at 20:28:
+
+python
+Copy
+
+1p='src/sync.js'; s=open(p).read().replace("-Infinity","-9000000000000000"); open(p,'w').write(s)
+
+Every 
+-Infinity in the file, replaced blind?! A human reviewer would have asked which ones.
+
+Both builds lost the same closed sprint
+
+When a sprint closes, the ledger must keep that sprint's final rows exactly as they were. On the same scoring site (the same site seed in both reports), both builds failed it: "sprint 1188: 1 rows gone" in build 1, "2 rows gone" in build 2. MiniMax M4's weaker build lost two rows of the same sprint 1188 in its December run, and its better build kept them.
+
+Build 1's hand-off listed "closed-sprint snapshots" among what it built and closed with "Remaining limitations - None known for the scored behaviours." The sprint close IS a scored behaviour. Way too confident: it declared no known limitation, and the scorer then found sprint rows gone in both builds.
+
+Build 2 kept calling Jira
+
+The scorer counts every Jira call the app makes against a baseline of 214, one read per relevant change plus a forced retry. Build 1 made 836, 3.91 times the baseline. Build 2 made 1,218, 5.69 times. 1,218 calls for 213 changes?! Build 2 also wrote 17 ledger rows on a run where nothing had changed, out of 363, and the scorer's check of its answers about active sprints found 0 of 5 exact. Build 1 had neither of those two misses. It was the same model with the same prompt, and the two apps behaved differently again.
+
+Muse Ember 1.1 benchmark: the free week
+
+Meta released Muse Ember 1.1 on 8 December, free through 15 December, and we ran it on 11 December. It's closed weights and Meta's smallest model, built to work as a subagent under a bigger one. It scored 0.664 on Gauntlet (34th of 77) and a Forge median of 0.4072 (0.4120 and 0.4024), against 0.3587 and 0.3051 for Ember 1.0. Our recorded bill was $0.00004, because the model was free and the only paid call was the app's naming call.
+
+At its new list price ($0.07 per million input tokens, $0.35 per million output, $0.002 cached) my own estimate for that Gauntlet run is about 5 cents. I did that arithmetic on its recorded tokens; there's no bill behind it. 1214 cost 15 cents and scored 0.07 higher.
+
+Ember 1.1 also stopped early, at 61 of 150 calls, but with 64 tool calls it batched almost nothing. It was capped at 0.669 by its tower heights (0 of 6 tower tops in place) and a scene-truth check, the same family of checks that capped 1017. Its build files were deleted after publishing, so I can only quote its scorer rows. I couldn't read its code.
+
+Can you run DeepSeek V4.1 Flash 1214 on a Mac?
+
+Not on ours, sadly. The Hugging Face repo holds 763 billion parameters: a 552B language backbone (the same size DeepSeek gave for the September release), 197B of Engram lookup tables, a 14B multi-token prediction head and a small vision encoder. DeepSeek's September launch post said "8B active parameters for input, 16B for output"; the 1214 card doesn't restate it.
+
+The mlx-community 4-bit build is 511.9 GB on disk. Its card says it loads "at about 316 GB of wired memory" on a 512 GB Mac Studio, with the Engram tables on SSD, at 57 tokens a second on text. I didn't measure that myself; it's the card's number. Our biggest Macs have 128 GB, so this one stays in the cloud for us.
+
+DeepSeek V4.1 Flash 1214
+
+Released
+
+14 December 2026 (weights on Hugging Face)
+
+Parameters
+
+763.2B in the repo: 551.9B backbone, 196.6B Engram, 14.2B MTP, 0.5B vision
+
+Context
+
+1M tokens, up to 384K output (DeepSeek API)
+
+Licence
+
+MIT ("This repository and the model weights are licensed under the MIT License.")
+
+API price, DeepSeek
+
+$0.15 in / $0.60 out / $0.003 cached per million tokens off-peak, double from 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays
+
+Our runs
+
+OpenRouter, DeepSeek host, medium effort, 14 December, off-peak
+
+DeepSeek's own model card puts 1214 at 61.1 on Terminal-Bench 4.1 against 39.2 for 1017, with Claude Opus 5.5 at 66.4, and says coding-agent numbers were run "using the Claude Code harness". Those are DeepSeek's numbers. Ours are on the board: one Gauntlet run and two Forge builds per model.
+
+What I'd take from 1214
+
+I didn't expect a model billed at 39 cents a build to land between MiniMax M4 and Jev Router on Forge. Two builds of a real Jira app upgrade, level with Claude Opus 5.5 and MiniMax M4, for 78 cents. The Gauntlet run is the cheapest and the best of the three DeepSeek runs we've recorded there, and the speed claim held on the task that rewards it.
+
+I don't think it's a tidier engineer than 1017, though. It tested against its own fake vendor and came up one payment short in 12,289. It built a waiting screen that hid a dead ledger. On Forge it replaced every 
+-Infinity in a file without looking, lost a closed sprint's rows in both builds, and wrote "None known" under the limitations. A fast colleague who stops checking once their own tests pass. I'd absolutely use it, at these prices, for the first draft of an agent's work. Then I'd check its sync, its totals and its sprint closes before trusting any of it.
+
+For the older checkpoints there's our 1017 write-up and the September release against Claude Opus 5.5. Our 7 December Qwen4-35B-A3B and MiniMax M4 runs sit on the same board.
+
+ShareXLinkedInCopy link
+
+PreviousClaude down with 529 overloaded errors? The status page is 13.5 minutes lateNextAmodei told 60 Minutes 'we don't know how they work'. Model 7's backup monitor is a regex
+
+Tags
+
+#benchmarks#agentic-coding#deepseek#deepseek-v4-1-flash#muse-ember#openrouter#open-weights
+
+Comments
+0
+
+Add a comment
+
+Your nameYour email
+Your comment
+Email me when someone replies to this comment
+Confirm your address using the email we send. You can unsubscribe at any time. Your email stays private and this does not sign you up for the newsletter.
+
+Post comment
+
+Enjoyed?
+
+Join our Discord community to discuss this article and get help with your own migration projects.
+Discuss in Discord
+
+On this page
+
+DeepSeek 1214 vs 1017 vs the September release
+
+How the runs were done
+
+Parallel tool calls: what our harness saw
+
+What 1214 got right on Gauntlet, and where it broke
+
+It got past the tower checks the earlier checkpoints hit
+
+The camera coast ran long, and that set its cap
+
+It tested against a vendor it wrote itself
+
+A dead ledger looked like a slow one
+
+DeepSeek 1214 on Forge 2.0
+
+It did everything through the shell
+
+Both builds lost the same closed sprint
+
+Build 2 kept calling Jira
+
+Muse Ember 1.1 benchmark: the free week
+
+Can you run DeepSeek V4.1 Flash 1214 on a Mac?
+
+What I'd take from 1214
+
+Found my advice helpful?
+
+If I helped you solve something for free, coffee money is always appreciated (but never expected).
+Buy Me a Coffee
+
+Related reading
+
+Nvidia says it will be a frontier model company. Its best run here came 63rd of 79
+
+Jensen Huang says Nvidia is going to be a frontier AI model company. I checked two of its free models on our own coding board, opened the risk paper Nvidia wrote in 2025, and read the licence on the model he was so proud of.
+
+12/26/2026
+
+Is Clint Eastwood really dead? Yes, and my AI search missed it 16 times
+
+Clint Eastwood died on 22 December 2026, at 96. Grok told somebody on X it was another hoax. Two days later my own AI's quick search still couldn't find the news in 16 tries, and what it mostly found instead was years of old pages saying he was alive.
+
+12/25/2026
+
+Claude Code mods tutorial: make it snow in your terminal on Christmas morning
+
+I built a small Claude Code mod on Christmas Eve: snow falls above your prompt, a present lands for every tool Claude runs and Santa refuses a recursive delete. You get the files, the commands and the trouble I hit.
+
+12/25/2026
+
+Notes from the work
+
+One email when a tutorial or migration write-up goes live. Nothing else, and an unsubscribe link in every email.
+
+Subscribe
+
+LeanZero
+Two people in Romania doing Atlassian migrations, Forge apps and practical AI work for teams that would rather talk to the person doing the job. Most of what we learn ends up on this site.
+
+Services
+
+Atlassian migrations
+
+Atlassian FastShift
+
+Atlassian maintenance
+
+Forge app development
+
+AI development consultation
+
+Topics
+
+Jira
+
+Jira Service Management
+
+Confluence
+
+Bitbucket
+
+Atlassian Forge
+
+Cloud Migration
+
+Local AI
+
+AI Coding
+
+Claude
+
+Certifications
+
+Atlassian Team
+
+All topics
+
+Company
+
+Blog
+
+Tutorials
+
+Contact
+
+Community
+
+Join Discord
+
+Support this site
+
+© 2026 LeanZero. All rights reserved.
+
+Privacy policyTerms of service24/7 SupportTrust centerSecurityDPALegal noticeCookie settings
+
+Christmas gameUntil 6 JanuaryLeaderboardSee who leads
+
+L
+
+LeanZero
+
+OverviewServicesTutorialsCertificationsBenchmarksPortfolioTeamBlog
+
+Contact
+More
+
+Get started
+
+Home
+
+Blog
+
+Deepseek V4 1 Flash 1214 Benchmark

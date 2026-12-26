@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "bundle_digest": "e0260ac7e018e3429f46991f24ce49994ad2d0c09846e9ee93acd76a2043bc15",
+  "revision": "2026.12.26-cmitp-v010-r1",
+  "mission_id": "cmitp-v0.1.0-ambp-research",
+  "formal": false,
+  "scope_state": "HOLD",
+  "dag_ref": "imports/e0260ac7e018e342/dag.tsv",
+  "activated_at": "2026-12-26T18:21:13+0800"
+}

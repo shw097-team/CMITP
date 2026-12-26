@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://www.reddit.com/r/opencode/comments/1ym66tj/.json?raw_json=1",
+    "final_url":  null,
+    "status":  null,
+    "ok":  false,
+    "content_type":  null,
+    "bytes":  0,
+    "sha256":  null,
+    "body":  null,
+    "fetched_at":  "2026-12-26T17:59:48.1674273+08:00",
+    "elapsed_ms":  1068,
+    "error":  "遠端伺服器傳回一個錯誤: (403) 禁止。"
+}

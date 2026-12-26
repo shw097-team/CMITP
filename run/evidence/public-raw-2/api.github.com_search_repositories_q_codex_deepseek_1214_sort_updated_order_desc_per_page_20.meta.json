@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api.github.com/search/repositories?q=codex+deepseek+1214\u0026sort=updated\u0026order=desc\u0026per_page=20",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json; charset=utf-8",
+    "bytes":  80762,
+    "sha256":  "80b5eb59b25a8df60a4801b56069265e073d0f4fb46448634337ef5a6a19367a",
+    "body":  "api.github.com_search_repositories_q_codex_deepseek_1214_sort_updated_order_desc_per_page_20.body",
+    "fetched_at":  "2026-12-26T17:59:37.1705229+08:00",
+    "elapsed_ms":  942,
+    "error":  null
+}

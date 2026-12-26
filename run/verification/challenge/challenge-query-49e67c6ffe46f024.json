@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "ChallengeQueryReceipt",
+  "query": "supports_parallel_tool_calls=false",
+  "query_sha256": "49e67c6ffe46f0248db421c8c19fe8281254a2ebab0d2b95533208a0b7c2018d",
+  "executed_at": "2026-12-26T10:11:29.632852+00:00",
+  "query_exit": 0,
+  "execution_basis": "LOCAL_SOURCE_SCAN",
+  "claim_id": "CMP-PARALLEL-CATALOG",
+  "claim_digest": null,
+  "tested_candidates": 1,
+  "searched_source_hashes": [
+    "58e50b0048395fc9a374ed3c891a2f3d832e521976798f1c4f36c4cf82d508aa"
+  ],
+  "matched_source_ids": [
+    "LOCAL-CMP-41"
+  ],
+  "matched_locators": [
+    "file:cross-comparison.md:41"
+  ],
+  "counterexamples": [
+    {
+      "source_id": "LOCAL-CMP-41",
+      "locator": "file:cross-comparison.md:41",
+      "excerpt": "6. **「Parallel/Subagent 是既定增益」→ 降為待證。** 本機 `supports_parallel_tool_calls=false`，且近期 #69386 與 LeanZero Forge 是反證；不能為了符合方案 donor 值直接改 true。",
+      "digest": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+      "text_sha256": "58e50b0048395fc9a374ed3c891a2f3d832e521976798f1c4f36c4cf82d508aa",
+      "source_provenance": {
+        "source_id": "LOCAL-CMP-41",
+        "locator": "file:cross-comparison.md:41",
+        "text_sha256": "58e50b0048395fc9a374ed3c891a2f3d832e521976798f1c4f36c4cf82d508aa",
+        "file_sha256": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+        "provenance_locator": "file:cross-comparison.md:41",
+        "line": 41,
+        "basis": "VERIFIED_FILE_SHA256_AND_LINE"
+      }
+    }
+  ]
+}

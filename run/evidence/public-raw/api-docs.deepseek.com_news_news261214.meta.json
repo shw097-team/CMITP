@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api-docs.deepseek.com/news/news261214/",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html",
+    "bytes":  27558,
+    "sha256":  "a6e46ce07d885e4df3e8fb5ac523226e54f6b6c0e596557ac18e2490f9c1dc7c",
+    "body":  "api-docs.deepseek.com_news_news261214.body",
+    "fetched_at":  "2026-12-26T17:58:00.4981122+08:00",
+    "elapsed_ms":  54,
+    "error":  null
+}

@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "kind": "QueryLedger",
+  "created_at": "2026-12-26T09:55:12.852864+00:00",
+  "scope_id": "cmitp-v010-source-docs",
+  "registry_ref": "authorized-registry.json",
+  "registry_basis": "caller_authorized_external_basename_only",
+  "query": "OpenCode Go",
+  "engine": "ripgrep",
+  "roots": [
+    {
+      "root_id": "cmitp-plan",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached primary design plan",
+      "evidence_ref": "user-message:attached-plan",
+      "kind": "authorized_attachment_primary",
+      "enabled": true,
+      "authorized": true,
+      "query": "OpenCode Go",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 31,
+      "locators": [
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 34,
+          "column": 21
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 44,
+          "column": 91
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 46,
+          "column": 134
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 50,
+          "column": 34
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 52,
+          "column": 10
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 69,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 91,
+          "column": 157
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 122,
+          "column": 207
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 132,
+          "column": 14
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 201,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 226,
+          "column": 20
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 227,
+          "column": 10
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 232,
+          "column": 44
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 258,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 360,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 386,
+          "column": 1
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 404,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 423,
+          "column": 32
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 588,
+          "column": 7
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 607,
+          "column": 38
+        }
+      ],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 31,
+      "locators_truncated": true
+    },
+    {
+      "root_id": "cmitp-discussion",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached design discussion",
+      "evidence_ref": "user-message:attached-discussion",
+      "kind": "authorized_attachment_supporting",
+      "enabled": true,
+      "authorized": true,
+      "query": "OpenCode Go",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 153,
+      "locators": [
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1162,
+          "column": 19
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1184,
+          "column": 36
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1192,
+          "column": 30
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1212,
+          "column": 29
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1250,
+          "column": 33
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1260,
+          "column": 12
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1270,
+          "column": 184
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1273,
+          "column": 4
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1287,
+          "column": 25
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1291,
+          "column": 27
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1292,
+          "column": 27
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1293,
+          "column": 21
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1304,
+          "column": 32
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1306,
+          "column": 124
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1310,
+          "column": 8
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1316,
+          "column": 10
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1326,
+          "column": 24
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1329,
+          "column": 91
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1333,
+          "column": 209
+        },
+        {
+          "kind": "authorized_attachment_supporting",
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_討論.md",
+          "line": 1337,
+          "column": 97
+        }
+      ],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 153,
+      "locators_truncated": true
+    }
+  ],
+  "coverage": [
+    {
+      "family": "knowledge",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 184,
+      "locators": [
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 34,
+          "column": 21
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 44,
+          "column": 91
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 46,
+          "column": 134
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 50,
+          "column": 34
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 52,
+          "column": 10
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 69,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 91,
+          "column": 157
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 122,
+          "column": 207
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 132,
+          "column": 14
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 201,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 226,
+          "column": 20
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 227,
+          "column": 10
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 232,
+          "column": 44
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 258,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 360,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 386,
+          "column": 1
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 404,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 423,
+          "column": 32
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 588,
+          "column": 7
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 607,
+          "column": 38
+        }
+      ],
+      "sources": [
+        {
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "owner": "owner",
+          "scope": "authorized attached primary design plan",
+          "evidence_ref": "user-message:attached-plan",
+          "kind": "authorized_attachment_primary",
+          "enabled": true,
+          "authorized": true,
+          "query": "OpenCode Go",
+          "attempted": true,
+          "outcome": "HIT",
+          "result_count": 31,
+          "locators": [
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 34,
+              "column": 21
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 44,
+              "column": 91
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 46,
+              "column": 134
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 50,
+              "column": 34
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 52,
+              "column": 10
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 69,
+              "column": 3
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 91,
+              "column": 157
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 122,
+              "column": 207
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 132,
+              "column": 14
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 201,
+              "column": 3
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 226,
+              "column": 20
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 227,
+              "column": 10
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 232,
+              "column": 44
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 258,
+              "column": 3
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 360,
+              "column": 3
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 386,
+              "column": 1
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 404,
+              "column": 3
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 423,
+              "column": 32
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 588,
+              "column": 7
+            },
+            {
+              "kind": "authorized_attachment_primary",
+              "root_id": "cmitp-plan",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_方案.md",
+              "line": 607,
+              "column": 38
+            }
+          ],
+          "reason": null,
+          "blocked_reparse": [],
+          "blocked_reparse_total": 0,
+          "engine_errors": [],
+          "locators_total": 31,
+          "locators_truncated": true
+        },
+        {
+          "root_id": "cmitp-discussion",
+          "family": "knowledge",
+          "owner": "owner",
+          "scope": "authorized attached design discussion",
+          "evidence_ref": "user-message:attached-discussion",
+          "kind": "authorized_attachment_supporting",
+          "enabled": true,
+          "authorized": true,
+          "query": "OpenCode Go",
+          "attempted": true,
+          "outcome": "HIT",
+          "result_count": 153,
+          "locators": [
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1162,
+              "column": 19
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1184,
+              "column": 36
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1192,
+              "column": 30
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1212,
+              "column": 29
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1250,
+              "column": 33
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1260,
+              "column": 12
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1270,
+              "column": 184
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1273,
+              "column": 4
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1287,
+              "column": 25
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1291,
+              "column": 27
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1292,
+              "column": 27
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1293,
+              "column": 21
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1304,
+              "column": 32
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1306,
+              "column": 124
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1310,
+              "column": 8
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1316,
+              "column": 10
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1326,
+              "column": 24
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1329,
+              "column": 91
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1333,
+              "column": 209
+            },
+            {
+              "kind": "authorized_attachment_supporting",
+              "root_id": "cmitp-discussion",
+              "family": "knowledge",
+              "path": "CMITP v0.1.0_討論.md",
+              "line": 1337,
+              "column": 97
+            }
+          ],
+          "reason": null,
+          "blocked_reparse": [],
+          "blocked_reparse_total": 0,
+          "engine_errors": [],
+          "locators_total": 153,
+          "locators_truncated": true
+        }
+      ],
+      "locators_total": 184,
+      "locators_truncated": true
+    },
+    {
+      "family": "memory",
+      "attempted": false,
+      "outcome": "NOT_CONFIGURED",
+      "result_count": 0,
+      "locators": [],
+      "sources": [],
+      "locators_total": 0,
+      "locators_truncated": false
+    },
+    {
+      "family": "web",
+      "attempted": false,
+      "outcome": "NOT_CONFIGURED",
+      "result_count": 0,
+      "locators": [],
+      "sources": [],
+      "locators_total": 0,
+      "locators_truncated": false
+    }
+  ],
+  "session_attachments": [],
+  "findings": [],
+  "findings_total": 184,
+  "findings_returned": 0,
+  "findings_truncated": true,
+  "findings_ref": null,
+  "drilldown": {
+    "required": true,
+    "materialized": false,
+    "mode": "rerun_search_with_--drilldown",
+    "artifact_ref": null
+  },
+  "conflicts": [],
+  "operation_status": "SUCCESS",
+  "retrieval_mode": "exact_lexical_ripgrep",
+  "scope_limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07",
+    "summary-only: returned 0 of 184 findings; full findings deferred until explicit --drilldown"
+  ],
+  "status": "LIMITED",
+  "limitations": [
+    "C02 source discovery/exact lexical query only; evidence verification and synthesis are C07",
+    "summary-only: returned 0 of 184 findings; full findings deferred until explicit --drilldown"
+  ]
+}

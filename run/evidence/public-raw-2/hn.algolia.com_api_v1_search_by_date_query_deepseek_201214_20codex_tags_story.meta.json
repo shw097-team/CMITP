@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://hn.algolia.com/api/v1/search_by_date?query=deepseek%201214%20codex\u0026tags=story",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json",
+    "bytes":  9112,
+    "sha256":  "181a45d6e8bcaad0a2b662566ebf415249f922108ee16ab8fd9c987f05d74b61",
+    "body":  "hn.algolia.com_api_v1_search_by_date_query_deepseek_201214_20codex_tags_story.body",
+    "fetched_at":  "2026-12-26T17:59:47.0963718+08:00",
+    "elapsed_ms":  999,
+    "error":  null
+}

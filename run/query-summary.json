@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "QuerySummary",
+  "computed_from_ledgers": true,
+  "generated_at": "2026-12-26T10:21:43.877419+00:00",
+  "state_dir_ref": ".",
+  "ledger_count": 6,
+  "total_hits": 258,
+  "by_operation_status": {
+    "SUCCESS": 6
+  },
+  "by_retrieval_mode": {
+    "exact_lexical_ripgrep": 6
+  },
+  "queries": [
+    {
+      "ledger_ref": "searches/01-intent/query-ledger.json",
+      "query": "Minimum",
+      "scope_id": "cmitp-v010-source-docs",
+      "created_at": "2026-12-26T09:55:12.200116+00:00",
+      "operation_status": "SUCCESS",
+      "retrieval_mode": "exact_lexical_ripgrep",
+      "findings_total": 1,
+      "findings_truncated": true,
+      "findings_ref": null
+    },
+    {
+      "ledger_ref": "searches/02-provider/query-ledger.json",
+      "query": "OpenCode Go",
+      "scope_id": "cmitp-v010-source-docs",
+      "created_at": "2026-12-26T09:55:12.852864+00:00",
+      "operation_status": "SUCCESS",
+      "retrieval_mode": "exact_lexical_ripgrep",
+      "findings_total": 184,
+      "findings_truncated": true,
+      "findings_ref": null
+    },
+    {
+      "ledger_ref": "searches/03-risk/query-ledger.json",
+      "query": "DRAFT",
+      "scope_id": "cmitp-v010-source-docs",
+      "created_at": "2026-12-26T09:55:13.390726+00:00",
+      "operation_status": "SUCCESS",
+      "retrieval_mode": "exact_lexical_ripgrep",
+      "findings_total": 4,
+      "findings_truncated": true,
+      "findings_ref": null
+    },
+    {
+      "ledger_ref": "searches/04-native/query-ledger.json",
+      "query": "Code Mode",
+      "scope_id": "cmitp-v010-source-docs",
+      "created_at": "2026-12-26T09:55:13.956972+00:00",
+      "operation_status": "SUCCESS",
+      "retrieval_mode": "exact_lexical_ripgrep",
+      "findings_total": 57,
+      "findings_truncated": true,
+      "findings_ref": null
+    },
+    {
+      "ledger_ref": "searches/05-discussion-source/query-ledger.json",
+      "query": "15966",
+      "scope_id": "cmitp-v010-source-docs",
+      "created_at": "2026-12-26T09:55:14.520119+00:00",
+      "operation_status": "SUCCESS",
+      "retrieval_mode": "exact_lexical_ripgrep",
+      "findings_total": 7,
+      "findings_truncated": true,
+      "findings_ref": null
+    },
+    {
+      "ledger_ref": "searches/06-scope/query-ledger.json",
+      "query": "MVP-first",
+      "scope_id": "cmitp-v010-source-docs",
+      "created_at": "2026-12-26T09:55:15.066364+00:00",
+      "operation_status": "SUCCESS",
+      "retrieval_mode": "exact_lexical_ripgrep",
+      "findings_total": 5,
+      "findings_truncated": true,
+      "findings_ref": null
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

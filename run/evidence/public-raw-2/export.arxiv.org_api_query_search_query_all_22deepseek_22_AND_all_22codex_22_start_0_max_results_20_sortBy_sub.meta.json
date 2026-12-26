@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22deepseek%22+AND+all:%22codex%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  55925,
+    "sha256":  "337302e72cc6b1904b81382a6b2a810a3922834288629a9494be0d6b3e93bfb0",
+    "body":  "export.arxiv.org_api_query_search_query_all_22deepseek_22_AND_all_22codex_22_start_0_max_results_20_sortBy_sub.body",
+    "fetched_at":  "2026-12-26T17:59:49.0045449+08:00",
+    "elapsed_ms":  824,
+    "error":  null
+}

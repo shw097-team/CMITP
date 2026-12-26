@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://www.youtube.com/results?search_query=DeepSeek+V4.1+Flash+1214+Codex",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html; charset=utf-8",
+    "bytes":  1568258,
+    "sha256":  "09f121f085be3137c855e698c05941f61d590b3aee4da123e99a92964e7281ee",
+    "body":  "www.youtube.com_results_search_query_DeepSeek_V4.1_Flash_1214_Codex.body",
+    "fetched_at":  "2026-12-26T17:59:46.0944930+08:00",
+    "elapsed_ms":  4450,
+    "error":  null
+}

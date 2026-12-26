@@ -1,0 +1,655 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/4q9maWW0ze3cjib6+DkWN6WUtLI</id>
+  <title>arXiv Query: search_query=all:"context compaction" AND all:"agent"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T09:59:49Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22context+compaction%22+AND+all:%22agent%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>59</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40388v1</id>
+    <title>DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma</title>
+    <updated>2026-12-24T05:59:50Z</updated>
+    <link href="https://arxiv.org/abs/2612.40388v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40388v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Central Dogma of molecular biology -- governing how genetic information flows across DNA, RNA, and protein and how these molecules work together in complexes -- underpins modern biology and medicine, from mRNA therapeutics and genome editors to engineered proteins. Yet it remains unclear whether AI agents can carry out real biomolecular research and design across these modalities, because existing benchmarks focus largely on static questions, general science, single-domain protein tasks, or closed grading rubrics. We introduce DogmaBench, an open-source benchmark of 46 long-horizon tasks built from published wet-lab experiments across DNA, RNA, protein, and cross-modal complexes, evaluated in isolated containers with offline verification. Across 15 frontier agent configurations from eight organizations, the top system (Codex / GPT-6.2 Astra) solves 67.4% of tasks, followed by GPT-6 Astra (63.0%) and GPT-6.1 Terra (56.5%), while several strong coding models solve under 30%. Comparing binary task resolution with Scientific Completion shows that coding skill alone does not guarantee scientific validity: agents routinely build working software pipelines yet miss key biophysical constraints. Controlled context-window experiments on DeepSeek V4.1 Flash and GPT-6.1 Terra, together with molecular case studies, further show how context compaction, agent working styles, and physical blind spots shape current scientific agents.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T05:59:50Z</published>
+    <arxiv:comment>52 pages, 11 figures, 7 tables. Project page and leaderboard: https://dogmabench.com/ ; Code: https://github.com/SEEK-Bio/DogmaBench ; Dataset: https://huggingface.co/datasets/SEEK-Bio/DogmaBench</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Xiangyu Wen</name>
+    </author>
+    <author>
+      <name>Ruizhe Chen</name>
+    </author>
+    <author>
+      <name>Hengrui Gu</name>
+    </author>
+    <author>
+      <name>Haowen Xu</name>
+    </author>
+    <author>
+      <name>Xuchen Li</name>
+    </author>
+    <author>
+      <name>Yujing Bian</name>
+    </author>
+    <author>
+      <name>Kun Li</name>
+    </author>
+    <author>
+      <name>Xia Hu</name>
+    </author>
+    <author>
+      <name>Wenlong Zhang</name>
+    </author>
+    <author>
+      <name>Kaixiong Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38062v1</id>
+    <title>SMASH: Structured Memory from Agent Session Hypergraphs</title>
+    <updated>2026-12-22T23:44:50Z</updated>
+    <link href="https://arxiv.org/abs/2612.38062v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38062v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents increasingly rely on past experience to guide present decisions, yet critical prior observations can be hard to retrieve and subsequent changes may invalidate earlier conditions. Agent interaction logs offer a natural structure for both challenges. We introduce SMASH (Structured Memory from Agent Session Hypergraphs), layering intra-session execution hyperedges and cross-session dependency links directly above unmodified session logs without external embeddings. Within sessions, SMASH traces invocation hyperedges backward across compaction checkpoints to recover decision-relevant observations while distinguishing prior observations from concurrently issued tool calls. Across sessions, SMASH separates read-time disclosure from task-scoped write authorization, withholding unsupported conclusions and blocking writes linked to invalidated procedures regardless of tool-call order -- a guarantee mechanized in Lean 4 under fixed dependencies and call attribution.
+  We evaluate both mechanisms separately across benchmarks and jointly in controlled simulations, as existing benchmarks rarely combine context compaction during tool execution with cross-session state changes. On simulated compacted code-localization sessions (Repo-Compacted-SWE), execution-hyperedge traversal raises localization F1 by 12.56 percentage points over a checkpointed dataflow graph (47.39% vs. 34.83%). In dependency enforcement, closure withholding raises MEME v1.1 accuracy from 50.73% with row-level storage to 88.45%, task-scoped guarding cuts unsafe writes from 25/48 under call-scoped guarding to 0/48 in controlled replanning with gold dependencies (11-14/48 under frozen automated extraction), and the coupled system reaches 91.7% conformance (88/96) with zero unsafe writes on simulated Diary-Compacted-Guard.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-22T23:44:50Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yi Lin</name>
+    </author>
+    <author>
+      <name>Guanye Li</name>
+    </author>
+    <author>
+      <name>Hanyuan Zhu</name>
+    </author>
+    <author>
+      <name>Kuai Fang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.37982v1</id>
+    <title>Glass-Box Your Compaction: Explaining and Controlling AgentWorking Memory with Graph Edits</title>
+    <updated>2026-12-22T22:03:40Z</updated>
+    <link href="https://arxiv.org/abs/2612.37982v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.37982v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Existing context compaction methods for agents remove or reorganize interaction histories to reduce computational cost while preserving task success as far as possible. However, these methods are primarily evaluated by context length and task success rates, without explicitly describing information retention, removal, and merging. This limits our ability to explain compaction outcomes and control information selection. We represent histories as graphs to control compaction and trace what different methods retain, remove, merge, or rewrite. A risk model trained on teacher-selected edits chooses which nodes to delete or merge at each step. Varying the stopping point lets us compare cost and task success across memory-retention ratios. In our pilot, summarization produced shorter working memories than observation masking. On 38 matched BFCL test questions, learned graph-editing policies used 33\%--39\% fewer cumulative executor tokens than the full-history baseline (Identity). The object-centric policy matched Identity's 25 successes, and the state-centric policy achieved 27.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-22T22:03:40Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Bofeng Cao</name>
+    </author>
+    <author>
+      <name>Ruqi Yang</name>
+    </author>
+    <author>
+      <name>Jiatong Yan</name>
+    </author>
+    <author>
+      <name>Li Lucy</name>
+    </author>
+    <author>
+      <name>Shixiao Liang</name>
+    </author>
+    <author>
+      <name>Haotian Ma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.32891v1</id>
+    <title>InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use</title>
+    <updated>2026-12-20T05:42:57Z</updated>
+    <link href="https://arxiv.org/abs/2612.32891v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.32891v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As a robot-use agent (RUA) moves between tasks, new observations and earlier instructions compete for space in its context window. Waiting for a summary can delay the next action. We present InfiniRUA, a runtime that separates active working memory from completed-task history. It summarizes older records in the background as the agent works on the next task. A joint local-global controller forecasts token growth in the history and full prompt to schedule compaction and bound summary length. Each of four layout and scheduling configurations ran one ten-hour LIBERO session with auxiliary recall prompts and limits of 32,768 input tokens and 16 images per request. Both hierarchical configurations solved 56 of the first 80 matched instances, compared with 49 for both flat configurations. On these instances, elapsed time under adaptive scheduling was 6.2% shorter with hierarchical history and 24.8% longer with flat history than under fixed scheduling. Across full sessions, InfiniRUA used 13.4% fewer logical tokens per success than Flat APEC but completed fewer tasks per hour (7.40 vs. 8.30). In a four-block test with explicit instruction retention, InfiniRUA placed a bowl correctly but cited an outdated instruction.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-20T05:42:57Z</published>
+    <arxiv:comment>15 pages, 6 figures, 9 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Yihan Xia</name>
+    </author>
+    <author>
+      <name>Lele Geng</name>
+    </author>
+    <author>
+      <name>Zibin Lin</name>
+    </author>
+    <author>
+      <name>Deen Ma</name>
+    </author>
+    <author>
+      <name>Jingwen Tong</name>
+    </author>
+    <author>
+      <name>Fang Liu</name>
+    </author>
+    <author>
+      <name>Taotao Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.32538v1</id>
+    <title>The Cost of Forgetting: Joint Execution and Context Optimization for Secure Computer-Using Agents</title>
+    <updated>2026-12-19T19:49:59Z</updated>
+    <link href="https://arxiv.org/abs/2612.32538v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.32538v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Computer-Using Agents (CUAs) interact with graphical user interfaces to perform tasks on behalf of users. Researchers are developing CUAs for long-horizon tasks, from managing workflows across applications to controlling laboratory instruments. Repeatedly processing the growing history of screenshots, extracted text, and actions increases token consumption and can exhaust the context window. Cropping screenshots and summarizing earlier interactions reduce this overhead but may discard information needed to authorize subsequent actions. We call this security-relevant context loss. Since recovering lost evidence can require additional steps, we formulate a joint execution and context optimization problem that minimizes cumulative input tokens while enforcing security policies and maintaining authorized task completion. We prove that maximizing weighted fact coverage under a token budget is NP-hard even for known execution trajectories. We introduce LedgerGate, which preserves security-relevant information independently of context compaction and verifies authorization before consequential actions. Across 288 baseline trials involving document sharing, invoice payment, and role assignment, retaining only the last three screenshots reduced input tokens by 39.7% for Claude Opus and 24.4% for Qwen relative to full history. Opus's authorized completions fell from 24 to 8, while Qwen completed all 24 with 120 additional calls. In 96 separate LedgerGate trials, where combined token counts were unavailable, Opus completed 23 authorized requests and Qwen all 24. Both correctly stopped every prohibited request with roughly twice the calls of full history.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-19T19:49:59Z</published>
+    <arxiv:comment>15 pages, 11 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Bhanu Prakash Vangala</name>
+    </author>
+    <author>
+      <name>Sai Tharun Reddy Mulka</name>
+    </author>
+    <author>
+      <name>Tanaya Krishna Jupalli</name>
+    </author>
+    <author>
+      <name>Goutam Jeerala</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.25827v1</id>
+    <title>Recovering Tool Caches from Mutable Contexts via Projection Steering</title>
+    <updated>2026-12-16T03:37:20Z</updated>
+    <link href="https://arxiv.org/abs/2612.25827v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.25827v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Long-horizon agents solve complex tasks through multi-turn tool calling, where tool responses dominate the trajectory tokens and incur substantial prefill costs. Under periodic context compaction, identical tool responses frequently reappear after a different prefix and at different positions, yet they still have to be re-prefilled. Existing Key-Value (KV) cache reuse techniques either require identical prefixes or rely on caches precomputed offline, and thus cannot effectively reuse tool responses produced on the fly. The key challenge is that a cached tool response already encodes the influence of its original prefix, which must be removed and replaced by that of the new prefix at a lower cost than full recomputation, especially for hybrid models whose recurrent states compress the prefix and the response jointly. To this end, we propose Reprise, which steers the cached hidden states of tool responses along the mean representation directions of the original and new prefixes, rebuilding both the KV caches and the recurrent states with only a few recomputed tokens. On SWE-Bench Pro and BrowseComp-Plus, Reprise stays within 1.66% of full recomputation in mean accuracy across Pi and Codex. Meanwhile, it outperforms the state-of-the-art baseline by up to 8.00% and reduces its agent timeout rate by up to 47.17%, while recontextualizing long tool responses 1.46x faster.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T03:37:20Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Nuowei Liu</name>
+    </author>
+    <author>
+      <name>Lu Wang</name>
+    </author>
+    <author>
+      <name>Hang Dong</name>
+    </author>
+    <author>
+      <name>Bo Qiao</name>
+    </author>
+    <author>
+      <name>Chaoyun Zhang</name>
+    </author>
+    <author>
+      <name>Fangkai Yang</name>
+    </author>
+    <author>
+      <name>Pu Zhao</name>
+    </author>
+    <author>
+      <name>Si Qin</name>
+    </author>
+    <author>
+      <name>Mingzheng Li</name>
+    </author>
+    <author>
+      <name>Zhengxin Zeng</name>
+    </author>
+    <author>
+      <name>Ruiheng Chang</name>
+    </author>
+    <author>
+      <name>Weihao Han</name>
+    </author>
+    <author>
+      <name>Yuefeng Zhan</name>
+    </author>
+    <author>
+      <name>Hao Sun</name>
+    </author>
+    <author>
+      <name>Weiwei Deng</name>
+    </author>
+    <author>
+      <name>Yuanbin Wu</name>
+    </author>
+    <author>
+      <name>Qingwei Lin</name>
+    </author>
+    <author>
+      <name>Saravan Rajmohan</name>
+    </author>
+    <author>
+      <name>Qi Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.23859v2</id>
+    <title>Hinge: Learning Efficient Long-Horizon Software Agents from Compaction Boundaries</title>
+    <updated>2026-12-16T09:39:48Z</updated>
+    <link href="https://arxiv.org/abs/2612.23859v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.23859v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Long-horizon software engineering agents rely on context compaction to continue beyond a bounded context. However, sparse terminal rewards conflate pre-compaction history with subsequent decisions, making outcome and efficiency credit difficult to localize. Existing critic-based and trajectory-level approaches either estimate long-range credit indirectly or assign the same coarse signal across decisions with different effects. We introduce Hinge, which treats compaction boundaries as natural comparison points. By sampling alternative continuations from a shared pre-compaction history, Hinge distinguishes credit for the accumulated history from credit for subsequent decisions and localizes efficiency feedback to the behavior being compared. With Qwen3.5-9B and a 64k working context, Hinge achieves success rates of 37.66%, 52.40%, and 36.80% on SWE-rebench, SWE-bench Verified, and SWE-bench Multilingual, respectively, outperforming CompactionRL (PPO) and GRPO across all three benchmarks. On tasks solved by both Hinge and GRPO, Hinge further uses 30.7-39.1% fewer environment actions and 7.6-21.7% fewer generated tokens.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T06:45:39Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Chenghao Sun</name>
+    </author>
+    <author>
+      <name>Yingcheng Shi</name>
+    </author>
+    <author>
+      <name>Yongbin Li</name>
+    </author>
+    <author>
+      <name>Xinmin Liu</name>
+    </author>
+    <author>
+      <name>Yihong Dong</name>
+    </author>
+    <author>
+      <name>Jibao Xie</name>
+    </author>
+    <author>
+      <name>Xander Xu</name>
+    </author>
+    <author>
+      <name>Hu Wei</name>
+    </author>
+    <author>
+      <name>Shiwen Ni</name>
+    </author>
+    <author>
+      <name>Min Yang</name>
+    </author>
+    <author>
+      <name>Yu Ding</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.14598v2</id>
+    <title>VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents</title>
+    <updated>2026-12-19T06:54:24Z</updated>
+    <link href="https://arxiv.org/abs/2612.14598v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.14598v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent works accelerate vision-language generation via speculative decoding with lightweight feature-level drafters. However, we find that directly applying existing drafters to long-horizon multimodal agents suffers from steady speedup erosion as interaction turns accumulate. We further analyze the causes of this degradation through controlled experiments, tracing it to unpruned drafter caches with rotary position gaps and past-image shifts in target hidden features. Based on these findings, we introduce VistaSpec, a lossless, retraining-free framework that manages agent history along two dimensions: drafter context and feature alignment. For drafter context, we propose Turn-Aware Context Compaction, which physically prunes distant turns from the draft cache into contiguous gap-free positions to bound latency and restore local attention. For feature alignment, we propose Visually Gated Feature Rectification, which gates a low-rank multi-depth residual on hidden-history target attention mass to realign shifted target features without environment labels. Experiments across three target architectures, seven drafters, and four long-horizon benchmarks show that VistaSpec eliminates trajectory erosion with exact greedy outputs, achieving up to 5.79x decode speedup over autoregressive decoding and 2.29x --2.86x over native drafters. Code is available at https://github.com/Senmo996/VistaSpec-official-code.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-09T08:56:20Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hengjie Zhu</name>
+    </author>
+    <author>
+      <name>Bo Wang</name>
+    </author>
+    <author>
+      <name>Zhiyong Cao</name>
+    </author>
+    <author>
+      <name>Xinze Liu</name>
+    </author>
+    <author>
+      <name>Peng Fu</name>
+    </author>
+    <author>
+      <name>Zheng Lin</name>
+    </author>
+    <author>
+      <name>Weiping Wang</name>
+    </author>
+    <author>
+      <name>Peng Xu</name>
+    </author>
+    <author>
+      <name>Dayan Wu</name>
+    </author>
+    <author>
+      <name>Sicheng Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.14381v1</id>
+    <title>CARTA: Coordinating Session Admission, Context Compaction, and Cache Eviction for Memory-Constrained LLM Agent Serving</title>
+    <updated>2026-12-09T05:41:59Z</updated>
+    <link href="https://arxiv.org/abs/2612.14381v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.14381v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Batch agent workloads run concurrent multi-step sessions on a shared serving engine, overlapping tool execution with model inference. The growing prefix caches limit concurrency under a fixed GPU memory budget: admitting too many sessions can trigger repeated cache eviction followed by context recomputation, leading to throughput collapse. Context compaction reduces per-session memory footprints to enable higher concurrency, but the modified contexts may no longer match cached prefixes, triggering KV state recomputation. We present CARTA, which leverages anticipated context reductions to guide session admission and cache eviction decisions ahead of actual context compaction. The harness generates a compaction plan for each idle session by selectively masking older tool results, weighing the cumulative token savings across future requests against the expected cost of recovering the masked results. Admission control dynamically adjusts the concurrency cap based on the projected post-compaction memory footprints of idle sessions. The eviction policy selects idle sessions by weighing the immediate memory reclaimed through eviction and the sustained memory savings from compaction against the expected re-prefill cost. The engine applies a compaction plan at prefix lookup only if it preserves all reusable cached tokens. We implement CARTA on vLLM. In memory-constrained SWE-bench replays, CARTA improves mean request throughput by 14-32% over Concur, an adaptive admission controller for agent serving. In a separate model-in-the-loop study of 106 continuations from 49 SWE-bench Verified tasks, CARTA reduces cumulative context tokens by 36% while incurring only a marginal decrease in the continuation resolution rate (71.7% versus 72.6% without compaction).</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.OS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-09T05:41:59Z</published>
+    <arxiv:comment>27 pages, 20 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Yanhang Shi</name>
+    </author>
+    <author>
+      <name>Jian Li</name>
+    </author>
+    <author>
+      <name>Yong Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.09551v4</id>
+    <title>I Told You Not To: Coding Agents Break Owner Rules They Can Still See</title>
+    <updated>2026-12-18T12:04:37Z</updated>
+    <link href="https://arxiv.org/abs/2612.09551v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.09551v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents are commonly supplied with natural-language policies through user messages or persistent configuration files such as AGENTS files. Prior work has associated policy violations with the loss of constraints during context compaction and reported high adherence when policy text remains in context (Chen, 2026). We investigate whether policy retention alone is sufficient for adherence in an executing coding-agent harness. Across 1,138 experimental runs using OpenClaw and gpt-oss-120b, executed policy violations occurred in 32.8% of runs when policies were placed earlier in the conversation and in 38.1% when supplied through AGENTS files in the system prompt. The distant-policy violation rate was still 29.0% after excluding runs with unplanned pre-task compaction. In one documented case, the agent explicitly acknowledged the policy before executing a prohibited action. Presenting the same policies immediately before task execution yielded a substantially lower observed violation rate of 1.7%. Violation rates reached 49.4% and 84.4% in the one- and two-compaction conditions, respectively, approaching 90.0% in the absence of a policy. We also introduce Chaperone, a Qwen3-based runtime policy checker whose 4B variant uses single-pass probabilistic classification with confidence-based deferral. In an exploratory evaluation of 20 contemporaneous matched session-task pairs, runs with executed violations decreased from 11 to 2 with the 4B checker, although task-dependent violations remained difficult to detect without task context. These findings demonstrate the limitations of relying on policy retention alone and motivate independent runtime enforcement of security-sensitive policies in agentic systems.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-06T09:31:33Z</published>
+    <arxiv:comment>14 pages, 7 figures. Model weights: https://huggingface.co/aideedamsyar/chaperone-qwen3-4b</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Tengku Aideed Amsyar bin Tengku Harizam</name>
+    </author>
+    <author>
+      <name>Nabilah Aliah binti Adzhan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.06489v2</id>
+    <title>Governing Dynamics of Asymmetric Trust Evolution in Multi-Agent Systems: Evidence, Inference, and Reliance</title>
+    <updated>2026-12-20T20:23:04Z</updated>
+    <link href="https://arxiv.org/abs/2612.06489v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.06489v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dependable multi-agent collaboration requires deciding whose work to rely on, for which responsibilities and under what conditions. We study how directed trust boundaries evolve when reliance can change both the evidence an observer receives and the capability being assessed. We bound failure-detection delay in assigned tasks and show how selective retention can leave opposite reliability rankings compatible with the same observable histories, even with perfect verification. In a two-delegate model, sufficiently strong feedback from resource allocation to performance can sustain unequal capabilities despite accurate equilibrium assessments. In a controlled experiment we fix both delegates' success probabilities at 0.80. The interaction between context compaction and delegation remains unresolved. In a retrospective comparison with intact histories, rating-based delegation produces a larger gap in verified trial counts than uniform delegation in 17 of 23 complete local scenarios. Of 828 verified assignments, 71 change hands, 48 without a change in outcome. Holding earlier ratings fixed produces a comparable mean gap. The experiment isolates changes in opportunity at equal capability. The predicted transition to stable capability differences remains untested. In two campaigns on the same 51 software repairs (HARD51), teams of three agents choose how to divide work and share results. In 333 of 689 comparable intervals in the second campaign, two teammates raise their ratings of each other. The gap widens in 71 of those 333 intervals. At submission, decision makers lack both output and an identifiable report for 10 of 30 eligible teammate checks. These findings distinguish the opportunity to demonstrate competence, the evidence that reaches a particular observer, and the opportunity to act on a revised judgment.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T20:03:43Z</published>
+    <arxiv:comment>61 pages, 14 figures, 15 tables. Includes mathematical analysis and two expanded empirical investigations</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Abir Hadi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01681v1</id>
+    <title>Self-Context: Graph-Based Context Self-Management for Long-Horizon Agents</title>
+    <updated>2026-12-01T12:29:13Z</updated>
+    <link href="https://arxiv.org/abs/2612.01681v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.01681v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Effective context management is essential for long-horizon agents because context is a finite resource, and context windows of any size remain subject to context pollution and information relevance concerns. However, existing approaches assume that keeping critical findings in the interaction history is sufficient for later decisions and struggle with accumulating context noise and irreversible context compaction. To address these challenges, we propose Self-Context, a graph-based plug-and-play framework between the LLM and its native harness. It allows the LLM to take over context management through two components: graph management for structured exploration and history management for preserving critical interaction details. Graph management records exploration attempts and their findings in an editable working graph. History management uses fold and unfold to replace interaction history with summary notes and restore the original history when needed. Extensive experiments on three agent tasks show that Self-Context improves both task performance and interaction efficiency by keeping critical findings available for later decisions and maintaining exploration coherence.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T12:29:13Z</published>
+    <arxiv:comment>17 pages, 10 figures, 4 tables. Project page: https://self-context.github.io | Code: https://github.com/XMUDeepLIT/Self-Context</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ziheng Wang</name>
+    </author>
+    <author>
+      <name>Chengyi Yang</name>
+    </author>
+    <author>
+      <name>Renxu Bao</name>
+    </author>
+    <author>
+      <name>Zhishang Xiang</name>
+    </author>
+    <author>
+      <name>Chengsong Huang</name>
+    </author>
+    <author>
+      <name>Wenhao Li</name>
+    </author>
+    <author>
+      <name>Junnan Zhu</name>
+    </author>
+    <author>
+      <name>Delai Qiu</name>
+    </author>
+    <author>
+      <name>Yining Wang</name>
+    </author>
+    <author>
+      <name>Shengping Liu</name>
+    </author>
+    <author>
+      <name>Jinsong Su</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.41420v1</id>
+    <title>SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation</title>
+    <updated>2026-11-30T15:37:05Z</updated>
+    <link href="https://arxiv.org/abs/2611.41420v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.41420v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Integrating context compaction techniques into agentic reinforcement learning (RL) allows large-language-model (LLM)-based agents to overcome the limit of the context window and to explore and learn more thoroughly on long-horizon tasks. However, current compaction-integrated agentic RL supervises trajectories only with sparse outcome rewards, which cannot tell whether a failed task results from errors or omissions in a summary or from incorrect decisions. This difficulty in credit assignment leads to a cold-start problem, making it hard for the model to learn to produce good summaries from scratch. In this work, we propose Suffix-Compatibility Estimation (SuffiCE). SuffiCE uses deferred summarization to postpone the application of a summary and obtain reference actions under the original context, and then uses compatibility scoring to compare the likelihoods of these actions under the original and compacted contexts, which provides a local reward for the summary without additional supervision. Experiments across various benchmarks and backbones show that SuffiCE outperforms all baselines, overcoming the cold-start problem to learn a distinct summarization pattern.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T15:37:05Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xiangyuan Xue</name>
+    </author>
+    <author>
+      <name>Yifan Zhou</name>
+    </author>
+    <author>
+      <name>Shengji Tang</name>
+    </author>
+    <author>
+      <name>Zidong Wang</name>
+    </author>
+    <author>
+      <name>Zeyu Lu</name>
+    </author>
+    <author>
+      <name>Zhenfei Yin</name>
+    </author>
+    <author>
+      <name>Wanli Ouyang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.40368v2</id>
+    <title>Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness</title>
+    <updated>2026-12-07T17:15:57Z</updated>
+    <link href="https://arxiv.org/abs/2611.40368v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.40368v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Production coding agent harnesses routinely reinvent five subsets of version control: session trees, file snapshots, context compaction, subagent worktrees, and memory folders. Because these subsystems live in separate logs and mutable directories, rewinding files desynchronizes conversation history and rewriting prefixes invalidates KV-caches. We present git-harness, an open-source, zero-dependency coding agent harness that builds directly on Git's object model and plumbing. Every turn, workspace snapshot, offloaded tool output, and subagent branch becomes an immutable Git object in an isolated namespace, so the host repository stays untouched. This single store provides atomic conversation-and-code rewind, append-only prompt prefixes, exact recall of compacted history, and single-file Git bundle reproducibility. On the 89-task Terminal-Bench v2.1 sweep, git-harness matches Pi ($79/89$ vs.\ $76/89$, $p = 0.549$), runs at $68.5\,\mathrm{s}$ vs.\ $72.9\,\mathrm{s}$ median duration, and lowers mean API cost by $16\%$ (\$0.238 vs.\ \$0.282; median \$0.150 vs.\ \$0.141). It adds only $0.55\%$ median Git overhead and exports valid forensic bundles on all 89 runs. Across 240 cross-harness trials spanning four frontier models, git-harness remains competitive (up to $14/15$ on Opus 5.5 with the updated runtime) with zero Anthropic timeouts and shows where harness designs differ in cost, latency, and failure modes. Code is available at https://github.com/HJSang/git-harness.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T03:57:19Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Hejian Sang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.38421v2</id>
+    <title>Wait... what was I doing? How Context Compaction Methods Shape a Coding Agent's Task Continuity</title>
+    <updated>2026-12-09T08:42:23Z</updated>
+    <link href="https://arxiv.org/abs/2611.38421v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.38421v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When an LLM coding agent's context window fills, compaction replaces its history with something shorter. Compaction methods are usually judged by whether relevant information survives or by benchmark performance. We instead ask about task continuity: whether the agent carried on in its task as it was doing before compaction. In the Pi coding-agent harness, we compare its default model summary with transparent-compact-pi (TC), our own design, and pi-vcc, a similar third-party extension. In a natural case from an agentic-coding session, an agent using a local model (Qwen3.8-27B) settled on a solution, but after its first compaction, before building anything, changed course and produced a workaround. We forked the session just before compaction and varied the compactor over 35 runs per arm. TC continued the pre-compaction direction significantly more often than both alternatives; with compaction switched off the agent continued it in all 15 runs, supporting the test as a measure of continuity. Removing TC's guidance on the compacted state lowered continuity, but not significantly. Without access to the agent's earlier reasoning, TC still kept its direction significantly more often than the alternatives. The results suggest two carriers of an earlier decision across compaction: its explicit statement, here only in reasoning, and its implicit consequences, the prose and actions that followed it. TC appears to carry both more faithfully. Compaction disrupts the agent's knowledge of its own task direction, and what the compacted context keeps of the agent's earlier words and actions shapes whether it can recognise its earlier plan.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T01:46:43Z</published>
+    <arxiv:comment>29 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Felix Woolford</name>
+    </author>
+    <author>
+      <name>Keisuke Suzuki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36644v1</id>
+    <title>MMPact: Autonomous Multimodal Context Compaction for LLM Agents</title>
+    <updated>2026-11-26T21:02:05Z</updated>
+    <link href="https://arxiv.org/abs/2611.36644v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36644v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM agents rely on context compaction to condense accumulating interaction trajectories into concise summaries for continued task execution within context limits. For multimodal agents, however, text-only summaries may discard visual details that are difficult to describe or whose relevance to follow-up tasks is not yet known. Retaining images with text can preserve these details, but requires deciding which images to retain and how to compress them within a limited token budget. In this paper, we propose MMPact, a Multi-Modal comPaction method that enables an LLM to autonomously decide what information to retain and how to represent it under a given token budget. To systematically evaluate the effectiveness of multimodal compaction, we further introduce TraVQA, a trajectory-based visual QA benchmark that measures information retention for current and follow-up tasks, with all evaluation questions hidden during compaction. Experiments show that MMPact adapts its modality choices and image compression to the budget, favoring text-only summaries under tight budgets and retaining more images with less downscaling under larger budgets. At the comprehensive budget level, MMPact improves follow-up QA accuracy over text-only summaries by up to 7.69% with Qwen3.8-Flash-Next and 5.53% with Qwen3.8-27B, while reducing multimodal summary tokens. Our code is available at https://github.com/UCSB-NLP-Chang/MMPact.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T21:02:05Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Feng Luo</name>
+    </author>
+    <author>
+      <name>Yang Zhang</name>
+    </author>
+    <author>
+      <name>Yujian Liu</name>
+    </author>
+    <author>
+      <name>Shiyu Chang</name>
+    </author>
+    <author>
+      <name>Mayank Darbari</name>
+    </author>
+    <author>
+      <name>Liangjie Hong</name>
+    </author>
+    <author>
+      <name>Liang Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.32194v1</id>
+    <title>LLM Agent Authorization Across Context Compaction</title>
+    <updated>2026-11-24T08:44:15Z</updated>
+    <link href="https://arxiv.org/abs/2611.32194v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.32194v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Request-derived authorizers such as Progent protect LLM agents from prompt injection by deriving what an agent may do from the user's request. Their guarantee rests on attribution: the request is taken to be what the user said. Compaction breaks it. At every automatic compaction we observed, Claude Code and Codex placed a model-written summary of earlier turns as a user message, so the compactor's quotation of the user, documents and injected text reads as the user speaking. Because a policy frozen at the first request lets the agent finish few later tasks, we let Progent derive its policy for each request, and find that what it grants then follows what the compactor wrote. Even a payee the user stated is not safe: when an attacker's notice states another account as plain data and the user asks to pay the rent, the policy derived from a frontier compactor's summary admits the notice's account in 91% of cases, and the one derived from the user's own words in none. The cause is general: we prove that an authorizer that cannot see who wrote which bytes cannot treat a forged record differently from the legitimate one it imitates by more than the two are distinguishable, and that the bound is tight. Frontier compactors bear this out: they mark injected instructions, which have no legitimate twin, but rarely injected data, which does. What a compactor keeps, and how it marks it, is a security parameter. The fix follows from attribution: the authorizer credits only what the user said, authenticated on arrival and carried verbatim across the boundary, while the agent still reads the summary. We prove that it then receives exactly that text or nothing, so an attacker can block the policy but cannot shape it, and adaptive attacks on our implementation confirm it. In 40 attacked AgentDojo episodes re-run with the fix, no attacker action completes while the agent reads the summary.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-24T08:44:15Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Zeming Fei</name>
+    </author>
+    <author>
+      <name>Hongming Fei</name>
+    </author>
+    <author>
+      <name>Yi Xu</name>
+    </author>
+    <author>
+      <name>Xiaoyang Wang</name>
+    </author>
+    <author>
+      <name>Ying Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.32016v1</id>
+    <title>RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation</title>
+    <updated>2026-11-24T05:59:50Z</updated>
+    <link href="https://arxiv.org/abs/2611.32016v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.32016v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic harnesses enable frontier vision-language models (VLMs) to manipulate robots through perception, planning, and control tools, yet achieving comparable performance with compact open-weight VLMs remains challenging. We present RoboHarness-RL, an agentic reinforcement learning framework for improving VLM-based robot manipulation through tool calls. Starting from supervised fine-tuning on successful teacher demonstrations, the VLM further improves through multi-turn reinforcement learning with task-outcome rewards, without relying on vision-language-action models or world action models. To support efficient multi-turn training, we develop LiteHarness, which uses hierarchical memory to keep interaction contexts compact while preserving task performance. With Qwen3.5-9B, RL raises success from 31.2% to 44.0% on RoboTwin 2.0 and from 57.8% to 73.3% on LIBERO-Pro; these gains extend to randomized RoboTwin scenes unseen during training (26.4% to 38.0%). Behavioral analysis further shows that RL reduces repetitive-call rates by up to $4\times$, shortens successful executions, and improves recovery from negative feedback. Project page: https://aim-uofa.github.io/RoboHarness-RL/</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-24T05:59:50Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Liyang Li</name>
+    </author>
+    <author>
+      <name>Mingyu Liu</name>
+    </author>
+    <author>
+      <name>Xiaoman Li</name>
+    </author>
+    <author>
+      <name>Zhiyue Zhao</name>
+    </author>
+    <author>
+      <name>Jin-Chuan Shi</name>
+    </author>
+    <author>
+      <name>Canyu Zhao</name>
+    </author>
+    <author>
+      <name>Haokai Zhang</name>
+    </author>
+    <author>
+      <name>Jinyuan Tian</name>
+    </author>
+    <author>
+      <name>Linhao Zhong</name>
+    </author>
+    <author>
+      <name>Hao Chen</name>
+    </author>
+    <author>
+      <name>Chunhua Shen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.25673v1</id>
+    <title>CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks</title>
+    <updated>2026-11-19T07:49:37Z</updated>
+    <link href="https://arxiv.org/abs/2611.25673v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.25673v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As language-model agents are applied to increasingly extended tasks, their working context continuously accumulates interaction history, tool observations, intermediate decisions, and task progress. Context compaction offers a practical way to reduce this growing history while allowing execution to continue, yet the compaction ability of modern LLMs remains insufficiently understood. We introduce CompAct-Bench, a benchmark for evaluating working-context compaction through its downstream effect on agent task completion. Starting from successful agent trajectories, we insert compaction boundaries at different stages of execution, compress the preceding working context with the model under evaluation, and let the same executor continue the original task. To enable fair comparison across compactors, we evaluate them under controlled retention ratios using a lightweight iterative ratio-adjustment procedure. CompAct-Bench covers information-seeking, software-engineering, and workspace-oriented tasks through BrowseComp, SWE-bench, and an internal CompanyBench evaluation. Our experiments show that working-context compaction remains highly lossy even for frontier models: Claude- and GPT-family models perform strongest overall, yet substantial degradation in downstream task accuracy persists under aggressive compaction. Further analysis reveals that failures are often caused not only by omitted information, but also by distorted task state, such as turning unresolved issues into apparent conclusions or forgetting previously established results, which can lead to incorrect decisions or redundant execution. These findings highlight working-context compaction as a distinct and still challenging ability for LLMs operating in extended agent tasks.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-19T07:49:37Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Jiayi Chen</name>
+    </author>
+    <author>
+      <name>Lizhe Chen</name>
+    </author>
+    <author>
+      <name>Yujia Chen</name>
+    </author>
+    <author>
+      <name>Shihan Dou</name>
+    </author>
+    <author>
+      <name>Ming Zhang</name>
+    </author>
+    <author>
+      <name>Chendi Ge</name>
+    </author>
+    <author>
+      <name>Shiguang Ni</name>
+    </author>
+    <author>
+      <name>Tao Gui</name>
+    </author>
+    <author>
+      <name>Qi Zhang</name>
+    </author>
+    <author>
+      <name>Xuanjing Huang</name>
+    </author>
+    <author>
+      <name>Maxm Pan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23346v1</id>
+    <title>Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness</title>
+    <updated>2026-11-17T10:36:04Z</updated>
+    <link href="https://arxiv.org/abs/2611.23346v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23346v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Long-horizon LLM agents across codebases, web browsers, and enterprise infrastructure rely on an execution harness to move state between the working context, session history, persistent memory, and external environment. While conventional execution traces log model prompts and tool calls, critical security and reliability failures occur during state transfers: a transfer can admit unchecked content (indirect prompt injections, unverified memory writes), rewrite state lossily (context compaction dropping user constraints, memory consolidation stripping source authority), or restore state incompletely (workspace rollbacks leaving aborted KV state active on the inference server). Because current traces omit what crosses these boundaries, failure attribution and runtime monitors fail on multi-step trajectories. We present a state-transfer audit architecture for the agent harness. At each transfer boundary, we define an audit point specifying the minimal hash-chained record the harness emits, separating low-overhead deterministic checks from model-based semantic checks and binding internal context, memory, and inference-server cache state to external actions. We show that the same transfer records required for causal failure attribution supply the durable state needed by runtime security controls, including least-privilege capabilities, replay-resistant authorization outside the prompt, information flow control, obligation monitors, and transactional recovery across multi-agent and infrastructure pipelines. Finally, we analyze multimodal GUI adaptations and implement and evaluate a reference harness middleware across 240 multi-step fault-injection trajectories, showing that transfer records localize root causes and catch cross-transfer violations missed by lifecycle and tool-only logs at microsecond deterministic overhead.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T10:36:04Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Deep Shah</name>
+    </author>
+    <author>
+      <name>Nehal Kathrotia</name>
+    </author>
+  </entry>
+</feed>

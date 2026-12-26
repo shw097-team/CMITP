@@ -1,0 +1,13 @@
+# Local cache / transient files
+run/.qmd-cache/
+run/.qmd-index/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Never commit local credentials if any are later created here
+*.secret
+*.token
+credentials.json
+auth.json

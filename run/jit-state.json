@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "kind": "OutcomeJitDag",
+  "created_at": "2026-12-26T09:54:30.424582+00:00",
+  "status": "IN_PROGRESS",
+  "brief_sha256": "2b07782455585ec2ee63c9330298a93670cd6647ee7f4066af66bfa7e667d740",
+  "brief_kind": "ResearchBrief",
+  "research_mode": "adaptive",
+  "outcome_contract": {
+    "schema_version": 1,
+    "kind": "OutcomeContract",
+    "objective": "CMITP v0.1.0 DeepSeek 1214 Native Tuning MVP 研究：以《方案》為主、《討論》為輔，整合本地 Codex 與 OpenCode Go 接入實況，以及 2026-12-15 至 2026-12-26 公開資料，完成工程評估、選型、風險分析與 AMBP 編制研究報告",
+    "language": "zh-Hant",
+    "research_mode": "adaptive",
+    "requested_dimensions": [
+      "tradeoffs",
+      "recommendation",
+      "evidence",
+      "limitations"
+    ],
+    "minimum_depth": "multi_lane",
+    "evidence_policy": {
+      "citations": "exact_readable_locator_and_excerpt",
+      "min_independent_origins_for_verified": 2,
+      "semantic_alignment_required_for_material_verified": true,
+      "semantic_alignment_if_absent": "NOT_PERFORMED",
+      "challenge_policy": "trigger_only",
+      "preserve_contrary_evidence": true,
+      "missing_source_is_not_zero_results": true
+    },
+    "budget_profile": {
+      "reference_baseline": "native",
+      "soft_multipliers": {
+        "wall": 1.5,
+        "total_tokens": 2.0
+      },
+      "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+      "token_allocation_targets": {
+        "core_reading_reasoning_report": 0.6,
+        "evidence_and_citations": 0.15,
+        "triggered_verification": 0.1,
+        "orchestration_and_artifacts_max": 0.1
+      },
+      "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+    },
+    "canonical_report": "research-report.md",
+    "required_sections": [
+      "summary",
+      "findings",
+      "evidence",
+      "limitations"
+    ],
+    "lazy_artifacts": [
+      "evidence-ledger.md",
+      "coverage-matrix.csv",
+      "source-manifest.json",
+      "reverse-audit.md",
+      "intent-quotes.md"
+    ],
+    "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+    "coverage_obligations": {
+      "requested_dimensions": [
+        "tradeoffs",
+        "recommendation",
+        "evidence",
+        "limitations"
+      ],
+      "source_inventory_required": true,
+      "later_or_contrary_sources_required": true,
+      "minimum_depth": "multi_lane",
+      "audit_thresholds": {
+        "min_locators": 12,
+        "min_distinct_source_files": 3,
+        "min_source_coverage_ratio": 0.25,
+        "strict_coverage_recommended": true,
+        "min_source_coverage_note": "ratio of referenced filenames to authorized source inventory; advisory heuristic, not proof of reading"
+      }
+    },
+    "dynamic_dag": {
+      "controller": "ckrs jit-init / jit-advance / jit-status",
+      "executable": true,
+      "static_bundle_is_dag": false,
+      "nodes": [
+        {
+          "id": "O0",
+          "purpose": "corpus map and prompt obligations",
+          "trigger": "always"
+        },
+        {
+          "id": "O1",
+          "purpose": "parallel targeted retrieval",
+          "trigger": "always"
+        },
+        {
+          "id": "O2",
+          "purpose": "coverage outline across requested dimensions",
+          "trigger": "always"
+        },
+        {
+          "id": "O3",
+          "purpose": "deep read and cross-document synthesis",
+          "trigger": "always"
+        },
+        {
+          "id": "O4",
+          "purpose": "coverage gap check",
+          "trigger": "always"
+        },
+        {
+          "id": "O1b",
+          "purpose": "JIT targeted re-read on coverage gap",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O3b",
+          "purpose": "JIT gap synthesis then O4 recheck",
+          "trigger": "gap_detected",
+          "optional": true
+        },
+        {
+          "id": "O5",
+          "purpose": "material-claim provenance and evidence axes",
+          "trigger": "when_material_claims"
+        },
+        {
+          "id": "O6",
+          "purpose": "triggered challenge or independent check",
+          "trigger": "contrary_or_high_risk_or_decision_flip",
+          "optional": true
+        },
+        {
+          "id": "O7",
+          "purpose": "single canonical report finalization",
+          "trigger": "always"
+        },
+        {
+          "id": "O8",
+          "purpose": "coverage, citations, manifest, budget and consistency check",
+          "trigger": "always"
+        }
+      ]
+    },
+    "completion_criteria": [
+      "canonical report covers every requested dimension or records an explicit gap",
+      "run report-audit and resolve missing dimensions / coverage gaps before finalization",
+      "material findings bind to readable original locators and exact excerpts",
+      "material claims keep provenance, independence, semantic alignment and challenge distinct",
+      "coverage records HIT/NO_MATCH/unavailable/skipped honestly",
+      "limits, alternatives and contrary evidence are preserved",
+      "single canonical report is self-sufficient; lazy artifacts are materialized only when required",
+      "challenge runs only on trigger; semantic alignment is never claimed when NOT_PERFORMED"
+    ]
+  },
+  "requested_dimensions": [
+    "tradeoffs",
+    "recommendation",
+    "evidence",
+    "limitations"
+  ],
+  "canonical_report": "research-report.md",
+  "lazy_artifacts": [
+    "evidence-ledger.md",
+    "coverage-matrix.csv",
+    "source-manifest.json",
+    "reverse-audit.md",
+    "intent-quotes.md"
+  ],
+  "artifact_policy": "materialize_only_when_requested_or_gap_requires",
+  "budget_profile": {
+    "reference_baseline": "native",
+    "soft_multipliers": {
+      "wall": 1.5,
+      "total_tokens": 2.0
+    },
+    "hard_stop_policy": "stop_or_degrade_before_overrun; never invent telemetry",
+    "token_allocation_targets": {
+      "core_reading_reasoning_report": 0.6,
+      "evidence_and_citations": 0.15,
+      "triggered_verification": 0.1,
+      "orchestration_and_artifacts_max": 0.1
+    },
+    "enforcement": "ADVISORY_UNLESS_HOST_BUDGET_LEDGER_ENFORCED"
+  },
+  "budget_file_ref": null,
+  "nodes": {
+    "O0": {
+      "id": "O0",
+      "depends_on": [],
+      "purpose": "corpus map and prompt obligations",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": ""
+    },
+    "O1": {
+      "id": "O1",
+      "depends_on": [
+        "O0"
+      ],
+      "purpose": "parallel targeted retrieval",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": ""
+    },
+    "O2": {
+      "id": "O2",
+      "depends_on": [
+        "O1"
+      ],
+      "purpose": "coverage outline across requested dimensions",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": "coverage outline completed from four lanes"
+    },
+    "O3": {
+      "id": "O3",
+      "depends_on": [
+        "O2"
+      ],
+      "purpose": "deep read and cross-document synthesis",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": "deep read and cross-document synthesis completed"
+    },
+    "O4": {
+      "id": "O4",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "coverage gap check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "DONE",
+      "attempts": 2,
+      "evidence_refs": [],
+      "note": "coverage recheck complete; residual gaps recorded as empirical blockers, not fabricated"
+    },
+    "O5": {
+      "id": "O5",
+      "depends_on": [
+        "O3"
+      ],
+      "purpose": "material-claim provenance and evidence axes",
+      "trigger": "when_material_claims",
+      "budget_role": "evidence",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": "provenance classes, independent origins and NOT_PERFORMED semantic limits recorded in report"
+    },
+    "O6": {
+      "id": "O6",
+      "depends_on": [
+        "O4",
+        "O5"
+      ],
+      "purpose": "triggered challenge or independent check",
+      "trigger": "contrary_or_high_risk_or_decision_flip",
+      "budget_role": "triggered_verification",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": "triggered challenge found local counterexample: parallel catalog value cannot be copied without proof"
+    },
+    "O7": {
+      "id": "O7",
+      "depends_on": [
+        "O4",
+        "O5",
+        "O6"
+      ],
+      "purpose": "single canonical report finalization",
+      "trigger": "always",
+      "budget_role": "core_reading",
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": "single canonical report finalized after cross-comparison and triggered challenge"
+    },
+    "O8": {
+      "id": "O8",
+      "depends_on": [
+        "O7"
+      ],
+      "purpose": "coverage, citations, manifest, budget and consistency check",
+      "trigger": "always",
+      "budget_role": "orchestration",
+      "status": "READY",
+      "attempts": 0,
+      "evidence_refs": [],
+      "note": ""
+    },
+    "O1b": {
+      "id": "O1b",
+      "depends_on": [
+        "O4"
+      ],
+      "purpose": "JIT targeted re-read for reported coverage gaps",
+      "trigger": "gap_detected",
+      "budget_role": "core_reading",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": "targeted direct public read completed; two residual gaps require owner-authorized host/inference"
+    },
+    "O3b": {
+      "id": "O3b",
+      "depends_on": [
+        "O1b"
+      ],
+      "purpose": "JIT deep read/synthesis for coverage gaps, then O4 recheck",
+      "trigger": "gap_detected",
+      "budget_role": "core_reading",
+      "optional": true,
+      "status": "DONE",
+      "attempts": 1,
+      "evidence_refs": [],
+      "note": "gap-aware cross-comparison updated with explicit residual UNAVAILABLE items"
+    }
+  },
+  "triggered": true,
+  "gaps": [],
+  "gap_rounds": 1,
+  "artifacts": [
+    {
+      "path": "lanes/source_analysis.md",
+      "sha256": "cb6af51dcfa640003716c4619d263423b7cc080260907b8846bc51774574ed99",
+      "bytes": 38535,
+      "node": "O2",
+      "at": "2026-12-26T10:12:06.566307+00:00"
+    },
+    {
+      "path": "lanes/local_integration.md",
+      "sha256": "51e5e0bc13f20ed63daa2d7e4b541e6615188238dcd1f22149a402f2255a31dd",
+      "bytes": 26044,
+      "node": "O2",
+      "at": "2026-12-26T10:12:06.568302+00:00"
+    },
+    {
+      "path": "lanes/public_research_direct.md",
+      "sha256": "38eb521e9f313c6710b5861c2b06d73791594e0d0647a9a7e4ed8da113983316",
+      "bytes": 15609,
+      "node": "O2",
+      "at": "2026-12-26T10:12:06.569802+00:00"
+    },
+    {
+      "path": "cross-comparison.md",
+      "sha256": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+      "bytes": 16451,
+      "node": "O2",
+      "at": "2026-12-26T10:12:06.571798+00:00"
+    },
+    {
+      "path": "research-report.md",
+      "sha256": "21493e639887119d76187da151151a2d93edb4fb27cab696c73e40cec5ea36aa",
+      "bytes": 49693,
+      "node": "O3",
+      "at": "2026-12-26T10:12:06.959088+00:00"
+    },
+    {
+      "path": "cross-comparison.md",
+      "sha256": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+      "bytes": 16451,
+      "node": "O3",
+      "at": "2026-12-26T10:12:06.961093+00:00"
+    },
+    {
+      "path": "lanes/public_research_direct.md",
+      "sha256": "38eb521e9f313c6710b5861c2b06d73791594e0d0647a9a7e4ed8da113983316",
+      "bytes": 15609,
+      "node": "O1b",
+      "at": "2026-12-26T10:12:16.495473+00:00"
+    },
+    {
+      "path": "evidence/public-evidence.json",
+      "sha256": "9e2c8dbf502f2371987be0e77ea23077bc725dbaad763acf975f192db45e47ec",
+      "bytes": 22487,
+      "node": "O1b",
+      "at": "2026-12-26T10:12:16.506479+00:00"
+    },
+    {
+      "path": "cross-comparison.md",
+      "sha256": "6830b56abdeaa1b42719c7c77aee9e1bbb331e7a4fe17db5c31b703b9f90152c",
+      "bytes": 16451,
+      "node": "O3b",
+      "at": "2026-12-26T10:12:16.900209+00:00"
+    },
+    {
+      "path": "evidence/public-evidence.json",
+      "sha256": "9e2c8dbf502f2371987be0e77ea23077bc725dbaad763acf975f192db45e47ec",
+      "bytes": 22487,
+      "node": "O5",
+      "at": "2026-12-26T10:12:17.691403+00:00"
+    },
+    {
+      "path": "evidence/local-integration-evidence.json",
+      "sha256": "c78bbfb27399da41f7c1f0fd0dfbbb700f9c6f16c92b0d0d34f83113e2d4b0ef",
+      "bytes": 23450,
+      "node": "O5",
+      "at": "2026-12-26T10:12:17.693397+00:00"
+    },
+    {
+      "path": "report-audit.json",
+      "sha256": "5a36bef0ea8b450ce7ce088207b4761936676ce3016b64083c7df7ea10e5378c",
+      "bytes": 2183,
+      "node": "O5",
+      "at": "2026-12-26T10:12:17.695392+00:00"
+    },
+    {
+      "path": "verification/challenge/challenge-result.json",
+      "sha256": "e2948b9e6a7b50dafae370e0e48d8e08f2cafaf7119dffa1f1408f0505b6e18c",
+      "bytes": 3099,
+      "node": "O6",
+      "at": "2026-12-26T10:12:50.534237+00:00"
+    },
+    {
+      "path": "research-report.md",
+      "sha256": "21493e639887119d76187da151151a2d93edb4fb27cab696c73e40cec5ea36aa",
+      "bytes": 49693,
+      "node": "O7",
+      "at": "2026-12-26T10:12:50.976341+00:00"
+    },
+    {
+      "path": "delivery-manifest.json",
+      "sha256": "8c1c436c27c7a9e35b768e026b20b6d2d634ebe9df8bbd20ab81fbe837980d68",
+      "bytes": 51435,
+      "node": "O7",
+      "at": "2026-12-26T10:12:50.978336+00:00"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-26T09:56:20.858008+00:00",
+      "node": "O0",
+      "status": "DONE",
+      "note": "",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-26T09:56:21.260444+00:00",
+      "node": "O1",
+      "status": "DONE",
+      "note": "",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-26T10:12:06.571798+00:00",
+      "node": "O2",
+      "status": "DONE",
+      "note": "coverage outline completed from four lanes",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-26T10:12:06.961093+00:00",
+      "node": "O3",
+      "status": "DONE",
+      "note": "deep read and cross-document synthesis completed",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": false
+    },
+    {
+      "at": "2026-12-26T10:12:07.343152+00:00",
+      "node": "O4",
+      "status": "DONE",
+      "note": "gaps remain empirically UNAVAILABLE; targeted public/local reread performed",
+      "evidence_refs": [],
+      "gaps": [
+        "Hermes host binding",
+        "OpenCode Go effective capability and identity"
+      ],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-26T10:12:16.506479+00:00",
+      "node": "O1b",
+      "status": "DONE",
+      "note": "targeted direct public read completed; two residual gaps require owner-authorized host/inference",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-26T10:12:16.900209+00:00",
+      "node": "O3b",
+      "status": "DONE",
+      "note": "gap-aware cross-comparison updated with explicit residual UNAVAILABLE items",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-26T10:12:17.292727+00:00",
+      "node": "O4",
+      "status": "DONE",
+      "note": "coverage recheck complete; residual gaps recorded as empirical blockers, not fabricated",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-26T10:12:17.695392+00:00",
+      "node": "O5",
+      "status": "DONE",
+      "note": "provenance classes, independent origins and NOT_PERFORMED semantic limits recorded in report",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-26T10:12:50.534237+00:00",
+      "node": "O6",
+      "status": "DONE",
+      "note": "triggered challenge found local counterexample: parallel catalog value cannot be copied without proof",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": true
+    },
+    {
+      "at": "2026-12-26T10:12:50.978336+00:00",
+      "node": "O7",
+      "status": "DONE",
+      "note": "single canonical report finalized after cross-comparison and triggered challenge",
+      "evidence_refs": [],
+      "gaps": [],
+      "triggered": true
+    }
+  ],
+  "updated_at": "2026-12-26T10:12:50.978336+00:00",
+  "budget_snapshot": null,
+  "budget_blocked": false,
+  "next_actions": [
+    "O8"
+  ],
+  "required_missing": [
+    "O8"
+  ],
+  "pending_gap_closure": false
+}

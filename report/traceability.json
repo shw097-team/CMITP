@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPTraceabilityMatrix",
+  "mission_id": "cmitp-v0.1.0-ambp-research",
+  "revision": "2026.12.26-cmitp-v010-r1",
+  "note": "Each requirement maps to one or more acceptance criteria, work orders, executable tests, and expected receipts. Mapping is design-level; no receipt exists until execution.",
+  "counts": {
+    "requirements": 43,
+    "acceptance": 57,
+    "work_orders": 22
+  },
+  "rows": [
+    {
+      "req": "REQ-001",
+      "acceptance": [
+        "AC-001",
+        "AC-040",
+        "AC-048"
+      ],
+      "work_orders": [
+        "WO-010",
+        "WO-014",
+        "WO-022"
+      ],
+      "tests": "identity/manifest static check",
+      "receipts": [
+        "product-identity.json",
+        "release-gate.json"
+      ]
+    },
+    {
+      "req": "REQ-002",
+      "acceptance": [
+        "AC-001",
+        "AC-041"
+      ],
+      "work_orders": [
+        "WO-014",
+        "WO-018",
+        "WO-020"
+      ],
+      "tests": "dependency scan + AES regression",
+      "receipts": [
+        "static-ac.json",
+        "aes-regression.json"
+      ]
+    },
+    {
+      "req": "REQ-003",
+      "acceptance": [
+        "AC-003",
+        "AC-004",
+        "AC-041"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-009"
+      ],
+      "tests": "TOML/JSON schema + isolated profile readback",
+      "receipts": [
+        "schema-report.json",
+        "profile-readback.json"
+      ]
+    },
+    {
+      "req": "REQ-004",
+      "acceptance": [
+        "AC-009",
+        "AC-010",
+        "AC-049"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-011",
+        "WO-014"
+      ],
+      "tests": "process/listener inventory; only legacy router may pre-exist",
+      "receipts": [
+        "host-inventory.json",
+        "static-ac.json"
+      ]
+    },
+    {
+      "req": "REQ-005",
+      "acceptance": [
+        "AC-011",
+        "AC-036",
+        "AC-043"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-003",
+        "WO-018"
+      ],
+      "tests": "Go route/auth-reference preservation readback",
+      "receipts": [
+        "provider-inventory.json",
+        "model-identity-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-006",
+      "acceptance": [
+        "AC-022",
+        "AC-024",
+        "AC-025"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-016",
+        "WO-017"
+      ],
+      "tests": "separate Desktop and Hermes native task receipts; CLI is verification path only",
+      "receipts": [
+        "desktop-e2e.json",
+        "hermes-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-007",
+      "acceptance": [
+        "AC-005",
+        "AC-046"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-007",
+        "WO-010",
+        "WO-011"
+      ],
+      "tests": "requested model ID + Standard-only identity receipt",
+      "receipts": [
+        "model-identity-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-008",
+      "acceptance": [
+        "AC-002",
+        "AC-003"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-006",
+        "WO-008",
+        "WO-010"
+      ],
+      "tests": "donor isolated download/hash/manual review",
+      "receipts": [
+        "donor-lock.json",
+        "schema-report.json"
+      ]
+    },
+    {
+      "req": "REQ-009",
+      "acceptance": [
+        "AC-003",
+        "AC-012",
+        "AC-015",
+        "AC-016",
+        "AC-021",
+        "AC-044"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-007",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "capability intersection matrix + negative probes",
+      "receipts": [
+        "capability-contract.json",
+        "native-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-010",
+      "acceptance": [
+        "AC-012"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-009",
+        "WO-015"
+      ],
+      "tests": "real reasoning effort request/response and usage check",
+      "receipts": [
+        "model-identity-receipt.json",
+        "native-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-011",
+      "acceptance": [
+        "AC-020",
+        "AC-044"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "long-context compaction/handover oracle",
+      "receipts": [
+        "native-e2e.json",
+        "compaction-trace.json"
+      ]
+    },
+    {
+      "req": "REQ-012",
+      "acceptance": [
+        "AC-014"
+      ],
+      "work_orders": [
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "baseline fail -> apply patch -> tests pass",
+      "receipts": [
+        "native-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-013",
+      "acceptance": [
+        "AC-013",
+        "AC-015"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "multi-turn tool + code-mode search/read/edit/test/result trace",
+      "receipts": [
+        "capability-contract.json",
+        "native-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-014",
+      "acceptance": [
+        "AC-016",
+        "AC-017"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-008",
+        "WO-015"
+      ],
+      "tests": "same-turn multi-call trace + complete error/result oracle",
+      "receipts": [
+        "native-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-015",
+      "acceptance": [
+        "AC-021"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-018"
+      ],
+      "tests": "real parent-to-child delegation trace",
+      "receipts": [
+        "native-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-016",
+      "acceptance": [
+        "AC-018",
+        "AC-019",
+        "AC-020"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-016",
+        "WO-017"
+      ],
+      "tests": "cancel/interrupt/resume/compaction long-task sequence",
+      "receipts": [
+        "native-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-017",
+      "acceptance": [
+        "AC-005",
+        "AC-036",
+        "AC-043"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-009",
+        "WO-014",
+        "WO-019"
+      ],
+      "tests": "no Fast/free/paid fallback config+route audit",
+      "receipts": [
+        "static-ac.json",
+        "model-identity-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-018",
+      "acceptance": [
+        "AC-041"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-011"
+      ],
+      "tests": "read-only filesystem/process snapshot before/after inspect",
+      "receipts": [
+        "host-inventory.json",
+        "provider-inventory.json",
+        "readonly-proof.json"
+      ]
+    },
+    {
+      "req": "REQ-019",
+      "acceptance": [
+        "AC-042"
+      ],
+      "work_orders": [
+        "WO-011"
+      ],
+      "tests": "plan preflight masked diff, zero-write sentinel test",
+      "receipts": [
+        "plan-diff.json",
+        "readonly-proof.json"
+      ]
+    },
+    {
+      "req": "REQ-020",
+      "acceptance": [
+        "AC-003",
+        "AC-004",
+        "AC-041",
+        "AC-042"
+      ],
+      "work_orders": [
+        "WO-006",
+        "WO-008",
+        "WO-009",
+        "WO-012"
+      ],
+      "tests": "staged minimal apply/readback in isolated CODEX_HOME",
+      "receipts": [
+        "profile-readback.json",
+        "install-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-021",
+      "acceptance": [
+        "AC-008",
+        "AC-045"
+      ],
+      "work_orders": [
+        "WO-003",
+        "WO-011",
+        "WO-012",
+        "WO-014"
+      ],
+      "tests": "non-managed-field baseline diff",
+      "receipts": [
+        "baseline-receipt.json",
+        "install-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-022",
+      "acceptance": [
+        "AC-026"
+      ],
+      "work_orders": [
+        "WO-012",
+        "WO-020"
+      ],
+      "tests": "repeat install no-op/idempotence test",
+      "receipts": [
+        "lifecycle-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-023",
+      "acceptance": [
+        "AC-002",
+        "AC-040",
+        "AC-046"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-010"
+      ],
+      "tests": "lock source/hash/version completeness and identity fields",
+      "receipts": [
+        "donor-lock.json",
+        "cmitp.lock.json"
+      ]
+    },
+    {
+      "req": "REQ-024",
+      "acceptance": [
+        "AC-030",
+        "AC-049"
+      ],
+      "work_orders": [
+        "WO-013"
+      ],
+      "tests": "doctor positive + negative drift/listener/schema tests",
+      "receipts": [
+        "doctor-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-025",
+      "acceptance": [
+        "AC-027",
+        "AC-028",
+        "AC-029"
+      ],
+      "work_orders": [
+        "WO-013",
+        "WO-020"
+      ],
+      "tests": "failure and external-edit rollback/LKG drill",
+      "receipts": [
+        "lifecycle-receipt.json",
+        "rollback-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-026",
+      "acceptance": [
+        "AC-027",
+        "AC-029",
+        "AC-042"
+      ],
+      "work_orders": [
+        "WO-012",
+        "WO-013",
+        "WO-020"
+      ],
+      "tests": "stage/apply/readback interruption injection",
+      "receipts": [
+        "journal.json",
+        "rollback-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-027",
+      "acceptance": [
+        "AC-035",
+        "AC-045"
+      ],
+      "work_orders": [
+        "WO-003",
+        "WO-011",
+        "WO-014",
+        "WO-020"
+      ],
+      "tests": "sentinel secret redaction + public tree scan",
+      "receipts": [
+        "secret-scan.json",
+        "static-ac.json"
+      ]
+    },
+    {
+      "req": "REQ-028",
+      "acceptance": [
+        "AC-006",
+        "AC-043"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-003",
+        "WO-014"
+      ],
+      "tests": "auth-reference/config digest preservation diff",
+      "receipts": [
+        "baseline-receipt.json",
+        "static-ac.json"
+      ]
+    },
+    {
+      "req": "REQ-029",
+      "acceptance": [
+        "AC-007"
+      ],
+      "work_orders": [
+        "WO-014",
+        "WO-018"
+      ],
+      "tests": "sandbox/approval policy diff",
+      "receipts": [
+        "static-ac.json",
+        "aes-regression.json"
+      ]
+    },
+    {
+      "req": "REQ-030",
+      "acceptance": [
+        "AC-022",
+        "AC-023",
+        "AC-024",
+        "AC-025"
+      ],
+      "work_orders": [
+        "WO-015",
+        "WO-016",
+        "WO-017"
+      ],
+      "tests": "Desktop + Hermes host-native E2E; CLI is separate verification path",
+      "receipts": [
+        "desktop-e2e.json",
+        "hermes-e2e.json",
+        "cli-e2e.json"
+      ]
+    },
+    {
+      "req": "REQ-031",
+      "acceptance": [
+        "AC-031",
+        "AC-032",
+        "AC-033"
+      ],
+      "work_orders": [
+        "WO-018"
+      ],
+      "tests": "AES/CKRS/PA-ASES regression oracle",
+      "receipts": [
+        "aes-regression.json"
+      ]
+    },
+    {
+      "req": "REQ-032",
+      "acceptance": [
+        "AC-034",
+        "AC-037",
+        "AC-038",
+        "AC-039"
+      ],
+      "work_orders": [
+        "WO-004",
+        "WO-019"
+      ],
+      "tests": "pre-registered paired A/B on real tasks + all-attempt accounting",
+      "receipts": [
+        "baseline-results.json",
+        "gain-report.json",
+        "gain-raw-attempts.json"
+      ]
+    },
+    {
+      "req": "REQ-033",
+      "acceptance": [
+        "AC-026",
+        "AC-027",
+        "AC-028",
+        "AC-029"
+      ],
+      "work_orders": [
+        "WO-020"
+      ],
+      "tests": "independent install/recovery reproducibility drill",
+      "receipts": [
+        "lifecycle-receipt.json"
+      ]
+    },
+    {
+      "req": "REQ-034",
+      "acceptance": [
+        "AC-047"
+      ],
+      "work_orders": [
+        "WO-021"
+      ],
+      "tests": "existing AES Assurance exact-set receipt",
+      "receipts": [
+        "acceptance-report.json"
+      ]
+    },
+    {
+      "req": "REQ-035",
+      "acceptance": [
+        "AC-048"
+      ],
+      "work_orders": [
+        "WO-022"
+      ],
+      "tests": "all-gates conjunctive release decision receipt",
+      "receipts": [
+        "release-gate.json"
+      ]
+    },
+    {
+      "req": "D-REQ-01",
+      "acceptance": [
+        "AC-005",
+        "AC-041",
+        "AC-043",
+        "D-AC-01"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-009",
+        "WO-011",
+        "WO-012"
+      ],
+      "tests": "resolved binding completeness + unresolved fail-closed",
+      "receipts": [
+        "provider-inventory.json",
+        "profile-readback.json"
+      ]
+    },
+    {
+      "req": "D-REQ-02",
+      "acceptance": [
+        "AC-005",
+        "AC-036",
+        "AC-046",
+        "D-AC-02"
+      ],
+      "work_orders": [
+        "WO-002",
+        "WO-007",
+        "WO-010",
+        "WO-019"
+      ],
+      "tests": "alias role separation + Fast/Free rejection",
+      "receipts": [
+        "model-identity-receipt.json",
+        "static-ac.json"
+      ]
+    },
+    {
+      "req": "D-REQ-03",
+      "acceptance": [
+        "AC-030",
+        "AC-040",
+        "AC-046",
+        "D-AC-03"
+      ],
+      "work_orders": [
+        "WO-007",
+        "WO-010",
+        "WO-013",
+        "WO-021"
+      ],
+      "tests": "identity/documented-alias/drift receipt completeness",
+      "receipts": [
+        "model-identity-receipt.json",
+        "doctor-receipt.json"
+      ]
+    },
+    {
+      "req": "D-REQ-04",
+      "acceptance": [
+        "AC-026",
+        "AC-027",
+        "AC-029",
+        "AC-042",
+        "D-AC-04"
+      ],
+      "work_orders": [
+        "WO-011",
+        "WO-012",
+        "WO-013",
+        "WO-014",
+        "WO-020"
+      ],
+      "tests": "transaction journal + lock/conflict/interruption injection",
+      "receipts": [
+        "journal.json",
+        "rollback-receipt.json"
+      ]
+    },
+    {
+      "req": "D-REQ-05",
+      "acceptance": [
+        "AC-006",
+        "AC-035",
+        "AC-045",
+        "D-AC-05"
+      ],
+      "work_orders": [
+        "WO-003",
+        "WO-011",
+        "WO-014",
+        "WO-020"
+      ],
+      "tests": "sentinel secret, backup ACL, public evidence redaction",
+      "receipts": [
+        "secret-scan.json",
+        "static-ac.json"
+      ]
+    },
+    {
+      "req": "D-REQ-06",
+      "acceptance": [
+        "AC-034",
+        "AC-037",
+        "AC-038",
+        "AC-039",
+        "D-AC-06"
+      ],
+      "work_orders": [
+        "WO-004",
+        "WO-018",
+        "WO-019",
+        "WO-021"
+      ],
+      "tests": "pre-registration, stratified paired analysis, quality non-inferiority",
+      "receipts": [
+        "gain-report.json",
+        "acceptance-report.json"
+      ]
+    },
+    {
+      "req": "D-REQ-07",
+      "acceptance": [
+        "AC-030",
+        "AC-040",
+        "AC-048",
+        "D-AC-07"
+      ],
+      "work_orders": [
+        "WO-005",
+        "WO-007",
+        "WO-010",
+        "WO-013",
+        "WO-021"
+      ],
+      "tests": "version/schema change detection and re-qualification",
+      "receipts": [
+        "doctor-receipt.json",
+        "release-gate.json"
+      ]
+    },
+    {
+      "req": "D-REQ-08",
+      "acceptance": [
+        "AC-049",
+        "D-AC-08"
+      ],
+      "work_orders": [
+        "WO-001",
+        "WO-002",
+        "WO-011",
+        "WO-013",
+        "WO-014"
+      ],
+      "tests": "loopback PID/path/hash/user/commandline/listener negative tests; no-auth-to-untrusted-loopback",
+      "receipts": [
+        "loopback-trust-receipt.json",
+        "doctor-receipt.json"
+      ]
+    }
+  ]
+}

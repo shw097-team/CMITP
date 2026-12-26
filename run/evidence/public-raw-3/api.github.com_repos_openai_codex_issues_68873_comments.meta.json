@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api.github.com/repos/openai/codex/issues/68873/comments",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json; charset=utf-8",
+    "bytes":  11446,
+    "sha256":  "8e52aff517a65307c678b5b3ec8377ffbf1a1105ad271ef4a53e5fdf6f513962",
+    "body":  "api.github.com_repos_openai_codex_issues_68873_comments.body",
+    "fetched_at":  "2026-12-26T18:00:35.7543249+08:00",
+    "elapsed_ms":  372,
+    "error":  null
+}

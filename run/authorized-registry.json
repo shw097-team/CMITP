@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope_id": "cmitp-v010-source-docs",
+  "allowed_base": "C:/Projects/Agent_Workspace/CMITP_Workspace",
+  "roots": [
+    {
+      "root_id": "cmitp-plan",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached primary design plan",
+      "enabled": true,
+      "authorized": true,
+      "evidence_ref": "user-message:attached-plan",
+      "path": "source/CMITP v0.1.0_方案.md",
+      "kind": "authorized_attachment_primary"
+    },
+    {
+      "root_id": "cmitp-discussion",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached design discussion",
+      "enabled": true,
+      "authorized": true,
+      "evidence_ref": "user-message:attached-discussion",
+      "path": "source/CMITP v0.1.0_討論.md",
+      "kind": "authorized_attachment_supporting"
+    }
+  ]
+}

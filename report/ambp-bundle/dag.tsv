@@ -1,0 +1,23 @@
+task_id	depends_on	write_scope	expected
+WO-001		run/host-inventory	雙宿主唯讀盤點：binary/version/user/CODEX_HOME/profile/override，遮罩敏感值；CLI 僅列獨立驗證路徑，不新增第三正式宿主。
+WO-002		run/provider-inventory	現有 Go 路由盤點：canonical role→resolved provider/endpoint/auth 引用/代理依賴，含 host vs sandbox 判別與 loopback listener PID/path/hash/user/commandline。
+WO-003	WO-001,WO-002	run/baseline-receipt	凍結原始配置摘要、遮罩差異與可回復備份；不備份 auth 值至公開區。
+WO-004	WO-003	run/baseline-results	執行調校前真實工程基線與可得用量/耗時，作為 A/B 的 A。
+WO-005		run/donor-lock	隔離下載 DeepSeek v1.7.0 donor、保存 SHA-256、審查 script 與允許欄位，不執行。
+WO-006	WO-001,WO-005	run/schema-report	以目標 Codex 版本核對 catalog/profile schema、profile layer 與其他模型保留行為。
+WO-007	WO-002,WO-005	run/capability-contract	核對 Go 有效模型 ID、identity、Reasoning/Context/Tools/Parallel/CodeMode/Image 能力。
+WO-008	WO-006,WO-007	run/candidate-catalog	生成候選適配 Catalog；未證能力保守，不覆蓋其他模型。
+WO-009	WO-008	run/candidate-profile	生成 Native Profile 疊層工件，引用既有有效 provider 與自有 catalog。
+WO-010	WO-005,WO-008,WO-009	run/lock-manifest	建立版本鎖；正式發布不留必要版本/hash 空值，identity 無證據只能 DOCUMENTED_ALIAS。
+WO-011	WO-003,WO-010	run/readonly-tools	實作 inspect/plan 唯讀與遮罩差異，零寫入、零祕密；loopback listener trust preflight fail-closed。
+WO-012	WO-011	run/install	實作最小 install：優先零接觸 provider、stage/validate/readback；衝突停手。
+WO-013	WO-012	run/doctor-rollback	實作 doctor/rollback 與中斷/檔案鎖/外部修改衝突處理；測錯誤 listener/port 佔用/缺失與不明 loopback。
+WO-014	WO-013	run/static-ac	配置/安全/靜態 AC 與 sentinel secret、ACL、錯誤身分測試。
+WO-015	WO-014	run/cli-e2e	CLI Native E2E：真實隔離工作區的模型、工具、錯誤、取消、resume。
+WO-016	WO-014	run/desktop-e2e	Desktop 本機 Codex Native E2E 真實任務 receipt。
+WO-017	WO-015	run/hermes-e2e	Hermes 實際 Codex 接線 Native E2E；不得以 CLI shell 結果替代。
+WO-018	WO-015,WO-016,WO-017	run/regression	AES/CKRS/PA-ASES 必要能力回歸與其他模型回歸。
+WO-019	WO-004,WO-018	run/gain-report	預註冊分層交錯 A/B，計入全部失敗/重試/成本；至少一項可重現協作或效率增益且品質非劣。
+WO-020	WO-013,WO-019	run/lifecycle	獨立安裝/升級/中斷/rollback/LKG 可回復驗收。
+WO-021	WO-020	run/acceptance	由既有 AES Assurance 執行正式驗收，不借宿主結果。
+WO-022	WO-021	run/release-handoff	Release Grant/LKG 與 H&C handoff；未過閘門不得 RELEASED。

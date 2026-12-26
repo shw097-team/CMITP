@@ -1,0 +1,637 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3owtyr7tJ/U/D+31BcjiPhEt9tY</id>
+  <title>arXiv Query: search_query=all:"KV cache" AND all:"agent"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T09:59:51Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22KV+cache%22+AND+all:%22agent%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>425</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40534v1</id>
+    <title>TokenBox: Reusing Vision Tokens for Fast and Efficient VLM Serving</title>
+    <updated>2026-12-24T07:57:30Z</updated>
+    <link href="https://arxiv.org/abs/2612.40534v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40534v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-language models (VLMs) are increasingly deployed for video understanding, and the rise of video agents has made efficient VLM serving an important systems problem. With many concurrent users and agents, requests frequently re-read the same video frames, which makes reuse of earlier computation central to efficient serving. Existing serving systems do so with a KV cache, an embedding cache, or both. However, these caches scale poorly to many concurrent users, as they are too large to retain, difficult to reuse across prompts and models, and managed in isolation from each other. Vision tokens, in contrast, are small enough to retain for many users and reusable across prompts and models. We present TokenBox, a system that stores vision tokens alongside KV caches and serves VLM requests from both. TokenBox manages the two together, dividing storage capacity between them as the workload shifts and deciding, for each request, which KV caches to fetch and which to recompute from vision tokens. Integrated into vLLM and evaluated on four video workloads, TokenBox lowers the mean time to first token (TTFT) by up to 45.6% and sustains up to 1.9x the goodput of the best baseline, and it reaches the same hit rate with up to 7x less storage capacity.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T07:57:30Z</published>
+    <arxiv:comment>17 pages, 19 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Jinyeong Lim</name>
+    </author>
+    <author>
+      <name>Yunheon Lee</name>
+    </author>
+    <author>
+      <name>Hwijoon Lim</name>
+    </author>
+    <author>
+      <name>Sungjae Chung</name>
+    </author>
+    <author>
+      <name>Dongsu Han</name>
+    </author>
+    <author>
+      <name>Jaehong Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39343v1</id>
+    <title>FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving</title>
+    <updated>2026-12-23T15:26:31Z</updated>
+    <link href="https://arxiv.org/abs/2612.39343v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39343v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sparse selectors leave physical NVMe SSD random-read latency fully exposed on the decode critical path.
+  While continued pre-training systems hide SSD latency via a 1.5-layer post-attention (2-M) lookahead window and an 18 B/tok/layer single shared key head, we find that distilling such cross-head-collapsed keys onto a 100% frozen dense GQA backbone triggers a severe Minority Spike-Head Starvation Paradox: achieving 82.44% mean diffuse attention-mass recall while collapsing RULER-32K multi-needle retrieval to 46.0%.
+  We propose FlashAdapter-KV, which flips the compression axis to head-preserving cross-M-layer group-shared INT4 anchor latent keys, paired with zero-initialized Pre-RoPE signed w=4 soft-probe pooling, Complex Reduced-Rank Regression warm-started single-layer-graph Mass-KL distillation (50M tokens, zero backbone weight updates), and a GIL-free 4 KiB-aligned io_uring + O_DIRECT asynchronous SSD engine.
+  On frozen Qwen3-8B, FlashAdapter-KV matches the exact 18.0 B (M=4) and 34.0 B/tok/layer (M=2) resident index budgets while restoring 32K MK3 to 90.0% and 92.0%, leading all sparse baselines on RULER-128K (68.77%) and 32K Long-CoT AIME 2024/2025 (75.00% mean, suppressing 32K infinite-loop derailment), and scaling physical NVMe decoding to 81.38 tok/s at 128K B=32 (4.58x over SparDA-dagger) past the HBM OOM wall.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T15:26:31Z</published>
+    <arxiv:comment>17 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>YongShun Wang</name>
+    </author>
+    <author>
+      <name>Yong Ma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39090v1</id>
+    <title>StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render</title>
+    <updated>2026-12-23T13:31:00Z</updated>
+    <link href="https://arxiv.org/abs/2612.39090v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39090v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Interactive worlds must maintain deterministic state transitions under user input while synthesizing coherent, photorealistic video in real time. Purely neural world models offer flexible visual appearance, while struggling with exact geometry, physics, and persistent map consistency over long play sessions. Conventional game engines enforce executable rules and reliable state, though visual fidelity still relies on bespoke 3D assets and shaders. We present StreamRender-H3, a real-time interactive rendering framework that decouples world simulation from visual synthesis across a flat semantic map interface. A code game engine maintains maps, physics, collisions, and camera poses, sending semantic maps for every frame to a streaming video diffusion renderer fine-tuned from MiniMax-H3 Ref2VA. Visual appearance is controlled independently through a single opening reference image and a structured text prompt held fixed throughout the session. For real-time streaming generation, the renderer denoises each chunk bidirectionally inside a sliding window containing a persistent sink and recent history. We pre-train the model with teacher forcing, Resampling Forcing, and three-branch guidance fitting over text and semantic inputs, then apply streaming distribution matching distillation (DMD) with short-span native bidirectional critics so the deployed generator produces each chunk in two denoising steps. To remove decoding bottlenecks, we build Fast Causal H3 VAE through an automated coding-agent loop and kernel optimization, decoding two latent frames at 720p in 23.8ms on one NVIDIA GB200 GPU, a 13.7x speedup over the released decoder at 33.04dB PSNR. Served on Sol-Engine across eight GB200 GPUs with static-context KV caching, AdaLN projection caching, and Blackwell-tuned FlashAttention-4, the two-step diffusion renderer reaches 218ms per streaming step, achieving a 3.67x speedup over the...</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T13:31:00Z</published>
+    <arxiv:comment>Project Page: https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yanzuo Lu</name>
+    </author>
+    <author>
+      <name>Tian Ye</name>
+    </author>
+    <author>
+      <name>Yitong Li</name>
+    </author>
+    <author>
+      <name>Shuchen Xue</name>
+    </author>
+    <author>
+      <name>Haozhe Liu</name>
+    </author>
+    <author>
+      <name>Jiankang Deng</name>
+    </author>
+    <author>
+      <name>Song Han</name>
+    </author>
+    <author>
+      <name>Enze Xie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38927v1</id>
+    <title>Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving</title>
+    <updated>2026-12-23T11:53:49Z</updated>
+    <link href="https://arxiv.org/abs/2612.38927v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38927v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Efficiently provisioning GPUs for LLM serving requires understanding how much additional load a server can sustain while meeting service-level objectives (SLOs). However, serving performance is highly sensitive to even small fluctuations in request load near the capacity limit. In this paper, we investigate this sensitivity. For non-agentic serving, we develop an analytical model of decoding performance and show that active key-value (KV) cache demand grows superlinearly with request load. Consequently, a server can approach its capacity limit even when its GPU memory utilization is low. For agentic serving, we identify a more severe failure mode: metastability. We find that a temporary arrival burst can push the server to its KV storage capacity limit, triggering a performance collapse as prefix KV eviction forces subsequent calls to recompute their KV. The performance collapse can remain long after the burst ends due to a positive feedback loop. To prevent the metastability, we propose RampMeter. RampMeter estimates the expected KV demand for open sessions and controls the admission of new sessions to prevent KV storage capacity from being exhausted. Evaluations using two production agentic traces show that RampMeter prevents metastable collapse, restoring almost 90% of calls within their SLOs.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T11:53:49Z</published>
+    <arxiv:comment>18 pages, 23 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Euijun Chung</name>
+    </author>
+    <author>
+      <name>Jae Hyung Ju</name>
+    </author>
+    <author>
+      <name>Junhyeok Park</name>
+    </author>
+    <author>
+      <name>Moinuddin Qureshi</name>
+    </author>
+    <author>
+      <name>Hyesoon Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38356v1</id>
+    <title>Atrium: Toward Oracle-Level KV Cache Management</title>
+    <updated>2026-12-23T05:17:22Z</updated>
+    <link href="https://arxiv.org/abs/2612.38356v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38356v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic sessions resend their whole history every turn, so nearly all of a turn's input tokens were already processed in an earlier turn. In disaggregated LLM serving, prefill recomputes every input token whose key-value (KV) state is no longer cached. Throughput is therefore bounded by the cache hit rate, and the hit rate by how many distinct KV blocks the system keeps where prefill can read them. Existing caches do not manage the GPU and host memory of a system as one cache. An engine's cache is private to one server, a shared store behind the engines holds a running turn's KV two or three times, and decode GPUs discard the KV they have just received or keep it for their own instance. We observe that disaggregated serving already performs the data movement that an exclusive cache hierarchy needs, because it hands every prompt's KV from prefill to decode. Atrium makes the copy that decode receives the single main copy of each block, so storing a turn moves no bytes and a running request's KV is counted once. One directory places, demotes and evicts these copies across the HBM and host memory of both phases, and any prefill GPU reads them with one-sided transfers. We take as the goal the oracle bound, the hit rate of one cache with the system's KV capacity, reached with zero overhead, together with the throughput that prefill allows at that hit rate. On two engines and two NVL72 systems, the measured hit rate reached 99.1-100.0% of the oracle hit rate, and with decode saturated, Atrium changed the decode step time by less than 1%. On GB300 NVL72, the maximum throughput of TensorRT-LLM with Atrium was 1.48x that of TensorRT-LLM without Atrium. On Vera Rubin NVL72, the maximum throughput of SGLang with Atrium was 1.68x that of SGLang without Atrium.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T05:17:22Z</published>
+    <arxiv:comment>42 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Yangmin Li</name>
+    </author>
+    <author>
+      <name>Mingyuan Ma</name>
+    </author>
+    <author>
+      <name>Zheyu Fu</name>
+    </author>
+    <author>
+      <name>Yueying Li</name>
+    </author>
+    <author>
+      <name>Pantea Zardoshti</name>
+    </author>
+    <author>
+      <name>Balaram Buddharaju</name>
+    </author>
+    <author>
+      <name>Patrice Castonguay</name>
+    </author>
+    <author>
+      <name>Kaixi Matteo Chen</name>
+    </author>
+    <author>
+      <name>Pietro Cicotti</name>
+    </author>
+    <author>
+      <name>Kaunil Dhruv</name>
+    </author>
+    <author>
+      <name>Akhil Goel</name>
+    </author>
+    <author>
+      <name>Jacob Hinkle</name>
+    </author>
+    <author>
+      <name>Grace Ho</name>
+    </author>
+    <author>
+      <name>Peiheng Hu</name>
+    </author>
+    <author>
+      <name>Po-Han Huang</name>
+    </author>
+    <author>
+      <name>Chien-Chun Hung</name>
+    </author>
+    <author>
+      <name>Wonchan Lee</name>
+    </author>
+    <author>
+      <name>Kyle Liang</name>
+    </author>
+    <author>
+      <name>Julien Lin</name>
+    </author>
+    <author>
+      <name>Simeng Liu</name>
+    </author>
+    <author>
+      <name>Liqiang Lu</name>
+    </author>
+    <author>
+      <name>Ashwin Nanjappa</name>
+    </author>
+    <author>
+      <name>Zachary Patel</name>
+    </author>
+    <author>
+      <name>Rohith Reddy Rachala</name>
+    </author>
+    <author>
+      <name>Rajasi Saha</name>
+    </author>
+    <author>
+      <name>Alex Settle</name>
+    </author>
+    <author>
+      <name>Fan Shi</name>
+    </author>
+    <author>
+      <name>Iman Tabrizian</name>
+    </author>
+    <author>
+      <name>Jun Wan</name>
+    </author>
+    <author>
+      <name>Shu Wang</name>
+    </author>
+    <author>
+      <name>Xiao Wang</name>
+    </author>
+    <author>
+      <name>Yiqi Xue</name>
+    </author>
+    <author>
+      <name>Shu-Hao Yeh</name>
+    </author>
+    <author>
+      <name>Dongfeng Yu</name>
+    </author>
+    <author>
+      <name>Chulian Zhang</name>
+    </author>
+    <author>
+      <name>Guiju Zhang</name>
+    </author>
+    <author>
+      <name>Octi Zhang</name>
+    </author>
+    <author>
+      <name>Yanxin Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.37607v1</id>
+    <title>AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference</title>
+    <updated>2026-12-22T18:01:23Z</updated>
+    <link href="https://arxiv.org/abs/2612.37607v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.37607v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-agent large language model (LLM) systems frequently process messages generated by other agents. When agents share a model, the sender's key-value (KV) cache can be transferred to avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context. Moreover, the receiver may need only part of the message during decoding. KV handoff therefore poses two receiver-side resource decisions: where to spend recomputation and which transferred entries to keep in memory. We present AttuneKV, the first KV handoff method to study how to efficiently bring both receiver time to first token (TTFT) and memory below dense prefill. AttuneKV forwards only the first receiver-side token after the message, before any recomputation. Its layerwise attention ranks message positions for recomputation, while the attention-output change induced by removing each entry ranks positions for retention. The same observation supports both decisions without forwarding the incoming message positions for selection or maintaining a persistent KV reference pool. At 12,288 incoming tokens, AttuneKV achieves a 2.92x TTFT speedup over dense prefill, 1.45x over RelayCaching, and 1.12x over CacheBlend. It also reduces KV-handoff memory by 2.0x relative to dense prefill, CacheBlend, and RelayCaching (0.75 vs. 1.50 GiB of message KV), and it avoids the persistent anchor pool of KVCOMM, which occupies about 24 GiB. On a long-message workload of about 10K input tokens, it reaches 76.95% accuracy against 77.10% for dense prefill, and across math problem solving, broad-domain knowledge evaluation, and code generation, the largest drop relative to dense prefill is 3.56 pp.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-22T18:01:23Z</published>
+    <arxiv:comment>Accepted at ICLR 2027. Code: https://github.com/hungchun0201/attunekv-release</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hung-Chun Lin</name>
+    </author>
+    <author>
+      <name>Ching-Lun Tai</name>
+    </author>
+    <author>
+      <name>Cheng-Yeh Chen</name>
+    </author>
+    <author>
+      <name>Yuan-Hsiang Lu</name>
+    </author>
+    <author>
+      <name>Raghupathy Sivakumar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.35756v1</id>
+    <title>DemandKV: Learned Sparse Attention with Tiered KV Caching for LLM Serving</title>
+    <updated>2026-12-21T19:57:16Z</updated>
+    <link href="https://arxiv.org/abs/2612.35756v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.35756v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-turn LLM applications such as coding agents, tool-use workflows, and document assistants accumulate large key-value (KV) caches that routinely overflow GPU HBM. Offloading full KV histories to host DRAM provides ample capacity, but dense attention stalls on much slower PCIe links. Sparse attention can decouple active BF16 KV residency and PCIe traffic from context length, yet existing sparse methods lose accuracy on real multi-turn, coding, and agent tasks. We present DemandKV, a serving system that unites learned sparse attention on frozen weights with demand-paged host-GPU KV caching. DemandKV retains the complete KV history in host DRAM and keeps only a compact 68 B per-KV-head routing index per token in GPU HBM (6.6%-13.3% of BF16 KV). To preserve full accuracy without fine-tuning the model, the router models token meaning apart from relative position, allocates larger budgets to sensitive layers, and restores unselected background tokens using a running value mean. As adjacent decode steps reuse most active tokens, a small HBM hot cache serves most reads locally; GPU kernels fetch the few missed pages directly from host DRAM in parallel with compute, and reuse existing host prefixes in place without bulk HBM reloads. On 4x H200 GPUs across 27B to 109B hybrid, MoE, and dense models, DemandKV matches Full-KV macro-average accuracy across all five benchmarks, lifts SLO-compliant request capacity by up to 1.81x over HBM-only engines, and delivers 1.23x-3.39x higher goodput than SGLang-HiCache (4.4x-36.4x over vLLM-Offload).</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T19:57:16Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Chao Fei</name>
+    </author>
+    <author>
+      <name>Panos Kalnis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.35240v1</id>
+    <title>StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains</title>
+    <updated>2026-12-21T17:11:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.35240v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.35240v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large scale-up domains (e.g. NVIDIA's NVL72, AMD's Helios) are increasingly deployed for inference workloads, typically hosting multiple model replicas. Unfortunately, existing inference engines are designed so that each replica independently handles requests with no awareness of other replicas, storing duplicated model weights and KV cache. They also lack communication management in the scale-up domain, such as ensuring traffic priority or eliminating head-of-line blocking. We argue that, given the bandwidth between GPUs has significantly outpaced the memory capacity, inference engines should actively pool and deduplicate memory at rack scale by leveraging scale-up domain bandwidth between model replicas; and to do so efficiently, we need software-based management for concurrent communication. We present StarInfer, with three designs. First, StarInfer enables cross-replica cache fetching and accounts for prefix reuse whose required state remains available across replicas and their host memory. Second, we propose deadline-aware chunking to interleave concurrent transfers and minimize interference based on traffic readiness and deadlines. Third, the prefill replicas retain a different subset of model weights and rely on fetching missing layers from other replicas. We evaluate across a GB200 NVL16 rack and a GB300 NVL72 rack serving multiple replicas of DeepSeek-V3.2, GLM-5.3, Kimi K3 and Qwen3.8; StarInfer reaches up to 6.5x the peak throughput of the best host-memory baseline on long-document question answering and up to 3.5x on agentic coding traces.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T17:11:53Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Ziming Mao</name>
+    </author>
+    <author>
+      <name>Zhongjie Chen</name>
+    </author>
+    <author>
+      <name>Jiaxiang Yu</name>
+    </author>
+    <author>
+      <name>William X. Zheng</name>
+    </author>
+    <author>
+      <name>Yifan Qiao</name>
+    </author>
+    <author>
+      <name>Yang Zhou</name>
+    </author>
+    <author>
+      <name>Scott Shenker</name>
+    </author>
+    <author>
+      <name>Ion Stoica</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.35191v1</id>
+    <title>TreeChunk: Memory-Efficient Prefix-Tree Training via Chunked Backpropagation</title>
+    <updated>2026-12-21T16:50:18Z</updated>
+    <link href="https://arxiv.org/abs/2612.35191v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.35191v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic reinforcement learning (RL) and multi-turn rollout workloads generate batches of trajectories that share long prefixes, naturally forming prefix trees. While recent tree-attention kernels already achieve FlashAttention-level hardware utilization in both forward and backward passes, training directly on a full prefix tree still exceeds GPU memory because activations scale with the total unique tokens in the tree. To address this memory bottleneck with small, controllable overhead, we introduce TreeChunk, which generalizes chunked backpropagation to prefix trees and pairs it with a memory-aware dynamic programming (DP) planner. TreeChunk schedules variable-length DFS-ordered spans in reverse order, building shared ancestor KV caches once and releasing each branch's activations immediately after its gradients finish. Across real agentic RL rollout trees and four Qwen3 model scales (0.6B to 8B) under a unified GPU memory budget, TreeChunk achieves 7.76x-9.19x training speedup over dense sequence packing, 1.06x-1.24x over SplitTree, and 1.12x-1.35x over AReaL-DTA (Adaptive B), while incurring only 0.7%-1.9% extra prefix-forward time overhead.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T16:50:18Z</published>
+    <arxiv:comment>11 pages, 3 figures, 5 tables, 1 algorithm</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jiarui Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.34404v1</id>
+    <title>ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back</title>
+    <updated>2026-12-21T09:44:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.34404v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.34404v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLMs increasingly work as agents that call the model many times per task, and every call resends a growing history. Serving engines reuse the key-value (KV) cache of this history and extend the cache into host memory when GPU memory runs out. However, host memory is becoming scarce and costly. Replaying an agentic SWE-bench trace, we find two regimes. In the recompute regime, the working set of active sessions exceeds what the GPU and host tiers hold together, and recomputation severely degrades serving performance. In the reuse regime, the working set fits, and only the cost of stores and loads remains. We show that write-through, the default of most engines, makes the host tier inclusive of the GPU tier, so it enters the recompute regime with a smaller working set and needs up to twice the host memory of write-back to meet the same service-level objective (SLO). In the reuse regime, the two policies cost about the same. We then present ZipBack, a host KV tier that integrates lossless compression into write-back. ZipBack compresses and decompresses on the GPU with a fixed-length code, using the GPU idle time at each eviction and bounding the GPU resources that decompression takes. Even with compression, its stores and loads are faster than those of native SGLang, and its fixed-size slots let the host tier hold 1.4x as many tokens. ZipBack meets the SLO with 2-2.9x less host memory than write-through, while matching or exceeding the throughput of write-back in the reuse regime.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T09:44:09Z</published>
+    <arxiv:comment>11 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Chanyoung Moon</name>
+    </author>
+    <author>
+      <name>Jinwoo Jeong</name>
+    </author>
+    <author>
+      <name>Jeongseob Ahn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.34363v2</id>
+    <title>Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents</title>
+    <updated>2026-12-22T17:01:00Z</updated>
+    <link href="https://arxiv.org/abs/2612.34363v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.34363v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-agent large language model (LLM) services often share long contexts from one specialized model to another. Recomputing the receiver's key-value (KV) cache repeats prefix work, but existing state-of-the-art migration methods repair the cache only on the receiver and leave sender compute idle. We present Handoff, which co-schedules sender compute, network transfer, and receiver compute to achieve high-performance KV cache migration. At each layer, Handoff chooses direct KV reuse, sender-side projection, receiver-side projection, or receiver recomputation. Cache-Ready Operation Selection and Scheduling (CROSS) profiles unsafe choices, searches route assignments using measured costs, and validates complete plans end to end against a task-score gate. It returns the minimum-latency validated plan within the screened space under the profiled cost model. We implement Handoff on vLLM and evaluate it on a two-node cluster with 16 A100-80GB GPUs using nine model pairs from 0.5B to 70B parameters and 10 to 400 Gbps links. At 100 Gbps, Handoff reduces time to first token (TTFT) by up to 80.7% relative to the state-of-the-art methods. Across 21 cases spanning seven model pairs and three datasets, Handoff loses at most 2.1% in absolute task score, while KV projection weights use at most 0.04% of GPU memory.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T09:22:26Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Zixuan Chen</name>
+    </author>
+    <author>
+      <name>Haiping Wang</name>
+    </author>
+    <author>
+      <name>Yuxin Qi</name>
+    </author>
+    <author>
+      <name>Zirui Wan</name>
+    </author>
+    <author>
+      <name>Hao Wang</name>
+    </author>
+    <author>
+      <name>Hao Mei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.33167v1</id>
+    <title>Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling</title>
+    <updated>2026-12-20T11:49:07Z</updated>
+    <link href="https://arxiv.org/abs/2612.33167v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.33167v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic workloads powered by Large Language Models (LLMs) are becoming increasingly critical; however, their long contexts and concurrent executions generate massive key-value (KV) caches, imposing severe GPU memory pressure. To alleviate this bottleneck, hierarchical KV cache offloading and scheduling are imperative. Existing scheduling policies typically rely on request histories or agent importance, without fully distinguishing task-specific return behavior within the same tool. This semantic ambiguity can cause scheduling mismatches that underutilize hierarchical storage resources and degrade response latency. To bridge this gap, we propose Model as Inference Advisor (MIA), a novel inference system that leverages the LLM itself to expose performance-relevant task semantics as structured hints, enabling highly efficient hierarchical cache management. Experiments on Terminal-Bench demonstrate that MIA reduces mean time to first token (TTFT) and mean job completion time (JCT) by up to 28.7% and 9.1%, respectively, relative to the vLLM baseline.</summary>
+    <category term="cs.OS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-20T11:49:07Z</published>
+    <arxiv:primary_category term="cs.OS"/>
+    <author>
+      <name>Zewen Huang</name>
+    </author>
+    <author>
+      <name>Xiangwen Zhuge</name>
+    </author>
+    <author>
+      <name>Yingkun Hu</name>
+    </author>
+    <author>
+      <name>Zheng Yang</name>
+    </author>
+    <author>
+      <name>Yunhao Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.31832v2</id>
+    <title>Assay: Agents Propose, Code Disposes Large Gate-Guarded Autonomous Optimization of LLM Inference Throughput</title>
+    <updated>2026-12-22T14:54:36Z</updated>
+    <link href="https://arxiv.org/abs/2612.31832v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.31832v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents can now write GPU kernels that beat vendor libraries on isolated benchmarks, but a kernel that is faster in its harness is not necessarily faster inside a serving engine. While building this system, we saw kernels that were 1.10x faster in the harness cut end-to-end throughput by 55%, because one instruction form made the driver reserve 3 GiB of memory that would otherwise have held the KV cache. We present Assay, a system that raises the offline generation throughput of a model served by vLLM on one GPU and is designed to run unsupervised for weeks. Assay follows one rule: agents propose, code disposes. LLM agents choose what to try and produce candidates, kernels through an agentic evolutionary search and engine changes through a sandboxed optimizer agent, while deterministic code makes every measurement and every acceptance decision. Assay translates an end-to-end target into a time-weighted kernel speedup objective and validates candidates in a cheapest-first pipeline whose gates each answer an observed failure mode, from lost compiler fusion and hidden memory reservations to numerical drift and speedups produced by the candidate's own code. A sequential paired A/B test with a bar of 0.25% accepts small gains, and a crash-safe, quota-aware loop ranks work by expected gain per hour. Users can change the objectives and state new requirements while the loop runs, and roll back any accepted item. In a campaign that is still running, on Qwen3.5-4B served by vLLM on one RTX 5090, throughput reached 16,366 tokens/s, 1.92 times the original configuration, with text loss up by 0.002 nats per token and MMLU and GSM8K accuracy within 0.25 points of the original. Most of the gain came from two changes the user entered through the same gates; in its first 7.9 hours, the loop itself added a confirmed 13.3%.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-19T01:57:36Z</published>
+    <arxiv:comment>39 pages, 2 figures, 15 tables. Interim results from an ongoing optimization campaign; final results will be added in a later version</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Sicheng Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.31797v1</id>
+    <title>ORAS: Opportunistic Runahead for Memory-Constrained Agent Serving</title>
+    <updated>2026-12-19T00:43:38Z</updated>
+    <link href="https://arxiv.org/abs/2612.31797v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.31797v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM agents solve a task over many turns, and each turn's request must wait whenever GPU memory cannot hold the task's large key-value (KV) cache. Yet while requests wait, first-come-first-served admission can leave a substantial part of GPU memory unused, and this memory often still holds the prefix KV cache that a waiting request needs. We present ORAS, an agent serving system that opportunistically exploits both resources to let requests make progress instead of waiting. ORAS lets a request bypass earlier requests when its prefix KV cache remains fully resident. Otherwise, the request can run ahead with speculative decoding while it waits, drafting tokens with a partial KV cache on the GPU and periodically verifying them against the full KV cache in CPU memory. ORAS keeps drafts accurate by preferentially retaining the KV cache on which attention concentrates, and verifies draft tokens by fetching the missing KV cache layer by layer over a high-bandwidth CPU--GPU interconnect. On an NVIDIA GH200, ORAS reduces the average task completion time by up to {2.73}$\times$ for Seed-OSS-36B on SWE-bench Lite and by up to {1.23}$\times$ for K2-Horizon-7B on BrowseComp-Plus compared with vLLM with LMCache.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-19T00:43:38Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Eunyeong Cho</name>
+    </author>
+    <author>
+      <name>Jinha Chung</name>
+    </author>
+    <author>
+      <name>Jehyeon Bang</name>
+    </author>
+    <author>
+      <name>Minsoo Rhu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29803v1</id>
+    <title>iMS Priority: A Resilient Scheduler for Chains of Intelligent Microservices</title>
+    <updated>2026-12-18T00:04:25Z</updated>
+    <link href="https://arxiv.org/abs/2612.29803v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29803v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An LLM agent turns one user request into a chain of dependent model calls: a ReAct loop, a tree search, a multi-turn conversation. Serving engines still schedule each call as an independent request, and schedulers that look across calls rank an agent only by the service it has already received. We view the design patterns inside an agent as Intelligent Microservices: each is invoked by a prompt, keeps state in the KV cache, and follows a characteristic computation rhythm, the way its remaining work changes as it runs. iMS reads that rhythm from the structure of the running call graph with a meta-trained graph encoder and orders requests in a multi-level feedback queue whose levels come from the predicted remaining time of the agent's pattern. A bounded TD3 residual, trained with a slowdown reward that charges an agent for its own waiting and for the delay it inflicts on others, shifts each agent by at most one level. All learning runs in a control plane beside the engines, off the token-generation path, so inference cannot add latency to decoding. We implement iMS in vLLM and evaluate it on Qwen3-4B with four GPUs against stock vLLM scheduling and the Autellix multi-level queue on a mixed load of Chat, ReAct and LATS agents. We also test serving without declared agent types, a transfer to a larger model, and the headroom left to an oracle that knows every agent's remaining time. Beyond gains in latency, iMS opens a broader agenda: pattern-level service objectives, elastic placement and scaling of agent workloads, resilience to failures and load spikes, and a reusable abstraction layer between agent frameworks and inference infrastructure.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-18T00:04:25Z</published>
+    <arxiv:comment>18 pages, 11 figures. Based on the author's General Examination write-up, University of Washington</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Sajad H. Al Hamada</name>
+      <arxiv:affiliation>University of Washington</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Arvind Krishnamurthy</name>
+      <arxiv:affiliation>University of Washington</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dongfang Zhao</name>
+      <arxiv:affiliation>University of Washington</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29415v1</id>
+    <title>DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models</title>
+    <updated>2026-12-17T18:56:48Z</updated>
+    <link href="https://arxiv.org/abs/2612.29415v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29415v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Full-duplex spoken dialogue models listen and speak at once, and every audio frame of both speakers appends key-value states to the cache, so its memory grows with elapsed session time, even during silence, rather than only with the amount of speech exchanged. We first analyze what this cache holds on two full-duplex models, MiniCPM-o 4.5 and Raon-SpeechChat. The cost of losing a token depends not only on its recency and accumulated attention but also on its content and on whether the token belongs to the user or to the agent. Eviction under a budget can also leave the model taking the turn while the reply loses its content, a failure that the next-token loss tracks poorly because the loss scores a given reply token by token rather than the reply that the model generates under eviction. We propose DuplexKV, a lightweight $L_0$-Gate trained jointly with the backbone under a fixed cache budget with an $L_0$-regularized objective and combined with attention and recency at inference, together with Judged Eviction Tuning (JET), which tunes the gate on an LLM judge's verdicts about the replies the model generates. On the user interruption task of Full-Duplex-Bench, DuplexKV with JET attains the highest judge score among prior eviction policies on both backbones even at small budgets, responding to almost every interruption, and its advantage grows as conversations become longer.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T18:56:48Z</published>
+    <arxiv:comment>Accepted to ICLR 2027. Code: https://github.com/jungwon-choi/DuplexKV</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jungwon Choi</name>
+    </author>
+    <author>
+      <name>Saehoon Kim</name>
+    </author>
+    <author>
+      <name>Byungseok Roh</name>
+    </author>
+    <author>
+      <name>Juho Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29155v1</id>
+    <title>Building Agentic Inference Platforms: The Case for Storage</title>
+    <updated>2026-12-17T17:06:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.29155v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29155v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic workloads have changed the memory profile of LLM inference: sessions persist across many turns and spend much of their wall-clock time waiting on tool calls and human input. The key-value state of a session that is not actively generating still has to be retained, and that working set can exceed the aggregate HBM and DRAM of the GPU fleet serving it. Scaling that capacity by adding GPU servers ties a memory problem to an accelerator purchase. A storage tier breaks that coupling, and a distributed one scales capacity and bandwidth without touching the compute footprint. This allows an existing fleet of GPU servers to better serve their existing load by eliminating redundant KV Cache prefills. We develop a first-order capacity model for agentic inference and analyze upper and lower bounds on the storage performance such a deployment can usefully leverage. We conclude that an external shared tier for inference state such as KV Cache, with capacity that scales independently of compute, belongs in inference platform design as a first-class resource.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T17:06:47Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Jonathan Terner</name>
+    </author>
+    <author>
+      <name>Lei Pan</name>
+    </author>
+    <author>
+      <name>Vasily Tarasov</name>
+    </author>
+    <author>
+      <name>Radu Stoica</name>
+    </author>
+    <author>
+      <name>Animesh Trivedi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28783v1</id>
+    <title>Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs</title>
+    <updated>2026-12-17T14:29:36Z</updated>
+    <link href="https://arxiv.org/abs/2612.28783v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28783v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A growing line of work lets large language model (LLM) agents communicate through latent signals such as KV-caches, hidden states, embeddings, or fused caches, rather than text, reporting large speedups and accuracy gains over text-based multi-agent systems (MAS) and single agents. The case rests on a "lossless" intuition: passing continuous state preserves information that text serialization discards, so it should escape the information bottleneck of language. We ask whether, under matched configurations, latent communication actually buys accuracy. We answer with a reusable diagnostic, Latent Channel Utility (LCU), which reads three probes (causal ablation, decodability, and attention utilization) through a $\mathcal{V}$-usable-information lens, together with a short principle that makes the intuition precise: Shannon-losslessness does not imply usable information. Across four channel types, two model families, and seven tasks, LCU reveals two regimes. Training-free channels are inert: ablating or shuffling them leaves accuracy unchanged, their contents decode to question-independent placeholders, and the receiver barely attends to them, so latent collaboration reduces to an expensive single agent. The only channel that carries decodable information is a trained one, and even it is fragile: within a single model pair its effect flips sign across tasks, it never beats simply using the stronger model, and its apparent gains vanish once the baseline is allowed a chain of thought. A single predictive law explains both regimes: latent communication helps only when the channel is trained to be decodable in the receiver's space and the donor supplies the information the receiver lacks. Lossless transmission of activations is not transmission of meaning.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T14:29:36Z</published>
+    <arxiv:comment>Accepted at AAAI 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Qinglin Zeng</name>
+    </author>
+    <author>
+      <name>Jusheng Zhang</name>
+    </author>
+    <author>
+      <name>Luozhang Xu</name>
+    </author>
+    <author>
+      <name>Jiangqi Huang</name>
+    </author>
+    <author>
+      <name>Ningyuan Liu</name>
+    </author>
+    <author>
+      <name>Jin Jiang</name>
+    </author>
+    <author>
+      <name>Wenhao Wang</name>
+    </author>
+    <author>
+      <name>Keze Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27994v1</id>
+    <title>ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents</title>
+    <updated>2026-12-17T06:13:40Z</updated>
+    <link href="https://arxiv.org/abs/2612.27994v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27994v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM agents alternate model inference with tool execution, leaving reusable key-value (KV) caches competing for GPU memory during long and variable waits. Retaining these caches limits memory available to other requests, while offloading them can delay the agent's next model turn. We present ToolKV, a serving system for programmatic tool calling, where agents compose tool invocations into executable programs. ToolKV uses the evolving program to estimate when cached state will be needed and the newly appended prompt tokens to determine how much restoration can overlap computation. It updates arrival forecasts as tools execute and combines them with recovery and queueing costs to manage KV placement across CPU and GPU memory. Its two-stage restoration supports partial bulk prefetch during tool execution and layerwise transfer during suffix prefill. Implemented in vLLM and LMCache, ToolKV reduces mean model-serving time by 34.1-47.9% relative to Continuum across four arrival rates.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PF" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T06:13:40Z</published>
+    <arxiv:comment>11 pages, 11 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Haojie Lei</name>
+    </author>
+    <author>
+      <name>Yu Zhao</name>
+    </author>
+    <author>
+      <name>Xingye Pan</name>
+    </author>
+    <author>
+      <name>Boyu Liu</name>
+    </author>
+    <author>
+      <name>Zaige Fei</name>
+    </author>
+    <author>
+      <name>Junxue Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27532v1</id>
+    <title>Penro Loop: The Endless Ascent Inside a Finite Context Window</title>
+    <updated>2026-12-16T21:02:04Z</updated>
+    <link href="https://arxiv.org/abs/2612.27532v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27532v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In a standard agent loop, context grows continuously as a task progresses. Even with prefix KV caching, repeatedly reading an expanding history incurs steep inference cost. Enlarging the context window only postpones capacity exhaustion, while compressing longer histories into a bounded summary risks losing critical details. Moreover, irrelevant or superseded history can interfere with reasoning, so a longer context does not necessarily improve quality.
+  We introduce Penro Loop, a training-free context self-management method enabling the task-executing model to combine task semantics with inference cost, autonomously deciding when to organize context, what to retain, and when to recall original text via a multi-level summary directory.
+  Across our two primary models, Penro Loop raises aggregate multi-turn data-analysis accuracy at 128K from 69.0% to 70.3% while cutting cost by 19%, and lifts average multi-stage software engineering score at 272K from 0.773 to 0.893 while cutting cost by 41%. At 1M, Penro Loop answers 16 and 15 more questions correctly across a continuous 145-question session on the two primary models while reducing cost by 93% and 86%. Across all four primary 1M runs (two data-analysis sessions and two software migrations), total cost drops by 90%.
+  Cross-window experiments show that on both models evaluated across all three windows, Penro Loop achieves its highest data-analysis score at 272K. On the lightweight model DeepSeek-V4.1-Flash in the 1M 145-question setting, the default threshold scores lower on average than the native policy; doubling the threshold raises the three-run mean from 55.7 (Native) to 58.3 correct answers while lowering average cost by 24%. Code and the frozen paper release (v1.0-paper, preset paper-v1) are available at https://github.com/muzhi-xie/penro-loop.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T21:02:04Z</published>
+    <arxiv:comment>19 pages, 7 figures, 10 tables. Code and frozen paper release (v1.0-paper, preset paper-v1): https://github.com/muzhi-xie/penro-loop</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xiangjin Xie</name>
+    </author>
+  </entry>
+</feed>

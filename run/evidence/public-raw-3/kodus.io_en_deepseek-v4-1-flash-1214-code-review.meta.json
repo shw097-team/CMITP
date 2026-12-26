@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://kodus.io/en/deepseek-v4-1-flash-1214-code-review/",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html",
+    "bytes":  133508,
+    "sha256":  "3b54c5c9e2fe3d4cb015d106d961229cc202aa5404df8c2a8a52d3646ac5bab5",
+    "body":  "kodus.io_en_deepseek-v4-1-flash-1214-code-review.body",
+    "fetched_at":  "2026-12-26T18:00:37.8888459+08:00",
+    "elapsed_ms":  1336,
+    "error":  null
+}

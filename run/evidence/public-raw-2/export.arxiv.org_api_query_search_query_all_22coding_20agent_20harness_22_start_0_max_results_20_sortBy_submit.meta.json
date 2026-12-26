@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22coding%20agent%20harness%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  49854,
+    "sha256":  "1f452327d53abd89cab7b605c284fc2b6b3223f99eb167d6eb2b0df938927367",
+    "body":  "export.arxiv.org_api_query_search_query_all_22coding_20agent_20harness_22_start_0_max_results_20_sortBy_submit.body",
+    "fetched_at":  "2026-12-26T17:59:50.5577015+08:00",
+    "elapsed_ms":  498,
+    "error":  null
+}

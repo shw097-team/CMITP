@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://export.arxiv.org/api/query?search_query=all:%22coding%20agent%22\u0026start=0\u0026max_results=20\u0026sortBy=submittedDate\u0026sortOrder=descending",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/atom+xml; charset=utf-8",
+    "bytes":  55640,
+    "sha256":  "dc9daa0ed43a28b51e7b881d7f3fe2c43744601a8726af28178e90e772df99f1",
+    "body":  "export.arxiv.org_api_query_search_query_all_22coding_20agent_22_start_0_max_results_20_sortBy_submittedDate_so.body",
+    "fetched_at":  "2026-12-26T17:58:01.6125171+08:00",
+    "elapsed_ms":  337,
+    "error":  null
+}

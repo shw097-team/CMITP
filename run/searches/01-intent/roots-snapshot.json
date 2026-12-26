@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "RootDiscoverySnapshot",
+  "at": "2026-12-26T09:55:12.200116+00:00",
+  "scope_id": "cmitp-v010-source-docs",
+  "query": "Minimum",
+  "roots": [
+    {
+      "root_id": "cmitp-plan",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached primary design plan",
+      "evidence_ref": "user-message:attached-plan",
+      "kind": "authorized_attachment_primary",
+      "enabled": true,
+      "authorized": true,
+      "query": "Minimum",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 1,
+      "locators": [
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 818,
+          "column": 12
+        }
+      ],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 1,
+      "locators_truncated": false
+    },
+    {
+      "root_id": "cmitp-discussion",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached design discussion",
+      "evidence_ref": "user-message:attached-discussion",
+      "kind": "authorized_attachment_supporting",
+      "enabled": true,
+      "authorized": true,
+      "query": "Minimum",
+      "attempted": true,
+      "outcome": "NO_MATCH",
+      "result_count": 0,
+      "locators": [],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 0,
+      "locators_truncated": false
+    }
+  ]
+}

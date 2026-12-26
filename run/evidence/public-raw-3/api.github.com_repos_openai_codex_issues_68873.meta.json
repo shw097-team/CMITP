@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api.github.com/repos/openai/codex/issues/68873",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/json; charset=utf-8",
+    "bytes":  8764,
+    "sha256":  "bdb79f1cab3c3a332863269cb7168430d60ed023edff79d6c7d578fa2c7c811a",
+    "body":  "api.github.com_repos_openai_codex_issues_68873.body",
+    "fetched_at":  "2026-12-26T18:00:35.3803075+08:00",
+    "elapsed_ms":  464,
+    "error":  null
+}

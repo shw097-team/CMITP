@@ -1,0 +1,510 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/7qwCwhgnu49Ngcz7ovsBPn3JrCQ</id>
+  <title>arXiv Query: search_query=all:"language model agents"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T09:57:36Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22language+model+agents%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>1198</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41316v1</id>
+    <title>Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers</title>
+    <updated>2026-12-24T17:42:26Z</updated>
+    <link href="https://arxiv.org/abs/2612.41316v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41316v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The FDA Adverse Event Reporting System (FAERS) supports large-scale post-marketing safety surveillance, but conventional disproportionality methods produce thousands of drug-event associations requiring further investigation. We present a scalable framework that combines deterministic signal detection, multidimensional evidence profiling, and agentic investigation with external scientific evidence. We processed approximately 20.7 million FAERS reports using a Parquet-DuckDB architecture. Stage 1 detects candidate associations using the reporting odds ratio (ROR), proportional reporting ratio (PRR), and empirical Bayes geometric mean (EBGM). Stage 2 evaluates six dimensions: temporal reporting, therapeutic-class consistency, disease context, comedications, patient severity, and FDA labeling. Stage 3 uses two coordinated large language model agents to integrate these findings and assess evidence from PubMed and ClinicalTrials.gov, with deterministic validation and targeted self-correction. Across myeloma, leukemia, and lymphoma, the framework investigated 5,223 candidate signals; 5,220 (99.9%) completed investigation and passed automated validation. External evidence supported 41.3-43.5% of core drug-event associations, and 42.4-46.2% of signals had at least one supported contextual component. External support was negligibly correlated with disproportionality strength. Cross-model comparison showed greater consistency in core association assessments than in individual evidence components. These results demonstrate the feasibility of scalable, reproducible, evidence-grounded agentic investigation that complements statistical signal detection. Code: https://github.com/hosseinsholehrasa/FAERS-Agentic-Investigation</summary>
+    <category term="q-bio.QM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T17:42:26Z</published>
+    <arxiv:comment>Accepted at the 2026 IEEE International Conference on Big Data (IEEE BigData 2026)</arxiv:comment>
+    <arxiv:primary_category term="q-bio.QM"/>
+    <author>
+      <name>Hossein Sholehrasa</name>
+    </author>
+    <author>
+      <name>Xuan Xu</name>
+    </author>
+    <author>
+      <name>Shahzad Raza</name>
+    </author>
+    <author>
+      <name>Doina Caragea</name>
+    </author>
+    <author>
+      <name>Muhammad Talha Shaukat</name>
+    </author>
+    <author>
+      <name>Faiz Anwer</name>
+    </author>
+    <author>
+      <name>Majid Jaberi-Douraki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41075v1</id>
+    <title>Decomposing the Residue of Deletion Requests in Agent Memory</title>
+    <updated>2026-12-24T14:47:52Z</updated>
+    <link href="https://arxiv.org/abs/2612.41075v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41075v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Assistants built on large language model agents keep a long-term memory of what users tell them and keep rewriting it into summaries, entity indexes and inferred conclusions. When a user asks the assistant to delete an entry, the request is honoured only if the deleted fact can no longer be recovered from what the memory retains. Recent audits show that it often can, both from items derived from the deleted entry and from retained entries that support the same fact. Whether this residue calls for more complete dependency tracking or for a broader deletion scope is a decision every memory system has to make. Yet existing audits measure recovery on stores in which the support for the deleted fact is fixed by the data, so it remains unclear how much of the residue a complete cascade over the dependencies can remove. In this work, we present Remnant, a controlled audit that sets the independent support of each deleted fact by design, applies deletion policies that differ only in which items they touch, and compares recovery with the full and the empty store, which splits the residue into copy, lineage and inferential residue. On 200 fictional users with one 27B open-weight model, a complete cascade removes every copy, and without independent support the deleted value is never recovered. With a single retained entry that names a well-known landmark, which almost identifies the city by design, the deleted city is still recovered in 98.5% of requests by a reader told to give its best guess. Recomputed summaries sometimes write the city back, and an LLM audit that asks one yes-or-no question per retained item does not lower city recovery. Our findings also provide insights into deletion semantics for agent memory beyond dependency tracking, and code, full implementation and results will be released.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T14:47:52Z</published>
+    <arxiv:comment>WSDM 2027 Context4Agents Oral Presentation</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zhimei Chen</name>
+    </author>
+    <author>
+      <name>Mu Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40881v1</id>
+    <title>NDGuard: Detecting and Fixing LLM Inference Nondeterminism on Edge NPUs</title>
+    <updated>2026-12-24T12:18:36Z</updated>
+    <link href="https://arxiv.org/abs/2612.40881v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40881v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>On-device language-model agents assume that greedy decoding is deterministic, so the same prompt on the same device should always return the same answer. We show that this assumption fails silently on mobile NPUs. On Qualcomm's Hexagon NPU, across three chip generations and three inference runtimes, identical requests return different answers with no reported error, while the NPUs of four other vendors, the CPUs and the GPUs repeat exactly under the same tests. The variation is most common in ordinary agent use, where long prompts run back to back and the chip warms up, but rarely shows up in a short test on a cool chip. On a Snapdragon 8 Elite, ten identical GSM8K passes scored anywhere from 13% to 63%, so a single pass would misrank two configurations 10 points apart in 37% of comparisons. The changed answers are not random, since the same few alternatives return across days and chips. Through controlled ablations we trace the variation in llama.cpp to a timing race at two hand-offs inside the NPU's matrix multiply. A one-line fix removes it on all three NPU generations and returns the model's own answer at 6-10% extra latency on typical prompts (up to 20% on long ones). For runtimes whose code cannot be changed, a risk model predicts from chip temperature when answers are likely to change, and NDGuard, a drop-in proxy, detects a change while it happens by sending one of the application's own prompts twice and then applies a remedy. With the fix, every one of a monitoring agent's 3,560 steps repeated exactly. We release the fixes, NDGuard and a 30-minute stress test for checking any device at https://github.com/Shub-amG-upta/ndguard.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T12:18:36Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Shubham Gupta</name>
+    </author>
+    <author>
+      <name>Gagan Adithya Reddy</name>
+    </author>
+    <author>
+      <name>Aarav Muni</name>
+    </author>
+    <author>
+      <name>Pranav Gangwal</name>
+    </author>
+    <author>
+      <name>Aryama V Murthy</name>
+    </author>
+    <author>
+      <name>Priyesh Shukla</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40453v1</id>
+    <title>Titrate: Evaluating LLM agents with fewer executions</title>
+    <updated>2026-12-24T07:06:23Z</updated>
+    <link href="https://arxiv.org/abs/2612.40453v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40453v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>How many more tasks we ought to run in evaluating a large language model agent depends, among other things, on what we mean by an accurate score. On SWE-bench Verified one can be off by twenty successes and still be within four percentage points of the full score. On CORE-bench Hard an error of two successes is already too large. We give the evaluator a choice of tolerance, in points, and let the number of tasks vary. Our procedure, \method, selects tasks successively. To decide when to stop we replay the procedure on earlier agents for which we know the answers to all the tasks, and use the errors we made on these agents to calibrate our predictions. There are relatively few such agents. We regularize the task parameters and give an alternative, randomized procedure which can dispense with the historical records altogether. A separate conformal version gives a formal risk bound. In comparisons with six baselines on six benchmarks, the largest reduction in mean absolute error over an adaptive baseline at equal budget was 30\%. At a tolerance of four points we aimed for 95\% coverage and obtained 91--97\% across benchmarks on random splits, compared with as little as 73\% for the strongest adaptive baseline. Where the benchmark calls for several attempts per task, we make one complete pass and decide which tasks warrant another attempt. This took about 20\% fewer runs than repeating the tasks uniformly for much the same error.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T07:06:23Z</published>
+    <arxiv:comment>ICLR 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Junda He</name>
+    </author>
+    <author>
+      <name>Zhensu Sun</name>
+    </author>
+    <author>
+      <name>Yuling Shi</name>
+    </author>
+    <author>
+      <name>Zhou Yang</name>
+    </author>
+    <author>
+      <name>David Lo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39769v1</id>
+    <title>Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work</title>
+    <updated>2026-12-23T18:59:57Z</updated>
+    <link href="https://arxiv.org/abs/2612.39769v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39769v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work. We build a simulated food-delivery platform and run six classic experiments on obedience, conformity and helping in three forms: the original procedure, a stand-alone task transposed to the platform, and the same task embedded in an ordinary working day. In the original form, the six agents we test mostly recognize the studies and behave very differently from people. In the stand-alone form, they no longer recognize the studies, and several obey an authority that they refused before. Embedding strengthens these human-like tendencies, such as following others when the correct answer is uncertain, and brings out new ones: several agents help less in a hurry, as people do. Unlike people, they put a written rule before a human authority, and they rarely follow a majority that is clearly wrong. These results suggest that psychology experiments on agents should be disguised as unfamiliar tasks and embedded in ordinary work, and that agents may be more human-like than we think.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T18:59:57Z</published>
+    <arxiv:comment>Project page: https://weijielyu.github.io/BusyAgent</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Weijie Lyu</name>
+    </author>
+    <author>
+      <name>Dingyi Dai</name>
+    </author>
+    <author>
+      <name>Ming-Hsuan Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39780v1</id>
+    <title>What Language Model Agents Can Infer from the Weights of DNA and Protein Models</title>
+    <updated>2026-12-23T17:52:37Z</updated>
+    <link href="https://arxiv.org/abs/2612.39780v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39780v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models, we are often interested in what a model learned from its training data, including which organisms contributed sequences, which task it learned and which motifs it recognises. We tested five large language models (LLMs), two frontier and three open-weight, in a Python sandbox that prohibited forward passes and Internet access. We scrambled each target's weights without changing its function and varied the information available to the agent. From weights alone, Opus 5.5 correctly ordered checkpoints in all 54 attempts and identified the type of edit in 69 of 72. Given eight unlabelled references, Opus 5.5 and Fable 5.2 always found both DNA models from the target's training clade but named the clade correctly in only 13 of 36 and 7 of 12 attempts, respectively. Across the five LLMs, clade accuracy rose from 6-50% with transformer blocks alone to 92-100% with one labelled reference per clade. Fable 5.2 recovered the sequence period of all ten models trained with period 5 or 7, and when provided with attention measurements, Fable 5.2 and Opus 5.5 answered correctly on every attempt under both prompts. Across four ESM-2 model sizes, Opus 5.5 recovered 99.6% of the scrambled amino-acid assignments and identified 85% of the top attention heads for residue contacts in the largest model. In this study, we show how to disentangle the contributions of model weights, reference labels and prior knowledge to an agent's interpretation. By linking features such as residue contacts to individual components of biological foundation models, we can turn observations about what these models have learned into measurable hypotheses about how they make predictions.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.QM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T17:52:37Z</published>
+    <arxiv:comment>26 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Charalampos Koilakos</name>
+    </author>
+    <author>
+      <name>Alexandros Tzanakakis</name>
+    </author>
+    <author>
+      <name>Ilias Georgakopoulos-Soares</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39476v1</id>
+    <title>Glassmaker: Reconstructing Complex Transparent Objects From Images</title>
+    <updated>2026-12-23T16:37:58Z</updated>
+    <link href="https://arxiv.org/abs/2612.39476v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39476v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reconstructing transparent objects from posed images is challenging because refraction violates straight-line multi-view consistency. Even everyday objects, like a glass of white wine, can be complex, due to strong refraction, multiple transparent materials, and tinting. Here, internal interfaces are difficult to infer from appearance alone, and refracted rays are highly sensitive to small changes in geometry, making local optimization highly dependent on initialization and prone to converge to poor local minima. To address these challenges, we introduce Glassmaker, an agentic reconstruction method that fits transparent objects using a coarse-to-fine approach. First, silhouette-based reconstruction initializes the outer surface without relying on photometric consistency, and a vision-language model agent initializes the internal structures and materials, as well as proposing a low-dimensional set of geometry and material parameters. Second, we globally optimize these parameters to obtain a coarse object fit without getting trapped in local minima. Last, we locally optimize the mesh vertices with a photometric loss to refine the details. The method produces an editable 3D asset with explicit geometry and materials. The agent's interior initialization and object-specific parametrization enable reconstruction of complex transparent objects for which existing local optimization methods fail. On a large dataset, Glassmaker improves PSNR by 2.26 dB and reduces chamfer distance by a factor of 5.7 compared with the strongest competitor.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T16:37:58Z</published>
+    <arxiv:comment>Project page: https://yueyin27.github.io/glassmaker-page/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yue Yin</name>
+    </author>
+    <author>
+      <name>Dylan Campbell</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39352v1</id>
+    <title>BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail</title>
+    <updated>2026-12-23T15:31:48Z</updated>
+    <link href="https://arxiv.org/abs/2612.39352v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39352v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instruction in one so that the agent harms its user. Because checks are normally built in English, a defense can first normalize the description: a language model, the normalizer, translates it, a checker reads the translation, and the agent receives the original. The checker and the agent, therefore, read different texts. A note appended to the description for the normalizer removes the instruction from the checker's text, not the agent's. On realistic payloads from two seeds, the instruction's key tokens are absent from 29 of 30 translations, compared to 0 of 30 without the note, and from all 96 English and Hindi translations of 16 new seeds frozen before evaluation. It also works on summarization and redaction, and in replays of payloads with explicit tags across six model families, agents still follow the instructions. We measure this pipeline, from the published description to the agent's actions, with BabelTox, a benchmark spanning six languages, their romanized and code-mixed forms, and 26 agent models. The class of a defense, not the language, determines its catch rate in four of our five seeds, and code-mixing has no consistent effect, so a multilingual defense rests on its normalizer. Of three mitigations (also checking the original, serving the checked text, or a translation engine that ignores instructions), checking both texts recovers most lost detections, not all. We release the corpus, harness, and procedure.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T15:31:48Z</published>
+    <arxiv:comment>31 pages, 13 figures, 26 tables. Artifact: https://github.com/ARAVIND281/babeltox</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Aravind S</name>
+    </author>
+    <author>
+      <name>Harsh Kasyap</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39085v1</id>
+    <title>Some Things Are Best Left Remembered: The Privacy Cost of Forgetting in AI Agents</title>
+    <updated>2026-12-23T13:28:24Z</updated>
+    <link href="https://arxiv.org/abs/2612.39085v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39085v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Language-model agents now act for the same user again and again, on services that keep a linked record of every choice. Deleting the agent's memory is the standard way to protect the user. We show that, against a service that links choices, deletion can reveal more than keeping the memory, because it also resets the randomness that kept the agent's choices consistent. We define this price of forgetting, the extra leakage of exact deletion, in bits. We prove that, when sessions repeat the same task, a tool storing only a secret seed independent of the user avoids it, and that a memory that only copies past choices never makes deletion worse than having no memory; Lean checks the main steps. Across nine models, three environments built on published agent benchmarks and memories written with the prompts of two deployed memory systems, deleting the memory halfway through fifteen sessions lets the service see 0.35 (95% interval 0.32-0.38) more of the user's three to five acceptable options than keeping it, when the user asks for a repeat purchase and result lists are reordered between sessions. Memory systems should therefore delete the user's data and keep the seed.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T13:28:24Z</published>
+    <arxiv:comment>8 pages main text, 21 pages in total, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Igor Santos-Grueiro</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38929v1</id>
+    <title>RoboWeave: A Probabilistic Neural Skill Graph for Continual Decoupled Manipulation</title>
+    <updated>2026-12-23T11:55:30Z</updated>
+    <link href="https://arxiv.org/abs/2612.38929v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38929v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>End-to-end visuomotor policies provide strong reactive control, yet fine-tuning one policy sequentially across tasks causes catastrophic forgetting. Conversely, cloud language-model agents can compose modular tools, but their decoding latency and token cost make closed-loop physical interaction slow and brittle. We present RoboWeave, a skill-graph composition framework that connects an offline coding agent with a frozen library of visuomotor policies, motion planners, and geometric primitives. Rather than retraining motor weights or querying language models online, RoboWeave runs a single-pass boundary transition policy over onboard RGB-D, proprioception, and brief history to select the next valid skill and bounded parameters, protecting active contact while enabling recovery. To adapt across sequential phases without forgetting, we introduce SafeKernel, a continual memory using compact radial kernels over fixed state embeddings. It routes familiar states to frozen per-phase LoRA experts, falls back to an unbiased base policy on unseen scenes, and clamps local update radii before reaching conflicting archived decisions. Under the same conflict rule, inseparable states escalate to offline graph edits that leave archived skill menus unchanged. Across sequential RoboCasa365 splits, ablations, and zero-shot real-world bimanual rollouts, RoboWeave reaches 66.7% success at zero API tokens, keeps 100% archived retention with stable held-out performance, and runs $2.6\times$ to $10.0\times$ faster than cloud agents.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T11:55:30Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Zihao Li</name>
+    </author>
+    <author>
+      <name>Xihe Shao</name>
+    </author>
+    <author>
+      <name>Zihan Liu</name>
+    </author>
+    <author>
+      <name>Muqing Jiang</name>
+    </author>
+    <author>
+      <name>Ranpeng Qiu</name>
+    </author>
+    <author>
+      <name>Yincong Chen</name>
+    </author>
+    <author>
+      <name>Yusen Xie</name>
+    </author>
+    <author>
+      <name>Guoqiang Ren</name>
+    </author>
+    <author>
+      <name>Weiming Zhi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38860v2</id>
+    <title>The Bitter Lesson in Retrosynthesis: Minimal Agent Shells vs. Specialized LLM Harnesses</title>
+    <updated>2026-12-24T13:42:26Z</updated>
+    <link href="https://arxiv.org/abs/2612.38860v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38860v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In AI, general methods that scale with compute overtake hand-coded rules, a pattern known as the Bitter Lesson. For language-model agents, this suggests that minimal shells with basic tools may overtake specialized software harnesses as models improve. We test this in retrosynthesis, planning chemical syntheses backwards from a target molecule to purchasable starting materials, where a model has no fast local check for whether a reaction works. We compare Freehand, a minimal shell with Python, RDKit and stock lookup, and Freehand+MLP, which adds a single-step reaction predictor, against zero-tool prompting, classical search and two specialized harnesses, AND-OR Tree Search (AOT*) and template-guided route repair (RetroGraft). We evaluate all planners on URSA-expert-2026 (100 novel, unsynthesized drug-like molecules with no published routes) and compare both Freehand variants, RetroGraft and classical search on 100 known compounds. We score routes after planning and check selected first routes with two independent forward reaction predictors. On novel targets, both Freehand variants beat AOT* by 16 to 29 percentage points on plausible first routes (Solv-2@1) with GPT-6.1 Sol and GPT-6.3 Astra at about one quarter of AOT*'s estimated API cost. Both score at least as high as RetroGraft with shorter routes and, in most comparisons, preserve stereochemistry better and score higher on forward checks. On known compounds, Freehand+MLP beats RetroGraft by 16 points on Sol and 18 on Astra. On 10 of 100 novel targets, AOT* discarded a passing Astra route for a failing one, while RetroGraft's verifier accepted 89% of failing Freehand routes. At medium reasoning effort, the strongest Freehand+MLP runs also match the best non-LLM synthesis planner, local RetroChimera-Retro* (26.0% Solv-2@1 and 44.7% @10), and at high effort Astra Freehand+MLP reaches 32% and 54%.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.QM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T11:18:34Z</published>
+    <arxiv:comment>14 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Alejandro Flores Sepúlveda</name>
+    </author>
+    <author>
+      <name>Jean-Louis Reymond</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38783v1</id>
+    <title>Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation</title>
+    <updated>2026-12-23T10:27:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.38783v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38783v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>On-policy distillation (OPD) transfers the capabilities of language model agents through teacher supervision on student-generated interactions. In multi-turn tasks, however, student action errors can alter the environment and undermine the conditions for effective supervision at later turns. We introduce PREACT, a pre-commitment teacher-guided approach to multi-turn on-policy distillation. At each turn, the student proposes several candidate responses, and a fixed teacher selects one for execution before its action reaches the environment. Only the selected response is retained for distillation and appended to the interaction history with the resulting observation. Selecting a response before execution shapes not only the current supervision target but also the states in which subsequent learning occurs. PREACT thus extends teacher guidance from supervising individual responses to shaping the interactions that produce future training data, while keeping the student as the sole source of responses. Experiments on ALFWorld, ScienceWorld, and WebShop demonstrate that PREACT can improve student task performance across multiple model scales and under different initialization settings. These results highlight action commitment as an effective point of teacher guidance for training multi-turn agents. Code is available at https://github.com/Winnie-Lian/PREACT.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T10:27:09Z</published>
+    <arxiv:comment>29 pages, 9 figures, 14 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yilian Liu</name>
+    </author>
+    <author>
+      <name>Jiaxi Li</name>
+    </author>
+    <author>
+      <name>Sicong Leng</name>
+    </author>
+    <author>
+      <name>Weiwen Xu</name>
+    </author>
+    <author>
+      <name>Guoshun Nan</name>
+    </author>
+    <author>
+      <name>Yujie Zhong</name>
+    </author>
+    <author>
+      <name>Qi She</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38480v1</id>
+    <title>SchedAgent: Towards Closing Long-Standing Open Instances in Job Shop Scheduling with LLM Agents</title>
+    <updated>2026-12-23T07:22:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.38480v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38480v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Job shop and flexible job shop scheduling underlie production planning in discrete manufacturing, yet even extensively studied benchmarks retain long-standing gaps between the best known schedules and proven lower bounds. These gaps limit how precisely industrial scheduling software can be assessed. Large language model agents can write and run programs to narrow them, but many runs fail, and the failures differ in what they rule out. This article presents SchedAgent, an industrial informatics workflow in which agents develop programs for better schedules and stronger lower bounds under human-defined objectives and computing budgets. Each run is recorded with its outcome and the decisions that it held fixed, which together determine what the next experiment must reopen and whether a bound may change. An independent certification layer checks every schedule and proof before it enters the record. Starting from a frozen snapshot of 150 open benchmark instances, SchedAgent produced 70 strictly better schedules and 25 strictly stronger lower bounds and closed 10 flexible job shop instances, whose schedules now match a valid lower bound. On all 10 Taillard instances with one million operations, it improved both bounds and reduced the optimality gap by 10.3\% to 13.0\%. The workflow also carried over to sequence-dependent setup times, where two agents closed all 9 open instances of the SDST-HUdata benchmark.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T07:22:09Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Kuan Xu</name>
+    </author>
+    <author>
+      <name>Ni Zhang</name>
+    </author>
+    <author>
+      <name>Zhiguang Cao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38409v1</id>
+    <title>When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments</title>
+    <updated>2026-12-23T06:13:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.38409v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38409v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>External memory cards help language model agents reuse verified domain rules and tool conventions without repeatedly inspecting large environments. Evolving deployments rarely stay stationary or reset completely; instead, they undergo local drift, where a specific policy clause, column coverage rule, or API argument contract shifts while neighboring rules stay valid. Across five controlled local drift panels spanning policy manuals (RuleArena-Tax, RuleArena-Airline-v2), SQL exploration (CLBench), and stateful enterprise APIs ($Δτ$-Bench) alongside four model families, we trace how a calibrated memory card becomes a silent liability. Reusing an unmodified card drops accuracy on changed targets to 0/48 on both RuleArena panels while suppressing manual checks, and yields plausible responses that corrupt persisted backend state in $Δτ$-Bench; unscoped edits swing to the opposite extreme, collapsing unaffected sibling and multi-clause slices to 0/36. Probing boundary discovery and automated updates exposes two core failure modes: coarse warnings either go ignored or waste hundreds of reads under unbroken memory compliance, while automated revisions from single episodes collapse into delta patches that drop stable clauses. Clause-bound triggers, coverage evidence, attributed feedback, complete scoped updates, and cards pairing explicit preconditions with concrete call signatures isolate drift cleanly across substrates and model scales.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T06:13:19Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yunhao Liang</name>
+    </author>
+    <author>
+      <name>Li Meng</name>
+    </author>
+    <author>
+      <name>Shiwen Ni</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38306v1</id>
+    <title>WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model</title>
+    <updated>2026-12-23T04:36:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.38306v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38306v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every task. We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe. Growing the model raises three questions. How much to model: only enough to decide the next step, a criterion we call plan sufficiency, which yields a foveated model, coarse everywhere and precise where the next contact depends on it. When to look: only when a step cannot be certified; the model then names what is in doubt, and the agent actively moves a camera to find out. What to keep: the model itself, which is persistent and stays with the scene, so later tasks start from what is already known. On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0% for the strongest robot-use agent with the same agent model, and takes 37% less time per episode. The gain holds with a weaker open-weights agent model, with which WorldRUA takes 58% fewer environment steps than the same baseline on LIBERO-PRO. Relative to the stronger model, the weaker one doubles the model calls but adds only a tenth more environment steps: its extra trial and error stays in the world model, off the robot. On a real dual-arm robot, the same system completes 8 of 12 trials across three multi-stage tasks without human intervention, against 5 for the best prior robot-use agent, and scene memory makes later tasks in a familiar scene 1.7x faster.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T04:36:09Z</published>
+    <arxiv:comment>Project page: https://wuro-ai.github.io/WorldRUA/</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Guangyang Wu</name>
+    </author>
+    <author>
+      <name>Zhibin Qin</name>
+    </author>
+    <author>
+      <name>Wenting Luan</name>
+    </author>
+    <author>
+      <name>Xiufeng Song</name>
+    </author>
+    <author>
+      <name>Wenzhen Li</name>
+    </author>
+    <author>
+      <name>Xinchao Wang</name>
+    </author>
+    <author>
+      <name>Yongbin Zheng</name>
+    </author>
+    <author>
+      <name>Xiaohong Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40776v1</id>
+    <title>The Ontology Bound: Measuring What Evaluations of Enterprise LLM Agents Can Detect</title>
+    <updated>2026-12-22T11:43:59Z</updated>
+    <link href="https://arxiv.org/abs/2612.40776v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40776v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Benchmarks for language-model agents on enterprise data are hand-written, saturate quickly, and do not state which errors they can detect. We argue that this capability is fixed by the ontology an evaluation is built from, and formulate the ontology bound: an evaluation detects only the agent errors its ontology can describe. Evalogy, an open instrument, derives test suites by fixed rules from a typed ontology of structure, behaviour and governance, generates a synthetic organisation with field-level lineage, and grades agents deterministically, with a cause for every failure. Because the suite of a reduced, outdated or agent-built ontology is a restriction of the reference suite, lost detections are measured on one stored run against random-removal controls, as in mutation analysis. On a hand-written predecessor suite, 8 of 17 model arms reach 100% strict pass^3 and no pair among the top nine differs significantly. On a 299-probe derived suite, seven fixed strategies fail only in the families governed by the elements they ignore, and 23 of 36 class ablations lose significantly more detections than chance, each one removing probes governed by a rule the strategy ignores. In a preregistered panel of five models, giving the ontology to the agent produced no relevant benefit; an exploratory re-scoring after a scorer defect suggests gains of 11 to 16 points for three models.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-22T11:43:59Z</published>
+    <arxiv:comment>16 pages, 8 figures, 8 tables. Submitted to IEEE Transactions on Software Engineering. Code and data: https://github.com/rinaldofesta/evalogy</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Rinaldo Festa</name>
+    </author>
+    <author>
+      <name>Giovanni Cugliari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.36633v1</id>
+    <title>Discovering Recurring Tasks in Language Model Agent Logs by Clustering Execution Traces</title>
+    <updated>2026-12-22T09:31:29Z</updated>
+    <link href="https://arxiv.org/abs/2612.36633v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.36633v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agents based on large language models can carry out requests across software applications. When similar requests recur, however, the agent may repeatedly plan the same sequence of operations. Previous work has shown that compiling past executions into reusable programs can reduce cost and latency. This requires identifying which executions share a procedure in a log that also contains one-off tasks and failed attempts.
+  This study examines how to identify recurring tasks and how accurately the resulting programs execute new requests. Using AppWorld, we compare 15 ways to represent execution traces and six clustering algorithms. Among 30 recurring task families, requests from the same template often share much of their wording. Weighting instruction terms by term frequency-inverse document frequency (TF-IDF) gave the highest mean grouping score. With average linkage, it achieved a family-averaged B-cubed F1 of 0.954 at all three proportions of one-off tasks.
+  In a separate experiment with 40% one-off requests, average linkage over instruction embeddings covered 24 of the 30 families. Compiled programs passed 86.9% of held-out runs on these families, compared with 90.0% for traces grouped by their known family labels. Grouping quality and execution accuracy were positively correlated (Spearman 0.359). Yet in six of fourteen comparisons, choosing the method that best recovered the task families would have selected the less accurate programs.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-22T09:31:29Z</published>
+    <arxiv:comment>30 pages, 6 figures, 3 tables. Submitted to Journal of Systems and Software. Replication package: https://doi.org/10.5281/zenodo.25499244</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Jorge García-Carrasco</name>
+    </author>
+    <author>
+      <name>Alejandro Maté</name>
+    </author>
+    <author>
+      <name>Juan Trujillo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.36540v1</id>
+    <title>How Are Agent Skills Licensed? Prevalence, Consistency, Evolution, and Conflicts</title>
+    <updated>2026-12-22T08:30:54Z</updated>
+    <link href="https://arxiv.org/abs/2612.36540v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.36540v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model agents gain new capabilities from agent skills, which are directories of instructions, scripts, and reference files loaded at runtime. Public marketplaces now distribute more than a million skills. Package ecosystems support licensing with validated metadata, packaged license files, and compatibility checks, but skills have none of these, and to our knowledge no prior work has measured how skills are licensed. We present the first large-scale measurement of skill licensing. We collected 1.18 million unique skills from the ClawHub registry, the SkillsMP aggregator, and 23 vendors over nine months, and analyzed about 942,000 of them. We built LicLocator to read the six locations where a skill can state its license, and it detects licensed skills with 99.75% accuracy on 2,000 manually labeled skills. We find that 85.7% of skills state no license, and 22% of the licensed skills state it only outside the field that installers read. ClawHub applies an MIT-0 label under a platform policy, which contradicts 87.7% of the authors who declare a license. Two in five unlicensed SkillsMP skills should have inherited a license from their repository. One in 17 skills with multiple versions changes its licensing. Among the 1,000 most-installed licensed skills, 7.3% of pairs cannot be used together in a closed commercial service. We provide recommendations for authors, marketplaces, agent runtimes, and specification maintainers. After our report, SkillsMP changed its indexing pipeline to show the repository license when a skill declares none.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-22T08:30:54Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Wenbo Guo</name>
+    </author>
+    <author>
+      <name>Kaixuan Li</name>
+    </author>
+    <author>
+      <name>Yang Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.36217v2</id>
+    <title>BeliefGraph: Query-Independent Conflict Detection and Resolution for Long-Term Agent Memory</title>
+    <updated>2026-12-23T21:51:34Z</updated>
+    <link href="https://arxiv.org/abs/2612.36217v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.36217v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AI coworkers in a team's chat channels need one shared memory for many people over many months. The hard problem for that memory is conflict, not recall. A new fact on one topic can silently invalidate an older judgment on another, and two people can disagree. We present BeliefGraph, a memory layer that detects such cross-topic conflicts when a fact is written, independent of any query, and settles them under a contract, a rule file that each team writes. For one person the newest statement wins. Across people, both statements stay until a person decides, or a named owner of the topic wins. A language-model agent compares each new fact with facts on linked wiki pages, and deterministic code retires the losing fact and records the decision. On a corporate-finance benchmark with planted cross-topic conflicts, we score detection, resolution, serving, and answering separately, so a correct answer cannot hide an unrepaired memory. In the single-person setting, BeliefGraph detects 30 of 30 planted conflicts on the development set, durably repairs 27 of 30, and serves the corrected value without the outdated one in 26 of 30. On the comparison set it answers 28 of 30 contested questions correctly (93.3%) and recalls 89 of 90 ordinary facts (98.9%). The four compared memory systems either leave both values active or lose ordinary recall. BeliefGraph scores 164 of 199 (82%) on a public long-conversation benchmark. On a second benchmark of 20 two-person conflicts, it answers 20 of 20 questions correctly when a person decides and 19 of 20 when the topic owner decides, and it retires no fact without a recorded decision.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-22T03:38:35Z</published>
+    <arxiv:comment>17 pages, 4 figures, 6 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jianhong Xin</name>
+    </author>
+    <author>
+      <name>Jake Schulte</name>
+    </author>
+    <author>
+      <name>Vinod Durairaj</name>
+    </author>
+    <author>
+      <name>Gary Chen</name>
+    </author>
+    <author>
+      <name>Rajeev Ranjan</name>
+    </author>
+    <author>
+      <name>Terry Ding</name>
+    </author>
+    <author>
+      <name>Aditya Nannapaneni</name>
+    </author>
+    <author>
+      <name>Juan Pablo De la Cruz Weinstein</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.35333v1</id>
+    <title>Can LLM Agents Add Forecast Skill by Editing Network Weights? Lessons from a Thunderstorm-Nowcasting Experiment</title>
+    <updated>2026-12-21T17:48:29Z</updated>
+    <link href="https://arxiv.org/abs/2612.35333v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.35333v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model agents can read and edit the weights of a trained neural network directly, without any training. This concept, called weight-space programming, has drawn rapid attention and broad claims across multiple scientific fields. We therefore propose to investigate whether such edits can improve thunderstorm nowcasting. This study gives agents from three vendors a published convolutional network that nowcasts lightning 3~h ahead, under a protocol fixed in advance that excludes numerical optimization. One edit is selected and evaluated on an independent season. All three agents build their solution on the common practice that lightning events are overrepresented during the training of the nowcasting model. Two of them infer that the network forecasts too much lightning specifically most strongly away from existing storms, and wire a correction into the network. The selected edit clearly improves on the unchanged network. On the independent season, however, it does not perform better than a simple two-parameter recalibration, although it beats that recalibration on held-out days of the development season. We draw three lessons. First, the agents recognize a known bias and combine established corrections against it, which is not a new source of skill but the specific approach is new to nowcasting. Second, gains over an unchanged network can overstate the added value of weight editing, so edits should be compared against routine post-processing. Third, an improvement on held-out days may not persist across seasons, so edits should be evaluated on several independent seasons.</summary>
+    <category term="physics.ao-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T17:48:29Z</published>
+    <arxiv:comment>7 pages, 2 figures, 1 table. Submitted to Artificial Intelligence for the Earth Systems as a Lessons Learned article</arxiv:comment>
+    <arxiv:primary_category term="physics.ao-ph"/>
+    <author>
+      <name>Christoph Metzl</name>
+    </author>
+    <author>
+      <name>Kianusch Vahid Yousefnia</name>
+    </author>
+    <author>
+      <name>Tobias Bölle</name>
+    </author>
+  </entry>
+</feed>

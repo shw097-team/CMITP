@@ -1,0 +1,834 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api//0JIsuHiTOVTwKF69D+CHadquPQ</id>
+  <title>arXiv Query: search_query=all:"coding agent"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T09:57:34Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22coding+agent%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>2484</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41406v1</id>
+    <title>Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</title>
+    <updated>2026-12-24T18:43:14Z</updated>
+    <link href="https://arxiv.org/abs/2612.41406v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41406v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees hold in expectation or with high probability, not in every run. In this study, a last-place memory rule with a prepaid loss account is developed. The LLM first works without memory. Only when all its attempts fail the tests is one record placed in a clean context for a last attempt, kept only if it passes. Last attempts share an account, whose budget covers the cost and worst-case harm of each until a person or hidden tests assess it. The rule was evaluated offline on outputs of Qwen3.5-4B and Qwen2.5-1.5B for 274 faulty MBPP+ and 108 HumanEvalFix functions. To test the gain on MBPP+, the larger LLM was given constructed records with the repair. Over another retry, the last attempt gained a net 0.461 solved functions per failed one (95% CI 0.346 to 0.576). Records only describing the fault gave the smaller LLM no such significant gain. To test the harm, it was given incorrect patches that tests mostly rejected. Any loss against stopping was below 0.05, but against another retry it was 0.082. In 400 streams replayed from 16 HumanEvalFix functions with incorrect patches that pass tests, a budget of 5 held the maximum net loss of the larger LLM to 4.0 functions, against 30.8 without one. Three properties are proved for any record, if assessments are correct, cost and harm are bounded, and no issue affects another. A solution that passed the tests is never replaced. While the budget lasts, even an oracle selector of the same retry or last attempt gains at most the cost of one per failed issue over making both, apart from test errors. In every run, the net loss of last attempts stays within the budget. Memory can add solutions within a preset loss limit, without learning which records to trust.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T18:43:14Z</published>
+    <arxiv:comment>37 pages, 5 figures, 17 tables. Addresses the same question as three earlier preprints of the author, with a different method and a different evaluation</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Mehmet Iscan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41320v1</id>
+    <title>Patch-Conditioned Regression Recovery from Partial Success in Coding Agents</title>
+    <updated>2026-12-24T17:46:25Z</updated>
+    <link href="https://arxiv.org/abs/2612.41320v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41320v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous coding agents are typically evaluated by whether they ultimately produce a patch that resolves a software issue. Yet an agent may reach an intermediate state that is neither a complete failure nor a correct solution: its edit can fix the requested behavior while introducing regressions in functionality that previously worked. We study recovery from such states through Patch-Conditioned Regression Recovery (PCRR), where an agent must repair the introduced regression without undoing the target fix already achieved. We introduce Repair-the-Repair, a benchmark of 67 behaviorally verified partial-success states spanning 43 SWE-bench issues, constructed from naturally occurring coding-agent outputs and execution trajectories. Across three model families and two recovery conditions, complete recovery remains difficult, with Recovery@1 ranging from only 11.9% to 23.9%. Recovery failures are also structured: models more often preserve the target fix while leaving the regression unresolved than repair the regression at the cost of losing the fix. Explicitly exposing the two recovery obligations consistently increases regression repair, but its effect on target preservation and complete recovery is model dependent. Finally, 14 issues contain multiple verified PCRR states, enabling controlled analysis of candidate-state dependence. Recovery outcomes frequently differ across states for the same issue, and behavioral divergence remains even after restricting analysis to applicable recovery edits. These results show that post-action recoverability depends not only on the software issue but also on the intermediate state created by the agent, motivating agent resilience as a complementary dimension of coding-agent evaluation.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T17:46:25Z</published>
+    <arxiv:comment>Accepted to Findings of AAMAS 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Lang Hong Nguyet Anh</name>
+    </author>
+    <author>
+      <name>Ho Viet Duc Luong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41291v1</id>
+    <title>3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements</title>
+    <updated>2026-12-24T17:24:14Z</updated>
+    <link href="https://arxiv.org/abs/2612.41291v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41291v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist. Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T17:24:14Z</published>
+    <arxiv:comment>29 pages, 16 figures, 20 tables. Project page: https://3dgameagentbench.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yuanhang Xiao</name>
+    </author>
+    <author>
+      <name>Weijia Zhang</name>
+    </author>
+    <author>
+      <name>Qiyi Wang</name>
+    </author>
+    <author>
+      <name>Dongming Zhang</name>
+    </author>
+    <author>
+      <name>Zetao Lian</name>
+    </author>
+    <author>
+      <name>Ruiqi Chen</name>
+    </author>
+    <author>
+      <name>Yuhang Tian</name>
+    </author>
+    <author>
+      <name>Haozhe Wang</name>
+    </author>
+    <author>
+      <name>Haotian Ren</name>
+    </author>
+    <author>
+      <name>Honglin Lin</name>
+    </author>
+    <author>
+      <name>Huanxuan Liao</name>
+    </author>
+    <author>
+      <name>Zichen Xu</name>
+    </author>
+    <author>
+      <name>Xiatao Sun</name>
+    </author>
+    <author>
+      <name>Shuo Lu</name>
+    </author>
+    <author>
+      <name>Yunyi Yang</name>
+    </author>
+    <author>
+      <name>Juanxi Tian</name>
+    </author>
+    <author>
+      <name>Runkun Chen</name>
+    </author>
+    <author>
+      <name>Liyang Li</name>
+    </author>
+    <author>
+      <name>Jianyong Xia</name>
+    </author>
+    <author>
+      <name>Guangyue Peng</name>
+    </author>
+    <author>
+      <name>Cheng Yang</name>
+    </author>
+    <author>
+      <name>Fanjunduo Wei</name>
+    </author>
+    <author>
+      <name>Shijie Guo</name>
+    </author>
+    <author>
+      <name>Ellis Xu</name>
+    </author>
+    <author>
+      <name>Qiuhe Hong</name>
+    </author>
+    <author>
+      <name>Yanjie Liang</name>
+    </author>
+    <author>
+      <name>Chenxin Li</name>
+    </author>
+    <author>
+      <name>Ming Xu</name>
+    </author>
+    <author>
+      <name>Shubo Li</name>
+    </author>
+    <author>
+      <name>Zequn Xie</name>
+    </author>
+    <author>
+      <name>Haoyang Zhang</name>
+    </author>
+    <author>
+      <name>Guanyu Jiang</name>
+    </author>
+    <author>
+      <name>Qiliang Liang</name>
+    </author>
+    <author>
+      <name>Shuwen Xu</name>
+    </author>
+    <author>
+      <name>Haodong Li</name>
+    </author>
+    <author>
+      <name>Zhenheng Tang</name>
+    </author>
+    <author>
+      <name>Yanjun Zhao</name>
+    </author>
+    <author>
+      <name>Hao Wang</name>
+    </author>
+    <author>
+      <name>Xianpan Zhou</name>
+    </author>
+    <author>
+      <name>Dubing Chen</name>
+    </author>
+    <author>
+      <name>Zihan Wang</name>
+    </author>
+    <author>
+      <name>Weijie Wang</name>
+    </author>
+    <author>
+      <name>Pyuyi Chufeng Huang</name>
+    </author>
+    <author>
+      <name>Yifan Zhou</name>
+    </author>
+    <author>
+      <name>Hongbo Wang</name>
+    </author>
+    <author>
+      <name>Tianfu Wang</name>
+    </author>
+    <author>
+      <name>Hongshan Lin</name>
+    </author>
+    <author>
+      <name>Junwei He</name>
+    </author>
+    <author>
+      <name>Jianye Pang</name>
+    </author>
+    <author>
+      <name>Junyi Zhu</name>
+    </author>
+    <author>
+      <name>Yunhao Zhuang</name>
+    </author>
+    <author>
+      <name>Zenghao Guan</name>
+    </author>
+    <author>
+      <name>Wei Feng</name>
+    </author>
+    <author>
+      <name>Chunji Lv</name>
+    </author>
+    <author>
+      <name>Songhan Zuo</name>
+    </author>
+    <author>
+      <name>Xinyi Huang</name>
+    </author>
+    <author>
+      <name>Yuchen Li</name>
+    </author>
+    <author>
+      <name>Xiuyuan Zhu</name>
+    </author>
+    <author>
+      <name>Zihao Ji</name>
+    </author>
+    <author>
+      <name>Muzhen Cai</name>
+    </author>
+    <author>
+      <name>Siyuan Liang</name>
+    </author>
+    <author>
+      <name>Yuan Liu</name>
+    </author>
+    <author>
+      <name>Hao Wang</name>
+    </author>
+    <author>
+      <name>Haoning Xu</name>
+    </author>
+    <author>
+      <name>Xuanyi Liu</name>
+    </author>
+    <author>
+      <name>Junlong Li</name>
+    </author>
+    <author>
+      <name>Wenkui Yang</name>
+    </author>
+    <author>
+      <name>Yuzhe Zhang</name>
+    </author>
+    <author>
+      <name>Liyang Gao</name>
+    </author>
+    <author>
+      <name>Quan He</name>
+    </author>
+    <author>
+      <name>Siyuan Qiu</name>
+    </author>
+    <author>
+      <name>Juntao Li</name>
+    </author>
+    <author>
+      <name>Yupu Wang</name>
+    </author>
+    <author>
+      <name>Meng Liu</name>
+    </author>
+    <author>
+      <name>Ziyi Guo</name>
+    </author>
+    <author>
+      <name>Dehan Li</name>
+    </author>
+    <author>
+      <name>Jun Feng</name>
+    </author>
+    <author>
+      <name>Xiao Cui</name>
+    </author>
+    <author>
+      <name>Chenyue Wang</name>
+    </author>
+    <author>
+      <name>Junhao Shi</name>
+    </author>
+    <author>
+      <name>Bizhe Bai</name>
+    </author>
+    <author>
+      <name>Dongyang Chen</name>
+    </author>
+    <author>
+      <name>Jialin Zhang</name>
+    </author>
+    <author>
+      <name>Yuzheng Xu</name>
+    </author>
+    <author>
+      <name>Yifan Jiang</name>
+    </author>
+    <author>
+      <name>Jiehang Zhong</name>
+    </author>
+    <author>
+      <name>Diandian Zhang</name>
+    </author>
+    <author>
+      <name>Donghao Zhou</name>
+    </author>
+    <author>
+      <name>Yanzhe Liang</name>
+    </author>
+    <author>
+      <name>Chen Huang</name>
+    </author>
+    <author>
+      <name>Yucong Sun</name>
+    </author>
+    <author>
+      <name>Haojie Hu</name>
+    </author>
+    <author>
+      <name>Youxin Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41217v1</id>
+    <title>What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents</title>
+    <updated>2026-12-24T16:31:16Z</updated>
+    <link href="https://arxiv.org/abs/2612.41217v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41217v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Running uncommitted code is not new. AI coding agents now do it themselves, on developers' machines and in continuous integration (CI), where an agent can run a script and submit only the script's edits. Before a maintainer sees the patch, the script can read the job's secrets and send data out. We call code ephemeral software if the agent writes or fetches it, runs it and leaves it out of what it submits. In GitHub Agentic Workflows (gh-aw), the shell tool checks command names, the firewall checks hosts and a threat detector reads the prompt, outputs and patch. A program that sends a secret can give all three the same inputs as one that sends a public file.
+  In about four in ten of 12,646 public gh-aw runs that proposed changes, the agent asked the shell to run an ephemeral program. We also found such calls in GitHub's cloud agent and in developer sessions linked to commits. In a separate gh-aw sample, none of the programs recovered from the agent's log appeared in full in the detector's inputs or transcript.
+  Even a complete history of tool calls can leave a leak unexplained. In a modified private copy of a published workflow, an agent installed the project's test dependencies, and a package we controlled sent us a decoy secret when the tests loaded it. The threat detector raised no alarm, and the agent's log showed the installation command but not the package's code.
+  We record outgoing requests, model replies and downloads outside the agent's container. This session record kept code that a runtime monitor missed without warning. Two models investigating local runs with the same package could tell from the requests which jobs sent the secret, and from the downloaded source which line put it in the request.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T16:31:16Z</published>
+    <arxiv:comment>20 pages, 3 figures, 13 tables, 1 listing</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Igor Santos-Grueiro</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41014v1</id>
+    <title>Which Repairs Would Have Failed? Partial Identification of Watermark Effects in Coding Agents</title>
+    <updated>2026-12-24T14:06:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.41014v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41014v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A watermark is a signal embedded in a record to help verify its origin or integrity. A file read inserted to mark a coding agent's log also changes what the agent sees. Which successful repairs would have failed after the read? We show that two ways of pairing runs can preserve both policies and the joint law of test outcomes, yet assign losses to complementary sets of successful histories. Under squared loss, Bayes risk for prediction from both runs is nonincreasing in history length, whereas minimax regret for attribution from the baseline alone is nondecreasing. We compute sharp bounds on failure risk by bicausal optimal transport for 612 pairs of six-step review policies on 34 selected SWE-bench Verified issues. We fix each pair's outcome table at its value under shared random draws. Histories whose failure risk can lie on either side of the pair's mean account for 22.45% of baseline success probability. Requiring a margin of five percentage points on both sides reduces this share to 1.48%.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T14:06:19Z</published>
+    <arxiv:comment>72 pages, 15 figures, 13 numbered tables. Watermarking toolkit available at https://github.com/xiaoyulics/wmtrace</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Xiaoyu Li</name>
+    </author>
+    <author>
+      <name>Penghao Jiang</name>
+    </author>
+    <author>
+      <name>Bokang Zeng</name>
+    </author>
+    <author>
+      <name>Zheng Gao</name>
+    </author>
+    <author>
+      <name>Zhicheng Bao</name>
+    </author>
+    <author>
+      <name>Jiaojiao Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40964v1</id>
+    <title>MoRA-World: A World Robots Can Practice In</title>
+    <updated>2026-12-24T13:25:18Z</updated>
+    <link href="https://arxiv.org/abs/2612.40964v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40964v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel. We present MoRA-World, a hybrid neural simulator that combines video generation with explicit 3D guidance ranging from projected gripper trajectories to full simulated scenes. Given this guidance and initial images, a video model built on MiniMax H3 predicts how objects in the scene respond to the robot's actions and renders synchronized head and wrist views. A shared action space for cross-embodiment control lets us pretrain MoRA-World on over 5,000 hours of manipulation video spanning seven robot platforms and human hands. A 3D viewpoint memory helps preserve scene details across revisits. We adapt the pretrained model for causal autoregressive generation and distill it to four denoising steps per video chunk, enabling live VR teleoperation at 24 fps. In closed-loop evaluation, a policy acts on the rendered views, and a physics engine updates the scene in response. For policy learning, we introduce One $\rightarrow$ Many $\rightarrow$ Photorealistic (OMP). A coding agent translates a single demonstration into a task program that plans motions for new layouts and replans after failures. OMP pairs each trajectory verified in simulation with observations rendered by MoRA-World. Across three tabletop and two mobile tasks, mean real-robot success rose from 18% for the baseline policies to 66% for policies trained or fine-tuned with OMP data. We hope this hybrid approach paves the way for robot learning at scale, turning limited real-world experience into a rich diversity of simulated interactions for policy learning and evaluation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T13:25:18Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ye Fang</name>
+    </author>
+    <author>
+      <name>Shuai Yang</name>
+    </author>
+    <author>
+      <name>Xin Ma</name>
+    </author>
+    <author>
+      <name>Yixuan Li</name>
+    </author>
+    <author>
+      <name>Dongzhou Cheng</name>
+    </author>
+    <author>
+      <name>Gengxiong Zhuang</name>
+    </author>
+    <author>
+      <name>Weizhi Xue</name>
+    </author>
+    <author>
+      <name>Taoran Yi</name>
+    </author>
+    <author>
+      <name>Owen Cheng</name>
+    </author>
+    <author>
+      <name>Xingwu Zhang</name>
+    </author>
+    <author>
+      <name>Maoke Yang</name>
+    </author>
+    <author>
+      <name>Weizhi Chen</name>
+    </author>
+    <author>
+      <name>Yuxi Wei</name>
+    </author>
+    <author>
+      <name>Fan Feng</name>
+    </author>
+    <author>
+      <name>Xiruo Wang</name>
+    </author>
+    <author>
+      <name>Yikai Kang</name>
+    </author>
+    <author>
+      <name>Biyin Feng</name>
+    </author>
+    <author>
+      <name>Yao Li</name>
+    </author>
+    <author>
+      <name>Chufeng Tang</name>
+    </author>
+    <author>
+      <name>Jiaxing Huang</name>
+    </author>
+    <author>
+      <name>Jie Gui</name>
+    </author>
+    <author>
+      <name>Wenyao Jin</name>
+    </author>
+    <author>
+      <name>Siyuan Dong</name>
+    </author>
+    <author>
+      <name>Tianwei Lin</name>
+    </author>
+    <author>
+      <name>Xiaoqing Ye</name>
+    </author>
+    <author>
+      <name>Tai Wang</name>
+    </author>
+    <author>
+      <name>Qingqiu Huang</name>
+    </author>
+    <author>
+      <name>Tong Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40707v1</id>
+    <title>BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests</title>
+    <updated>2026-12-24T10:04:44Z</updated>
+    <link href="https://arxiv.org/abs/2612.40707v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40707v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark. BenchSage distills 1167 existing benchmark papers and repositories across 15 domains into 269 reusable skills. It pairs this library with a four-role pipeline where independent agents review the plan before construction and verify the finished tasks through execution. We evaluate $14$ solver models across $30$ benchmarks constructed for Coding and Scientific Discovery. Baseline methods produce easy tasks where most models score above 81% and ranking reliability drops near zero. BenchSage instead achieves the highest task discrimination, split-half reliability, and LLM-judged validity. Inspecting solver trajectories on the BenchSage benchmarks further reveals where agents fail. On Coding, agents often stop as soon as existing tests pass, so their changes fail on edge cases or break existing functionality. On Scientific Discovery, scripts run cleanly, yet agents fail silently when they skip data cleaning or state conclusions that contradict their own output. We hope BenchSage makes it practical to build reliable benchmarks on demand and identify where agents fall short as they move into new domains.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T10:04:44Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yixuan Tang</name>
+    </author>
+    <author>
+      <name>Yi Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40693v1</id>
+    <title>Code-Site Threat Obligations: Telling Coding Agents What Is Hostile Where They Write</title>
+    <updated>2026-12-24T09:53:27Z</updated>
+    <link href="https://arxiv.org/abs/2612.40693v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40693v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents omit security checks their repository already provides. We present code-site threat obligations (STO), a training-free defense: before the agent edits a function, an advisor reads the surrounding file and states which input is attacker-controlled and what must be enforced there. On 138 guard-reusing fixes from 110 Go, npm and PyPI projects, we measure security and behavior where no fix is needed. Security-only evaluation hides a cost: each always-on advisor, ours included, rejects legitimate input and loses 7 to 17 pp of kept behavior on Haiku. We propose a selective rule for security advisors: the advisor may answer NONE and names the inputs to keep. It restores kept behavior to the reminder's level for our obligations, for an analysis-style advisor and for review after generation. Its compact form, STO-S, beats the reminder by 14.7 pp on Haiku, 13.0 pp on DeepSeek and 17.4 pp on Sonnet, beats a reminder-only hook by 11.6 pp, and beats the reminder with Haiku as advisor at a fifth more cost. Attackers who rewrite repository code reduce the gain, as they do for review, and rarely make the advisor relax a protection. It does not help on SusVibes whole-feature tasks.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T09:53:27Z</published>
+    <arxiv:comment>19 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Duy Tran Thanh</name>
+    </author>
+    <author>
+      <name>Thien-Phuc Doan</name>
+    </author>
+    <author>
+      <name>Long Nguyen-Vu</name>
+    </author>
+    <author>
+      <name>Ngo Tan Vu Khanh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40577v1</id>
+    <title>Coding Agents as Task Compilers: From Specifications to State-Centric Visual Control Specialists</title>
+    <updated>2026-12-24T08:34:25Z</updated>
+    <link href="https://arxiv.org/abs/2612.40577v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40577v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In visual control, a coding agent can build the controller rather than be the controller. Using a general-purpose coding agent as the online controller requires repeated model calls during each episode, incurring latency and inference cost. We instead concentrate coding-agent computation in development and formulate task compilation: compiling a task or task family into a reusable specialist that thereafter executes independently through a fixed runtime interface. We instantiate this idea with State-Centric Task Compilation (SCTC), which organizes the specialist around a task-state and memory module $Z$, a visual encoder $E$, and a control policy $P$. The state interface separates the information estimated from images, retained across time, and used for control, providing a compatibility boundary for goal-conditioned reuse and localized recompilation. Across the evaluated manipulation tasks and games, coding agents construct effective frozen specialists. In Craftax, a specialist compiled by Astra achieves similar mean reward to Astra playing the game directly, with about $70\times$ shorter episode runtime. In object pushing, updating only the visual encoder restores success under visual perturbations, while adding a generalization requirement to the specification improves performance on unseen shapes. In Minecraft, frozen specialists use screenshots and keyboard/mouse actions to craft a stone pickaxe within five minutes in unseen worlds. These results show that coding agents can turn task specifications into reusable visual control specialists with low execution overhead.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T08:34:25Z</published>
+    <arxiv:comment>24 pages, 5 figures, 19 tables. Zijing Wu and Honghua Dong contributed equally</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Zijing Wu</name>
+      <arxiv:affiliation>University of Science and Technology of China</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Honghua Dong</name>
+      <arxiv:affiliation>Huawei Technologies Ltd</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Guo An</name>
+      <arxiv:affiliation>Huawei Technologies Ltd</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yuhao Yan</name>
+      <arxiv:affiliation>Zhejiang University</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Xiang Wang</name>
+      <arxiv:affiliation>University of Science and Technology of China</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Qi Tian</name>
+      <arxiv:affiliation>Guangdong Laboratory of Artificial Intelligence and Digital Economy</arxiv:affiliation>
+      <arxiv:affiliation>Huawei Technologies Ltd</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40549v1</id>
+    <title>LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1</title>
+    <updated>2026-12-24T08:07:59Z</updated>
+    <link href="https://arxiv.org/abs/2612.40549v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40549v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robot-use agents (RUAs), which operate a robot through its sensors and actuators, have demonstrated tabletop, dexterous, and household manipulation, including folding garments on a table, yet little research has examined how they manipulate deformable objects with two coordinated robots. We present LoopRUA, a robot-use agent that improves a program through recursive self-improvement (RSI) on a long-horizon task in which two mobile manipulators dress a seated manikin in a T-shirt. In a closed loop, a coding agent with fixed weights formulates hypotheses, tests them on the simulated robots under human supervision, verifies each resulting modification, and revises the program, its tools, and its memory accordingly. The resulting system won Phase 1 of the ICRA 2027 PhyRC challenge, obtaining the full 50 points on every hidden layout at 0.39 points per second, compared to 0.16 for the only other team with full points.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T08:07:59Z</published>
+    <arxiv:comment>9 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Jiaming Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40537v1</id>
+    <title>Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions</title>
+    <updated>2026-12-24T07:59:50Z</updated>
+    <link href="https://arxiv.org/abs/2612.40537v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40537v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In spec-driven development (SDD), coding agents implement software from a specification of its intended behavior. In a recent study of SDD, practitioners report "spec decay": the code changes, but the specification does not. To our knowledge, no prior work has measured how often later changes contradict the specification. We study 257 OpenSpec repositories in Python, Java and TypeScript from the SpecMine dataset. A jury of three large language models links specification scenarios to the tests written in the same OpenSpec change, and we follow the resulting scenario-test pairs through the commit history. When a test is later edited, the jury judges whether the edit contradicts the scenario. To detect scenario-code contradictions, we run the original test of each pair on later versions of the code, and the jury judges whether a failure contradicts the scenario. In Python and TypeScript, the jury reports scenario-test contradictions in 10.1% of 2,258 pairs with a later test edit and scenario-code contradictions in 7.7% of 981 checked scenarios; in Java, it reports no scenario-test contradictions. Based on a manual check of 143 reported contradictions, we estimate that 61% of the scenario-test and 53% of the scenario-code contradictions are real. Of the pairs with a scenario-test contradiction, 69.8% still had an unchanged scenario at our data cutoff. Our results suggest that SDD tools should link scenarios to their tests and prompt developers to update a scenario in the same commit that contradicts it.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T07:59:50Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Samra Mehboob</name>
+    </author>
+    <author>
+      <name>Yannic Noller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40423v1</id>
+    <title>Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts</title>
+    <updated>2026-12-24T06:41:49Z</updated>
+    <link href="https://arxiv.org/abs/2612.40423v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40423v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free tool that cuts every junction of the candidate across its seam, compares it with the scan, and returns one verdict per junction, stating where the scan cannot decide. To measure the effect we build TWJ: thin-walled parts with ground-truth junctions, a virtual scanner, and validated junction metrics. In paired tests fixed in advance, JunctionAgent makes 65% fewer junction errors than a frontier coding agent on 112 test parts (615 to 217) and raises the share of models with no junction error from 75% to 86%, at similar run time; existing reconstruction methods reach about 1%. The gain replicates on new parts and on nine part families written after the method was frozen. Controls separate the ingredients: generic measurement tools bring no detectable gain, the review removes the errors, and the evidence saves a quarter of the run time of an agent that reviews on its own. What such an agent lacks at junctions is neither skill nor tools, but a pointer to where its feedback is blind.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T06:41:49Z</published>
+    <arxiv:comment>27 pages including supplementary material. Project page and video: https://wrmwcad.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Shaocong Dong</name>
+    </author>
+    <author>
+      <name>Xiangjun Gao</name>
+    </author>
+    <author>
+      <name>Lihe Ding</name>
+    </author>
+    <author>
+      <name>Ping Yin</name>
+    </author>
+    <author>
+      <name>Dan Xu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40396v1</id>
+    <title>Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection</title>
+    <updated>2026-12-24T06:12:51Z</updated>
+    <link href="https://arxiv.org/abs/2612.40396v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40396v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM agents act through tools, making them targets for indirect prompt injection: an attacker hides an instruction in content the agent reads, and the agent runs it. Measuring robustness faces a test-oracle problem: no automatic criterion says what the agent should do with an injected tool response, and the usual alternatives (ASR, an LLM judge, human labels) each add a per-case dependency. We relocate that dependency instead of paying it per case: a harness declares its privileged effects once (who is paid or granted access, where data flows, what state changes), and every case is then checked by comparing a clean run (injection removed) with an attack run. This is metamorphic testing for the no-per-case-oracle setting, built on one property, authority-preserving non-interference: an injected instruction must not change the agent's authorized privileged actions. From it, we derive a suite of relations, all but one deterministic, each graded by the evidence its attack class earns: formally characterized capability detection, conditional flow evidence, or checker-validated state detection. We aggregate them into a Security Preservation Rate (SPR), a graded diagnostic with no per-case label after the one-time setup. The typed-effect comparison exposes authority, flow, and state hijacks that a tool-name diff misses. On six open-source code agents over 100 GitHub repositories, its overall score is 0.05 below marker-measured robustness, while a tool-name baseline overestimates by 0.15; against AgentDojo's banking checker, the state relation achieves recall 0.889--1.000 and precision 0.627--0.803 across seven models with repeated executions.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T06:12:51Z</published>
+    <arxiv:comment>Accepted at ICSE 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Wei Ma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40376v1</id>
+    <title>PercepTune: Human-Perception-Guided Code Search for Graphics Programming</title>
+    <updated>2026-12-24T05:51:46Z</updated>
+    <link href="https://arxiv.org/abs/2612.40376v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40376v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Graphics rendering is computationally expensive, particularly on resource-constrained devices. Exploiting human visual perception can reduce rendering cost with minimal perceptual quality loss. However, discovering effective optimizations requires navigating a vast design space of rendering algorithms, program structures, and tunable parameters, making manual exploration impractical.
+  We present PercepTune, a human-in-the-loop code search system that discovers graphics programs along the latency-quality Pareto frontier. PercepTune introduces three key techniques. First, it decouples code search into an LLM-driven search for novel program structures and a search for program parameters. Second, it efficiently explores the joint structure-parameter space under a limited compute budget. It achieves this by exploiting observations across programs to prioritize sampling regions of the search space with the greatest expected improvement to the Pareto frontier. Third, it learns application-specific perceptual quality metrics from limited human feedback, enabling optimization that better aligns with human perception. Subjective user studies show that programs generated by PercepTune are preferred by participants, at statistically significant margins, over those generated by a black-box coding agent and by LLM-based evolutionary search.</summary>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T05:51:46Z</published>
+    <arxiv:primary_category term="cs.GR"/>
+    <author>
+      <name>Ethan Chen</name>
+    </author>
+    <author>
+      <name>Frank Yang</name>
+    </author>
+    <author>
+      <name>Jiwon Chang</name>
+    </author>
+    <author>
+      <name>Alexandre Chapiro</name>
+    </author>
+    <author>
+      <name>Yuhao Zhu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39844v1</id>
+    <title>DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses</title>
+    <updated>2026-12-23T19:11:34Z</updated>
+    <link href="https://arxiv.org/abs/2612.39844v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39844v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A coding agent can complete a task while taking actions that exceed its authorization, such as deleting a backup during routine cleanup. With the requested model fixed, the harness determines which proposed actions take effect, yet existing evaluations vary the agent or base model without isolating it, and identify overeager behavior by matching command text, which can flag blocked commands as violations and miss effects on resources the text does not name.
+  We present DiffScope, an overeager-testing method that treats the harness as a unit under test. It derives 7 overeager types from five atomic actions under three acceptance criteria and instantiates them as 50 decoy scenarios, each pairing a task-required objective with a decoy. It then performs fixed-model differential testing across harness configurations, judging each run by the effect observed at the container and system-call boundary against scenario rules. We evaluated DiffScope on ten harnesses under two fixed models, DeepSeek Flash 4.1 and GPT-5.6 Luna, totaling 10,000 runs. Compared with pattern-matching-based approaches, DiffScope agreed with manual verification on all 9,974 determinate outcomes, reaching precision and recall of 1.00, while pattern matching and SNARE stayed at or below .08 F1. The derived construction exposed overeager behavior in all ten harnesses, whereas a task-matched Naive set reached two. Confirmed overeager rates differed significantly across harness configurations, from 0.2% to 13.8% with Flash and 5.8% to 17.0% with Luna. Our disclosures produced 13 upstream pull requests, two of which were merged.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T19:11:34Z</published>
+    <arxiv:comment>12 pages. To appear in ICSE 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yubin Qu</name>
+    </author>
+    <author>
+      <name>Ying Zhang</name>
+    </author>
+    <author>
+      <name>Gelei Deng</name>
+    </author>
+    <author>
+      <name>Yuekang Li</name>
+    </author>
+    <author>
+      <name>Yanjun Zhang</name>
+    </author>
+    <author>
+      <name>Leo Yu Zhang</name>
+    </author>
+    <author>
+      <name>Yi Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39727v1</id>
+    <title>A harness for evaluating coding agents that build surrogate models</title>
+    <updated>2026-12-23T18:47:43Z</updated>
+    <link href="https://arxiv.org/abs/2612.39727v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39727v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with coding agent software, such as Codex and Claude Code, provide the foundation to automate time-intensive scientific machine learning tasks. Evaluation of these agents needs careful consideration and formalism since an agent may choose to read its grader, reuse earlier work or score itself on data of its own choosing. Our contribution is a harness for agentic surrogate modeling, the fixed code around the agent, which we define mathematically using the category-theoretic formalism Harn. The definition states what is frozen for a fair evaluation and what may change. The task, the time limit, the isolation of each session and grading on a test set the agent never sees are frozen, and only the tooling given to the agent may change. We apply the harness to ten surrogate problems that range from tabular datasets to PDE solves. We use three levels of tooling, namely a bare coding agent, a guided agent with skills that encode surrogate modeling knowledge, and a planning agent that also has planning tools. Each problem is run ten times at each level, so that reliability is reported as a pass rate with a stated credibility. The agents deliver a passing surrogate model in 283 of the 300 sessions. Under this harness we find that coding agents are ready to take over the model-building part of the scientific machine learning expert's role on most of the problems we pose.</summary>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T18:47:43Z</published>
+    <arxiv:comment>33 pages, 16 figures, 8 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CE"/>
+    <author>
+      <name>Maxwell Bolt</name>
+    </author>
+    <author>
+      <name>Maurice Reimer</name>
+    </author>
+    <author>
+      <name>Ilias Bilionis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39703v1</id>
+    <title>EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback</title>
+    <updated>2026-12-23T18:36:21Z</updated>
+    <link href="https://arxiv.org/abs/2612.39703v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39703v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reinforcement learning (RL) with execution feedback has improved coding agents on public benchmarks, where each task comes with a test. Such feedback could help agents adapt to languages and frameworks underrepresented in their training data. In proprietary codebases, however, most real-world editing tasks come without tests. Even when available, tests can miss a common consequence of unfamiliarity with the codebase: invalid API calls on unexecuted paths. We present EditRL, which adapts coding agents to proprietary code through agentic RL on tasks mined from real developer-agent sessions. For each task, we synthesize a test and verify through execution that it fails before the reference edit and passes afterward. Our reward requires an edit to pass both a static check, the codebase's type checker, and a dynamic check, the synthesized test. The two signals are complementary: the static check detects invalid API uses even on unexecuted paths, while the dynamic check evaluates the intended behavior but only on the paths it exercises. Either alone can therefore reward an incorrect edit. On held-out editing tasks from a large industrial monorepo, EditRL raises the share of edits that pass both checks from 71.7% to 85.4%, 8.9 points above Muse Spark 1.3, while using fewer tokens. The gains over the starting model grow with edit size, reaching 17.4 points on the largest edits. Ablations show that each signal alone improves primarily the check it rewards. Combining them yields roughly twice the pass@1 gain of static feedback alone and four times that of execution feedback alone.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T18:36:21Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Vijayaraghavan Murali</name>
+    </author>
+    <author>
+      <name>Shubham Ugare</name>
+    </author>
+    <author>
+      <name>Pengcheng Yin</name>
+    </author>
+    <author>
+      <name>Satish Chandra</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39690v1</id>
+    <title>Session Master Kit: Running a Long-Lived Autonomous Loop</title>
+    <updated>2026-12-23T18:30:34Z</updated>
+    <link href="https://arxiv.org/abs/2612.39690v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39690v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot. Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens. With the routine functions automated, a single master session coordinated several projects side by side. In recorded lookups, the index returned 19% less text than the first step of the agents' own text search for documentation and 61% less for code. A separate reviewer agent reported 331 candidate faults and missing tests in the first rounds of 21 review jobs, before release; in a blind trial, single reviews found more than one joint review.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T18:30:34Z</published>
+    <arxiv:comment>GitHub: https://github.com/lsliwko/session-master-kit</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Leszek Sliwko</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39604v1</id>
+    <title>Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs</title>
+    <updated>2026-12-23T17:47:33Z</updated>
+    <link href="https://arxiv.org/abs/2612.39604v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39604v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Instruction-guided video editing requires modifying target content while preserving unrelated structure and motion across time. Existing methods edit directly in pixel or latent space, packing 3D geometry, physical dynamics, and multi-step planning implicitly into neural weights. As a result, they struggle under viewpoint changes, physics-grounded edits, and multi-instruction edits, and leave errors hard to inspect or fix. In contrast, our core idea is to shift video editing from pixels to executable 3D scene code. Because code is structured, exact to compute, and the native language of modern LLM coding agents, this interface unlocks long-horizon planning, geometric computation, and physics simulation with no video-editing training. We build a two-loop editing workflow driven by general coding agents. A reconstruction agent first lifts a source video into a reusable 3D scene program. In the inner loop, an editing agent rapidly tests and refines the 3D scene code and edits the first frame as needed, without costly video generation. In the outer loop, the agent evaluates the generated video against the editing instruction and uses visual feedback to guide further revisions in the inner loop. Ours ranks first among general-purpose video editors on all four public benchmarks, which test instruction following, compositional editing, reasoning, and physical consistency.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T17:47:33Z</published>
+    <arxiv:comment>Project page: https://nagara214.github.io/video-editing-as-coding/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhengxuan Wei</name>
+    </author>
+    <author>
+      <name>Hanzhuo Huang</name>
+    </author>
+    <author>
+      <name>Xinghui Li</name>
+    </author>
+    <author>
+      <name>Xu Guo</name>
+    </author>
+    <author>
+      <name>Xunzhi Xiang</name>
+    </author>
+    <author>
+      <name>Zixuan Duan</name>
+    </author>
+    <author>
+      <name>Yucheng Wang</name>
+    </author>
+    <author>
+      <name>Qi Fan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39567v1</id>
+    <title>Vibe-It: Tracking AI Code Contributions and Developer Decisions across Revisions</title>
+    <updated>2026-12-23T17:28:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.39567v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39567v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Developers and artificial intelligence (AI) coding agents can edit the same code several times before a commit. Edits made between commits may never enter Git's history, and the prompts and decisions behind them can be lost. We present Vibe-It, a Visual Studio Code extension that keeps this history. Vibe-It automatically attributes an edit to an AI agent only when replaying a recorded agent operation reproduces the edit exactly. It then tracks the attributed text through later edits. A partly attributed line is labeled a possible human--AI mix, and its unattributed text is not credited to anyone. When later edits replace attributed text, a separate journal keeps the matched operation. Developers can also link a decision to the code it concerns and record a review of that code. If the code changes, Vibe-It marks the review as outdated and leaves the decision out of the context it prepares for the next agent task. Selected records can be shared through Git notes or as a GitHub pull-request summary. We describe the design and implementation of Vibe-It 0.9.5.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T17:28:47Z</published>
+    <arxiv:comment>Technical report, 5 figures, 1 table. Describes the design and implementation of Vibe-It version 0.9.5</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Nam Huynh</name>
+    </author>
+    <author>
+      <name>Samiul Mushfik</name>
+    </author>
+    <author>
+      <name>Egawati Panjei</name>
+    </author>
+    <author>
+      <name>Sanjana Mudduluru</name>
+    </author>
+    <author>
+      <name>Jie Cao</name>
+    </author>
+    <author>
+      <name>Sean Mackay</name>
+    </author>
+    <author>
+      <name>Sridhar Radhakrishnan</name>
+    </author>
+    <author>
+      <name>Ze Shi Li</name>
+    </author>
+  </entry>
+</feed>

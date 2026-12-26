@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "RootDiscoverySnapshot",
+  "at": "2026-12-26T09:55:13.390726+00:00",
+  "scope_id": "cmitp-v010-source-docs",
+  "query": "DRAFT",
+  "roots": [
+    {
+      "root_id": "cmitp-plan",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached primary design plan",
+      "evidence_ref": "user-message:attached-plan",
+      "kind": "authorized_attachment_primary",
+      "enabled": true,
+      "authorized": true,
+      "query": "DRAFT",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 4,
+      "locators": [
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 827,
+          "column": 22
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 1363,
+          "column": 3
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 1372,
+          "column": 28
+        },
+        {
+          "kind": "authorized_attachment_primary",
+          "root_id": "cmitp-plan",
+          "family": "knowledge",
+          "path": "CMITP v0.1.0_方案.md",
+          "line": 1586,
+          "column": 20
+        }
+      ],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 4,
+      "locators_truncated": false
+    },
+    {
+      "root_id": "cmitp-discussion",
+      "family": "knowledge",
+      "owner": "owner",
+      "scope": "authorized attached design discussion",
+      "evidence_ref": "user-message:attached-discussion",
+      "kind": "authorized_attachment_supporting",
+      "enabled": true,
+      "authorized": true,
+      "query": "DRAFT",
+      "attempted": true,
+      "outcome": "NO_MATCH",
+      "result_count": 0,
+      "locators": [],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 0,
+      "locators_truncated": false
+    }
+  ]
+}

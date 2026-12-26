@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://api-docs.deepseek.com/updates/",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html",
+    "bytes":  62122,
+    "sha256":  "475f31c32f01f2893a92a01d203b8dd5c2400fe1940e78832a8635981191e486",
+    "body":  "api-docs.deepseek.com_updates.body",
+    "fetched_at":  "2026-12-26T17:58:00.5775335+08:00",
+    "elapsed_ms":  77,
+    "error":  null
+}

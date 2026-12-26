@@ -1,0 +1,784 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/GYzJuvJYspCf5urPcRetUPQynK8</id>
+  <title>arXiv Query: search_query=all:"agentic coding"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T09:57:35Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22agentic+coding%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>462</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41096v1</id>
+    <title>The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding</title>
+    <updated>2026-12-24T15:07:41Z</updated>
+    <link href="https://arxiv.org/abs/2612.41096v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41096v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As more and more coding work is delegated to generative artificial intelligence (AI), the last line of code written by a human engineer may be closer than we think. For a profession whose contributions have long been made visible, and judged, through code, this is a fundamental shift. Research on this shift is growing but we still know little about how the software engineer's role is reconstituted when coding is no longer its defining activity. We investigate changes in engineers' work, team identity, and team relationships, and the organizational conditions tied to these changes. We conducted a two-phase qualitative study of agentic coding, where engineers delegate code production to AI agents. Phase I is a case study of ten engineers in a software development company, and Phase II comprises eight interviews with engineers from other organizations. We found that the role moves from visible output, the code itself, to less visible work, namely directing the agent, answering for code the engineer did not write, and deciding what the agent may and may not do. We capture this shift in the Sandwich Model, in which the role reconstitution sits between two layers that press on it. The upper layer is psychological. Engineers are renegotiating who they are, as the code is no longer their own creation, as they move into managing agents, and as AI use becomes contested within their teams. The lower layer is organizational. Companies push for adoption while governance remains unclear, leaving it to individual engineers. Where the two layers meet, engineers carry ownership of the code from above and responsibility for compliance from below, and much of their time goes into evaluating the agent's output. We contribute an empirical account of this reconstitution and the Sandwich Model, a lens for understanding the reconstitution as it emerges and for identifying the areas where engineers need support.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T15:07:41Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Adam Alami</name>
+    </author>
+    <author>
+      <name>Waleed Abdeen</name>
+    </author>
+    <author>
+      <name>Abhishek Tiwari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.41040v1</id>
+    <title>Manicraft: Agentic Manipulation of Articulated Objects</title>
+    <updated>2026-12-24T14:20:46Z</updated>
+    <link href="https://arxiv.org/abs/2612.41040v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.41040v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Learning to manipulate articulated objects requires diverse data that couple hand motion, contact, and part articulation. Capturing such data requires physical objects, human demonstrations, and 3D annotation or reconstruction, and the captured motion must be retargeted and tracked before it can be executed in physics simulation. Agentic coding is emerging as an approach to synthetic data generation, with recent methods constructing articulated 3D assets as executable programs that an agent iteratively runs and revises. We present Manicraft, an agentic framework that extends this approach from asset construction to hand-object interaction, synthesizing manipulation episodes from simulation-ready articulated assets and task instructions. A large language model (LLM) agent selects contact candidates derived from asset geometry, adapts reusable hand templates, assigns hand roles, and writes executable motion programs. It tests these programs in physics simulation and revises them using feedback on contact, articulation progress, and object base motion, without per-object demonstrations or manually annotated affordance keypoints. Using Manicraft, we construct Manicraft-20K, a dataset of 23,316 simulation-ready manipulation episodes over 7,914 object instances from 240 categories. Experiments show that Manicraft outperforms baseline methods on articulated manipulation tasks, and that pretraining on Manicraft-20K data improves performance on hand-object motion generation tasks.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T14:20:46Z</published>
+    <arxiv:comment>Project page: https://manicraft-agent.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Fernando Julio Cendra</name>
+    </author>
+    <author>
+      <name>Shangzhe Wu</name>
+    </author>
+    <author>
+      <name>Gül Varol</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.40552v1</id>
+    <title>Artificial Intelligence (AI) Technologies for Next-Generation Radio Astronomy</title>
+    <updated>2026-12-24T08:12:28Z</updated>
+    <link href="https://arxiv.org/abs/2612.40552v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.40552v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Next-generation radio observatories such as the Square Kilometre Array Observatory (SKAO) combine unprecedented instrumental complexity with data rates measured in terabytes per second. The software stacks that control these arrays, the operations teams that run them, and the scientific workflows that exploit their data are all approaching the limits of what conventional human-scale practice can sustain. This paper argues that recent advances in artificial intelligence -- reasoning-capable large language models (LLMs), agentic coding systems, and domain-specific deep learning -- offer promising approaches to push these limits in three coupled areas: (1) AI-assisted development of telescope monitor-and-control, signal-processing, and calibration software; (2) AI-driven operations including anomaly detection, predictive maintenance, operator copilots, radio frequency interference (RFI) mitigation, and bounded autonomous safety actions; and (3) AI augmentation of the radio astronomy science workflow from calibration and imaging through source finding, transient discovery, followed by data analysis and publication. Taking the SKAO as a case study, I survey the state of the art as of 2026, identify near-term opportunities, adapt established levels-of-automation schemes into a four-level autonomy framework for observatory control, and discuss the verification, governance, and workforce challenges that must be solved before these capabilities can be trusted in production. The SKAO applications described are the author's proposals for discussion, not deployed systems, and are not endorsed by SKAO management.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-24T08:12:28Z</published>
+    <arxiv:comment>4 pages, 1 table. Presented as a contributed talk at IEEE MAPCON 2026. To be published in the conference proceedings</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>Yogesh Wadadekar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39766v1</id>
+    <title>WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?</title>
+    <updated>2026-12-23T18:59:41Z</updated>
+    <link href="https://arxiv.org/abs/2612.39766v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39766v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T18:59:41Z</published>
+    <arxiv:comment>Project page: https://website-bench.com/</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yuxuan Zhang</name>
+    </author>
+    <author>
+      <name>Yiwen Xie</name>
+    </author>
+    <author>
+      <name>Haoxiang Cao</name>
+    </author>
+    <author>
+      <name>Shaoyong Li</name>
+    </author>
+    <author>
+      <name>Hao Zhang</name>
+    </author>
+    <author>
+      <name>Dingjie Song</name>
+    </author>
+    <author>
+      <name>Junwen Miao</name>
+    </author>
+    <author>
+      <name>Tianlin Qu</name>
+    </author>
+    <author>
+      <name>Xinyang Bai</name>
+    </author>
+    <author>
+      <name>Yuxuan Wu</name>
+    </author>
+    <author>
+      <name>Jiarong Liang</name>
+    </author>
+    <author>
+      <name>Songcheng Cai</name>
+    </author>
+    <author>
+      <name>Qiulin Shang</name>
+    </author>
+    <author>
+      <name>Qiqi Lin</name>
+    </author>
+    <author>
+      <name>Rui-Jie Zhu</name>
+    </author>
+    <author>
+      <name>Cong Wei</name>
+    </author>
+    <author>
+      <name>Ruoxi Ning</name>
+    </author>
+    <author>
+      <name>Ziyang Wu</name>
+    </author>
+    <author>
+      <name>Yubo Wang</name>
+    </author>
+    <author>
+      <name>Cheng Luo</name>
+    </author>
+    <author>
+      <name>Haowen Xue</name>
+    </author>
+    <author>
+      <name>Yanfu Chen</name>
+    </author>
+    <author>
+      <name>Yulin Qiu</name>
+    </author>
+    <author>
+      <name>Liya Zhu</name>
+    </author>
+    <author>
+      <name>Zonglin Wu</name>
+    </author>
+    <author>
+      <name>Yipeng Zhu</name>
+    </author>
+    <author>
+      <name>Xinrui Qin</name>
+    </author>
+    <author>
+      <name>Xiangchao Chen</name>
+    </author>
+    <author>
+      <name>Zelin Zhao</name>
+    </author>
+    <author>
+      <name>Zining Huang</name>
+    </author>
+    <author>
+      <name>Yueyang Wang</name>
+    </author>
+    <author>
+      <name>Zehao Jin</name>
+    </author>
+    <author>
+      <name>Wenlong Deng</name>
+    </author>
+    <author>
+      <name>Jingyuan Zhang</name>
+    </author>
+    <author>
+      <name>Mingyang Gao</name>
+    </author>
+    <author>
+      <name>Jingzhe Ding</name>
+    </author>
+    <author>
+      <name>Xingwei Qu</name>
+    </author>
+    <author>
+      <name>Jiajun Shi</name>
+    </author>
+    <author>
+      <name>Keming Wu</name>
+    </author>
+    <author>
+      <name>Ziyan Jiang</name>
+    </author>
+    <author>
+      <name>Weicheng Gu</name>
+    </author>
+    <author>
+      <name>Xian Wu</name>
+    </author>
+    <author>
+      <name>Xueguang Ma</name>
+    </author>
+    <author>
+      <name>Wentao Ma</name>
+    </author>
+    <author>
+      <name>Yi Lu</name>
+    </author>
+    <author>
+      <name>Yuyu Zhang</name>
+    </author>
+    <author>
+      <name>Jimmy Lin</name>
+    </author>
+    <author>
+      <name>Haodong Duan</name>
+    </author>
+    <author>
+      <name>Rui Meng</name>
+    </author>
+    <author>
+      <name>Ge Zhang</name>
+    </author>
+    <author>
+      <name>Dongfu Jiang</name>
+    </author>
+    <author>
+      <name>Wenhu Chen</name>
+    </author>
+    <author>
+      <name>Ping Nie</name>
+    </author>
+    <author>
+      <name>Shen Yan</name>
+    </author>
+    <author>
+      <name>Kelsey R. Allen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.38783v1</id>
+    <title>Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation</title>
+    <updated>2026-12-23T10:27:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.38783v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.38783v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>On-policy distillation (OPD) transfers the capabilities of language model agents through teacher supervision on student-generated interactions. In multi-turn tasks, however, student action errors can alter the environment and undermine the conditions for effective supervision at later turns. We introduce PREACT, a pre-commitment teacher-guided approach to multi-turn on-policy distillation. At each turn, the student proposes several candidate responses, and a fixed teacher selects one for execution before its action reaches the environment. Only the selected response is retained for distillation and appended to the interaction history with the resulting observation. Selecting a response before execution shapes not only the current supervision target but also the states in which subsequent learning occurs. PREACT thus extends teacher guidance from supervising individual responses to shaping the interactions that produce future training data, while keeping the student as the sole source of responses. Experiments on ALFWorld, ScienceWorld, and WebShop demonstrate that PREACT can improve student task performance across multiple model scales and under different initialization settings. These results highlight action commitment as an effective point of teacher guidance for training multi-turn agents. Code is available at https://github.com/Winnie-Lian/PREACT.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T10:27:09Z</published>
+    <arxiv:comment>29 pages, 9 figures, 14 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yilian Liu</name>
+    </author>
+    <author>
+      <name>Jiaxi Li</name>
+    </author>
+    <author>
+      <name>Sicong Leng</name>
+    </author>
+    <author>
+      <name>Weiwen Xu</name>
+    </author>
+    <author>
+      <name>Guoshun Nan</name>
+    </author>
+    <author>
+      <name>Yujie Zhong</name>
+    </author>
+    <author>
+      <name>Qi She</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.35240v1</id>
+    <title>StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains</title>
+    <updated>2026-12-21T17:11:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.35240v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.35240v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large scale-up domains (e.g. NVIDIA's NVL72, AMD's Helios) are increasingly deployed for inference workloads, typically hosting multiple model replicas. Unfortunately, existing inference engines are designed so that each replica independently handles requests with no awareness of other replicas, storing duplicated model weights and KV cache. They also lack communication management in the scale-up domain, such as ensuring traffic priority or eliminating head-of-line blocking. We argue that, given the bandwidth between GPUs has significantly outpaced the memory capacity, inference engines should actively pool and deduplicate memory at rack scale by leveraging scale-up domain bandwidth between model replicas; and to do so efficiently, we need software-based management for concurrent communication. We present StarInfer, with three designs. First, StarInfer enables cross-replica cache fetching and accounts for prefix reuse whose required state remains available across replicas and their host memory. Second, we propose deadline-aware chunking to interleave concurrent transfers and minimize interference based on traffic readiness and deadlines. Third, the prefill replicas retain a different subset of model weights and rely on fetching missing layers from other replicas. We evaluate across a GB200 NVL16 rack and a GB300 NVL72 rack serving multiple replicas of DeepSeek-V3.2, GLM-5.3, Kimi K3 and Qwen3.8; StarInfer reaches up to 6.5x the peak throughput of the best host-memory baseline on long-document question answering and up to 3.5x on agentic coding traces.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T17:11:53Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Ziming Mao</name>
+    </author>
+    <author>
+      <name>Zhongjie Chen</name>
+    </author>
+    <author>
+      <name>Jiaxiang Yu</name>
+    </author>
+    <author>
+      <name>William X. Zheng</name>
+    </author>
+    <author>
+      <name>Yifan Qiao</name>
+    </author>
+    <author>
+      <name>Yang Zhou</name>
+    </author>
+    <author>
+      <name>Scott Shenker</name>
+    </author>
+    <author>
+      <name>Ion Stoica</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.34761v1</id>
+    <title>RAVEN: Repository-Aware Code Review via Context Navigation and Reusable Review Knowledge</title>
+    <updated>2026-12-21T13:26:17Z</updated>
+    <link href="https://arxiv.org/abs/2612.34761v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.34761v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Code review is a crucial practice for ensuring software quality, motivating extensive research on automated code review. Recent advances in code agents have further extended automated code review from analyzing isolated code changes to actively exploring repository-level context. However, existing agentic approaches rely on incremental, tool-based exploration and mainly use model parametric knowledge or predefined review rules. Such exploration driven by locally observed evidence may overlook cross-file evidence required for reliable review, while review knowledge in historical reviews (e.g., repository-specific practices and review patterns) remains underutilized. To address these limitations, we propose RAVEN, a repository-aware and review-knowledge-augmented agentic framework for review comment generation. Specifically, RAVEN first constructs a task-oriented repository navigation to guide subsequent agent exploration. It then transforms historical reviews into reusable review knowledge, enabling agents to leverage repository-specific practices and review patterns. Finally, RAVEN leverages a review harness to integrate repository navigation and review knowledge for evidence-grounded review comment generation. We conduct extensive experiments across three contemporary LLMs, showing that RAVEN consistently outperforms strong baselines in both review issue identification and localization, with average F1 improvements of 44.2% and 39.3%, respectively. Human evaluation further confirms substantially higher comment usefulness, highlighting the value of combining repository navigation with reusable review knowledge for more reliable agentic code review.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T13:26:17Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Shuochuan Li</name>
+    </author>
+    <author>
+      <name>Dong Wang</name>
+    </author>
+    <author>
+      <name>Patanamon Thongtanunam</name>
+    </author>
+    <author>
+      <name>Zan Wang</name>
+    </author>
+    <author>
+      <name>Wentao Zou</name>
+    </author>
+    <author>
+      <name>Pengnian Qi</name>
+    </author>
+    <author>
+      <name>Guangtai Liang</name>
+    </author>
+    <author>
+      <name>Junjie Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.31724v1</id>
+    <title>Demystifying the Microarchitectural Bottlenecks of Agentic Coding Workloads using Sisyphus: Characterization, Analysis, and Implications for Future CPUs</title>
+    <updated>2026-12-18T22:38:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.31724v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.31724v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In agentic coding workloads, execution alternates between a large language model (LLM) provider, which serves each LLM call, and a general-purpose CPU, which executes the harness (i.e., the software around the LLM) and its tools. Unlike in conventional LLM serving, the CPU thus lies on the critical path and becomes a bottleneck as LLM serving gets faster: across four real LLM providers, the median CPU share of the end-to-end latency increases from 13.1-26.2% at the slowest provider to 50.3-67.3% at the fastest. Yet, their microarchitectural bottlenecks on high-performance CPUs are underexplored.
+  Our goal is to identify these bottlenecks and how they differ from those of traditional CPU benchmarks (e.g., SPEC CPU, DCPerf). Profiling them is hard: their execution is nondeterministic, and no existing method separates the CPU work of the harness from that of its tools. We develop Sisyphus, which replays these workloads and measures the CPU work of the harness and the tools separately. We rigorously validate that Sisyphus provides reproducible and repeatable executions across many tasks, LLMs, and harnesses.
+  Using Sisyphus, we characterize 36 tasks, two harnesses, two LLMs, and two high-performance CPUs (x86 and ARM), yielding 19 key observations and five implications. Unlike in traditional benchmarks, the single-thread frontend, especially branch prediction, is a key bottleneck: these workloads mispredict branches 2.8-4.2x more often than server workloads, whereas neither halving the cores nor SMT changes their median end-to-end latency by more than 0.3%. Future CPUs should thus strengthen the single-thread frontend, starting with branch prediction, and treat the harness as a first-order design target. Sisyphus is open-source: https://github.com/Huawei-FroSA/Sisyphus</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-18T22:38:19Z</published>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Jeferson Morales Mariciano</name>
+    </author>
+    <author>
+      <name>Tianrui Hu</name>
+    </author>
+    <author>
+      <name>Giulio Ferraro</name>
+    </author>
+    <author>
+      <name>Alesio Demiri</name>
+    </author>
+    <author>
+      <name>Jianming Cheng</name>
+    </author>
+    <author>
+      <name>Cheng Zhang</name>
+    </author>
+    <author>
+      <name>Bingyang Liu</name>
+    </author>
+    <author>
+      <name>Konstantinos Kanellopoulos</name>
+    </author>
+    <author>
+      <name>Onur Mutlu</name>
+    </author>
+    <author>
+      <name>Javier Picorel</name>
+    </author>
+    <author>
+      <name>Rahul Bera</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27623v1</id>
+    <title>Advancing Agentic Code Generation and Optimization for AMD AI Engines</title>
+    <updated>2026-12-16T22:54:56Z</updated>
+    <link href="https://arxiv.org/abs/2612.27623v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27623v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AMD AI Engines (AIEs) promise low-latency, energy-efficient edge deep neural network inference, yet programming them for high performance requires expertise in both general computer architecture and platform-specific microarchitectural features. Large language model (LLM)-based agents have successfully generated high-performance CUDA code for GPUs, but the generation of AIE kernels and graphs remains largely unexplored. Existing work lacks systematic evaluation of LLM-generated code for functional correctness, performance, and optimization cost. We therefore propose ATLAS, an agentic toolchain and dataset for AI Engine compilation, optimization, and composition. The ATLAS dataset contains 180 single-kernel and 34 operator-level design points, targeting AIE-ML v1 on VEK280. Each design point includes a highly efficient, manually tuned reference design and reusable reference tests. The ATLAS framework generates single-tile and operator-level AIE programs through an implementation-evaluation-diagnosis loop that embeds hardware knowledge via skills. We evaluate ATLAS across different backend LLMs, framework configurations, and AIE generations. ATLAS achieves a 100% code-generation correctness rate and 8.17$\times$ and 2.21$\times$ higher average performance on single-tile and operator tasks than human-written reference designs. With skills, average operator performance improves by 15% on GPT-6 Astra, 49% on GPT-5.6-Luna, and 83% on DeepSeek 4.1-Flash, compared with the same models without skills. To demonstrate forward portability, we show how the ATLAS dataset and reusable hardware knowledge encapsulated in the ATLAS framework facilitate code generation for AIE-ML v2 on VEK385 and test ATLAS on Polybench kernels. Beyond kernel- or operator-level optimization, we demonstrate through a case study how ATLAS, with a human expert in the loop, accelerates application-level development.</summary>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T22:54:56Z</published>
+    <arxiv:comment>15 pages, 13 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AR"/>
+    <author>
+      <name>Shixin Ji</name>
+    </author>
+    <author>
+      <name>Xingzhen Chen</name>
+    </author>
+    <author>
+      <name>Ye Yuan</name>
+    </author>
+    <author>
+      <name>Jack Adiletta</name>
+    </author>
+    <author>
+      <name>Zhuoping Yang</name>
+    </author>
+    <author>
+      <name>Peipei Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.24188v1</id>
+    <title>From Open Source to Industry: An Experience Report on Actionability Prediction for Agentic Code Reviews</title>
+    <updated>2026-12-15T10:37:11Z</updated>
+    <link href="https://arxiv.org/abs/2612.24188v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.24188v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic code review tools can generate review comments at scale, but it remains unclear how often developers act on these comments and whether such responses can be predicted at review time. Using an LLM-based semantic linkage method, we analyze 10,000 review comments from open-source software (OSS) projects and 12,000 comments from Atlassian internal repositories. We find that 32.8%--52.2% of comments with definitive labels are actioned, with observed responses often extending beyond the reviewed code location. We then evaluate actionability prediction models and find that fine-tuned models achieve performance comparable to strong zero-shot LLMs while generally producing fewer false alarms. Finally, we show that prediction-based quality gateways can retain most actioned comments while filtering a portion of non-actioned comments. On random OSS test splits, the best gateway averages 95.2% actioned retention and 22.3% non-actioned filtering under the 95% validation-recall policy. Our results demonstrate the feasibility of using actionability prediction to support filtering of agentic review comments and provide lessons for transferring models from open-source projects to industrial settings.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-15T10:37:11Z</published>
+    <arxiv:comment>Accepted to the 49th IEEE/ACM International Conference on Software Engineering (ICSE 2027), Software Engineering in Practice (SEIP) Track</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Xiaoping Yu</name>
+    </author>
+    <author>
+      <name>Jirat Pasuksmit</name>
+    </author>
+    <author>
+      <name>Patanamon Thongtanunam</name>
+    </author>
+    <author>
+      <name>Minwoo Jeong</name>
+    </author>
+    <author>
+      <name>Ming Wu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.23406v1</id>
+    <title>PhysAgentGym: Physical-Law Verifiers for Training Small Code-Reasoning Agents</title>
+    <updated>2026-12-14T22:41:48Z</updated>
+    <link href="https://arxiv.org/abs/2612.23406v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.23406v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Code-reasoning agents trained from rollouts rely on verifiers, such as expert annotation, hand-written unit tests, or learned reward models, each of which needs human effort for every new domain. However, in domains governed by closed-form physical laws, whether the laws themselves can serve as automatic verifiers remains unclear. We propose PhysAgentGym, an agentic code-execution gym for classical mechanics of point masses, in which a language model writes a Python program that simulates a physics scenario and a rule-based verifier compiles natural-language standards into checks on the emitted trajectory. The scores are annotation-free, since physical laws supply the ground truth and neither the agent nor the verifier reads the exact solution, and an audit against these withheld solutions shows that every highly scored test trajectory from Claude Sonnet 4.5, Claude Opus 4.8, GPT-5, and our trained 7B model matches its exact solution. Fine-tuning Qwen2.5-Coder on Claude Sonnet 4.5 rollouts selected by the verifier brings the 7B model statistically on par with Sonnet 4.5 and GPT-5. It matches Sonnet 4.5 on held-out Circular Motion and comes close on held-out Damping, a phenomenon absent from training. Frontier models already reach the highest score the verifier gives in practice, but on harder composite tasks with drag, orbits, and driven and coupled oscillators, where the exact solution earns nearly the full score, the verifier separates correct from wrong physics and Claude Opus 4.8 scores measurably above Sonnet 4.5.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-14T22:41:48Z</published>
+    <arxiv:comment>Accepted at NeurIPS 2026. 15 pages. Project page: https://lamawmouk.github.io/PhysAgentGym/ Code: https://github.com/lamawmouk/PhysAgentGym</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Lama Moukheiber</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.23300v1</id>
+    <title>How Programmers Express Emotions About Coding Agents: An Exploratory Analysis of Comments on Critical YouTube Videos</title>
+    <updated>2026-12-14T20:43:18Z</updated>
+    <link href="https://arxiv.org/abs/2612.23300v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.23300v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents shift programming from writing code to directing and verifying AI output, changing what programming learners need to master. We analyzed 38,938 comments on 20 YouTube videos critically discussing agentic coding. We compared two transformer emotion classifiers with different label schemes, clustered their outputs into emotion profiles, and characterized the profiles with psycholinguistic features. Most representative comments took evaluative stances on agentic coding rather than expressing emotion. Where emotional tone was found, it centered on two appraisals central to control-value theory: control over one's work and the value of programming. Agents could restore or erode the enjoyment of programming depending on where representative commenters located its value. Other expressions concerned losses already experienced and risks to software and society in addition to representative commenters' own careers. For artificial intelligence in education (AIED), the findings call for validating text-based affect detection across multiple tools and content, explicitly teaching students how to delegate well-specified tasks to agents and verify their output, and designing agents that foster learners' reasoning.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-14T20:43:18Z</published>
+    <arxiv:comment>Accepted for Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC'27)</arxiv:comment>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Ville Heilala</name>
+    </author>
+    <author>
+      <name>Pauliina Rikala</name>
+    </author>
+    <author>
+      <name>Sami Lehesvuori</name>
+    </author>
+    <author>
+      <name>Danial Hooshyar</name>
+    </author>
+    <author>
+      <name>Raija Hämäläinen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.22237v1</id>
+    <title>VitaKernels: Unlocking Hidden Speedups in Scientific AI via Agentic GPU Kernel Optimization</title>
+    <updated>2026-12-14T13:26:31Z</updated>
+    <link href="https://arxiv.org/abs/2612.22237v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.22237v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Artificial intelligence (AI) has enabled major scientific discoveries across disciplines, driven by billion-parameter domain models and high-throughput inference pipelines. However, existing acceleration efforts focus mainly on non-neural stages, such as homology search, or on model approximations that alter the learned computation and risk accuracy trade-offs. Model-intrinsic GPU kernel optimization offers an AI-native, accuracy-preserving route to faster scientific computing, but has received limited systematic study. Using life-science AI as a representative entry point, we introduce VitaKernels, a two-level GPU kernel benchmark derived from 54 curated models across six biological domains, comprising 72 source-faithful Level-2 module tasks (53 families) and 36 Level-1 atomic operations (33 families) evaluated in an isolated harness against community implementations. Across 864 evaluations of eight open-source kernel-design agents on NVIDIA H100 GPUs, every task is accelerated by at least one agent, with a median best speedup of 6.27x (up to 58.30x) at Level 2 and 1.63x (up to 17.75x) at Level 1. Gains persist against torch.compile (median best Level-2 speedup of 4.42x with CUDA Graphs), emerge under modest budgets (3.85x mean effective Level-2 speedup within 0.5M tokens per task), and lower peak GPU memory on 54.3% of passing Level-2 evaluations. Agents exhibit strong complementarity (six of eight produce the fastest kernel on at least one Level-2 task) and a clear efficiency-versus-ceiling trade-off under matched token budgets. Yet substantial headroom remains relative to H100 Speed-of-Light limits (median 50.9x away across Level 2), concentrated in geometric, tensor-interaction, and graph modules, where 240 search trajectories surface 16 recurring failure patterns guiding next-generation kernel agents. Code and benchmark: https://github.com/xinwuye/VitaKernels.</summary>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.QM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-14T13:26:31Z</published>
+    <arxiv:primary_category term="cs.CE"/>
+    <author>
+      <name>Xinwu Ye</name>
+    </author>
+    <author>
+      <name>Ziyang Cheng</name>
+    </author>
+    <author>
+      <name>Yuqi Guo</name>
+    </author>
+    <author>
+      <name>Fan Zhang</name>
+    </author>
+    <author>
+      <name>Jielin Feng</name>
+    </author>
+    <author>
+      <name>Hao Li</name>
+    </author>
+    <author>
+      <name>Yijingxiu Lu</name>
+    </author>
+    <author>
+      <name>Ziqi Gao</name>
+    </author>
+    <author>
+      <name>Yu Li</name>
+    </author>
+    <author>
+      <name>He Cao</name>
+    </author>
+    <author>
+      <name>Shenghua Gao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.21234v1</id>
+    <title>PreMortem: Predicting the Payoff of Agentic Code Changes</title>
+    <updated>2026-12-13T23:09:32Z</updated>
+    <link href="https://arxiv.org/abs/2612.21234v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.21234v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous coding and research agents improve programs through iterative experimentation, yet most proposed changes fail to improve the target metric. We investigate whether LLM judges can predict the outcomes of these changes before costly execution. We introduce PREMORTEM, comprising 448 changes proposed, planned, implemented, and evaluated by state-of-the-art agents across 62 tasks in performance engineering, machine learning, and GPU kernel optimization. We evaluate twelve LLM judges under pointwise, pairwise, and listwise protocols, with access to improvement ideas, implementation plans, or code diffs. Given plans, eleven judges perform above chance in pointwise prediction (within-task AUROC: 0.602-0.728). The two strongest outperform the agent's in-loop reviewer (0.609), which sees only ideas, but neither surpasses it when given the same information. Pairwise prediction proves harder: distinguishing gains from regressions yields accuracies of 0.608-0.649 with plans and up to 0.753 with diffs. Including near-ties further reduces accuracy to 0.514-0.575 with plans and at most 0.671 with diffs. We also uncover a systematic bias toward later changes: all twelve judges favor changes building on earlier accepted improvements, even when the earlier changes are better. Providing measured task history mitigates this bias for the three judges tested. Increased reasoning effort, web search, and unweighted judge ensembles yield no statistically significant improvements. Finally, using recorded execution times, we find that ranking five candidate plans or diffs fails to reduce time per successful improvement, while pointwise filtering helps only when replacement ideas are sufficiently cheap to generate. Together, these findings reveal both the promise and limitations of LLM judges for improving the efficiency of autonomous experimentation</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-13T23:09:32Z</published>
+    <arxiv:comment>62 pages, 6 figures, 59 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shrey Pandit</name>
+    </author>
+    <author>
+      <name>Yang Li</name>
+    </author>
+    <author>
+      <name>Yiran Zhao</name>
+    </author>
+    <author>
+      <name>Jiayu Wang</name>
+    </author>
+    <author>
+      <name>Shafiq Joty</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.19718v1</id>
+    <title>SARA: Stepwise Advisory Agent with Counterfactual Repair Augmentation</title>
+    <updated>2026-12-12T07:06:40Z</updated>
+    <link href="https://arxiv.org/abs/2612.19718v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.19718v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce SARA (Stepwise Advisory Agent with Counterfactual Repair Augmentation), a dual-agent framework where an advisory agent repairs a failed trajectory from the base agent. Given a failed trajectory, unlike existing work identifying a failed action, SARA identifies a failed hypothesis and experiments with a repaired hypothesis. Experiment with a counterfactual rollout is successful if task succeeds, and successful experiments are stored into memory. At inference time, an advisory agent retrieves these verified experiences and provides step-level verbal feedback, requiring neither model parameters nor additional rollouts during live execution. This structure allows online learning, which is critical for training from accumulating real-world user requests. Experiments on agentic coding (AppWorld) show that SARA consistently improves task performance, while its hypothesis-based reasoning framework also transfers to spatial decision making (ALFWorld).</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-12T07:06:40Z</published>
+    <arxiv:comment>Submitted to NAACL 2027 Industry</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Sang-eun Han</name>
+    </author>
+    <author>
+      <name>Dae Woong Jo</name>
+    </author>
+    <author>
+      <name>Seung-won Hwang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.19713v1</id>
+    <title>No Compromise: Performance and Verification in a Certified C Compiler through Typed SSA Refinement</title>
+    <updated>2026-12-12T06:59:44Z</updated>
+    <link href="https://arxiv.org/abs/2612.19713v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.19713v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Certified compilers have long traded performance for soundness, lagging behind mainstream unverified optimizers such as Clang/LLVM. As agentic coding and theorem-proving workflows lower verification costs, we revisit whether this gap is inherent to formal verification or a byproduct of engineering effort and compiler architecture.
+  We present VessaCC, a certified C compiler built on a Lean port of CompCert~3.17 around VESSA (Verified Explicit SSA), a typed SSA intermediate representation replacing CompCert's CminorSel and RTLgen stages and lowering directly to physical RTL. Developed through agentic corpus-guided IR design across 13 specification revisions, VESSA balances near one-to-one structural alignment with LLVM IR against CompCert semantic and backend compatibility. This alignment enables an agentic delta refinement framework that mass-migrates and proves LLVM O1 optimization passes by iteratively enhancing strawman passes from side-by-side IR divergences. VessaCC delivers machine-checked backward simulations from decoded CompCert C to assembly. Across 209 CompCert and LLVM C workloads on x86-64, VessaCC -O1 achieves a $1.58\times$ geometric-mean speedup and $2.06\times$ P90 speedup over CompCert~3.17 ($1.105\times$ Clang~20.1.0 -O1 runtime). When holding the backend fixed, VessaCC -O1 achieves $0.989\times$ imported LLVM O1 IR, demonstrating near parity with LLVM~O1's middle-end optimizations.</summary>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-12T06:59:44Z</published>
+    <arxiv:primary_category term="cs.PL"/>
+    <author>
+      <name>Feiyang Chen</name>
+    </author>
+    <author>
+      <name>Cong Wang</name>
+    </author>
+    <author>
+      <name>Fan Long</name>
+    </author>
+    <author>
+      <name>Haibo Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.19378v1</id>
+    <title>Large Language Model Disagreement Reflects Code Definition Complexity and Human Coding Difficulty</title>
+    <updated>2026-12-11T20:54:05Z</updated>
+    <link href="https://arxiv.org/abs/2612.19378v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.19378v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Learning analytics often relies on qualitative coding to identify, scale, and interpret constructs in data. Prior work has shown that disagreement between two large language model agents indicates ambiguity in a codebook. We extend that line of research in three ways. First, we test the result on a second dataset from a different tutoring setting, with Qwen 2.5 (7B) and Llama 3.1 (8B) as the two agents. Again, codes with lower human inter-rater reliability were the ones on which the two agents disagreed most. Second, we undertake a novel study of codebook complexity in relation to agent disagreement. We find that agents disagreed more on codes whose definitions describe more than one indicator. Third, we test whether an agent, Qwen 2.5 (14B), can improve a codebook through disagreement-guided revision. In this experiment, agents coded the data again based on the refined codebook. We then compared those codes with human labels. Revision did not reliably improve agreement across three disagreement signals (label disagreement, semantic reasoning distance, and data ambiguity). From a minimal codebook, the first revision raised agreement with human coders, but later rounds did not reliably raise it further. Notably, with a frontier model pair, GPT-5.5 and Claude Haiku 4.5, agreement remained below baseline after every revision, potentially due to less disagreement between those models. In addition to novel measures and mechanisms for automated construct refinement during qualitative coding, we contribute renewed evidence that agent disagreement can guide which codes humans find hard to apply. Accordingly, we suggest a hybrid workflow in which agents flag ambiguous codes and humans revise them.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-11T20:54:05Z</published>
+    <arxiv:comment>Accepted at LAK27 (to appear in the Journal of Learning Analytics)</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Vedant Khatri</name>
+    </author>
+    <author>
+      <name>Elham Tajik</name>
+    </author>
+    <author>
+      <name>Bahar Shahrokhian</name>
+    </author>
+    <author>
+      <name>Conrad Borchers</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.18769v1</id>
+    <title>RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement</title>
+    <updated>2026-12-11T16:19:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.18769v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.18769v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Whether an artificial intelligence (AI) system can learn from its own research experience to become a stronger researcher, and ultimately accelerate its own improvement, is one of the defining open problems of the field. As frontier agents begin executing long-horizon machine learning and scientific workflows, turning self-improvement (SI) and recursive self-improvement (RSI) from speculation into empirical science has become a central challenge. Yet existing evaluations leave a major blind spot: autonomous research benchmarks freeze the agent and grade only a single task outcome, whereas agent self-evolution benchmarks rely on short, simplified tasks that neither reflect real research complexity nor test whether gains transfer or compound. We introduce RSI-Compass, an open, extensible evaluation framework and benchmark suite for measuring autonomous research, self-improvement, and recursive self-improvement under leakage-free controls. Evaluating six frontier research systems and three distinct self-evolution paradigms uncovers three main findings: (i) no single frontier system dominates across AI systems and scientific discovery; (ii) outer-loop self-improvement reliably boosts long-horizon research, enabling a mid-tier agent to rival or surpass stronger static frontier systems; yet (iii) naive evolution is brittle, as aggressive updates trigger negative transfer when target models scale up and harness gains attenuate across environments. Built to be plug-and-play and algorithm-agnostic, RSI-Compass provides open tasks, verifiable containers, and a live leaderboard for researchers building and benchmarking the next generation of self-improving agents. Code: https://github.com/hypervolve-ai/rsi-compass</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-11T16:19:19Z</published>
+    <arxiv:comment>tech report</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Lucian Gu</name>
+    </author>
+    <author>
+      <name>Hugo Liu</name>
+    </author>
+    <author>
+      <name>Phoenix Yang</name>
+    </author>
+    <author>
+      <name>Qianjun Pan</name>
+    </author>
+    <author>
+      <name>Harold Liu</name>
+    </author>
+    <author>
+      <name>Daniel Zhao</name>
+    </author>
+    <author>
+      <name>Tong Li</name>
+    </author>
+    <author>
+      <name>Bob Ye</name>
+    </author>
+    <author>
+      <name>Cyrus Lin</name>
+    </author>
+    <author>
+      <name>Gilfoyle Xu</name>
+    </author>
+    <author>
+      <name>Yan Qiao</name>
+    </author>
+    <author>
+      <name>Orleans Ou</name>
+    </author>
+    <author>
+      <name>Kai Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.18709v1</id>
+    <title>R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution</title>
+    <updated>2026-12-11T15:41:54Z</updated>
+    <link href="https://arxiv.org/abs/2612.18709v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.18709v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AI systems are increasingly able to navigate and reason over vast collections of text to produce grounded answers with supporting evidence. As a result, there is growing interest in using them to support knowledge work in high-stakes domains: physicians can use them to better advise patients, lawyers to build legal arguments for clients, and journalists to report on matters of public interest. Yet, understanding how these systems combine or discard information to arrive at an answer requires considerable technical expertise. In this work, we introduce R3Trace, an AI tool that combines strong reasoning and evidence attribution capabilities over large corpora with an interactive interface that makes the intermediate steps inspectable to non-technical professionals. R3Trace builds on recent advances in context organization with a novel multi-stage evidence attribution pipeline that decomposes attribution into smaller, per-document tasks. We evaluate R3Trace against deep research agents, coding agents, and RAG baselines on a QA benchmark over 1.4M tokens of news articles. Across four Gemma-4 models, R3Trace improves over the strongest baseline by an average of 20% in answer accuracy, 12% in evidence F1, and 28% in evidence recall. Finally, to make our work broadly accessible, we provide R3Trace as a standalone app for both Windows and macOS and release the code under the MIT License.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-11T15:41:54Z</published>
+    <arxiv:comment>Demo available at https://r3trace.cs.washington.edu</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Michael Theologitis</name>
+    </author>
+    <author>
+      <name>Brooke Fisher</name>
+    </author>
+    <author>
+      <name>Haemin Choi</name>
+    </author>
+    <author>
+      <name>Hoda Ayad</name>
+    </author>
+    <author>
+      <name>Dean Light</name>
+    </author>
+    <author>
+      <name>Benjamin Newman</name>
+    </author>
+    <author>
+      <name>Shuyue Stella Li</name>
+    </author>
+    <author>
+      <name>Tanu Mitra</name>
+    </author>
+    <author>
+      <name>Dan Suciu</name>
+    </author>
+    <author>
+      <name>Yulia Tsvetkov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.16206v1</id>
+    <title>Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving</title>
+    <updated>2026-12-10T06:26:35Z</updated>
+    <link href="https://arxiv.org/abs/2612.16206v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.16206v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic LLM workloads send long multi-turn prompts with short outputs, so reusing the key-value (KV) cache of repeated prefixes is the main lever for reducing time-to-first-token (TTFT). Serving systems spread this cache over the accelerator memory of multiple data-parallel instances and a shared host-memory pool, yet use the aggregate capacity poorly: tiers keep duplicate copies, instances cannot see each other's caches, and eviction policies model prefix reuse only coarsely. We formulate multi-instance KV caching as maximizing reachable prefix reuse under a global memory budget. CoRE (Coordinated Residency Engine) manages each KV block as one globally shared logical object that every instance can reach, and reclaims duplicate copies first. APP (Adaptive Prefix Portfolio) evicts first the suffixes that context rewriting has made unusable, measures revisit gaps in interleaved requests rather than elapsed time alone, and switches online among three return-time models. On four agentic coding workloads served by vLLM with Mooncake, CoRE reduces mean TTFT by up to 38% with a host tier and 52% without one, and APP alone reduces it by up to 34%. In simulation, APP raises the contiguous-prefix hit rate by 6.4 points over LRU.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T06:26:35Z</published>
+    <arxiv:comment>14 pages, 5 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Chaofan Ling</name>
+    </author>
+    <author>
+      <name>Xuebing Yu</name>
+    </author>
+    <author>
+      <name>Yingquan Wang</name>
+    </author>
+    <author>
+      <name>Entong Li</name>
+    </author>
+    <author>
+      <name>Shihao Zhang</name>
+    </author>
+    <author>
+      <name>Lina Lu</name>
+    </author>
+    <author>
+      <name>Rongzhao Zhang</name>
+    </author>
+    <author>
+      <name>Shiliang Fan</name>
+    </author>
+    <author>
+      <name>Cong Pan</name>
+    </author>
+    <author>
+      <name>Xianggen Cheng</name>
+    </author>
+    <author>
+      <name>Li Zeng</name>
+    </author>
+  </entry>
+</feed>

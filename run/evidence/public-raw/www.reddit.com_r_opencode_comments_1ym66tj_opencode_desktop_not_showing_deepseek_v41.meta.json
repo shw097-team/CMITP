@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://www.reddit.com/r/opencode/comments/1ym66tj/opencode_desktop_not_showing_deepseek_v41/",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "text/html",
+    "bytes":  8467,
+    "sha256":  "9d4574509b47a9c0211b63a16fa3eac052c9d41f15a969a403a44377fb69d69d",
+    "body":  "www.reddit.com_r_opencode_comments_1ym66tj_opencode_desktop_not_showing_deepseek_v41.body",
+    "fetched_at":  "2026-12-26T17:58:00.4423212+08:00",
+    "elapsed_ms":  177,
+    "error":  null
+}

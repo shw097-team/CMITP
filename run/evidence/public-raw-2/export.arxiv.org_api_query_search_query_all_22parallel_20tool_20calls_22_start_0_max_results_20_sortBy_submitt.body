@@ -1,0 +1,417 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/KQiA/E+e87dYfvmerPQt5uIfr9E</id>
+  <title>arXiv Query: search_query=all:"parallel tool calls"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T09:59:49Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22parallel+tool+calls%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2609.30717v2</id>
+    <title>RecToolBench: Benchmarking Recommendation-Specific Tool Orchestration under Fuzzy User Intent</title>
+    <updated>2026-10-08T12:01:45Z</updated>
+    <link href="https://arxiv.org/abs/2609.30717v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.30717v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in agentic recommender systems are shifting recommender systems from passive filtering engines to instruction-following agents that use external tools to resolve user intent. However, existing benchmarks often assume explicit user intent, simplified tool environments, or isolated function calls, leaving realistic tool orchestration for recommendation underexplored. To bridge this gap, we propose RecToolBench, a Model Context Protocol (MCP)-based benchmark for evaluating tool-using recommender agents under fuzzy user instructions. RecToolBench contains more than 1,200 executable tasks across three recommendation domains, 13 MCP servers, and 32 tools, spanning single-tool calls, parallel tool calls, sequential tool chains, and hybrid tool orchestration. We construct RecToolBench with a scalable synthesize--fuzzify--judge pipeline that generates executable fuzzy recommendation tasks, and evaluates agent trajectories using rule-based execution checks and rubric-based LLM evaluation. Experiments on representative LLMs show that syntactically valid tool calls do not guarantee successful recommendations. Models struggle with semantic parameter grounding, multi-step evidence integration, and grounded final recommendations, especially as orchestration complexity increases. Our results identify tool orchestration under fuzzy user intent as a major bottleneck for agentic recommender systems. Our data and code are available at https://github.com/ShawnChenn/RecToolBench.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-25T02:44:07Z</published>
+    <arxiv:comment>EMNLP Findings 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Xiao Chen</name>
+    </author>
+    <author>
+      <name>Yicheng Zhao</name>
+    </author>
+    <author>
+      <name>Yingying Wu</name>
+    </author>
+    <author>
+      <name>Zhendong Chu</name>
+    </author>
+    <author>
+      <name>Changyi Ma</name>
+    </author>
+    <author>
+      <name>Qingsong Wen</name>
+    </author>
+    <author>
+      <name>Xuan Song</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.29251v1</id>
+    <title>Policy as Code: A Coroutine-Bridge Harness for Fast-Reasoning Reliability on CAR-bench</title>
+    <updated>2026-09-24T08:55:13Z</updated>
+    <link href="https://arxiv.org/abs/2609.29251v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.29251v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>CAR-bench evaluates whether tool-using agents stay reliable under real-world uncertainty, executing every tool inside the evaluator so that each tool-result exchange is a separate agent round-trip. A conventional next-action agent can batch parallel tool calls, but a chain of dependent calls costs it one model call per round of results. We present a coroutine-bridge harness in which the model's only action is to emit a Python program that blocks and resumes in place across evaluator tool exchanges. This decouples model invocation from tool round-trips: on the public test split the agent uses a median of two model calls against seven agent turns per task, resolving a full multi-turn task in a median of 1.8 s of model latency on Cerebras gpt-oss-120b. Because the action surface is executable code, deterministic CAR-bench policies are encoded directly as logic in the tool layer rather than as prompt rules, enforcing compliance at zero reasoning cost. On the official hidden evaluation the harness won Track 2 with 60.0% Pass^3, 4.5x the organizer baseline, at the lowest estimated cost and the fastest median task latency (3.14 s) of any entry scoring above that baseline; the same unchanged harness reproduced an identical 60.0% Pass^3 on GPT-5.5 in the Open track, matching frontier-model agents. A single static prompt, appended with per-task state at the tail, stays byte-identical across calls and across tasks: the frozen submission prompt served 78% of input tokens from cache (86.6% across its warm tail), against 73% over a three-week development corpus in which prompt edits repeatedly reset the cache. This compounds the few-call design into a small fraction of nominal input compute.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-24T08:55:13Z</published>
+    <arxiv:comment>4 pages, 1 figure, 3 tables. Technical report for the winning entry in Track 2 (Cerebras Fast-Reasoning) of the CAR-bench Challenge at IJCAI-ECAI 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ivan Matveev</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.15536v1</id>
+    <title>Scaling Enterprise Cloud Agents to Thousands of APIs: An Empirical Study of Agent Architecture and MCP Tool Boundaries</title>
+    <updated>2026-08-30T08:35:33Z</updated>
+    <link href="https://arxiv.org/abs/2612.15536v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.15536v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Enterprise cloud agents increasingly operate over thousands of APIs and SDK operations. Tool use therefore becomes a large-scale classification and grounding problem over API operations, not a simple function-calling task. Earlier production-derived architectures either expose broad operation catalogs to the model or hide selection inside planner agents, causing excessive context growth, repeated discovery calls, and preventable invocation errors. We propose the Operation-Visible Agent Architecture, which keeps operation search, schema inspection, validation feedback, and API invocation visible to a centralized ReAct loop through a deterministic Operation-Resolver MCP. We compare this architecture with lead-worker planning and ReAct-based execution variants to assess how agent orchestration and MCP tool-boundary design affect enterprise-agent performance. On internal cloud-management benchmark tasks spanning 280+ SDK clients and approximately 8K operations, the proposed architecture improves full-success rate from 68% to 77% over the production-derived baseline, while reducing total token usage by 54.1%, median latency by 43.3%, LLM calls by 37.8%, and tool errors by 52.4%. The main lesson is that, at enterprise API scale, tool-boundary design is not an implementation detail: parallel tool calling improves efficiency, but task success improves most when operation resolution remains visible to the main reasoning loop.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-30T08:35:33Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Sandip Ghoshal</name>
+    </author>
+    <author>
+      <name>Khalil Mrini</name>
+    </author>
+    <author>
+      <name>Maram Assi</name>
+    </author>
+    <author>
+      <name>Yadan Fan</name>
+    </author>
+    <author>
+      <name>Jyotika Singh</name>
+    </author>
+    <author>
+      <name>Miguel Ballesteros</name>
+    </author>
+    <author>
+      <name>Weiyi Sun</name>
+    </author>
+    <author>
+      <name>Anshul Mittal</name>
+    </author>
+    <author>
+      <name>Yassine Benajiba</name>
+    </author>
+    <author>
+      <name>Sujeeth Bharadwaj</name>
+    </author>
+    <author>
+      <name>Sujith Ravi</name>
+    </author>
+    <author>
+      <name>Dan Roth</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.14066v4</id>
+    <title>FastContext: Training Efficient Repository Explorer for Coding Agents</title>
+    <updated>2026-06-30T01:15:16Z</updated>
+    <link href="https://arxiv.org/abs/2606.14066v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.14066v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Model (LLM) coding agents have achieved strong results on software engineering tasks, yet repository exploration remains a major bottleneck: locating relevant code consumes substantial token budget and pollutes the agent's context with irrelevant snippets. In most agents, the same model explores the repository and solves the task, leaving exploratory reads and searches in the solver's history. We present FastContext, a dedicated exploration subagent that separates repository exploration from solving. Invoked on demand, FastContext issues parallel tool calls and returns concise file paths and line ranges as focused context. FastContext is powered by specialized exploration models spanning 4B--30B parameters. We bootstrap them from strong reference-model trajectories and refine them with task-grounded rewards for broad first-turn search, multi-turn evidence gathering, and precise citation generation. Across SWE-bench Multilingual, SWE-bench Pro, and SWE-QA, integrating FastContext into Mini-SWE-Agent improves end-to-end resolution rates up to 5.5% while reducing coding-agent token consumption up to 60%, with marginal overhead. These results show that repository exploration can be separated from solving and handled effectively by specialized models. Code and data: https://github.com/microsoft/fastcontext</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-12T03:23:59Z</published>
+    <arxiv:comment>The current article involves some product IP issues and needs to be withdrawn and re-approved</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Shaoqiu Zhang</name>
+    </author>
+    <author>
+      <name>Maoquan Wang</name>
+    </author>
+    <author>
+      <name>Yuling Shi</name>
+    </author>
+    <author>
+      <name>Yuhang Wang</name>
+    </author>
+    <author>
+      <name>Xiaodong Gu</name>
+    </author>
+    <author>
+      <name>Yongqiang Yao</name>
+    </author>
+    <author>
+      <name>Tori Gong</name>
+    </author>
+    <author>
+      <name>Sheng Chen</name>
+    </author>
+    <author>
+      <name>Rao Fu</name>
+    </author>
+    <author>
+      <name>Anisha Agarwal</name>
+    </author>
+    <author>
+      <name>Spandan Grag</name>
+    </author>
+    <author>
+      <name>Gabriel Ryan</name>
+    </author>
+    <author>
+      <name>Colin Merkel</name>
+    </author>
+    <author>
+      <name>Yufan Huang</name>
+    </author>
+    <author>
+      <name>Shengyu Fu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.29676v2</id>
+    <title>Notation Matters: A Benchmark Study of Token-Optimized Formats in Agentic AI Systems</title>
+    <updated>2026-06-17T13:13:19Z</updated>
+    <link href="https://arxiv.org/abs/2605.29676v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.29676v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models in Agentic AI systems consume tool schemas and execution results and emit tool invocations as structured data. The default language for that exchange, JSON, was designed for application-to-application interchange rather than token efficiency, so its structural elements impose substantial token overhead. Recent work proposes token-optimized alternatives such as TOON (Token-Oriented Object Notation) and TRON (Token Reduced Object Notation) as more compact replacements, but these formats have been evaluated only on isolated comprehension or generation tasks. Whether their token reductions hold inside end-to-end agentic loops therefore remains an open question. We evaluate TOON and TRON on four agentic benchmarks (BFCL, MCPToolBenchPP, MCP-Universe, StableToolBench) and five open-weight LLMs, decoupling input compression from output compression to measure comprehension and generation independently. TRON reduces tokens by up to 27% with accuracy within 14pp of the JSON baseline. TOON achieves up to 18% reduction at a similar 9pp accuracy cost, but additionally cascades on multi-turn parsing failures and collapses parallel tool-call output for most models. The code is available at: https://github.com/lkutschka/notation-matters</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-28T09:38:13Z</published>
+    <arxiv:comment>16 pages, 6 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Lorenz Kutschka</name>
+    </author>
+    <author>
+      <name>Bernhard Geiger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.11641v3</id>
+    <title>CodeTracer: Towards Traceable Agent States</title>
+    <updated>2026-04-15T14:20:56Z</updated>
+    <link href="https://arxiv.org/abs/2604.11641v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.11641v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Code agents are advancing rapidly, but debugging them is becoming increasingly difficult. As frameworks orchestrate parallel tool calls and multi-stage workflows over complex tasks, making the agent's state transitions and error propagation hard to observe. In these runs, an early misstep can trap the agent in unproductive loops or even cascade into fundamental errors, forming hidden error chains that make it hard to tell when the agent goes off track and why. Existing agent tracing analyses either focus on simple interaction or rely on small-scale manual inspection, which limits their scalability and usefulness for real coding workflows. We present CodeTracer, a tracing architecture that parses heterogeneous run artifacts through evolving extractors, reconstructs the full state transition history as a hierarchical trace tree with persistent memory, and performs failure onset localization to pinpoint the failure origin and its downstream chain. To enable systematic evaluation, we construct CodeTraceBench from a large collection of executed trajectories generated by four widely used code agent frameworks on diverse code tasks (e.g., bug fixing, refactoring, and terminal interaction), with supervision at both the stage and step levels for failure localization. Experiments show that CodeTracer substantially outperforms direct prompting and lightweight baselines, and that replaying its diagnostic signals consistently recovers originally failed runs under matched budgets. Our code and data are publicly available.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-13T15:52:03Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Han Li</name>
+    </author>
+    <author>
+      <name>Yifan Yao</name>
+    </author>
+    <author>
+      <name>Letian Zhu</name>
+    </author>
+    <author>
+      <name>Rili Feng</name>
+    </author>
+    <author>
+      <name>Hongyi Ye</name>
+    </author>
+    <author>
+      <name>Jiaming Wang</name>
+    </author>
+    <author>
+      <name>Yancheng He</name>
+    </author>
+    <author>
+      <name>Pengyu Zou</name>
+    </author>
+    <author>
+      <name>Lehan Zhang</name>
+    </author>
+    <author>
+      <name>Xinping Lei</name>
+    </author>
+    <author>
+      <name>Haoyang Huang</name>
+    </author>
+    <author>
+      <name>Ken Deng</name>
+    </author>
+    <author>
+      <name>Ming Sun</name>
+    </author>
+    <author>
+      <name>Zhaoxiang Zhang</name>
+    </author>
+    <author>
+      <name>He Ye</name>
+    </author>
+    <author>
+      <name>Jiaheng Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.14295v1</id>
+    <title>Machine Learning as a Tool (MLAT): A Framework for Integrating Statistical ML Models as Callable Tools within LLM Agent Workflows</title>
+    <updated>2026-02-15T20:00:28Z</updated>
+    <link href="https://arxiv.org/abs/2602.14295v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.14295v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce Machine Learning as a Tool (MLAT), a design pattern in which pre-trained statistical machine learning models are exposed as callable tools within large language model (LLM) agent workflows. This allows an orchestrating agent to invoke quantitative predictions when needed and reason about their outputs in context. Unlike conventional pipelines that treat ML inference as a static preprocessing step, MLAT positions the model as a first-class tool alongside web search, database queries, and APIs, enabling the LLM to decide when and how to use it based on conversational context.
+  To validate MLAT, we present PitchCraft, a pilot production system that converts discovery call recordings into professional proposals with ML-predicted pricing. The system uses two agents: a Research Agent that gathers prospect intelligence via parallel tool calls, and a Draft Agent that invokes an XGBoost pricing model as a tool call and generates a complete proposal through structured outputs. The pricing model, trained on 70 examples combining real and human-verified synthetic data, achieves R^2 = 0.807 on held-out data with a mean absolute error of 3688 USD. The system reduces proposal generation time from multiple hours to under 10 minutes.
+  We describe the MLAT framework, structured output architecture, training methodology under extreme data scarcity, and sensitivity analysis demonstrating meaningful learned relationships. MLAT generalizes to domains requiring quantitative estimation combined with contextual reasoning.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-15T20:00:28Z</published>
+    <arxiv:comment>Submitted to the Google Gemini 3 Hackathon</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Edwin Chen</name>
+    </author>
+    <author>
+      <name>Zulekha Bibi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.07359v1</id>
+    <title>W&amp;D:Scaling Parallel Tool Calling for Efficient Deep Research Agents</title>
+    <updated>2026-02-07T04:49:53Z</updated>
+    <link href="https://arxiv.org/abs/2602.07359v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.07359v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep research agents have emerged as powerful tools for automating complex intellectual tasks through multi-step reasoning and web-based information seeking. While recent efforts have successfully enhanced these agents by scaling depth through increasing the number of sequential thinking and tool calls, the potential of scaling width via parallel tool calling remains largely unexplored. In this work, we propose the Wide and Deep research agent, a framework designed to investigate the behavior and performance of agents when scaling not only depth but also width via parallel tool calling. Unlike existing approaches that rely on complex multi-agent orchestration to parallelize workloads, our method leverages intrinsic parallel tool calling to facilitate effective coordination within a single reasoning step. We demonstrate that scaling width significantly improves performance on deep research benchmarks while reducing the number of turns required to obtain correct answers. Furthermore, we analyze the factors driving these improvements through case studies and explore various tool call schedulers to optimize parallel tool calling strategy. Our findings suggest that optimizing the trade-off between width and depth is a critical pathway toward high-efficiency deep research agents. Notably, without context management or other tricks, we obtain 62.2% accuracy with GPT-5-Medium on BrowseComp, surpassing the original 54.9% reported by GPT-5-High.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-07T04:49:53Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xiaoqiang Lin</name>
+    </author>
+    <author>
+      <name>Jun Hao Liew</name>
+    </author>
+    <author>
+      <name>Silvio Savarese</name>
+    </author>
+    <author>
+      <name>Junnan Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.01527v1</id>
+    <title>TPS-Bench: Evaluating AI Agents' Tool Planning \&amp; Scheduling Abilities in Compounding Tasks</title>
+    <updated>2025-11-03T12:45:39Z</updated>
+    <link href="https://arxiv.org/abs/2511.01527v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.01527v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents have exhibited strong problem-solving competence across domains like research and coding. Yet, it remains underexplored whether LLM agents can tackle compounding real-world problems that require a diverse set of tools to complete. Given a broad, heterogeneous tool repository, LLM agents must not only select appropriate tools based on task planning analysis but also strategically schedule the execution order to ensure efficiency. This paper introduces TPS-Bench to benchmark the ability of LLM agents in solving such problems that demand Tool Planning and Scheduling. TPS-Bench collects 200 compounding tasks of two difficulty levels, based on a tool repository containing hundreds of model context protocol (MCP) tools. In particular, each task is composed of multiple subtasks, such as web search, map navigation, calendar checking, etc., and each subtask can be completed by a basic tool. Our evaluation emphasizes both task completion rate and efficiency. The empirical studies on popular closed-source and open-source LLMs indicate that most models can perform reasonable tool planning, but differ in scheduling. For example, GLM-4.5 achieves an outperforming task completion rate of 64.72% with extensive sequential tool calls, hence suffering from significantly long execution time. By contrast, GPT-4o prioritizes parallel tool calls but achieves only a 45.08% completion rate. Considering reinforcement learning (RL) can be a viable way to improve the scheduling efficiency without compromising performance, we perform an initial study on Qwen3-1.7B and witness a 14% reduction in execution time alongside a 6% gain in task completion rate based on rarely 100 RL training samples. Our code is available https://github.com/hanwenxu1/mcp-agent.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-03T12:45:39Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hanwen Xu</name>
+    </author>
+    <author>
+      <name>Xuyao Huang</name>
+    </author>
+    <author>
+      <name>Yuzhe Liu</name>
+    </author>
+    <author>
+      <name>Kai Yu</name>
+    </author>
+    <author>
+      <name>Zhijie Deng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.07426v1</id>
+    <title>Network and Systems Performance Characterization of MCP-Enabled LLM Agents</title>
+    <updated>2025-10-20T05:13:47Z</updated>
+    <link href="https://arxiv.org/abs/2511.07426v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.07426v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Model Context Protocol (MCP) has recently gained increased attention within the AI community for providing a standardized way for large language models (LLMs) to interact with external tools and services, significantly enhancing their capabilities. However, the inclusion of extensive contextual information, including system prompts, MCP tool definitions, and context histories, in MCP-enabled LLM interactions, dramatically inflates token usage. Given that LLM providers charge based on tokens, these expanded contexts can quickly escalate monetary costs and increase the computational load on LLM services. This paper presents a comprehensive measurement-based analysis of MCP-enabled interactions with LLMs, revealing trade-offs between capability, performance, and cost. We explore how different LLM models and MCP configurations impact key performance metrics such as token efficiency, monetary cost, task completion times, and task success rates, and suggest potential optimizations, including enabling parallel tool calls and implementing robust task abort mechanisms. These findings provide useful insights for developing more efficient, robust, and cost-effective MCP-enabled workflows.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-20T05:13:47Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Zihao Ding</name>
+    </author>
+    <author>
+      <name>Mufeng Zhu</name>
+    </author>
+    <author>
+      <name>Yao Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.04993v1</id>
+    <title>LLM Enabled Multi-Agent System for 6G Networks: Framework and Method of Dual-Loop Edge-Terminal Collaboration</title>
+    <updated>2025-09-05T10:40:31Z</updated>
+    <link href="https://arxiv.org/abs/2509.04993v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.04993v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The ubiquitous computing resources in 6G networks provide ideal environments for the fusion of large language models (LLMs) and intelligent services through the agent framework. With auxiliary modules and planning cores, LLM-enabled agents can autonomously plan and take actions to deal with diverse environment semantics and user intentions. However, the limited resources of individual network devices significantly hinder the efficient operation of LLM-enabled agents with complex tool calls, highlighting the urgent need for efficient multi-level device collaborations. To this end, the framework and method of the LLM-enabled multi-agent system with dual-loop terminal-edge collaborations are proposed in 6G networks. Firstly, the outer loop consists of the iterative collaborations between the global agent and multiple sub-agents deployed on edge servers and terminals, where the planning capability is enhanced through task decomposition and parallel sub-task distribution. Secondly, the inner loop utilizes sub-agents with dedicated roles to circularly reason, execute, and replan the sub-task, and the parallel tool calling generation with offloading strategies is incorporated to improve efficiency. The improved task planning capability and task execution efficiency are validated through the conducted case study in 6G-supported urban safety governance. Finally, the open challenges and future directions are thoroughly analyzed in 6G networks, accelerating the advent of the 6G era.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-05T10:40:31Z</published>
+    <arxiv:comment>This paper has been accepted by IEEE Communications Magazine</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Zheyan Qu</name>
+    </author>
+    <author>
+      <name>Wenbo Wang</name>
+    </author>
+    <author>
+      <name>Zitong Yu</name>
+    </author>
+    <author>
+      <name>Boquan Sun</name>
+    </author>
+    <author>
+      <name>Yang Li</name>
+    </author>
+    <author>
+      <name>Xing Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.00032v1</id>
+    <title>Querying Databases with Function Calling</title>
+    <updated>2025-01-23T23:09:13Z</updated>
+    <link href="https://arxiv.org/abs/2502.00032v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.00032v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The capabilities of Large Language Models (LLMs) are rapidly accelerating largely thanks to their integration with external tools. Querying databases is among the most effective of these integrations, enabling LLMs to access private or continually updating data. While Function Calling is the most common method for interfacing external tools to LLMs, its application to database querying as a tool has been underexplored. We propose a tool definition for database querying that unifies accessing data with search queries, filters, or a combination both, as well as transforming results with aggregation and groupby operators. To evaluate its effectiveness, we conduct a study with 8 LLMs spanning 5 model families. We present a novel pipeline adapting the Gorilla LLM framework to create synthetic database schemas and queries. We primarily evaluate the models with the Exact Match of predicted and ground truth query APIs. Among the models tested, Claude 3.5 Sonnet achieves the highest performance with an Exact Match score of 74.3%, followed by GPT-4o mini at 73.7%, and GPT-4o at 71.8%. We further breakdown these results per API component utilized and across synthetic use cases. We find that LLMs are highly effective at utilizing operators on boolean properties, but struggle with text property filters. Across use cases we find robust results with the higher performing models such as GPT-4o, but significant performance variance across use cases from lower performing models. We additionally conduct ablation studies exploring the impact of parallel tool calling, adding a rationale as an argument of the tool call, using a separate tool per database collection, and tool calling with structured outputs. Our findings demonstrate the effectiveness of enabling LLMs to query databases with Function Calling. We have open-sourced our experimental code and results at github.com/weaviate/gorilla.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-23T23:09:13Z</published>
+    <arxiv:comment>Preprint. 23 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Connor Shorten</name>
+    </author>
+    <author>
+      <name>Charles Pierse</name>
+    </author>
+    <author>
+      <name>Thomas Benjamin Smith</name>
+    </author>
+    <author>
+      <name>Karel D'Oosterlinck</name>
+    </author>
+    <author>
+      <name>Tuana Celik</name>
+    </author>
+    <author>
+      <name>Erika Cardenas</name>
+    </author>
+    <author>
+      <name>Leonie Monigatti</name>
+    </author>
+    <author>
+      <name>Mohd Shukri Hasan</name>
+    </author>
+    <author>
+      <name>Edward Schmuhl</name>
+    </author>
+    <author>
+      <name>Daniel Williams</name>
+    </author>
+    <author>
+      <name>Aravind Kesiraju</name>
+    </author>
+    <author>
+      <name>Bob van Luijt</name>
+    </author>
+  </entry>
+</feed>

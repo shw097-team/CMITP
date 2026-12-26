@@ -1,0 +1,526 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/P5v6g2fjnll3IXApm8+HDcwRgFs</id>
+  <title>arXiv Query: search_query=all:"coding agent harness"&amp;id_list=&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-26T09:59:50Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22coding+agent+harness%22&amp;start=0&amp;max_results=20&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>43</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.39844v1</id>
+    <title>DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses</title>
+    <updated>2026-12-23T19:11:34Z</updated>
+    <link href="https://arxiv.org/abs/2612.39844v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.39844v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A coding agent can complete a task while taking actions that exceed its authorization, such as deleting a backup during routine cleanup. With the requested model fixed, the harness determines which proposed actions take effect, yet existing evaluations vary the agent or base model without isolating it, and identify overeager behavior by matching command text, which can flag blocked commands as violations and miss effects on resources the text does not name.
+  We present DiffScope, an overeager-testing method that treats the harness as a unit under test. It derives 7 overeager types from five atomic actions under three acceptance criteria and instantiates them as 50 decoy scenarios, each pairing a task-required objective with a decoy. It then performs fixed-model differential testing across harness configurations, judging each run by the effect observed at the container and system-call boundary against scenario rules. We evaluated DiffScope on ten harnesses under two fixed models, DeepSeek Flash 4.1 and GPT-5.6 Luna, totaling 10,000 runs. Compared with pattern-matching-based approaches, DiffScope agreed with manual verification on all 9,974 determinate outcomes, reaching precision and recall of 1.00, while pattern matching and SNARE stayed at or below .08 F1. The derived construction exposed overeager behavior in all ten harnesses, whereas a task-matched Naive set reached two. Confirmed overeager rates differed significantly across harness configurations, from 0.2% to 13.8% with Flash and 5.8% to 17.0% with Luna. Our disclosures produced 13 upstream pull requests, two of which were merged.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-23T19:11:34Z</published>
+    <arxiv:comment>12 pages. To appear in ICSE 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Yubin Qu</name>
+    </author>
+    <author>
+      <name>Ying Zhang</name>
+    </author>
+    <author>
+      <name>Gelei Deng</name>
+    </author>
+    <author>
+      <name>Yuekang Li</name>
+    </author>
+    <author>
+      <name>Yanjun Zhang</name>
+    </author>
+    <author>
+      <name>Leo Yu Zhang</name>
+    </author>
+    <author>
+      <name>Yi Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.34896v1</id>
+    <title>What Are They Doing?! A Commit-Level Study of Hyperactive AI-Augmented Developers on GitHub</title>
+    <updated>2026-12-21T14:30:40Z</updated>
+    <link href="https://arxiv.org/abs/2612.34896v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.34896v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>AI coding agents have enabled a new class of developers who commit code at volumes an order of magnitude above historical norms. We present a longitudinal, commit-level study of nine such hyperactive AI-augmented developers on GitHub: 146,587 commits across 443 repositories, from September 2025 to April 2026. We study temporal and spatial work patterns, coding agent harness usage, commit characteristics, and the quality of the resulting codebases. We find that (1) the cohort commits at night and on weekends, unlike the nine-to-five schedule of pre-agent developers, and the median developer touches 2.42 repositories per active day against 1.44 projects before agents; (2) for the median developer, 60.1% of commits carry no detectable harness signal, and Claude Code, the only harness that disclosed itself by default, is the most frequent signal for seven of the nine developers; (3) the median developer's median commit changes 63 lines, three to four times the pre-agent median, and the median developer changes 12,283 lines per active day, 3.5 times the pre-agent maximum per week; and (4) the median project doubles its code every 33 days, against every 42 months for mature pre-agent systems, and we detect no worsening of any quality metric. For developers at this extreme, three commit-based measures of human work break: commit timestamps do not measure working time, commit trailers measure disclosure rather than agent use, and churn does not measure programming effort. The dataset and analysis scripts are available at https://doi.org/10.5281/zenodo.25485974.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-21T14:30:40Z</published>
+    <arxiv:comment>39 pages, 10 figures, 11 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Fabian Meerkötter</name>
+    </author>
+    <author>
+      <name>Ragnar Mogk</name>
+    </author>
+    <author>
+      <name>Georges Aaron Randrianaina</name>
+    </author>
+    <author>
+      <name>Larissa Schmid</name>
+    </author>
+    <author>
+      <name>Thomas Degueule</name>
+    </author>
+    <author>
+      <name>Amir Molzam Sharifloo</name>
+    </author>
+    <author>
+      <name>Shane McIntosh</name>
+    </author>
+    <author>
+      <name>Mira Mezini</name>
+    </author>
+    <author>
+      <name>Romain Robbes</name>
+    </author>
+    <author>
+      <name>Martin Monperrus</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27210v1</id>
+    <title>Image to Code to Image: Bridging the Photorealism Gap with Coding Agent Harness</title>
+    <updated>2026-12-16T18:56:20Z</updated>
+    <link href="https://arxiv.org/abs/2612.27210v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27210v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern image generation relies on implicit visual representations by GANs, diffusion or autoregressive models, which synthesize pixels without explicit objects, lights or camera, so their output cannot be verified or corrected except by generating again. We explore an alternative paradigm: code as an executable visual representation (CEVR) implemented through an Image-to-Code-to-Image framework, in which coding agents generate images through structured scene construction, physical rendering, and iterative refinement. Despite its interpretability, editability, and verifiability, code-based image generation exhibits a substantial photorealism gap. We argue that much of this realism gap is a harness gap. To bridge it, we introduce a photographic agentic harness integrating three essential components: a physical world, a photographic camera, and a critical eye. The harness enables physically grounded scene construction, photographic rendering, and feedback-driven code refinement, without generative models or external assets. Across four frontier coding agents and 12,790 real photographs from ten ImageNet-1K scene categories, CEVR reduces KD-DINOv2 by 41-61% and CMMD by 4-17% relative to a Canvas2D harness. Although a realism gap remains, our findings highlight the potential of CEVR and establish agentic harness design as a promising direction for photorealistic image generation. Code is available at https://github.com/Jiacheng8/CEVR.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T18:56:20Z</published>
+    <arxiv:comment>Code at: https://github.com/Jiacheng8/CEVR</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Jiacheng Cui</name>
+    </author>
+    <author>
+      <name>Xinyue Bi</name>
+    </author>
+    <author>
+      <name>Jiacheng Liu</name>
+    </author>
+    <author>
+      <name>Xiaohan Zhao</name>
+    </author>
+    <author>
+      <name>Zhiqiang Shen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.16984v1</id>
+    <title>Can Coding Agents Build Search Engines?</title>
+    <updated>2026-12-10T15:59:56Z</updated>
+    <link href="https://arxiv.org/abs/2612.16984v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.16984v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization. Search-Engine Bench comprises 47 realistic tasks spanning the modern search stack, including building and optimizing search pipelines, training backbone models, and developing retrieval-augmented generation systems. Each task separates interactive development on public validation data from isolated evaluation on private held-out queries. We further evaluate representative proprietary and open-weight LLMs paired with widely used coding-agent harnesses. Our experimental results show that, although coding agents can produce executable solutions on most runs, substantial limitations remain in adapting to task-specific requirements, balancing search quality against latency and resource constraints, effectively leveraging validation feedback, and generalizing to unseen queries. These findings highlight key directions for advancing coding agents in autonomous search engine development. We publicly release the complete benchmark data and evaluation toolkit to facilitate future research, and welcome community contributions to continuously expand the benchmark.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-10T15:59:56Z</published>
+    <arxiv:comment>43 pages, 7 figures, 14 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Jianlyu Chen</name>
+    </author>
+    <author>
+      <name>Bingyu Yan</name>
+    </author>
+    <author>
+      <name>Haoran Jin</name>
+    </author>
+    <author>
+      <name>Niklas Muennighoff</name>
+    </author>
+    <author>
+      <name>Jianjin Zhang</name>
+    </author>
+    <author>
+      <name>Nan Wang</name>
+    </author>
+    <author>
+      <name>Jiahao Wang</name>
+    </author>
+    <author>
+      <name>Lei Xiong</name>
+    </author>
+    <author>
+      <name>Siqi Bao</name>
+    </author>
+    <author>
+      <name>Chaozhuo Li</name>
+    </author>
+    <author>
+      <name>Qiwei Ye</name>
+    </author>
+    <author>
+      <name>Defu Lian</name>
+    </author>
+    <author>
+      <name>Zheng Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.09551v4</id>
+    <title>I Told You Not To: Coding Agents Break Owner Rules They Can Still See</title>
+    <updated>2026-12-18T12:04:37Z</updated>
+    <link href="https://arxiv.org/abs/2612.09551v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.09551v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents are commonly supplied with natural-language policies through user messages or persistent configuration files such as AGENTS files. Prior work has associated policy violations with the loss of constraints during context compaction and reported high adherence when policy text remains in context (Chen, 2026). We investigate whether policy retention alone is sufficient for adherence in an executing coding-agent harness. Across 1,138 experimental runs using OpenClaw and gpt-oss-120b, executed policy violations occurred in 32.8% of runs when policies were placed earlier in the conversation and in 38.1% when supplied through AGENTS files in the system prompt. The distant-policy violation rate was still 29.0% after excluding runs with unplanned pre-task compaction. In one documented case, the agent explicitly acknowledged the policy before executing a prohibited action. Presenting the same policies immediately before task execution yielded a substantially lower observed violation rate of 1.7%. Violation rates reached 49.4% and 84.4% in the one- and two-compaction conditions, respectively, approaching 90.0% in the absence of a policy. We also introduce Chaperone, a Qwen3-based runtime policy checker whose 4B variant uses single-pass probabilistic classification with confidence-based deferral. In an exploratory evaluation of 20 contemporaneous matched session-task pairs, runs with executed violations decreased from 11 to 2 with the 4B checker, although task-dependent violations remained difficult to detect without task context. These findings demonstrate the limitations of relying on policy retention alone and motivate independent runtime enforcement of security-sensitive policies in agentic systems.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-06T09:31:33Z</published>
+    <arxiv:comment>14 pages, 7 figures. Model weights: https://huggingface.co/aideedamsyar/chaperone-qwen3-4b</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Tengku Aideed Amsyar bin Tengku Harizam</name>
+    </author>
+    <author>
+      <name>Nabilah Aliah binti Adzhan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.05657v1</id>
+    <title>HarnessTax: How Much Does the Harness Matter for Coding Agents?</title>
+    <updated>2026-12-03T13:15:15Z</updated>
+    <link href="https://arxiv.org/abs/2612.05657v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.05657v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Every coding agent runs a model inside a $\mathit{harness}$, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect cost and success rate, and examine where the harness adds cost and when it changes what a model can solve. We evaluate eight models in three production harnesses (Claude Code, Codex, Pi) on four benchmarks: SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code costs $2.1\times$ as much as Pi, with no statistically detectable gap in success rate. Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark. Models also perform competitively outside their provider's harness, often at a lower cost. Much of the extra cost comes from the system prompt, tool definitions, and accumulated context that the harness re-sends with every model call, including definitions of tools the model never calls. Success rates rarely differ significantly across harnesses. When they do, part of the gap comes from system-level features such as handling large image inputs. We also modify five components one at a time to isolate the effects of harness design choices. Enabling subagents in Codex, for instance, increases the cost by $3.0\times$ on Terminal-Bench 2.0 without improving the success rate. HarnessTax is a step toward understanding how each harness component affects cost and success rate, and we hope it guides future research on what matters in a coding-agent harness.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-03T13:15:15Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Melissa Z. Pan</name>
+    </author>
+    <author>
+      <name>Shuo Yang</name>
+    </author>
+    <author>
+      <name>Negar Arabzadeh</name>
+    </author>
+    <author>
+      <name>Wei-Lin Chiang</name>
+    </author>
+    <author>
+      <name>Ion Stoica</name>
+    </author>
+    <author>
+      <name>Matei Zaharia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.00693v1</id>
+    <title>Can Coding-Agent Leaderboards Tell Whether a Harness Advantage Is Model-Specific? An Audit of Terminal-Bench and SWE-bench</title>
+    <updated>2026-12-01T01:34:01Z</updated>
+    <link href="https://arxiv.org/abs/2612.00693v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.00693v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Does a coding-agent harness help one model more than another? The answer is a difference of differences: two models, each run under two harnesses, with comparable runs in all four cells. We audit two public leaderboards and find that their public records cannot certify this comparison for any top-20 entry. On Terminal-Bench 2.0, 9 of the 17 single-model entries in the top 20 lie in a complete square, against 8 of 13 on SWE-bench Verified. None of these entries has a square whose four submissions fall within 30 days and record matching harness versions, and every per-task contrast we could inspect mixes protocols. The gaps sit in the newest entries: none of the six recent single-model Terminal-Bench top-20 entries has a square, against 9 of 11 older ones. Reusing submitted scores, five more model-harness runs on Terminal-Bench (six under stricter vendor constraints) and three on SWE-bench Verified give every single-model top-20 entry a square. A clean comparison under one protocol needs at least 28 and 20 runs. We give both designs and show how to report the task-paired uncertainty of the resulting comparisons.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T01:34:01Z</published>
+    <arxiv:comment>Agent Evaluation Science Symposium 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yuanyuan Tan</name>
+    </author>
+    <author>
+      <name>Yingxin Jia</name>
+    </author>
+    <author>
+      <name>Youwen Zhu</name>
+    </author>
+    <author>
+      <name>Weijia Han</name>
+    </author>
+    <author>
+      <name>Shijin Wang</name>
+    </author>
+    <author>
+      <name>Jinming He</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.40368v2</id>
+    <title>Everything Is a Commit: git-harness, a Git-Native Coding Agent Harness</title>
+    <updated>2026-12-07T17:15:57Z</updated>
+    <link href="https://arxiv.org/abs/2611.40368v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.40368v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Production coding agent harnesses routinely reinvent five subsets of version control: session trees, file snapshots, context compaction, subagent worktrees, and memory folders. Because these subsystems live in separate logs and mutable directories, rewinding files desynchronizes conversation history and rewriting prefixes invalidates KV-caches. We present git-harness, an open-source, zero-dependency coding agent harness that builds directly on Git's object model and plumbing. Every turn, workspace snapshot, offloaded tool output, and subagent branch becomes an immutable Git object in an isolated namespace, so the host repository stays untouched. This single store provides atomic conversation-and-code rewind, append-only prompt prefixes, exact recall of compacted history, and single-file Git bundle reproducibility. On the 89-task Terminal-Bench v2.1 sweep, git-harness matches Pi ($79/89$ vs.\ $76/89$, $p = 0.549$), runs at $68.5\,\mathrm{s}$ vs.\ $72.9\,\mathrm{s}$ median duration, and lowers mean API cost by $16\%$ (\$0.238 vs.\ \$0.282; median \$0.150 vs.\ \$0.141). It adds only $0.55\%$ median Git overhead and exports valid forensic bundles on all 89 runs. Across 240 cross-harness trials spanning four frontier models, git-harness remains competitive (up to $14/15$ on Opus 5.5 with the updated runtime) with zero Anthropic timeouts and shows where harness designs differ in cost, latency, and failure modes. Code is available at https://github.com/HJSang/git-harness.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-30T03:57:19Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Hejian Sang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.38421v2</id>
+    <title>Wait... what was I doing? How Context Compaction Methods Shape a Coding Agent's Task Continuity</title>
+    <updated>2026-12-09T08:42:23Z</updated>
+    <link href="https://arxiv.org/abs/2611.38421v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.38421v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When an LLM coding agent's context window fills, compaction replaces its history with something shorter. Compaction methods are usually judged by whether relevant information survives or by benchmark performance. We instead ask about task continuity: whether the agent carried on in its task as it was doing before compaction. In the Pi coding-agent harness, we compare its default model summary with transparent-compact-pi (TC), our own design, and pi-vcc, a similar third-party extension. In a natural case from an agentic-coding session, an agent using a local model (Qwen3.8-27B) settled on a solution, but after its first compaction, before building anything, changed course and produced a workaround. We forked the session just before compaction and varied the compactor over 35 runs per arm. TC continued the pre-compaction direction significantly more often than both alternatives; with compaction switched off the agent continued it in all 15 runs, supporting the test as a measure of continuity. Removing TC's guidance on the compacted state lowered continuity, but not significantly. Without access to the agent's earlier reasoning, TC still kept its direction significantly more often than the alternatives. The results suggest two carriers of an earlier decision across compaction: its explicit statement, here only in reasoning, and its implicit consequences, the prose and actions that followed it. TC appears to carry both more faithfully. Compaction disrupts the agent's knowledge of its own task direction, and what the compacted context keeps of the agent's earlier words and actions shapes whether it can recognise its earlier plan.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T01:46:43Z</published>
+    <arxiv:comment>29 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Felix Woolford</name>
+    </author>
+    <author>
+      <name>Keisuke Suzuki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.27090v1</id>
+    <title>Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes</title>
+    <updated>2026-11-20T04:05:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.27090v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.27090v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When an AI coding agent deletes the wrong files or a long agent run crashes, users fall back on recovery mechanisms: resume from a checkpoint, undo, ask for approval, read the log. Research runtimes promise stronger guarantees, such as saga-style compensation and transactional rollback. We ask what public evidence shows about whether either kind works in real use. Under a protocol frozen before data collection, we graded 12 persistent agent runtimes, 26 coding-agent harnesses and 12 research runtimes on eight recovery mechanisms, from not found to exercised in a real run, with two blind coding passes, adjudication and re-verification against archived sources. Recovery is exercised almost everywhere in practice: 11 of 12 runtimes and 25 of 26 harnesses have at least one real-use report. Yet of 128 such reports, only 19 describe the run fully recovering; 54 are partial and 45 failed. Checkpoint/resume recovered once in 27 reports, rollback once in 15. Research runtimes show the opposite profile: guarantees evaluated on benchmarks, none reported in operation, and compensation of external effects, their central guarantee, is offered by no harness at all.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-20T04:05:35Z</published>
+    <arxiv:comment>5 pages, 2 figures. Replication dataset: doi:10.5281/zenodo.24122560</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Kaviru Hapuarachchi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.23314v1</id>
+    <title>YUL: Bringing Software Supply Chain Security to Coding Agents</title>
+    <updated>2026-11-13T09:19:55Z</updated>
+    <link href="https://arxiv.org/abs/2611.23314v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.23314v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents choose and declare third-party dependencies on their own. They often declare a stale version that they recall from their training data. A stale dependency exposes the project to known vulnerabilities that the latest release already fixes. We present YUL, a design for coding agent harnesses that ensures that no stale dependencies are ever used. It does so by checking every dependency declaration against the package registry. If a dependency is stale or does not exist, YUL blocks the usage and tells the coding agent which version to use, so the coding agent retries with the fix. We evaluate YUL on 60 tasks across six ecosystems with Claude Code running Claude Opus 5.5 and OpenCode running DeepSeek V4.1 Flash. Without YUL, Opus declares a stale version in 29% of runs and DeepSeek in 39%, and both declare a stale version in every GitHub Actions run. With YUL, the coding agents end on the latest release in 93% of stale Opus runs and in 96% of stale DeepSeek runs. YUL thus brings the best practices of software supply chain security to coding agents.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T09:19:55Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Aman Sharma</name>
+    </author>
+    <author>
+      <name>Frank Reyes</name>
+    </author>
+    <author>
+      <name>Martin Monperrus</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.06946v1</id>
+    <title>Beyond the Agent Harness: Boundary Criteria for Software-Factory Orchestration - A Single-Operator Case Study</title>
+    <updated>2026-11-03T04:25:21Z</updated>
+    <link href="https://arxiv.org/abs/2611.06946v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.06946v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Several recent systems add a layer above the coding-agent harness that organises many agent runs into continuous delivery. The existence of such a layer is not our contribution. What is missing is a rule for deciding which layer a mechanism or a failure belongs to. We propose boundary criteria based on an operational definition of a run. A mechanism confined to one run belongs to the agent harness. One that coordinates runs, hands state from one run to a later one, or is updated from run outcomes belongs to a factory harness. One that must change with the application domain belongs to the domain layer. Two residual tests assign infrastructure and model causes. For failures, we code where the defect originated, which control failed to stop it, and where it was fixed as three separate fields, and we require positive evidence before attributing a failure to the environment. We developed the criteria on documented failures from a single operator's pipeline serving six projects and on 26 components of three published systems. We then froze them and had two model coders of the same family apply them to the same descriptions of 46 held-out units. They agreed on all 26 mechanism layers and on 18-19 of 20 incident fields (kappa 0.86-0.93), but both coders recorded the incident as undetermined or unrecorded in 8-13 of the 20 cases per field, and each flagged half of all units as ambiguous, mostly for missing information. The check exposed conflicts in the rules; a revision that separates mechanism classification from incident attribution resolves them but, in a sensitivity re-coding, agreed less (kappa 0.78-0.93). Agreement here is neither accuracy nor usefulness, and human coders have not yet been tested. Case evidence and seven hypotheses are reported as preliminary.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T04:25:21Z</published>
+    <arxiv:comment>37 pages, 3 figures. Ancillary files include E1 data, coding manuals, coded units, and analysis scripts</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Lei Hua</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.00287v1</id>
+    <title>VerusWeave: A Benchmark for Proof Repair in Concurrent Verus Programs</title>
+    <updated>2026-10-30T19:14:32Z</updated>
+    <link href="https://arxiv.org/abs/2611.00287v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.00287v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Concurrent software underpins critical infrastructure, including operating systems and databases, yet thread interactions can have bugs that bypass conventional testing. Verus extends Rust with formal verification capabilities, enabling developers to specify, implement and prove the correctness of concurrent code in the same language. Although coding agents have been explored for automated proof construction, existing Verus benchmarks offer limited coverage of concurrency-specific examples that connect atomic operations to abstract protocols.
+  To address this gap, we introduce VerusWeave, the first benchmark dedicated to concurrent proof repair, derived from four open-source projects. It comprises 75 focused tasks and 17 full-module variants that exercise features used to verify low-level concurrent code. Tasks remove selected proof annotations and require agents to fill gaps, while preserving executable code and specifications. The evaluation harness validates repairs using Verus and a change checker, recording solutions, execution traces, and resource usage. An initial evaluation of four general-purpose coding-agent harnesses achieved 75-85% success on focused tasks and 29-47% on full-module variants, highlighting the challenge of autonomous module-wide repairs. VerusWeave provides a reusable foundation for evaluating automated proof construction for concurrent software.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-30T19:14:32Z</published>
+    <arxiv:comment>4 pages, 2 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Pedro Ribeiro</name>
+    </author>
+    <author>
+      <name>Martim Afonso</name>
+    </author>
+    <author>
+      <name>André Vasconcelos</name>
+    </author>
+    <author>
+      <name>João F. Ferreira</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.37255v2</id>
+    <title>Your Policy Is Secretly a Harness: The Decision Geometry of Agent Interfaces</title>
+    <updated>2026-10-28T05:58:44Z</updated>
+    <link href="https://arxiv.org/abs/2610.37255v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.37255v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Language model agents are post-trained and deployed through a harness, the prompts, tools, and control logic that present a task to the model and execute its outputs. Harnesses are often revised and judged by how an already trained model performs under them, which assumes that what the model learned under one harness carries over to the next. We ask what a policy learns from its harness and what survives when the harness changes. Under KL-regularized control, we show that the log odds of an optimal policy recover how strongly its harness favors each action over the others, so a trained policy carries the preferences of its harness. Deployed return then equals the ceiling of the harness, the best return it offers, minus the mismatch of the policy, the return lost to its own suboptimal decisions. Training changes only the mismatch, while changing the harness moves both terms. Comparing harnesses with a fixed model therefore mixes what each harness offers with how well that model uses it. In MiniWoB++, post-training makes a model's preferences specific to its training harness. Reversing the order of the observation fields leaves every optimal decision unchanged yet lowers a trained model's success from 85.0% to 19.2%. Conversely, every new harness that a fixed-model comparison rejects but that raises the ceiling outperforms the original agent after further training under it, and ceiling and mismatch measured beforehand predict these gains. For coding-agent harnesses on Terminal-Bench Lite, ceiling minus mismatch estimated with a stronger model as a stand-in for the optimum reproduces the accuracy ranking, while either term alone does not. Code is available at https://github.com/2020-qqtcg/HRP.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-27T13:52:25Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jian Mu</name>
+    </author>
+    <author>
+      <name>Ruibo Shen</name>
+    </author>
+    <author>
+      <name>Yao Shu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.36405v1</id>
+    <title>kw-bench: Breaking Frontier Harnesses on Real-World Tasks</title>
+    <updated>2026-10-26T23:40:10Z</updated>
+    <link href="https://arxiv.org/abs/2610.36405v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.36405v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Each new generation of frontier model pushes the edge of what is possible. Inside a harness -- a loop, a shell, a filesystem, the ability to write and run its own code -- a model can take on increasingly difficult work.
+  A growing body of work treats the coding-agent harness as infrastructure for knowledge work rather than a coding tool, and a new wave of benchmarks tests it there. Most of them are generative: build a financial model, a memo, a spreadsheet from a brief, judged by a rubric or by another model. Few test the expensive part of knowledge work, which is investigative. In audit, tax, due diligence, regulatory reporting, claims or any dispute over numbers, the answer already exists -- hidden in incomplete and inconsistent evidence spread across systems -- and has to be recovered and defended to the cent.
+  We introduce kw-bench, a benchmark built from real engagements specialists described to us. Its first task family is a five-year VAT reconstruction across three generations of SAP -- legacy ECC, a partial S/4HANA migration and a consultant's redesign -- delivered as raw system extracts: page headers, local number formats, partial link tables, no documentation of how anything connects. Grading is deterministic, with no LLM judge.
+  We ran four harnesses -- Claude Code, Codex, OpenCode and micro-cc -- on the same model, DeepSeek v4.1 Flash, for two hours. The two independent, model-agnostic harnesses delivered (OpenCode 0.542, micro-cc 0.528); the two lab harnesses, away from their home model, delivered nothing (0.00 each). What defeated them was inertia: keeping many weak signals alive across a long session. On a frontier model the task collapses. micro-cc and Claude Code on Claude Opus 5.5 scored 0.9986 and 1.000, in 22 and 25 minutes. A weeks-long engagement now costs minutes and a few dollars; below the frontier, the harness decides how far a model gets.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T23:40:10Z</published>
+    <arxiv:comment>26 pages, 8 figures, 5 tables. Code and tasks: https://github.com/GSequist/kw-bench</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>George Juraj Salapa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.35992v1</id>
+    <title>Before the First Edit? Measuring When Coding-Agent Guidance Actually Arrives</title>
+    <updated>2026-10-26T12:22:34Z</updated>
+    <link href="https://arxiv.org/abs/2610.35992v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.35992v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>When a coding-agent harness promises guidance before the first source edit, what event does it actually intercept? We audit five separate events: policy assignment, request eligibility, trigger, plan delivery, and observed source-content change. A prescribed-action comparison exposes the coverage of three gate rules but cannot tell us how an agent would continue after receiving a plan. We therefore run local agents on public software issues and hash Python files before and after each executed action. In a pilot-guided, 76-arm study using Qwen2.5-Coder 14B, 15 arms change Python source across seven tasks and three repositories. Guidance precedes every observed first change, but every change uses a structured editor and the study misses its prespecified 20-arm coverage target. Post hoc local tests find seven changed arms that pass the tested target and regression selectors; four of those seven use incomplete regression lists. Public PAUSE and SI2CA trajectories add source-text changes bracketed by adjacent reads, but lack synchronized filesystem states and cannot identify exact first mutations. The audit makes the timing claim testable within a stated source scope. These data do not show that planning improves repair correctness or covers shell-first writes in live agent runs.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T12:22:34Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Thupakula Sai Varun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.34938v1</id>
+    <title>How Do Coding-Agent Harnesses Self-Evolve? An Empirical Study of Retrospective Adaptation</title>
+    <updated>2026-10-26T07:06:31Z</updated>
+    <link href="https://arxiv.org/abs/2610.34938v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.34938v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents can adapt their harnesses, the software, configuration, and instructions used to run them, based on experience from earlier tasks, but whether these adaptations improve their behavior on later tasks remains unclear. We study \retro, a skill that asks an agent to review a completed session and propose harness changes, and ask what changes it proposes and whether implemented changes reduce repeated work on later tasks. We ran Claude Code on 30 SWE-bench Verified issues, qualitatively coded the 125 proposals from \retro, implemented 24, and evaluated 12 harness changes on later issues from the same repositories in fresh sessions with and without each change. Most proposals referred to an event in the session, but 18 of 43 lint-related proposals recommended a practice regardless of what had happened. Among the seven evaluations in which sessions without the change encountered the targeted problem, two changes eliminated the targeted action, one reduced its occurrence, four showed no reduction, and some changes added work on unrelated issues. Harness self-evolution requires more than generating and implementing changes: it needs ways to establish whether a change helps on later tasks and to revise or remove changes that do not.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T07:06:31Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Christoph Treude</name>
+    </author>
+    <author>
+      <name>Sebastian Baltes</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.34679v1</id>
+    <title>AT-AT: Automatic Tool Optimization from Agent Traces</title>
+    <updated>2026-10-26T01:18:17Z</updated>
+    <link href="https://arxiv.org/abs/2610.34679v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.34679v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Efforts to improve LLM-based agents typically focus on modifying the agent itself, yet success also depends on the environment in which an agent acts. Tools mediate this interaction: a tool's description shapes how an agent calls it, and its implementation determines the results and errors the agent receives afterwards. Many tools, such as APIs and MCP servers, are shared by many agents and maintained by providers who cannot change those agents. We introduce AT-AT (Automatic Tool Optimization from Agent Traces), an agentic tool optimizer that improves a shared toolset offline from historical agent executions while holding the agents fixed. A lightweight coding agent reads agent trajectories and their evaluation results, and selectively edits tool descriptions and, when permitted, implementations. On $τ^2$-bench-verified, AT-AT achieves the highest task completion rates in the Airline and Telecom domains at lower cost than strong prompt- and tool-optimizer baselines, and its Telecom gain is statistically significant under paired permutation tests. Optimizing the tools within a coding agent harness also improves held-out performance on TerminalBench-2 and TBLite. When applied to three production MCP servers at a large enterprise, AT-AT lowered cost or tool error rates on every server and increased held-out task passes on one. By turning accumulated execution traces into updates to shared tool environments, AT-AT provides a path toward continual improvement of agent systems through environment-side learning.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-26T01:18:17Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Maya Ravichandran</name>
+    </author>
+    <author>
+      <name>Pragya Tripathi</name>
+    </author>
+    <author>
+      <name>Dharamendra Kumar</name>
+    </author>
+    <author>
+      <name>Adith Swaminathan</name>
+    </author>
+    <author>
+      <name>Nathan Kallus</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.33851v1</id>
+    <title>Software Engineering LLMs: Why We Need Them and How Software Engineering Helps Build Them</title>
+    <updated>2026-10-24T18:45:18Z</updated>
+    <link href="https://arxiv.org/abs/2610.33851v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.33851v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Software engineering (SE) expertise can shape how coding large language models (LLMs) are trained and which engineering capabilities they acquire. We examine this role through an industrial case study of capability-focused training for a 92B-parameter coding LLM serving more than 100,000 developers. We demonstrate how established SE knowledge can guide the selection of engineering capabilities, the construction of verifiable training data, and the evaluation of model improvements. To target repository-level refactoring, we developed RefactorForge, a pipeline that combines refactoring knowledge, established SE tools, and verification techniques to construct training data. Across 306 Python repositories, RefactorForge generated 5,704 executable tasks and retained 4,572 verified teacher trajectories totaling 72.51 million tokens. Incremental supervised fine-tuning on these trajectories, accounting for 0.46% of the preceding coding mixture's tokens, improved RefactorBench performance by 18.00 percentage points and SWE-Bench ProMax performance by 7.06 points. Under OpenCode, these improvements extended to SWE issue resolution, with gains of 4.97 points on SWE-Bench Verified and 1.23 points on SWE-Bench Pro. Improvements also persisted across other coding-agent harnesses, while greenfield repository generation showed mixed results. We report lessons from constructing capability-focused training data and evaluating its effects across engineering workloads. Building on this industrial experience, we propose a research agenda for expanding SE's role in transforming coding LLMs into SE LLMs: incorporating SE knowledge into model training, applying engineering methods to model development and maintenance, and systematically defining the engineering capabilities these models should acquire.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-24T18:45:18Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Amir M. Ebrahimi</name>
+    </author>
+    <author>
+      <name>Mohammed Mehedi Hasan</name>
+    </author>
+    <author>
+      <name>Seyed Shayan Daneshvar</name>
+    </author>
+    <author>
+      <name>Jiahuei Lin</name>
+    </author>
+    <author>
+      <name>Gopi Krishnan Rajbahadur</name>
+    </author>
+    <author>
+      <name>Ahmed E. Hassan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.33245v1</id>
+    <title>AdaPRA: Process Reward Agents with Adaptive Rubrics for Data Science</title>
+    <updated>2026-10-23T19:46:55Z</updated>
+    <link href="https://arxiv.org/abs/2610.33245v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.33245v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data science agents can automate end-to-end machine learning workflows, yet they remain far from competitive on human leaderboards. Agents make process errors such as insufficient exploration, unsound validation, coding bugs, and poor use of a fixed budget (re-running the same exploratory data analysis and baseline models in every attempt). We propose AdaPRA to address these issues: a persistent coding agent harness that accumulates knowledge across attempts on the same task, with rubric-guided process supervision that identifies and corrects errors. Our process reward agent audits the agent's trajectory and workspace by executing checks, and adapts its rubrics to each task. We find that rubrics seeded from easier tasks generalize to harder tasks, with rubric adaptation further improving performance. With five attempts per task, AdaPRA improves an 80B Qwen model's leaderboard percentile by 24.5 points on DSPredict-Easy and 14.8 points on DSPredict-Hard while reducing process errors. We also show that supervision with rubrics mined from one base model's runs improves another (DeepSeek-V3.2), and that AdaPRA beats DataPRM, a competitive PRM for data science. We also share our code for reproducibility.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-23T19:46:55Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Atharva Naik</name>
+    </author>
+    <author>
+      <name>Vivek Chari</name>
+    </author>
+    <author>
+      <name>Pol Llado</name>
+    </author>
+    <author>
+      <name>Daniel Fried</name>
+    </author>
+    <author>
+      <name>Carolyn Rosé</name>
+    </author>
+    <author>
+      <name>Benjamin Van Durme</name>
+    </author>
+    <author>
+      <name>Sam Thomson</name>
+    </author>
+    <author>
+      <name>Justin Svegliato</name>
+    </author>
+  </entry>
+</feed>

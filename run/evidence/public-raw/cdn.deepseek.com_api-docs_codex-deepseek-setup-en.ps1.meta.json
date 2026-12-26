@@ -1,0 +1,13 @@
+﻿{
+    "url":  "https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.ps1",
+    "final_url":  null,
+    "status":  200,
+    "ok":  true,
+    "content_type":  "application/octet-stream",
+    "bytes":  475913,
+    "sha256":  "5092820e63c014902544553103608fa22d71697753c5ba88fbaf49dcb8b009ae",
+    "body":  "cdn.deepseek.com_api-docs_codex-deepseek-setup-en.ps1.body",
+    "fetched_at":  "2026-12-26T17:58:01.0631967+08:00",
+    "elapsed_ms":  430,
+    "error":  null
+}
