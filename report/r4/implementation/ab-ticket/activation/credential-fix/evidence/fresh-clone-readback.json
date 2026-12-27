@@ -1,0 +1,49 @@
+{
+ "schema": "cmitp-credential-fix-clone-readback-v1",
+ "clone_head": "884adaa806966007f2aa14f546918b0d8c375478",
+ "local_head": "884adaa806966007f2aa14f546918b0d8c375478",
+ "head_match": true,
+ "files": {
+  "CMITP/scripts/cmitp.ps1": {
+   "exists": true,
+   "hash_match": true
+  },
+  "CMITP/cmitp.lock.json": {
+   "exists": true,
+   "hash_match": true
+  },
+  "report/r4/implementation/ab-ticket/activation/credential-fix/CREDENTIAL-FIX-REPORT.md": {
+   "exists": true,
+   "hash_match": true
+  },
+  "report/r4/implementation/ab-ticket/activation/credential-fix/COMPLETION-CHECKLIST.md": {
+   "exists": true,
+   "hash_match": true
+  },
+  "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/owner-path-verification.json": {
+   "exists": true,
+   "hash_match": true
+  },
+  "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/hermes-entry-verification.json": {
+   "exists": true,
+   "hash_match": true
+  },
+  "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/stage5-hermes-rerun.json": {
+   "exists": true,
+   "hash_match": true
+  },
+  "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/sandbox-seeding-verification.json": {
+   "exists": true,
+   "hash_match": true
+  },
+  "RELEASE-MANIFEST.json": {
+   "exists": true,
+   "hash_match": true
+  }
+ },
+ "manifest_verify": {
+  "rc": 1,
+  "ok": false,
+  "tail": "2aac1\",\n  \"declared_files\": 423,\n  \"current_files\": 423,\n  \"missing\": [],\n  \"unlisted\": [],\n  \"hash_mismatch\": [\n    \"report/r4/implementation/ab-ticket/activation/credential-fix/TASKS.tsv\"\n  ],\n  \"bytes_mismatch\": [\n    \"report/r4/implementation/ab-ticket/activation/credential-fix/TASKS.tsv\"\n  ]\n}\n"
+ }
+}
