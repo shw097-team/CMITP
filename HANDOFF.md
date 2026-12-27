@@ -194,3 +194,12 @@
 - A/B: executed under sealed protocol; result `NO_GAIN` (A 6/6 = B 6/6 success; improved pairs: wall-clock 2/6, tokens 3/6; no metric ≥4/6). Ledger + incidents: `evidence/ab-attempts.json`; status: `evidence/ab-status.json`; runner: `CMITP/tests/qualification/ab_paid_runner.py`; sandbox seeding hook included (template kept in scratch only, disposable).
 - Real host: not activated (NO_GAIN); `$USER_HOME/.codex/config.toml` unchanged; rollback path intact; sandbox secrets repaired to current valid state after incident.
 - Next ticket priorities: Desktop/Hermes real-host activation (requires quiesce) and native receipt; capability oracles; credential shell-child canary; late security review blockers (3 HIGH in CLOSEOUT R5 section); formal AES exact-set/J5; Owner release authorization; remaining PARTIAL_HOLD rows. A/B gain remains NOT certified (do not re-run without new Owner-authorized protocol/budget).
+
+
+---
+
+## R7 Handoff — Dual-host completion ticket
+- Done: quiesce target-host-only + name/path checks + exempt list (51/51 PASS); Desktop activation (official direct, 3 checks PASS, requalified, doctor green); six capability probes PASS + 5 capability_matrix declarations opened via normal path; Hermes binding root cause fixed (`$HERMES_HOME/codex-home`).
+- Watchdog: scheduled-task/wscript outside Hermes tree; dry-run happy/timeout/rollback/install_fail/scheduled/idempotence PASS; real run triggered by self-exit; authoritative closure/status files under `report/r4/implementation/ab-ticket/activation/WATCHDOG-*.json`, `STAGE5-HERMES-RESULTS.json`, `GIT-CLOSURE-READBACK.json` (if real run and post_stage5 completed).
+- PENDING/stop: if `WATCHDOG-STATUS.json` stage is rolled_back/failed/timeout, report only (no completion claim). Stage-5 cognitive acceptance is PENDING_CONTINUATION; dual-host real-task consistency and full AES/CKRS/J5 remain open. Product stays CANDIDATE_HOLD/NOT_RELEASED; NO_GAIN record untouched.
+- Rollback: desktop `cmitp.ps1 rollback --host desktop --to-lkg` (rehearsed actual); hermes `--host hermes` independent state path; legacy blocks preserved; no auto fallback.

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPActivationTicketToolchainReceipt",
+  "ticket": "CMITP v0.1.0 real-host activation ticket (Owner-authorized official direct activation; prior A/B NO_GAIN preserved)",
+  "captured_at": "2026-12-27T00:58:33Z",
+  "captured_by": "Hermes Lane C (activation ticket docs + non-paid read-only checks)",
+  "workspace": "C:/Projects/Agent_Workspace/CMITP_Workspace",
+  "predecessor_ticket": "CMITP-v0.1.0-AB-2026-12-26 (result NO_GAIN preserved, not rewritten)",
+  "host": {
+    "os": "Windows 11",
+    "platform": "Microsoft Windows NT 10.0.26200.0",
+    "shell": "bash (git-bash/MSYS)"
+  },
+  "scope_guards": {
+    "non_paid": true,
+    "writes_only_under": "report/r4/implementation/ab-ticket/activation/",
+    "cmitp_install_run_by_lane_c": false,
+    "codex_cli_session_run_by_lane_c": false,
+    "codex_version_check_only": true,
+    "paid_calls_made": 0,
+    "governance_commands_run": false,
+    "canonical_evidence_modified": false,
+    "real_host_config_modified": false,
+    "credentials_read_or_printed": false,
+    "processes_killed": false
+  },
+  "status_legend": {
+    "green": "command succeeded and result meets ticket expectation",
+    "degraded": "command ran and result is a state fact or fail-closed gate carrying a caveat/blocker requiring Owner or later action",
+    "red": "command failed or tool unusable"
+  },
+  "environment_notes": [
+    "Session CODEX_HOME was empty at capture; real-host config reading was still taken with env -u CODEX_HOME and path expressed as $USER_HOME/.codex/config.toml.",
+    "Paths in this receipt use $USER_HOME tokens and <scratch> tokens; no literal user home or credential-store path is recorded.",
+    "Lane C did not re-run cmitp.ps1 install; the already-captured first attempt output is recorded from <scratch>/activation-first-install-attempt.json (sha256 62ffeb1172e1fa82f37df6d55d49ea8da42d2f93ad145d466fff0ed385c3d6fb).",
+    "No AES / CKRS / PA / FDE governance command was executed; no Codex CLI session (only codex --version) and no paid call was made."
+  ],
+  "commands": [
+    {
+      "id": "codex_version",
+      "group": "toolchain",
+      "command": "codex --version",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "codex-cli 0.180.0",
+      "note": "Version check only; no Codex session or paid call. Meets CMITP version floor 0.164.0 (binary sha256 c54db6755e710c39703f7c37512f9e35ed41042d8080558d2b84b8d2694323c3 from prior inspect, not re-hashed here)."
+    },
+    {
+      "id": "git_head",
+      "group": "toolchain",
+      "command": "git rev-parse HEAD",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "caea8cad880b8288edcb59e5d7d063c8d2bee523",
+      "branch": "main",
+      "note": "Matches remote HEAD per Step 1 precheck (local=remote). Commit: 'Record A/B ticket final task statuses and public clone readback'."
+    },
+    {
+      "id": "git_status",
+      "group": "toolchain",
+      "command": "git status --porcelain",
+      "exit_code": 0,
+      "status": "green",
+      "observed": [],
+      "note": "Clean at capture (before Lane C created report/r4/implementation/ab-ticket/activation/). Those new activation docs are intentionally untracked, remain inside Lane C scope, and are left for main agent Step 7 writeback/commit."
+    },
+    {
+      "id": "powershell_version",
+      "group": "toolchain",
+      "command": "powershell -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "5.1.26100.10248",
+      "note": "Meets powershell floor 5.1."
+    },
+    {
+      "id": "python_version",
+      "group": "toolchain",
+      "command": "python --version",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "Python 3.14.9",
+      "note": "Same interpreter family recorded in predecessor ticket receipt."
+    },
+    {
+      "id": "real_host_config_sha256",
+      "group": "toolchain",
+      "command": "env -u CODEX_HOME sha256sum \"$USER_HOME/.codex/config.toml\"",
+      "exit_code": 0,
+      "status": "green",
+      "observed": {
+        "path_token": "$USER_HOME/.codex/config.toml",
+        "sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+        "bytes": 18817,
+        "matches_baseline": true,
+        "unchanged": true
+      },
+      "note": "Real-host config bytes and hash match the pre-activation baseline; read-only, no host config changed by the failed install attempt."
+    },
+    {
+      "id": "host_process_inventory",
+      "group": "host_state",
+      "command": "powershell -NoProfile -Command \"Get-Process | Where-Object { $_.ProcessName -match 'hermes|codex' } | Select-Object Id,ProcessName,Path\"",
+      "exit_code": 0,
+      "status": "degraded",
+      "observed": {
+        "regex_quiesce": "^(codex|Codex|OpenAI\\.Codex|hermes|Hermes)$",
+        "matching_host_processes": [
+          {"name": "Hermes.exe", "pid": 1664, "path_token": "$USER_HOME/AppData/Local/hermes/hermes-agent/apps/desktop/release/win-unpacked/Hermes.exe"},
+          {"name": "Hermes.exe", "pid": 8944, "path_token": "$USER_HOME/AppData/Local/hermes/hermes-agent/apps/desktop/release/win-unpacked/Hermes.exe"},
+          {"name": "Hermes.exe", "pid": 9684, "path_token": "$USER_HOME/AppData/Local/hermes/hermes-agent/apps/desktop/release/win-unpacked/Hermes.exe"},
+          {"name": "Hermes.exe", "pid": 13000, "path_token": "$USER_HOME/AppData/Local/hermes/hermes-agent/apps/desktop/release/win-unpacked/Hermes.exe"},
+          {"name": "Hermes.exe", "pid": 22652, "path_token": "$USER_HOME/AppData/Local/hermes/hermes-agent/apps/desktop/release/win-unpacked/Hermes.exe"},
+          {"name": "hermes.exe", "pid": 17084, "path_token": "$USER_HOME/AppData/Local/hermes/hermes-agent/.hermes/bin/hermes.exe"}
+        ],
+        "matching_count": 6,
+        "non_matching": [
+          {"name": "codex-windows-sandbox-service", "pid": 4852, "kind": "Windows service", "matches_quiesce_regex": false}
+        ],
+        "codex_exe_processes": 0,
+        "codex_desktop_processes": 0,
+        "test_host_quiesce_ok": false,
+        "detail": "running host processes detected: Hermes"
+      },
+      "note": "Blocker: Test-HostQuiesce in CMITP/scripts/cmitp.ps1 matches process names ^(codex|Codex|OpenAI\\.Codex|hermes|Hermes)$; the running Hermes Desktop app (5x Hermes.exe) and Hermes CLI (1x hermes.exe) make quiesce false. Read-only inventory; nothing killed."
+    },
+    {
+      "id": "cmitp_install_desktop_captured",
+      "group": "captured_attempt",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File CMITP/scripts/cmitp.ps1 install --host desktop --lease report/r4/construction-lease.json --json",
+      "exit_code": 4,
+      "status": "degraded",
+      "observed": {
+        "ok": false,
+        "command": "install",
+        "host": "desktop",
+        "subject_ref": "CMITP:v0.1.0/tree:dba32035a2d7b57b",
+        "receipt_path": null,
+        "writes_performed": false,
+        "quiesce": {"ok": false, "detail": "running host processes detected: Hermes"},
+        "errors": [
+          {
+            "code": "HOST_BUSY_QUIESCE_REQUIRED",
+            "message": "Target host must be quiesced before mutation: running host processes detected: Hermes"
+          }
+        ],
+        "stderr_line": "CMITP_ERROR HOST_BUSY_QUIESCE_REQUIRED: Target host must be quiesced before mutation: running host processes detected: Hermes"
+      },
+      "captured_output_token": "<scratch>/activation-first-install-attempt.json",
+      "captured_output_sha256": "62ffeb1172e1fa82f37df6d55d49ea8da42d2f93ad145d466fff0ed385c3d6fb",
+      "note": "Already-captured first attempt (not re-run by Lane C). Failed closed at quiesce gate before any host mutation: writes_performed=false, receipt_path=null. Correct gate behavior; activation paused awaiting Owner. Retry only after Owner closes Hermes host processes (no force-kill, no bypass)."
+    }
+  ],
+  "captured_install_attempt": {
+    "captured_by": "main agent (Step 3 install attempt)",
+    "recorded_read_only_by": "Hermes Lane C",
+    "exit_code": 4,
+    "error_code": "HOST_BUSY_QUIESCE_REQUIRED",
+    "writes_performed": false,
+    "receipt_path": null,
+    "host_config_sha_before": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+    "host_config_sha_after": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+    "blocker_processes": "5x Hermes.exe + 1x hermes.exe matched by CMITP Test-HostQuiesce",
+    "rollback_needed": false,
+    "rollback_reason": "No writes performed (writes_performed=false, no receipt, no backup); nothing to restore; not a verification failure."
+  },
+  "live_activation_state": {
+    "ticket_state": "BLOCKED_AWAITING_OWNER_AT_QUIESCE_GATE",
+    "step_1_precheck": "PASS",
+    "step_2_rollback_readiness": "in_progress",
+    "step_3_quiesce_check": "executed_failed_closed_HERMES_PROCESSES",
+    "step_4_backup_install": "blocked_not_executed",
+    "step_5_fresh_session_verify_and_parallel_observation": "blocked_not_executed",
+    "step_6_conditional_rollback": "blocked_not_triggered",
+    "step_7_8_writeback_publish_report": "pending",
+    "host_config_changed": false,
+    "effective_route": "legacy_or_invalid",
+    "prior_ab_result": {
+      "result": "NO_GAIN",
+      "gain_certified": false,
+      "pairs_completed": 6,
+      "attempts_recorded": 13,
+      "paid_calls_used": 51,
+      "release_gate": "CANDIDATE_HOLD",
+      "product_release_state": "NOT_RELEASED",
+      "release_gate_satisfied": false,
+      "preserved_not_rewritten": true
+    }
+  },
+  "artifact_hashes": {
+    "real_host_desktop_config_sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+    "real_host_desktop_config_bytes": 18817,
+    "captured_install_attempt_json_sha256": "62ffeb1172e1fa82f37df6d55d49ea8da42d2f93ad145d466fff0ed385c3d6fb",
+    "ab_status_json_result": "NO_GAIN",
+    "release_gate_satisfied": false
+  },
+  "summary": {
+    "commands_total": 8,
+    "green": 6,
+    "degraded": 2,
+    "red": 0,
+    "blocking_toolchain_defects": 0,
+    "blocking_activation_defects": 1,
+    "blocker": "Host not quiesced: 5x Hermes.exe + 1x hermes.exe running; cmitp.ps1 install desktop fail-closed rc=4 HOST_BUSY_QUIESCE_REQUIRED with writes_performed=false.",
+    "interpretation": "All tools present and operational (codex 0.180.0, git, PowerShell 5.1, Python 3.14.9). Degraded items are state facts: running Hermes host processes blocking quiesce and the resulting fail-closed install attempt. No host mutation occurred; baseline config sha unchanged; NO_GAIN record preserved."
+  },
+  "notes": [
+    "This receipt is non-paid and read-only with respect to repo, host config and processes; Lane C wrote only under report/r4/implementation/ab-ticket/activation/.",
+    "NO_GAIN from the sealed A/B protocol remains NO_GAIN; this activation ticket makes no gain or release claim.",
+    "Owner action required to unblock: close Hermes Desktop and Hermes CLI host processes (natural exit; no force-kill by lane), then rerun the same install command from an external shell (with CODEX_HOME unset); or Owner decides to pause/cancel activation."
+  ]
+}

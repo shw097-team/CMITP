@@ -172,3 +172,13 @@ CMITP 軟體尚未實作；Desktop/Hermes native E2E、成功 native tool-result
 - Real host: untouched (NO_GAIN branch); config.toml sha256 `29cac2e3…` unchanged; Legacy baseline/rollback path intact; main `$USER_HOME/.codex/.sandbox-secrets/sandbox_users.json` refreshed to current valid machine credentials after incident (config untouched, old file backed up).
 - Disposition: 11 rows notes/evidence updated; 91 AC → 44 PASS (37 PASS_ISO + 7 PASS_AUDIT) / 47 HOLD (34 PARTIAL_HOLD + 13 NOT_RUN_HOLD); product remains `NOT_RELEASED` / `CANDIDATE_HOLD`; late security review blockers remain open for next ticket.
 - Evidence: `report/r4/implementation/evidence/ab-status.json`, `evidence/ab-attempts.json`, `implementation-report.md` Revision 6, `report/r4/implementation/ab-ticket/` (GOAL/PLAN/TASKS/REPORT/toolchain receipt), `VERIFY.md` Revision 6.
+
+
+---
+
+## R7 — Dual-host completion ticket (2026-12-27; Owner-authorized activation, NO_GAIN preserved)
+- Quiesce fix (target host only; name+path double check; explicit sandbox service exemptions) + 51/51 CLI qualification PASS; lock rebuilt.
+- Desktop real host activated per Owner ruling (official direct primary; legacy kept manual fallback only; 3 fresh-session verifications PASS; requalified after declaration update with doctor 23/23 ok).
+- Six real-host capability probes PASS; capability_matrix declarations opened via generator→lock→install receipt→doctor for 5 keys; conservative catalog flags unchanged.
+- Hermes binding root cause (`HERMES_CODEX_HOME_UNAVAILABLE`) remediated by creating `$HERMES_HOME/codex-home`+baseline; real Hermes install/relaunch routed through scheduled-task/wscript watchdog outside Hermes process tree; all dry-runs PASS; deterministic closure + post_stage5 outputs authoritative after real self-exit trigger.
+- Product remains `NOT_RELEASED` / `CANDIDATE_HOLD`; 91 AC = 44 PASS / 47 HOLD; A/B NO_GAIN unchanged (no gain certified).

@@ -877,23 +877,63 @@ function Test-Lease {
 
 function Test-HostQuiesce {
     param($Binding)
-    # Fail-closed guard: do not mutate config while the target Codex host appears to be running.
+    # Target-host-specific fail-closed guard. A process is attributed to a host ONLY when
+    # BOTH its ProcessName and its executable path basename confirm that host:
+    #   desktop -> codex/Codex/OpenAI.Codex + codex.exe   (Codex CLI / Codex Desktop)
+    #   hermes  -> hermes/Hermes             + Hermes.exe
+    # Non-target host processes never block but are recorded in observed_non_target_hosts.
+    # Infrastructure services are explicitly exempt by exact name (never hosts):
+    #   codex-windows-sandbox-service, codex-windows-sandbox-setup
     # CMITP_QUIESCE_ACK=1 is honored ONLY when an explicit non-default CMITP_STATE_ROOT isolates the transaction.
+    $targetHost = [string]$Binding.host
     if ($env:CMITP_QUIESCE_ACK -eq '1' -and $env:CMITP_STATE_ROOT) {
         $defaultBase = [Environment]::GetFolderPath('LocalApplicationData')
         if (-not $defaultBase) { $defaultBase = Join-Path $env:USERPROFILE 'AppData\Local' }
         $defaultState = (Join-Path $defaultBase 'CMITP').TrimEnd('\', '/')
         $explicitState = ([string]$env:CMITP_STATE_ROOT).TrimEnd('\', '/')
         if ($explicitState -and ($explicitState -ne $defaultState)) {
-            return @{ ok = $true; detail = 'isolated non-default state root test attestation' }
+            return @{ ok = $true; detail = 'isolated non-default state root test attestation'; target_host = $targetHost; target_processes = @(); target_process_details = @(); observed_non_target_hosts = [ordered]@{}; exempt_processes = @(); ignored_processes = @() }
         }
     }
-    $procs = @()
-    try { $procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^(codex|Codex|OpenAI\.Codex|hermes|Hermes)$' }) } catch { }
-    if ($procs.Count -gt 0) {
-        return @{ ok = $false; detail = ('running host processes detected: ' + (($procs | ForEach-Object { $_.ProcessName } | Sort-Object -Unique) -join ',')) }
+    $exemptNames = @('codex-windows-sandbox-service', 'codex-windows-sandbox-setup')
+    $hostRules = @{
+        desktop = @{ names = @('codex', 'Codex', 'OpenAI.Codex'); exe = 'codex.exe' }
+        hermes  = @{ names = @('hermes', 'Hermes'); exe = 'Hermes.exe' }
     }
-    return @{ ok = $true; detail = 'no target host process detected' }
+    $procs = @()
+    try { $procs = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^(codex|Codex|OpenAI\.Codex|codex-windows-sandbox-service|codex-windows-sandbox-setup|hermes|Hermes)$' }) } catch { }
+    $targetDetails = @(); $otherDetails = @(); $exemptSeen = @(); $ignoredSeen = @()
+    foreach ($p in $procs) {
+        $n = [string]$p.ProcessName
+        $path = ''
+        try { if ($p.PSObject.Properties['Path']) { $path = [string]$p.Path } } catch { }
+        if (-not $path) { try { $path = [string]$p.MainModule.FileName } catch { } }
+        $base = ''
+        if ($path) { try { $base = [IO.Path]::GetFileName($path) } catch { } }
+        if ($exemptNames -contains $n) { $exemptSeen += $n; continue }
+        $matchedHost = $null
+        foreach ($h in $hostRules.Keys) {
+            $rule = $hostRules[$h]
+            if (($rule.names -contains $n) -and $base -and ($base -ieq $rule.exe)) { $matchedHost = $h; break }
+        }
+        if ($matchedHost -eq $targetHost) {
+            $targetDetails += [ordered]@{ pid = [int]$p.Id; name = $n; path = $path }
+        } elseif ($matchedHost) {
+            $otherDetails += [ordered]@{ host = $matchedHost; pid = [int]$p.Id; name = $n; path = $path }
+        } else {
+            $ignoredSeen += $n
+        }
+    }
+    $observedNonTarget = [ordered]@{}
+    if ($targetHost -eq 'hermes') { $otherHost = 'desktop' } else { $otherHost = 'hermes' }
+    if ($otherDetails.Count -gt 0) { $observedNonTarget[$otherHost] = @($otherDetails | ForEach-Object { $_.name } | Sort-Object -Unique) }
+    $targetNames = @($targetDetails | ForEach-Object { $_.name } | Sort-Object -Unique)
+    $exemptOut = @($exemptSeen | Sort-Object -Unique)
+    $ignoredOut = @($ignoredSeen | Sort-Object -Unique)
+    if ($targetNames.Count -gt 0) {
+        return @{ ok = $false; detail = ('running target host processes detected: ' + ($targetNames -join ',')); target_host = $targetHost; target_processes = $targetNames; target_process_details = $targetDetails; observed_non_target_hosts = $observedNonTarget; exempt_processes = $exemptOut; ignored_processes = $ignoredOut }
+    }
+    return @{ ok = $true; detail = 'no target host process detected'; target_host = $targetHost; target_processes = @(); target_process_details = @(); observed_non_target_hosts = $observedNonTarget; exempt_processes = $exemptOut; ignored_processes = $ignoredOut }
 }
 
 function Get-HostStateDir {
@@ -1296,7 +1336,7 @@ function Invoke-InstallCommand {
     $quiesce = Test-HostQuiesce $binding
     if (-not $quiesce.ok -and -not $DryRun) {
         Add-Fail 'HOST_BUSY_QUIESCE_REQUIRED' ('Target host must be quiesced before mutation: ' + $quiesce.detail)
-        $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; quiesce = $quiesce }) $script:Warnings $script:Errors
+        $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; quiesce = $quiesce; observed_non_target_hosts = $quiesce.observed_non_target_hosts }) $script:Warnings $script:Errors
         return @{ Code = 4; Envelope = $envelope }
     }
     $lock = $null
@@ -1311,7 +1351,7 @@ function Invoke-InstallCommand {
         if (-not $quiesceAfterLock.ok) {
             Exit-StateLock $lock
             Add-Fail 'HOST_BUSY_QUIESCE_REQUIRED' ('Target host quiesce re-check after lock failed: ' + $quiesceAfterLock.detail)
-            $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false }) $script:Warnings $script:Errors
+            $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; quiesce = $quiesceAfterLock; observed_non_target_hosts = $quiesceAfterLock.observed_non_target_hosts }) $script:Warnings $script:Errors
             return @{ Code = 4; Envelope = $envelope }
         }
     }
@@ -1411,7 +1451,8 @@ function Invoke-InstallCommand {
                 root_key_changes = @($cand.RootChanges); managed_block_sha256 = $cand.BlockSha;
                 no_op = $cand.NoOp;
                 preserved_surface_digest = $cand.PreservedBefore;
-                external_non_managed_changes_preserved = [bool]$cand.ExternalNonManagedChange
+                external_non_managed_changes_preserved = [bool]$cand.ExternalNonManagedChange;
+                observed_non_target_hosts = $quiesce.observed_non_target_hosts
             }
             $envelope = New-Envelope $true 'install' $binding.host $subject.subject_ref $null $data $script:Warnings $script:Errors
             return @{ Code = 0; Envelope = $envelope }
@@ -1433,7 +1474,7 @@ function Invoke-InstallCommand {
             Write-JsonAtomic -Path (Join-Path (Get-HostStateDir $stateRoot $binding.host) $journalName) -Object $journal
             $receipt = New-Receipt -Kind 'CMITPInstallReceipt' -SubjectRef $subject.subject_ref -CandidateSha $subject.sha -Phase 'S2' -Actor 'controller' -Producer 'cmitp.ps1 install' -EnvironmentRef $envRef -ToolVersion $toolVer -OracleId 'ORACLE-R4-CLI-INTERFACE' -TestId 'install-idempotent' -Operation 'install(no-op)' -InputDigest (Get-Sha256Text $original) -OutputDigest (Get-Sha256Text $cand.Text) -ExitCode 0 -Result 'PASS' -RawEvidence $journalRel
             $rp = Write-CommandReceipt $stateRoot $binding.host 'install-receipt.json' $receipt
-            $data = [ordered]@{ no_op = $true; writes_performed = $false; host = $binding.host; config_path = (Get-MaskedText $binding.config_path); config_sha256 = (Get-Sha256Text $original); receipt = $receipt }
+            $data = [ordered]@{ no_op = $true; writes_performed = $false; host = $binding.host; config_path = (Get-MaskedText $binding.config_path); config_sha256 = (Get-Sha256Text $original); receipt = $receipt; observed_non_target_hosts = $quiesce.observed_non_target_hosts }
             $envelope = New-Envelope $true 'install' $binding.host $subject.subject_ref (Get-MaskedText $rp) $data $script:Warnings $script:Errors
             return @{ Code = 0; Envelope = $envelope }
         }
@@ -1516,6 +1557,7 @@ function Invoke-InstallCommand {
             legacy_provider_blocks_preserved = $true;
             preserved_surface_digest = $snap.preserved_surface_digest;
             external_non_managed_changes_preserved = [bool]$cand.ExternalNonManagedChange;
+            observed_non_target_hosts = $quiesce.observed_non_target_hosts;
             receipt = $receipt
         }
         $envelope = New-Envelope $true 'install' $binding.host $subject.subject_ref (Get-MaskedText $rp) $data $script:Warnings $script:Errors
@@ -1706,7 +1748,7 @@ function Invoke-RollbackCommand {
     $quiesce = Test-HostQuiesce $binding
     if (-not $quiesce.ok) {
         Add-Fail 'HOST_BUSY_QUIESCE_REQUIRED' ('Target host must be quiesced before rollback: ' + $quiesce.detail)
-        $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; quiesce = $quiesce }) $script:Warnings $script:Errors
+        $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; quiesce = $quiesce; observed_non_target_hosts = $quiesce.observed_non_target_hosts }) $script:Warnings $script:Errors
         return @{ Code = 4; Envelope = $envelope }
     }
     $state = Read-State $stateRoot $binding.host
@@ -1720,7 +1762,7 @@ function Invoke-RollbackCommand {
         $quiesce2 = Test-HostQuiesce $binding
         if (-not $quiesce2.ok) {
             Add-Fail 'HOST_BUSY_QUIESCE_REQUIRED' ('Target host quiesce re-check after lock failed: ' + $quiesce2.detail)
-            $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false }) $script:Warnings $script:Errors
+            $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; quiesce = $quiesce2; observed_non_target_hosts = $quiesce2.observed_non_target_hosts }) $script:Warnings $script:Errors
             return @{ Code = 4; Envelope = $envelope }
         }
         # Deterministic orphan transaction recovery before any state precondition check.
@@ -1974,6 +2016,7 @@ function Invoke-RollbackCommand {
             external_non_managed_changes_preserved = $true;
             legacy_provider_blocks_preserved = $true;
             lkg_restored = $true;
+            observed_non_target_hosts = $quiesce.observed_non_target_hosts;
             receipt = $receipt
         }
         $envelope = New-Envelope $true 'rollback' $binding.host $subject.subject_ref (Get-MaskedText $rp) $data $script:Warnings $script:Errors

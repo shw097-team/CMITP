@@ -1,0 +1,207 @@
+{
+ "schema": "cmitp-capability-probes-v1",
+ "product": "CMITP v0.1.0",
+ "date": "2026-12-27",
+ "host": "desktop real host ($USER_HOME/.codex/config.toml, effective_route=official_direct, opencode-go/deepseek-v4.1-flash, wire_api=responses, env_key=OPENCODE_API_KEY)",
+ "codex_cli": "codex-cli 0.180.0",
+ "credential_policy": "Owner key read from file only into child process env as OPENCODE_API_KEY via existing env_key mechanism; no secret value appears in evidence or logs",
+ "completion_note": "All six probes executed on the real host after Official Direct activation; each probe result is backed by captured Codex JSONL events and workspace file oracles stored outside the public repo (scratch captures) with sha256 recorded here.",
+ "governance_note": "Model-catalog conservative flags (supports_parallel_tool_calls=false, input_modalities=['text'], use_responses_lite=false, etc.) and server profile mapping are intentionally left unchanged; this change only opens capability_matrix declarations for capabilities verified by real-host probes, via the normal generator+lock+cmitp.ps1 receipt path. No manual config edits were used.",
+ "probes": {
+  "C-01_parallel_tool_calls": {
+   "result": "PASS",
+   "capability_key": "parallel_tool_calls",
+   "method": "cmitp.ps1 launch --host desktop -> codex exec --json; real host config; shipped model catalog unchanged",
+   "oracle": {
+    "two_distinct_tool_starts_before_first_completion": true,
+    "max_concurrent_tool_starts": 2,
+    "both_commands_completed": true,
+    "files": {
+     "p_a.txt": "A",
+     "p_b.txt": "B"
+    },
+    "final_message": "PARALLEL-DONE",
+    "child_exit_code": 0
+   },
+   "paid_calls_turn_completed": 1,
+   "usage": {
+    "input_tokens": 19747,
+    "cached_input_tokens": 9472,
+    "output_tokens": 424,
+    "reasoning_output_tokens": 205
+   },
+   "raw_capture_sha256": "52399a311d73ccced7c67ce27b05dbcff1678009290d9145722815ff035de0f3"
+  },
+  "C-02_code_mode": {
+   "result": "PASS",
+   "capability_key": "code_mode",
+   "method": "cmitp.ps1 launch --host desktop -> codex exec --json --enable code_mode",
+   "oracle": {
+    "tool_used": "exec (Code Mode freeform tool)",
+    "computation": "12*12=144",
+    "final_message": "CODEMODE-144-DONE",
+    "child_exit_code": 0
+   },
+   "notes": "Per-invocation --enable code_mode (feature default false). Codex emitted warning that model does not advertise Code Mode support and that under-development features are enabled; execution still succeeded.",
+   "paid_calls_turn_completed": 1,
+   "usage": {
+    "input_tokens": 27552,
+    "cached_input_tokens": 13568,
+    "output_tokens": 134,
+    "reasoning_output_tokens": 59
+   },
+   "raw_capture_sha256": "2466542380eeca084e0ce3052b0db8b4d79d261b516f5508b90f8b865ac99cc1"
+  },
+  "C-03_native_subagents": {
+   "result": "PASS",
+   "capability_key": "native_subagents",
+   "method": "cmitp.ps1 launch --host desktop -> codex exec --json --subagents",
+   "oracle": {
+    "tools_used": [
+     "spawn_agent",
+     "wait"
+    ],
+    "subagent_result": 391,
+    "final_message": "SUBAGENT-391-DONE",
+    "child_exit_code": 0
+   },
+   "notes": "Per-invocation --subagents flag; native collab_tool_call spawn_agent+wait executed and returned 17*23=391.",
+   "paid_calls_turn_completed": 1,
+   "usage": {
+    "input_tokens": 29560,
+    "cached_input_tokens": 19200,
+    "output_tokens": 298,
+    "reasoning_output_tokens": 127
+   },
+   "raw_capture_sha256": "5bc81da2a5376085dc2f925a08358975eac17dbceb151eddc87538470fd8ccf6"
+  },
+  "C-04_context_compaction_resume": {
+   "result": "PASS",
+   "capability_key": "context_compaction_resume",
+   "method": "cmitp.ps1 launch --host desktop -> codex exec resume <same thread_id>; compaction triggered with minimal probe override -c model_auto_compact_token_limit=4000 (production config 900000)",
+   "oracle": {
+    "resume_same_thread_id": true,
+    "resume_recalled_codeword": "ORBIT-731",
+    "resume_wrote_file": "resumed.txt == ORBIT-731",
+    "compaction_events_in_rollout": {
+     "compacted_items": 2,
+     "context_compaction_item_completed": true
+    },
+    "post_compaction_reply": "COMPACT-DONE",
+    "post_compaction_file": "compact.txt == ORBIT-731",
+    "child_exit_code": 0
+   },
+   "notes": "Two-step resume probe: thread id equality verified. Compaction minimal probe forced with a low per-invocation threshold to trigger compaction without burning the 900k-token production threshold; observed compacted items and successful continuation. First resume attempt wrote no file because default resume sandbox was read-only; verified with -c sandbox_mode=workspace-write and file write succeeded.",
+   "paid_calls_turn_completed": {
+    "resume_probe": 1,
+    "resume_ro": 1,
+    "resume_write": 1,
+    "compaction": 1
+   },
+   "usage": {
+    "resume_probe": {
+     "input_tokens": 29592,
+     "cached_input_tokens": 19200,
+     "output_tokens": 337,
+     "reasoning_output_tokens": 112
+    },
+    "resume_write": {
+     "input_tokens": 50940,
+     "cached_input_tokens": 39168,
+     "output_tokens": 1023,
+     "reasoning_output_tokens": 653
+    },
+    "compaction": {
+     "input_tokens": 101964,
+     "cached_input_tokens": 76544,
+     "output_tokens": 2346,
+     "reasoning_output_tokens": 1152
+    }
+   },
+   "raw_capture_sha256": {
+    "resume_probe": "e82711441b28ad87b82b6712b0f9db470a0e8c3c04109bce15b57df40afe9316",
+    "resume": "bf99283dadbcbaf99c8785e5e4aab75903a9fb096d4b1882adf9993959685ef5",
+    "resume_write": "bf99283dadbcbaf99c8785e5e4aab75903a9fb096d4b1882adf9993959685ef5",
+    "compaction": "20e5507963a18007f4c473bf77f46a6cc05dba5d2e87d266c51dbe8630916626"
+   }
+  },
+  "C-05_image_input": {
+   "result": "PASS",
+   "capability_key": "image_input",
+   "method": "cmitp.ps1 launch --host desktop -> codex exec --json ... -i red_square.png",
+   "oracle": {
+    "fixture": "64x64 solid RGB(220,20,20) PNG generated locally",
+    "final_message": "red ACT-IMG-DONE",
+    "child_exit_code": 0
+   },
+   "notes": "Model correctly identified 'red' from attached PNG. Catalog input_modalities stays conservative ['text'] (not flipped).",
+   "paid_calls_turn_completed": 1,
+   "usage": {
+    "input_tokens": 19791,
+    "cached_input_tokens": 9472,
+    "output_tokens": 346,
+    "reasoning_output_tokens": 92
+   },
+   "raw_capture_sha256": "cfe951c0af06579cfbed97fd1c930520e1d261b178f266129f74d897aabf0e0d"
+  },
+  "C-06_long_context": {
+   "result": "PASS",
+   "capability_key": null,
+   "method": "Direct Codex CLI exec on real host config with prompt supplied via stdin (launch does not pipe stdin); credential injected only into child env as OPENCODE_API_KEY from Owner key file in memory",
+   "oracle": {
+    "prompt_chars": 560349,
+    "needle_position": "middle of document",
+    "needle": "SECRET_CODE=LC-7431-OK",
+    "input_tokens": 97766,
+    "output": "LC-7431-OK LCTX-DONE",
+    "child_exit_code": 0
+   },
+   "notes": "Affordable minimal probe reached 97,766 input tokens with full needle recall; per instruction did not saturate the 1,000,000-token catalog window. No capability_matrix key exists for long_context; catalog context_window remains the provider-metadata value (1000000) and this result is recorded here only.",
+   "paid_calls_turn_completed": 1,
+   "usage": {
+    "input_tokens": 97766,
+    "cached_input_tokens": 0,
+    "output_tokens": 78
+   },
+   "raw_capture_sha256": "b4f45de9f86b08d6126d7bab576d4c79ac0a172e8e6c4b2873b7acba80213a9a"
+  }
+ },
+ "declaration_changes": {
+  "generator": "scripts/build_cmitp_lock.py (capability_matrix)",
+  "lock": "CMITP/cmitp.lock.json",
+  "normal_path": "python -B scripts/build_cmitp_lock.py -> cmitp.ps1 install/requalify receipt -> doctor readback",
+  "entries_opened": {
+   "code_mode": {
+    "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+    "catalog_claim": true,
+    "observe": false
+   },
+   "parallel_tool_calls": {
+    "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+    "catalog_claim": true,
+    "observe": false
+   },
+   "native_subagents": {
+    "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+    "catalog_claim": true,
+    "observe": false
+   },
+   "context_compaction_resume": {
+    "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+    "catalog_claim": true,
+    "observe": false
+   },
+   "image_input": {
+    "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+    "catalog_claim": true,
+    "observe": false
+   }
+  },
+  "entries_left_observe": [
+   "credential_grandchild_isolation",
+   "desktop_store_native_e2e",
+   "hermes_native_e2e",
+   "ab_engineering_gain"
+  ]
+ }
+}

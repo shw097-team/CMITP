@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -1003,6 +1004,214 @@ def case_recovery_and_hardening(tmp: Path) -> list[dict]:
     return out
 
 
+def _run_cli_drop_quiesce_ack(c: CliCase, args: list[str], timeout: int = 120) -> dict:
+    """Run cmitp.ps1 in an isolated CliCase WITHOUT the CMITP_QUIESCE_ACK test bypass.
+    Used to exercise target-host-specific quiesce gating against real OS processes."""
+    env = c.env()
+    env.pop("CMITP_QUIESCE_ACK", None)
+    proc = subprocess.run(
+        [PS, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(SCRIPT), *args],
+        cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8",
+        errors="replace", timeout=timeout, shell=False,
+    )
+    stdout = proc.stdout.lstrip("\ufeff")
+    env_obj = None
+    parse_error = None
+    try:
+        env_obj = json.loads(stdout)
+    except Exception as exc:  # noqa: BLE001
+        parse_error = f"{type(exc).__name__}: {stdout[:300]}"
+    return {"rc": proc.returncode, "stdout": stdout, "stderr": proc.stderr, "json": env_obj, "parse_error": parse_error, "args": args}
+
+
+def _spawn_fake_host_process(c: CliCase, proc_name: str) -> subprocess.Popen:
+    """Copy Windows PING.EXE to <tmp>/fake-procs/<name>.exe and run it sleeping, so
+    Get-Process sees ProcessName == name (codex / hermes). Test-only stand-in."""
+    src = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "PING.EXE"
+    d = c.tmp / "fake-procs"
+    d.mkdir(parents=True, exist_ok=True)
+    exe = d / f"{proc_name}.exe"
+    if not exe.exists():
+        shutil.copy2(src, exe)
+    p = subprocess.Popen([str(exe), "-n", "120", "127.0.0.1"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+    for _ in range(24):
+        r = subprocess.run([PS, "-NoProfile", "-Command", f"(Get-Process -Name '{proc_name}' -ErrorAction SilentlyContinue | Measure-Object).Count"], capture_output=True, text=True, timeout=30)
+        if r.stdout.strip() not in ("", "0", "None"):
+            break
+        time.sleep(0.25)
+    return p
+
+
+def _stop_fake_process(p: subprocess.Popen | None) -> None:
+    if p is None:
+        return
+    try:
+        p.terminate()
+        p.wait(timeout=5)
+    except Exception:
+        try:
+            p.kill()
+        except Exception:
+            pass
+
+
+def case_quiesce_target_hosts(tmp: Path) -> list[dict]:
+    """Owner-authorized target-host-specific quiesce gate tests.
+    required matrix: desktop+Hermes alive -> allow; desktop+Codex alive -> reject;
+    hermes+Hermes alive -> reject; hermes+only Codex alive -> allow.
+    Non-target host processes must be recorded as observed_non_target_hosts."""
+    out: list[dict] = []
+
+    # 1) desktop target + Hermes alive -> install allowed; observed_non_target_hosts records hermes
+    c = CliCase("quiesce-desktop-hermes-alive", tmp / "q-desktop-hermes-alive")
+    p_h = None
+    try:
+        p_h = _spawn_fake_host_process(c, "hermes")
+        r = _run_cli_drop_quiesce_ack(c, ["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+        checks = c.assert_envelope("quiesce-desktop-hermes-allow", r, "install", True)
+        data = ((r["json"] or {}).get("data") or {})
+        obs = data.get("observed_non_target_hosts") or {}
+        hermes_obs = obs.get("hermes") if isinstance(obs, dict) else None
+        checks += [
+            ("rc0", r["rc"] == 0, f"rc={r['rc']}"),
+            ("writes_performed", data.get("writes_performed") is True, str(data.get("writes_performed"))),
+            ("installed_block_present", "CMITP-MANAGED v0.1.0 BEGIN" in c.config_path().read_text(encoding="utf-8"), "managed block"),
+            ("observed_non_target_hermes_recorded", isinstance(hermes_obs, list) and len(hermes_obs) >= 1, str(obs)),
+        ]
+        c.record("quiesce_desktop_target_hermes_alive_allows", checks, r["rc"])
+        out.extend(c.results)
+    finally:
+        _stop_fake_process(p_h)
+
+    # 2) desktop target + Codex alive -> reject fail-closed, no writes; hermes recorded as non-target
+    c = CliCase("quiesce-desktop-codex-alive", tmp / "q-desktop-codex-alive")
+    p_c = None
+    p_h = None
+    try:
+        p_c = _spawn_fake_host_process(c, "codex")
+        p_h = _spawn_fake_host_process(c, "hermes")
+        before = c.config_path().read_bytes()
+        r = _run_cli_drop_quiesce_ack(c, ["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+        checks = c.assert_envelope("quiesce-desktop-codex-reject", r, "install", False)
+        codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+        data = ((r["json"] or {}).get("data") or {})
+        obs = data.get("observed_non_target_hosts") or {}
+        q = data.get("quiesce") or {}
+        checks += [
+            ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+            ("quiesce_error", "HOST_BUSY_QUIESCE_REQUIRED" in codes, str(codes)),
+            ("writes_performed_false", data.get("writes_performed") is False, str(data.get("writes_performed"))),
+            ("quiesce_not_ok", q.get("ok") is False, str(q.get("ok"))),
+            ("target_process_listed", isinstance(q.get("target_processes"), list) and any(str(x).lower() == "codex" for x in q.get("target_processes") or []), str(q.get("target_processes"))),
+            ("observed_non_target_hermes_recorded", isinstance(obs.get("hermes"), list) and len(obs.get("hermes") or []) >= 1, str(obs)),
+            ("config_unchanged", c.config_path().read_bytes() == before, "config untouched"),
+            ("no_state_created", not c.state_root.exists(), f"state_root_exists={c.state_root.exists()}"),
+        ]
+        c.record("quiesce_desktop_target_codex_alive_rejects", checks, r["rc"])
+        out.extend(c.results)
+    finally:
+        _stop_fake_process(p_c)
+        _stop_fake_process(p_h)
+
+    # 3) hermes target + Hermes alive -> reject fail-closed, no writes
+    c = CliCase("quiesce-hermes-hermes-alive", tmp / "q-hermes-hermes-alive")
+    p_h = None
+    try:
+        hermes_codex_home = c.tmp / "hermes-codex-home"
+        hermes_codex_home.mkdir(parents=True, exist_ok=True)
+        (hermes_codex_home / "config.toml").write_bytes(FIXTURE.replace("\n", "\r\n").encode("utf-8"))
+        c.extra_env["CMITP_HERMES_CODEX_HOME"] = str(hermes_codex_home)
+        (c.hermes_home).mkdir(parents=True, exist_ok=True)
+        p_h = _spawn_fake_host_process(c, "hermes")
+        before = (hermes_codex_home / "config.toml").read_bytes()
+        r = _run_cli_drop_quiesce_ack(c, ["install", "--host", "hermes", "--lease", str(LEASE), "--json"])
+        checks = c.assert_envelope("quiesce-hermes-hermes-reject", r, "install", False)
+        codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+        data = ((r["json"] or {}).get("data") or {})
+        q = data.get("quiesce") or {}
+        checks += [
+            ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+            ("quiesce_error", "HOST_BUSY_QUIESCE_REQUIRED" in codes, str(codes)),
+            ("writes_performed_false", data.get("writes_performed") is False, str(data.get("writes_performed"))),
+            ("quiesce_not_ok", q.get("ok") is False, str(q.get("ok"))),
+            ("target_process_listed", any(str(x).lower() == "hermes" for x in (q.get("target_processes") or [])), str(q.get("target_processes"))),
+            ("config_unchanged", (hermes_codex_home / "config.toml").read_bytes() == before, "hermes config untouched"),
+            ("no_state_created", not c.state_root.exists(), f"state_root_exists={c.state_root.exists()}"),
+        ]
+        c.record("quiesce_hermes_target_hermes_alive_rejects", checks, r["rc"])
+        out.extend(c.results)
+    finally:
+        _stop_fake_process(p_h)
+
+    # 4) Deterministic logic matrix via AST-extracted Test-HostQuiesce + mocked Get-Process
+    #    (covers hermes target + only Codex alive -> allow, impossible to isolate with live Owner Hermes).
+    c = CliCase("quiesce-logic-matrix", tmp / "q-logic-matrix")
+    ps_file = c.tmp / "quiesce_matrix.ps1"
+    ps_file.write_text(r'''
+$ErrorActionPreference = 'Stop'
+$tokens = $null; $parseErrors = $null
+$ast = [System.Management.Automation.Language.Parser]::ParseFile('__SCRIPT__', [ref]$tokens, [ref]$parseErrors)
+$defs = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true)
+$found = @()
+foreach ($d in $defs) { if ($d.Name -eq 'Test-HostQuiesce') { Invoke-Expression $d.Extent.Text; $found += $d.Name } }
+if ($found.Count -ne 1) { throw 'Test-HostQuiesce definition not found in script AST' }
+$global:MockProcs = @()
+function Get-Process { param([string]$ErrorAction) return @($global:MockProcs) }
+$env:CMITP_QUIESCE_ACK = $null
+$env:CMITP_STATE_ROOT = $null
+$cases = @(
+  @{ id = 'desktop_hermes_alive'; host = 'desktop'; procs = @(@{ n = 'Hermes'; p = 'C:\\mock\\Hermes.exe' }) },
+  @{ id = 'desktop_codex_alive'; host = 'desktop'; procs = @(@{ n = 'codex'; p = 'C:\\mock\\codex.exe' }) },
+  @{ id = 'hermes_hermes_alive'; host = 'hermes'; procs = @(@{ n = 'Hermes'; p = 'C:\\mock\\Hermes.exe' }) },
+  @{ id = 'hermes_only_codex_alive'; host = 'hermes'; procs = @(@{ n = 'codex'; p = 'C:\\mock\\codex.exe' }) },
+  @{ id = 'hermes_hermes_wrong_path'; host = 'hermes'; procs = @(@{ n = 'Hermes'; p = 'C:\\other\\fake.exe' }) },
+  @{ id = 'desktop_codex_wrong_path'; host = 'desktop'; procs = @(@{ n = 'codex'; p = 'C:\\other\\fake.exe' }) },
+  @{ id = 'desktop_exempt_service'; host = 'desktop'; procs = @(@{ n = 'codex-windows-sandbox-service'; p = '' }) },
+  @{ id = 'hermes_exempt_service'; host = 'hermes'; procs = @(@{ n = 'codex-windows-sandbox-service'; p = '' }) }
+)
+$out = @()
+foreach ($c in $cases) {
+  $global:MockProcs = @($c.procs | ForEach-Object { [pscustomobject]@{ ProcessName = $_.n; Path = $_.p; Id = 4242 } })
+  $r = Test-HostQuiesce @{ host = $c.host }
+  $out += [pscustomobject]@{ id = $c.id; host = $c.host; procs = @($c.procs | ForEach-Object { $_.n }); ok = [bool]$r.ok; detail = [string]$r.detail; target_host = [string]$r.target_host; target_processes = @($r.target_processes); target_process_details = @($r.target_process_details); observed_non_target_hosts = $r.observed_non_target_hosts; exempt_processes = @($r.exempt_processes); ignored_processes = @($r.ignored_processes) }
+}
+$out | ConvertTo-Json -Depth 8
+'''.replace("__SCRIPT__", str(SCRIPT).replace("\\", "\\\\")), encoding="utf-8")
+    proc = subprocess.run([PS, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps_file)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+    rows = []
+    try:
+        rows = json.loads(proc.stdout)
+    except Exception:
+        rows = []
+    by_id = {r.get("id"): r for r in rows if isinstance(r, dict)}
+    # PowerShell ConvertTo-Json collapses single-element arrays; normalize checks.
+    def obs_names(row, host):
+        v = ((row or {}).get("observed_non_target_hosts") or {}).get(host)
+        return [v] if isinstance(v, str) else (v if isinstance(v, list) else [])
+    def names_of(row, key):
+        v = (row or {}).get(key)
+        return [v] if isinstance(v, str) else (v if isinstance(v, list) else [])
+    checks = [
+        ("matrix_script_ok", proc.returncode == 0 and len(rows) == 8, f"rc={proc.returncode} rows={len(rows)} stderr={proc.stderr[-200:]}"),
+        ("desktop_hermes_alive_allows", by_id.get("desktop_hermes_alive", {}).get("ok") is True, str(by_id.get("desktop_hermes_alive"))),
+        ("desktop_hermes_alive_records_non_target", any(x.lower() == "hermes" for x in obs_names(by_id.get("desktop_hermes_alive"), "hermes")), str(by_id.get("desktop_hermes_alive"))),
+        ("desktop_codex_alive_rejects", by_id.get("desktop_codex_alive", {}).get("ok") is False, str(by_id.get("desktop_codex_alive"))),
+        ("desktop_codex_alive_target_listed", any(x.lower() == "codex" for x in (by_id.get("desktop_codex_alive", {}).get("target_processes") or [])), str(by_id.get("desktop_codex_alive"))),
+        ("desktop_codex_alive_path_confirmed", any(str(d.get("path", "")).lower().endswith("codex.exe") for d in (by_id.get("desktop_codex_alive", {}).get("target_process_details") or []) if isinstance(d, dict)), str(by_id.get("desktop_codex_alive"))),
+        ("hermes_hermes_alive_rejects", by_id.get("hermes_hermes_alive", {}).get("ok") is False, str(by_id.get("hermes_hermes_alive"))),
+        ("hermes_hermes_alive_target_listed", any(x.lower() == "hermes" for x in (by_id.get("hermes_hermes_alive", {}).get("target_processes") or [])), str(by_id.get("hermes_hermes_alive"))),
+        ("hermes_only_codex_alive_allows", by_id.get("hermes_only_codex_alive", {}).get("ok") is True, str(by_id.get("hermes_only_codex_alive"))),
+        ("hermes_only_codex_alive_records_non_target", any(x.lower() == "codex" for x in obs_names(by_id.get("hermes_only_codex_alive"), "desktop")), str(by_id.get("hermes_only_codex_alive"))),
+        ("name_only_codex_wrong_path_not_target", by_id.get("desktop_codex_wrong_path", {}).get("ok") is True and any(x.lower() == "codex" for x in names_of(by_id.get("desktop_codex_wrong_path", {}), "ignored_processes")), str(by_id.get("desktop_codex_wrong_path"))),
+        ("name_only_hermes_wrong_path_not_target", by_id.get("hermes_hermes_wrong_path", {}).get("ok") is True and any(x.lower() == "hermes" for x in names_of(by_id.get("hermes_hermes_wrong_path", {}), "ignored_processes")), str(by_id.get("hermes_hermes_wrong_path"))),
+        ("exempt_sandbox_service_ignored_desktop", by_id.get("desktop_exempt_service", {}).get("ok") is True and any("codex-windows-sandbox-service" in x.lower() for x in names_of(by_id.get("desktop_exempt_service", {}), "exempt_processes")), str(by_id.get("desktop_exempt_service"))),
+        ("exempt_sandbox_service_ignored_hermes", by_id.get("hermes_exempt_service", {}).get("ok") is True and any("codex-windows-sandbox-service" in x.lower() for x in names_of(by_id.get("hermes_exempt_service", {}), "exempt_processes")), str(by_id.get("hermes_exempt_service"))),
+    ]
+    c.record("quiesce_target_host_logic_matrix", checks, 0 if proc.returncode == 0 else 1)
+    out.extend(c.results)
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
@@ -1019,6 +1228,7 @@ def main() -> int:
         all_results.extend(case_launch(tmp_root))
         all_results.extend(case_usage(tmp_root))
         all_results.extend(case_recovery_and_hardening(tmp_root))
+        all_results.extend(case_quiesce_target_hosts(tmp_root))
     finally:
         if not args.keep:
             shutil.rmtree(tmp_root, ignore_errors=True)
@@ -1045,8 +1255,9 @@ def main() -> int:
             "note": "Synthetic sentinel credential generated in memory per test harness; real Owner credentials are never used by this CLI suite.",
         },
         "limitations": [
-            "All lifecycle/conflict/canary cases ran against isolated temporary CODEX_HOME and temporary state roots with CMITP_QUIESCE_ACK=1 test attestation; the real user host config was not mutated by this suite.",
-            "A real-host install requires quiescing the Codex Desktop/CLI host outside the reasoning process being modified, per R4 C-CONTROLLER-QUIESCE.",
+            "All lifecycle/conflict/canary cases ran against isolated temporary CODEX_HOME and temporary state roots with CMITP_QUIESCE_ACK=1 test attestation; target-host quiesce cases ran WITHOUT CMITP_QUIESCE_ACK using copied PING.EXE processes named codex/hermes plus an AST-extracted logic matrix; the real user host config was not mutated by this suite.",
+            "Target-host-specific quiesce rule: --host desktop blocks only Codex processes (non-target Hermes recorded as observed_non_target_hosts); --host hermes blocks only Hermes processes (Codex recorded); target host alive still fails closed with HOST_BUSY_QUIESCE_REQUIRED and writes_performed=false.",
+            "A real-host install requires quiescing the target Codex Desktop/CLI host outside the reasoning process being modified, per R4 C-CONTROLLER-QUIESCE.",
             "Hermes real-host binding remains UNAVAILABLE while its install-state lock is not owned by this user; the isolated Hermes case uses an explicit Owner-controlled CODEX_HOME mapping override.",
         ],
     }

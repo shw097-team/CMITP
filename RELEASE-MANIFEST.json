@@ -36,8 +36,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 394,
-  "total_bytes": 25705201,
+  "file_count": 406,
+  "total_bytes": 25816872,
   "files": [
     {
       "path": ".gitattributes",
@@ -81,8 +81,8 @@
     },
     {
       "path": "CMITP/cmitp.lock.json",
-      "bytes": 11331,
-      "sha256": "4ce2f9fede91fbeecc9bb1c63c14eb22bc4ad64ba839a4a25775397207a6fbc6"
+      "bytes": 11766,
+      "sha256": "d81c295b7ca4fc663bf1cce3f6eebc2b0856dad32de85145ec61ff155b772c39"
     },
     {
       "path": "CMITP/config/deepseek-go.config.toml",
@@ -96,8 +96,8 @@
     },
     {
       "path": "CMITP/scripts/cmitp.ps1",
-      "bytes": 136764,
-      "sha256": "bcb4217501efcddccda0aadee7dabfb2efe00828b3f549b5cd33b55146c720a6"
+      "bytes": 142640,
+      "sha256": "c0625d8e1026dd49fbee532401867017dcb6bf7867b2af00603f5601c86369d5"
     },
     {
       "path": "CMITP/tests/qualification/ab_harness.py",
@@ -131,8 +131,8 @@
     },
     {
       "path": "CMITP/tests/qualification/test_cmitp_cli.py",
-      "bytes": 58457,
-      "sha256": "a0453b072ad12b4b7ceaa5255462d75950bce319dcf22c671aa4d8eb69afd379"
+      "bytes": 74205,
+      "sha256": "3a57f24736eb084799aac4b8ad1b5ad9684e8bd8e728a467a9d2f3e6d28dd2a3"
     },
     {
       "path": "README.md",
@@ -675,6 +675,61 @@
       "sha256": "e906a4015be49a600412fc7b8dbea02f547d5a9a78acf2853343d2439475d858"
     },
     {
+      "path": "report/r4/implementation/ab-ticket/activation/ACTIVATION-REPORT.md",
+      "bytes": 7823,
+      "sha256": "eed772cd6b4e792610226ce377b536d083560164313bb0f2f4130e8115d4e6a0"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/GOAL.md",
+      "bytes": 4285,
+      "sha256": "f13bb14232e9b516f368f2f27b558de6932f3c767ede39cc63f5c0b80b502980"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/PLAN.md",
+      "bytes": 2820,
+      "sha256": "a478f70078e7e297369d77ee79581b6e203f819b322987fe211d9ecca4694844"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/TASKS.tsv",
+      "bytes": 3941,
+      "sha256": "0f8edd59fbbb85c7b471f4f1ca9642a247c56e186edd65f50a57f6502ca16348"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/WATCHDOG-DRYRUN-RESULTS.json",
+      "bytes": 2897,
+      "sha256": "7833e3f024574983cd51351ae3f054e22765fc83bd432d601274b2d27b3a354f"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/prior-blocked-20261227/BLOCKED-STATUS.md",
+      "bytes": 4949,
+      "sha256": "99299cb4d33b5d771cebdbdd6152551ac132b3daea4652bc7e20562ffe95a01d"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/prior-blocked-20261227/GOAL.md",
+      "bytes": 8998,
+      "sha256": "c6368a78065ace84d1f01f521e17b37a7cb3b02030233c51f12196e048034613"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/prior-blocked-20261227/PLAN.md",
+      "bytes": 10267,
+      "sha256": "8de8a90d2dcf0342ac80da0ac72e4cb250570b669485aec9702d2b108d282371"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/prior-blocked-20261227/TASKS.tsv",
+      "bytes": 5852,
+      "sha256": "59d9619a18f0ee70623dd5c005d39d9cb75416a234e9377bb78156f9ac336f90"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/prior-blocked-20261227/toolchain-receipt.json",
+      "bytes": 11167,
+      "sha256": "5d707175884bf78630a1e7cb1c848059295ec7dff2bf032bbd703d8094f399c0"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/toolchain-receipt.json",
+      "bytes": 10606,
+      "sha256": "fa7fa88b3057b1ceaf82bfabdc9536964b68b575a13928d5458af2dd06d2fcef"
+    },
+    {
       "path": "report/r4/implementation/ab-ticket/toolchain-receipt.json",
       "bytes": 12155,
       "sha256": "dc767d67c1ee6bae90a99490a7741c1be9d7e6d896b9ce05b845fe7d94e60aa7"
@@ -710,9 +765,14 @@
       "sha256": "da2d3c8b7a99d70c7b34fbb96d00792fd67a21c5cb4763b3d33f24ba74a15a78"
     },
     {
+      "path": "report/r4/implementation/evidence/capability-probes.json",
+      "bytes": 8683,
+      "sha256": "8abd386f726bed4c32a8084944fb2e8dc186b0184b0649d9ead019ef07dcc7bb"
+    },
+    {
       "path": "report/r4/implementation/evidence/cli-qualification.json",
-      "bytes": 8731,
-      "sha256": "1d907915115479655301f8a95f4cebc280df9fed38ebe5d373ce66588b1c0025"
+      "bytes": 9833,
+      "sha256": "91ed97e7c54cb7972eca1f203a1bd5a911fae352f5fbb197bd28506d5aa8cf9e"
     },
     {
       "path": "report/r4/implementation/evidence/host-binding-readonly.json",
@@ -747,17 +807,17 @@
     {
       "path": "report/r4/implementation/evidence/secret-pii-scan.json",
       "bytes": 1826,
-      "sha256": "7c3f30e26362623b23a9be84c18011500eace067cc4d0e349e7f5769dd3c41c6"
+      "sha256": "8fc7e4a9b0d5a42d84f174359f52c5ce0a241fc448f68218dffcf800c6dfe14b"
     },
     {
       "path": "report/r4/implementation/implementation-disposition.tsv",
-      "bytes": 14476,
-      "sha256": "86438f717f42aa6accfd18beaf06454375ccbea35ae1ceb07207011e9d01a893"
+      "bytes": 15859,
+      "sha256": "c6ecd139e5fb150ee3e6bf508759c4f5db87158defbf44c22ca99927f40cc79a"
     },
     {
       "path": "report/r4/implementation/implementation-report.md",
-      "bytes": 34900,
-      "sha256": "24ca68169346aafc7657ddfa8fd8be9154a87329653a31aa1e32c2a6b0de712e"
+      "bytes": 39126,
+      "sha256": "1e0afd5567f020e56311276d64194d133b27aaee7ecf7940b5ffc1d089b87c4d"
     },
     {
       "path": "report/r4/implementation/independent-review.md",
@@ -1931,8 +1991,8 @@
     },
     {
       "path": "scripts/build_cmitp_lock.py",
-      "bytes": 12931,
-      "sha256": "b892ae7c291f7ed1d1739593d015b0fcf81cedb20e23e51e2e73cd901f7ad5d0"
+      "bytes": 13544,
+      "sha256": "b2ab743e5eb79193ca28a222c15774b0affb00d9395b53090c6405b4f7c9e70f"
     },
     {
       "path": "scripts/build_r4_bundle.py",

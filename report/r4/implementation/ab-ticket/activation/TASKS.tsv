@@ -1,0 +1,22 @@
+task_id	title	owner_lane	write_scope	acceptance_evidence	status	updated_at	note
+Q-01	Quiesce target-host name+path double-check + explicit exempt list	main	CMITP/scripts/cmitp.ps1	diff + mock matrix 8 cases	done	2026-12-27T01:34:45Z	codex-windows-sandbox-service/setup exempt; basename codex.exe/Hermes.exe
+Q-02	4-grid + path + exempt tests	main	CMITP/tests/qualification/test_cmitp_cli.py	51/51 PASS	done	2026-12-27T01:34:45Z	4 new cases expand to 51
+Q-03	Full CLI qualification regression	main	evidence/cli-qualification.json	51 passed 0 failed	done	2026-12-27T01:34:45Z	
+Q-04	Rebuild lock + desktop requalify	main	CMITP/cmitp.lock.json	install ok writes_performed=true doctor 23/23	done	2026-12-27T01:34:45Z	rollback→install receipts; config sha 3fb83ce3… 19317B
+A-01	Precheck HEAD=remote/config sha/44 PASS 47 HOLD/CANDIDATE_HOLD	main	read-only	all match	done	2026-12-27T01:34:45Z	config pre sha 29cac2e3… 18817B
+A-02	Codex processes ended; backup desktop config sha256	main	scratch backup	no Codex procs; backup exists	done	2026-12-27T01:34:45Z	Hermes non-target recorded
+A-03	Desktop install official direct + legacy preserved	main	receipt	ok=true writes=true route=official_direct legacy preserved	done	2026-12-27T01:34:45Z	observed_non_target_hosts hermes: Hermes
+A-04	Fresh session 3 verifications text/shell/apply_patch	main	events+oracle	all PASS	done	2026-12-27T01:34:45Z	files/oracled
+C-01	Parallel tool calls probe	main	evidence/capability-probes.json	PASS max concurrent 2; files A/B	done	2026-12-27T01:34:45Z	
+C-02	Code Mode probe (--enable code_mode)	main	evidence/capability-probes.json	PASS tool exec CODEMODE-144-DONE	done	2026-12-27T01:34:45Z	model warning recorded
+C-03	Native subagents probe (--subagents)	main	evidence/capability-probes.json	PASS spawn/wait SUBAGENT-391-DONE	done	2026-12-27T01:34:45Z	
+C-04	Compaction/Resume probe	main	evidence/capability-probes.json	PASS same thread; ORBIT-731; compacted items	done	2026-12-27T01:34:45Z	minimal threshold 4000
+C-05	Image input probe (-i png)	main	evidence/capability-probes.json	PASS red ACT-IMG-DONE	done	2026-12-27T01:34:45Z	
+C-06	Long context minimal probe	main	evidence/capability-probes.json	PASS 97,766 input tokens needle recall	done	2026-12-27T01:34:45Z	not 1M saturation per instruction
+C-07	Capability declarations normal path	main	build_cmitp_lock.py + lock + receipts	5 capability_matrix entries opened; doctor reads back	done	2026-12-27T01:34:45Z	conservative model catalog flags unchanged
+H-01	Hermes HERMES_CODEX_HOME_UNAVAILABLE root cause + fix	main	$HERMES_HOME/codex-home	dir+baseline config created; inspect available=true	done	2026-12-27T01:34:45Z	created by install-owner
+W-01	Watchdog script + scheduled-task/wscript + dryrun all scenarios	main	$LOCALAPPDATA/CMITP/watchdog/**; activation/WATCHDOG-DRYRUN-RESULTS.json	all dryrun scenarios PASS	done	2026-12-27T01:34:45Z	happy/timeout/rollback/install_fail/sched/idempotence
+W-02	Watchdog real run + Hermes install/relaunch	watchdog	$LOCALAPPDATA/CMITP/watchdog/run-*/; activation/WATCHDOG-*.json	install hermes ok; doctor ok; relaunched path verified	pending	2026-12-27T01:34:45Z	triggered by self-exit after commit
+W-03	Stage5 Hermes behavior probes + dual-host consistency + post git closure	watchdog/post_stage5	activation/STAGE5-HERMES-RESULTS.json; GIT-CLOSURE-READBACK.json	dual doctor ok; routes direct; 4 probes PASS; push+clone readback	pending	2026-12-27T01:34:45Z	cognitive acceptance PENDING_CONTINUATION
+W-04	Evidence writeback docs + disposition + report + VERIFY/CLOSEOUT/HANDOFF	main	report/**, docs	updated; NO_GAIN unchanged; CANDIDATE_HOLD	done	2026-12-27T01:34:45Z	pre-watchdog writeback; closure adds JSON
+W-05	Secret/PII scan + manifest + commit/push/clone readback	main/post	evidence/secret-pii-scan.json; RELEASE-MANIFEST.json; git	scan 0; manifest; commit/push/readback	in_progress	2026-12-27T01:34:45Z	pre-watchdog commit done; post_stage5.py commits closure

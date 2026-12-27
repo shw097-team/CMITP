@@ -94,7 +94,7 @@
   "files": {
     "config/models.json": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93",
     "config/deepseek-go.config.toml": "ba7c149446448380b8417bd7d1540ce7fd2b1ad0b8a43bf6ed6cede5dc38e2cb",
-    "scripts/cmitp.ps1": "bcb4217501efcddccda0aadee7dabfb2efe00828b3f549b5cd33b55146c720a6"
+    "scripts/cmitp.ps1": "c0625d8e1026dd49fbee532401867017dcb6bf7867b2af00603f5601c86369d5"
   },
   "config_template_policy": {
     "managed_block_markers": [
@@ -225,34 +225,44 @@
       ]
     },
     "code_mode": {
-      "status": "UNVERIFIED_PENDING",
-      "catalog_claim": false,
-      "observe": true,
-      "evidence": []
+      "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/capability-probes.json"
+      ]
     },
     "parallel_tool_calls": {
-      "status": "UNVERIFIED_PENDING",
-      "catalog_claim": false,
-      "observe": true,
-      "evidence": []
+      "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/capability-probes.json"
+      ]
     },
     "native_subagents": {
-      "status": "UNVERIFIED_PENDING",
-      "catalog_claim": false,
-      "observe": true,
-      "evidence": []
+      "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/capability-probes.json"
+      ]
     },
     "context_compaction_resume": {
-      "status": "UNVERIFIED_PENDING",
-      "catalog_claim": false,
-      "observe": true,
-      "evidence": []
+      "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/capability-probes.json"
+      ]
     },
     "image_input": {
-      "status": "UNVERIFIED_PENDING",
-      "catalog_claim": false,
-      "observe": true,
-      "evidence": []
+      "status": "VERIFIED_REAL_HOST_NATIVE_PROBE",
+      "catalog_claim": true,
+      "observe": false,
+      "evidence": [
+        "report/r4/implementation/evidence/capability-probes.json"
+      ]
     },
     "credential_grandchild_isolation": {
       "status": "UNVERIFIED_PENDING",

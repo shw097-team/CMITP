@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPActivationTicketToolchainReceipt",
+  "ticket": "CMITP v0.1.0 quiesce-fix + real-host activation + capability ticket (Owner-authorized; prior blocked attempt archived)",
+  "captured_at": "2026-12-27T01:06:53Z",
+  "captured_by": "Hermes Lane C (Lane 3 — activation ticket docs + non-paid read-only checks)",
+  "workspace": "C:/Projects/Agent_Workspace/CMITP_Workspace",
+  "predecessor_ticket": "CMITP-v0.1.0-AB-2026-12-26 (result NO_GAIN preserved, not rewritten)",
+  "prior_attempt_archive": {
+    "path_token": "report/r4/implementation/ab-ticket/activation/prior-blocked-20261227/",
+    "action": "moved (renamed) byte-identical from activation/ at 2026-12-27T01:05Z",
+    "files": [
+      {
+        "name": "GOAL.md",
+        "bytes": 8998,
+        "sha256": "c6368a78065ace84d1f01f521e17b37a7cb3b02030233c51f12196e048034613"
+      },
+      {
+        "name": "PLAN.md",
+        "bytes": 10267,
+        "sha256": "8de8a90d2dcf0342ac80da0ac72e4cb250570b669485aec9702d2b108d282371"
+      },
+      {
+        "name": "TASKS.tsv",
+        "bytes": 5852,
+        "sha256": "59d9619a18f0ee70623dd5c005d39d9cb75416a234e9377bb78156f9ac336f90"
+      },
+      {
+        "name": "toolchain-receipt.json",
+        "bytes": 11167,
+        "sha256": "5d707175884bf78630a1e7cb1c848059295ec7dff2bf032bbd703d8094f399c0"
+      },
+      {
+        "name": "BLOCKED-STATUS.md",
+        "bytes": 4949,
+        "sha256": "99299cb4d33b5d771cebdbdd6152551ac132b3daea4652bc7e20562ffe95a01d"
+      }
+    ],
+    "note": "Prior blocked-activation attempt (HOST_BUSY_QUIESCE_REQUIRED, writes_performed=false) retained unchanged for history; no content rewritten."
+  },
+  "host": {
+    "os": "Windows 11",
+    "platform": "Microsoft Windows NT 10.0.26200.0",
+    "shell": "bash (git-bash/MSYS)"
+  },
+  "scope_guards": {
+    "non_paid": true,
+    "writes_only_under": "report/r4/implementation/ab-ticket/activation/",
+    "cmitp_install_run_by_lane_c": false,
+    "codex_cli_session_run_by_lane_c": false,
+    "codex_version_check_only": true,
+    "paid_calls_made": 0,
+    "governance_commands_run": false,
+    "canonical_evidence_modified": false,
+    "real_host_config_modified": false,
+    "credentials_read_or_printed": false,
+    "processes_killed": false
+  },
+  "status_legend": {
+    "green": "command succeeded and result meets ticket expectation at this stage",
+    "degraded": "command ran and result is a state fact carrying a caveat/pending dependency (in-progress work or later action required)",
+    "red": "command failed or tool unusable"
+  },
+  "environment_notes": [
+    "All paths are expressed with $USER_HOME tokens; no literal user home path or credential-store name is written in this receipt or the activation docs.",
+    "Lane C ran read-only checks only and wrote only under report/r4/implementation/ab-ticket/activation/; no cmitp.ps1 install/rollback/launch, no Codex CLI session, no paid call, no process termination.",
+    "Concurrent implementation activity was observed in the working tree (CMITP/scripts/cmitp.ps1, CMITP/tests/qualification/test_cmitp_cli.py, CMITP/cmitp.lock.json modified, uncommitted); Lane C did not author those edits. TASKS.tsv records Q-01 in_progress and all other tasks pending as instructed for this snapshot.",
+    "Real-host config was read after unsetting CODEX_HOME for the read (env -u CODEX_HOME); hash and bytes match the pre-activation baseline.",
+    "Prior blocked attempt files were archived byte-identically before writing this ticket's new docs (hashes in prior_attempt_archive)."
+  ],
+  "commands": [
+    {
+      "id": "codex_version",
+      "group": "toolchain",
+      "command": "codex --version",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "codex-cli 0.180.0",
+      "note": "Version check only; no Codex session or paid call."
+    },
+    {
+      "id": "git_head",
+      "group": "toolchain",
+      "command": "git rev-parse HEAD && git rev-parse --abbrev-ref HEAD",
+      "exit_code": 0,
+      "status": "green",
+      "observed": {
+        "head": "caea8cad880b8288edcb59e5d7d063c8d2bee523",
+        "branch": "main"
+      },
+      "note": "Matches predecessor activation precheck HEAD; new quiesce work is uncommitted working-tree state pending Q/W steps."
+    },
+    {
+      "id": "git_status",
+      "group": "toolchain",
+      "command": "git status --porcelain",
+      "exit_code": 0,
+      "status": "degraded",
+      "observed": [
+        "M CMITP/scripts/cmitp.ps1",
+        "M CMITP/tests/qualification/test_cmitp_cli.py",
+        "M CMITP/cmitp.lock.json",
+        "?? report/r4/implementation/ab-ticket/activation/"
+      ],
+      "note": "Expected in-progress state: quiesce patch, tests and lock rebuild being edited by implementation lane; activation docs untracked inside Lane C scope. Not yet validated or committed."
+    },
+    {
+      "id": "git_diff_stat",
+      "group": "toolchain",
+      "command": "git diff --stat",
+      "exit_code": 0,
+      "status": "degraded",
+      "observed": "CMITP/cmitp.lock.json | 2 +-; CMITP/scripts/cmitp.ps1 | 42 ++++--; CMITP/tests/qualification/test_cmitp_cli.py | 202 ++++++-; 3 files changed, 232 insertions(+), 14 deletions(-)",
+      "note": "Working-tree edits only; no commit made by Lane C."
+    },
+    {
+      "id": "powershell_version",
+      "group": "toolchain",
+      "command": "powershell -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "5.1.26100.10248",
+      "note": "Meets PowerShell floor 5.1."
+    },
+    {
+      "id": "python_version",
+      "group": "toolchain",
+      "command": "python --version",
+      "exit_code": 0,
+      "status": "green",
+      "observed": "Python 3.14.9",
+      "note": "Same interpreter recorded in predecessor receipt."
+    },
+    {
+      "id": "real_host_config_sha256",
+      "group": "host_state",
+      "command": "env -u CODEX_HOME sha256sum $USER_HOME/.codex/config.toml && wc -c $USER_HOME/.codex/config.toml",
+      "exit_code": 0,
+      "status": "green",
+      "observed": {
+        "path_token": "$USER_HOME/.codex/config.toml",
+        "sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+        "bytes": 18817,
+        "matches_baseline": true,
+        "unchanged": true
+      },
+      "note": "Real-host config matches baseline 29cac2e3… (18817 bytes); untouched by prior failed install and by this documentation step."
+    },
+    {
+      "id": "cmitp_lock_sha256",
+      "group": "toolchain",
+      "command": "sha256sum CMITP/cmitp.lock.json",
+      "exit_code": 0,
+      "status": "degraded",
+      "observed": {
+        "path_token": "$PRODUCT_ROOT/CMITP/cmitp.lock.json",
+        "sha256": "8e714a9b2d66d6881ccc157b2a23a6433b4c81233dcd8054759df2dbba2b09a4",
+        "bytes": 11331,
+        "baseline_sha256": "4ce2f9fede91fbeecc9bb1c63c14eb22bc4ad64ba839a4a25775397207a6fbc6"
+      },
+      "note": "Lock is being rebuilt in working tree (hash differs from committed baseline); Q-04 rebuild verification still pending."
+    },
+    {
+      "id": "implementation_worktree_snapshot",
+      "group": "toolchain",
+      "command": "sha256sum CMITP/scripts/cmitp.ps1 CMITP/tests/qualification/test_cmitp_cli.py; count c.record cases in test_cmitp_cli.py",
+      "exit_code": 0,
+      "status": "degraded",
+      "observed": {
+        "cmitp_ps1_sha256": "b55d730ae990eba3d75e6ad395ab1edd2be3ed5854d5da5e66d8299de3daecf6",
+        "cmitp_ps1_bytes": 138506,
+        "test_cmitp_cli_sha256": "9a31fd0f3a7d371ae365ef064860b926da356ca2da6afb5abbd1734f6846365e",
+        "test_cmitp_cli_bytes": 70528,
+        "qualification_case_records_observed": 51,
+        "qualification_case_records_prior_baseline": 47,
+        "new_cases_observed": 4
+      },
+      "note": "Snapshot of in-progress Q-01..Q-04 edits by implementation lane: target-host-only quiesce patch and 4 added cases visible, lock rebuilt; none yet accepted by Lane C (statuses remain in_progress/pending per TASKS.tsv)."
+    },
+    {
+      "id": "host_process_inventory",
+      "group": "host_state",
+      "command": "powershell -NoProfile -Command \"Get-Process | Where-Object { $_.ProcessName -match '^(codex|Codex|OpenAI\\.Codex|hermes|Hermes)$' } | Group-Object ProcessName | Select Name,Count\"",
+      "exit_code": 0,
+      "status": "green",
+      "observed": {
+        "regex_quiesce_target_scope": {
+          "desktop": "^(codex|Codex|OpenAI\\.Codex)$",
+          "hermes": "^(hermes|Hermes)$"
+        },
+        "matching_process_groups": [
+          {
+            "name": "Hermes",
+            "count": 5
+          }
+        ],
+        "matching_total": 5,
+        "codex_process_count": 0,
+        "hermes_process_count": 5,
+        "non_target_note": "For desktop target, the 5 Hermes processes are non-target hosts: recorded as observed_non_target_hosts, not blocking, not to be killed/closed."
+      },
+      "note": "Read-only process inventory (names/counts only; no PIDs, no paths). Zero Codex target processes observed; Hermes Desktop processes remain running as expected."
+    }
+  ],
+  "summary": {
+    "commands_total": 10,
+    "green": 6,
+    "degraded": 4,
+    "red": 0,
+    "blocking_toolchain_defects": 0,
+    "blocking_activation_defects": 0,
+    "activation_state": "not started; quiesce fix ticket in progress (Q-01 in_progress; Q-02..Q-04, A-*, C-*, W-* pending)",
+    "real_host_config_sha256": "29cac2e330fb04ec3dde5d2c27fe42599625cdb164d0ee63d2f2779808c00d56",
+    "real_host_config_bytes": 18817,
+    "cmitp_lock_sha256_snapshot": "8e714a9b2d66d6881ccc157b2a23a6433b4c81233dcd8054759df2dbba2b09a4",
+    "ab_status_json_result": "NO_GAIN",
+    "release_gate_satisfied": false,
+    "product_release_state": "NOT_RELEASED",
+    "gate_result": "CANDIDATE_HOLD"
+  },
+  "notes": [
+    "This receipt is non-paid and read-only with respect to repo, host config and processes; Lane C wrote only under report/r4/implementation/ab-ticket/activation/.",
+    "NO_GAIN from the sealed A/B protocol remains NO_GAIN; this ticket makes no gain or release claim and product remains CANDIDATE_HOLD / NOT_RELEASED.",
+    "Degraded entries are state facts: in-progress quiesce patch/tests/lock rebuild in working tree (uncommitted), pending Q-01..Q-04 acceptance; no toolchain defect.",
+    "Next gates: Q-02 4 tests -> Q-03 full CLI qualification 51/51 PASS -> Q-04 lock rebuild verification -> A-01 precheck -> A-02 Codex-only quiesce check (Hermes allowed/recorded) -> A-03 backup -> A-04 install -> A-05 fresh-session 3 verifications -> A-06 observation -> C-01..C-07 -> W-01..W-05."
+  ]
+}

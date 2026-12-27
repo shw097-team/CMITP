@@ -1,0 +1,108 @@
+{
+ "schema": "cmitp-watchdog-dryrun-v1",
+ "executed_at": "2026-12-27T01:34:45Z",
+ "scenarios": {
+  "happy": {
+   "status_stage": "closure_written",
+   "result": "DRYRUN_HAPPY_OK",
+   "stages": [
+    "prepared",
+    "waiting",
+    "quiesced",
+    "backed_up",
+    "installing",
+    "installed",
+    "install_verified",
+    "relaunched",
+    "closure_written"
+   ],
+   "relaunched": true,
+   "cognitive_acceptance": "PENDING_CONTINUATION",
+   "closure_result": "DRYRUN_HAPPY_OK",
+   "run_dir_ref": "$LOCALAPPDATA/CMITP/watchdog/dryrun-happy/run"
+  },
+  "timeout": {
+   "status_stage": "timeout_relaunched",
+   "result": "WAIT_TIMEOUT_RELAUNCH_ATTEMPTED",
+   "stages": [
+    "prepared",
+    "waiting",
+    "wait_timeout",
+    "timeout_relaunched"
+   ],
+   "relaunched": true,
+   "cognitive_acceptance": "PENDING_CONTINUATION",
+   "closure_result": null,
+   "run_dir_ref": "$LOCALAPPDATA/CMITP/watchdog/dryrun-timeout/run"
+  },
+  "rollback": {
+   "status_stage": "closure_written",
+   "result": "DRYRUN_ROLLBACK_PATH_OK",
+   "stages": [
+    "prepared",
+    "waiting",
+    "quiesced",
+    "backed_up",
+    "installing",
+    "installed",
+    "install_verified",
+    "rolled_back",
+    "relaunched",
+    "closure_written"
+   ],
+   "relaunched": true,
+   "cognitive_acceptance": "PENDING_CONTINUATION",
+   "closure_result": "DRYRUN_ROLLBACK_PATH_OK",
+   "run_dir_ref": "$LOCALAPPDATA/CMITP/watchdog/dryrun-rollback/run"
+  },
+  "install_fail": {
+   "status_stage": "closure_written",
+   "result": "DRYRUN_INSTALL_FAIL_ROLLBACK_OK",
+   "stages": [
+    "prepared",
+    "waiting",
+    "quiesced",
+    "backed_up",
+    "rolled_back",
+    "relaunched",
+    "closure_written"
+   ],
+   "relaunched": true,
+   "cognitive_acceptance": "PENDING_CONTINUATION",
+   "closure_result": "DRYRUN_INSTALL_FAIL_ROLLBACK_OK",
+   "run_dir_ref": "$LOCALAPPDATA/CMITP/watchdog/dryrun-install_fail/run"
+  },
+  "sched": {
+   "status_stage": "closure_written",
+   "result": "DRYRUN_HAPPY_OK",
+   "stages": [
+    "prepared",
+    "waiting",
+    "quiesced",
+    "backed_up",
+    "installing",
+    "installed",
+    "install_verified",
+    "relaunched",
+    "closure_written"
+   ],
+   "relaunched": true,
+   "cognitive_acceptance": "PENDING_CONTINUATION",
+   "closure_result": "DRYRUN_HAPPY_OK",
+   "run_dir_ref": "$LOCALAPPDATA/CMITP/watchdog/dryrun-sched/run"
+  },
+  "idempotence": {
+   "reinstall_skipped": true,
+   "install_not_called": true,
+   "log_ref": "$LOCALAPPDATA/CMITP/watchdog/dryrun-happy/run-idem/watchdog.log"
+  },
+  "scheduled_task_wscript": {
+   "task_name": "CMITP-Hermes-Watchdog-DryRun",
+   "registered_rc": 0,
+   "marker_within_s": 3.75,
+   "last_task_result": 0,
+   "process_parent": "Task Scheduler -> wscript.exe -> powershell.exe (outside Hermes tree)",
+   "closure_result": "DRYRUN_HAPPY_OK"
+  }
+ }
+}

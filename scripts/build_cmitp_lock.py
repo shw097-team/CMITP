@@ -153,24 +153,24 @@ def main() -> int:
                 "evidence": ["report/r4/implementation/evidence/cli-qualification.json"],
             },
             "code_mode": {
-                "status": "UNVERIFIED_PENDING", "catalog_claim": False, "observe": True,
-                "evidence": [],
+                "status": "VERIFIED_REAL_HOST_NATIVE_PROBE", "catalog_claim": True, "observe": False,
+                "evidence": ["report/r4/implementation/evidence/capability-probes.json"],
             },
             "parallel_tool_calls": {
-                "status": "UNVERIFIED_PENDING", "catalog_claim": False, "observe": True,
-                "evidence": [],
+                "status": "VERIFIED_REAL_HOST_NATIVE_PROBE", "catalog_claim": True, "observe": False,
+                "evidence": ["report/r4/implementation/evidence/capability-probes.json"],
             },
             "native_subagents": {
-                "status": "UNVERIFIED_PENDING", "catalog_claim": False, "observe": True,
-                "evidence": [],
+                "status": "VERIFIED_REAL_HOST_NATIVE_PROBE", "catalog_claim": True, "observe": False,
+                "evidence": ["report/r4/implementation/evidence/capability-probes.json"],
             },
             "context_compaction_resume": {
-                "status": "UNVERIFIED_PENDING", "catalog_claim": False, "observe": True,
-                "evidence": [],
+                "status": "VERIFIED_REAL_HOST_NATIVE_PROBE", "catalog_claim": True, "observe": False,
+                "evidence": ["report/r4/implementation/evidence/capability-probes.json"],
             },
             "image_input": {
-                "status": "UNVERIFIED_PENDING", "catalog_claim": False, "observe": True,
-                "evidence": [],
+                "status": "VERIFIED_REAL_HOST_NATIVE_PROBE", "catalog_claim": True, "observe": False,
+                "evidence": ["report/r4/implementation/evidence/capability-probes.json"],
             },
             "credential_grandchild_isolation": {
                 "status": "UNVERIFIED_PENDING", "catalog_claim": False, "observe": True,

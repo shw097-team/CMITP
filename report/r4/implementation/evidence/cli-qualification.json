@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "kind": "CMITPCLIQualificationEvidence",
-  "captured_at": "2026-12-26T15:28:53.809892+00:00",
-  "started_at": "2026-12-26T15:27:48.358002+00:00",
+  "captured_at": "2026-12-27T01:25:36.802206+00:00",
+  "started_at": "2026-12-27T01:24:33.864733+00:00",
   "tool": "powershell.exe (Windows PowerShell 5.1 invocation, -NoProfile -ExecutionPolicy Bypass)",
   "product_version": "0.1.0",
   "claim_scope": "ISOLATED_TEMP_CODEX_HOME_AND_TEMP_STATE_ONLY; TEST_ENV_ONLY; not Desktop Store or Hermes real-host native E2E",
   "ok": true,
-  "case_count": 47,
-  "passed": 47,
+  "case_count": 51,
+  "passed": 51,
   "failed": 0,
   "failures": [],
   "cases": [
@@ -340,6 +340,34 @@
       "exit_code": 2,
       "assertions": 5,
       "failures": []
+    },
+    {
+      "name": "quiesce_desktop_target_hermes_alive_allows",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "quiesce_desktop_target_codex_alive_rejects",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 11,
+      "failures": []
+    },
+    {
+      "name": "quiesce_hermes_target_hermes_alive_rejects",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 10,
+      "failures": []
+    },
+    {
+      "name": "quiesce_target_host_logic_matrix",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 14,
+      "failures": []
     }
   ],
   "secret_scan": {
@@ -348,8 +376,9 @@
     "note": "Synthetic sentinel credential generated in memory per test harness; real Owner credentials are never used by this CLI suite."
   },
   "limitations": [
-    "All lifecycle/conflict/canary cases ran against isolated temporary CODEX_HOME and temporary state roots with CMITP_QUIESCE_ACK=1 test attestation; the real user host config was not mutated by this suite.",
-    "A real-host install requires quiescing the Codex Desktop/CLI host outside the reasoning process being modified, per R4 C-CONTROLLER-QUIESCE.",
+    "All lifecycle/conflict/canary cases ran against isolated temporary CODEX_HOME and temporary state roots with CMITP_QUIESCE_ACK=1 test attestation; target-host quiesce cases ran WITHOUT CMITP_QUIESCE_ACK using copied PING.EXE processes named codex/hermes plus an AST-extracted logic matrix; the real user host config was not mutated by this suite.",
+    "Target-host-specific quiesce rule: --host desktop blocks only Codex processes (non-target Hermes recorded as observed_non_target_hosts); --host hermes blocks only Hermes processes (Codex recorded); target host alive still fails closed with HOST_BUSY_QUIESCE_REQUIRED and writes_performed=false.",
+    "A real-host install requires quiescing the target Codex Desktop/CLI host outside the reasoning process being modified, per R4 C-CONTROLLER-QUIESCE.",
     "Hermes real-host binding remains UNAVAILABLE while its install-state lock is not owned by this user; the isolated Hermes case uses an explicit Owner-controlled CODEX_HOME mapping override."
   ]
 }
