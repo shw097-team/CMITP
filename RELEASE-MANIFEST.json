@@ -36,8 +36,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 424,
-  "total_bytes": 25882140,
+  "file_count": 425,
+  "total_bytes": 25883907,
   "files": [
     {
       "path": ".gitattributes",
@@ -750,6 +750,11 @@
       "sha256": "92c49f51233b5b6ef8ed9e41e801cc3c856260fcc684286e85f1a6ccb0d6fc37"
     },
     {
+      "path": "report/r4/implementation/ab-ticket/activation/credential-fix/SESSION-CLOSEOUT.md",
+      "bytes": 1767,
+      "sha256": "41bfbad8a387365230ae4e0aa49ceede3b4b07005809cedc7573537126236d55"
+    },
+    {
       "path": "report/r4/implementation/ab-ticket/activation/credential-fix/TASKS.tsv",
       "bytes": 2179,
       "sha256": "7e80ce0957cbb685f08649d6a955f6daebae0ad1bd8c96fe660f0ae0091aceb1"
@@ -897,7 +902,7 @@
     {
       "path": "report/r4/implementation/evidence/secret-pii-scan.json",
       "bytes": 1826,
-      "sha256": "9c37efee8ffada5cd6f3bcccbe25b41a356cab00cdad4eacbf098b610a5234ce"
+      "sha256": "6a8c1cc1ddc55c16e36e2abe579bf2aa9e2b95ebfb96f360534fed9378980728"
     },
     {
       "path": "report/r4/implementation/implementation-disposition.tsv",

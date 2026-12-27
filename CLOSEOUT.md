@@ -188,3 +188,11 @@ CMITP 軟體尚未實作；Desktop/Hermes native E2E、成功 native tool-result
 - Owner direct Codex Desktop/CLI now resolves env_key OPENCODE_API_KEY from HKCU User environment (zero manual action); key value never in config/repo/log/evidence.
 - Owner-path verification 3/3 PASS (no cmitp launch, no injection); Hermes entry 3/3 PASS; sandbox install prompt loop fixed by seeding valid installed sandbox state into Hermes codex-home (marker+secrets identical, zero prompt, probes marker unchanged); Stage5 Hermes rerun four behaviors PASS (desktop parity).
 - Rollback/removal dryrun PASS; AES/CKRS plugin dual-host readback PASS; 10-item completion checklist recorded with cognitive acceptance PENDING; NO_GAIN/CANDIDATE_HOLD unchanged.
+
+
+---
+
+## R8 session closure（2026-12-27T02:48:11Z）
+- 機械驗收完成：雙宿主啟用、憑證交付、Stage5 確定性探測、沙盒預種、證據回寫與 readback 均完成（commit 8d4d6d0）。
+- PENDING_CONTINUATION（移交下一票，不得視為完成）：認知驗收、Hermes 真機 rollback、AES/CKRS 雙入口實呼叫、Hermes [windows] sandbox 正式寫入、密鑰檔 ACL 收緊。
+- 產品維持 NOT_RELEASED/CANDIDATE_HOLD、44 PASS/47 HOLD；NO_GAIN 紀錄不變。

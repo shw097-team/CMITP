@@ -209,3 +209,9 @@
 - Done: HKCU OPENCODE_API_KEY set + broadcast; Owner direct Codex verified 3/3 without launcher; Hermes CODEX_HOME direct verified 3/3; sandbox state seeded (Hermes codex-home = desktop valid marker+secrets; template+seeder under $LOCALAPPDATA/CMITP/watchdog); Stage5 Hermes parallel/code_mode/subagents/compaction-resume PASS.
 - Evidence under report/r4/implementation/ab-ticket/activation/credential-fix/; completion checklist 10 items PASS mechanically; cognitive acceptance PENDING_CONTINUATION; product CANDIDATE_HOLD/NOT_RELEASED; NO_GAIN unchanged.
 - Remaining: Hermes baseline lacks [windows] sandbox=elevated (probes use -c override); formal AES/CKRS/J5 + late security blockers + 47 HOLD rows unchanged.
+
+
+## R8 Session Closure（2026-12-27T02:48:11Z）
+- 狀態：機械驗收完成；認知驗收 PENDING_CONTINUATION；移交下一票。
+- 未完成（不得標記完成）：Hermes 真機 rollback、AES/CKRS 雙入口實呼叫、Hermes [windows] sandbox 寫入產品 template、密鑰檔 ACL 收緊。
+- 產品：NOT_RELEASED/CANDIDATE_HOLD；NO_GAIN 不變；詳見 `report/r4/implementation/ab-ticket/activation/credential-fix/SESSION-CLOSEOUT.md`。
