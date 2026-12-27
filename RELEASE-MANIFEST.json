@@ -37,7 +37,7 @@
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
   "file_count": 424,
-  "total_bytes": 25877399,
+  "total_bytes": 25877950,
   "files": [
     {
       "path": ".gitattributes",
@@ -761,8 +761,8 @@
     },
     {
       "path": "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/fresh-clone-readback.json",
-      "bytes": 1768,
-      "sha256": "dead0b3708c18262209e76bc95001f36b166a7931081c9c388a463031d5b287d"
+      "bytes": 2319,
+      "sha256": "07e228cb747f47a9fa714478ff83bc7b112513c83ace28fd654a784b8113f235"
     },
     {
       "path": "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/hermes-entry-verification.json",

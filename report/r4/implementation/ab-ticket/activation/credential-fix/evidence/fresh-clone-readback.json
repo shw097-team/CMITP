@@ -45,5 +45,17 @@
   "rc": 1,
   "ok": false,
   "tail": "2aac1\",\n  \"declared_files\": 423,\n  \"current_files\": 423,\n  \"missing\": [],\n  \"unlisted\": [],\n  \"hash_mismatch\": [\n    \"report/r4/implementation/ab-ticket/activation/credential-fix/TASKS.tsv\"\n  ],\n  \"bytes_mismatch\": [\n    \"report/r4/implementation/ab-ticket/activation/credential-fix/TASKS.tsv\"\n  ]\n}\n"
+ },
+ "final_clone_verification": {
+  "commit": "89be5d990821319028886c2cb940a85124169e59",
+  "head_match": true,
+  "manifest_verify_ok": true,
+  "declared_files": 424,
+  "current_files": 424,
+  "missing": [],
+  "unlisted": [],
+  "hash_mismatch": [],
+  "bytes_mismatch": [],
+  "note": "The earlier manifest_verify=false entry above was the intermediate 884adaa snapshot before RELEASE-MANIFEST was rebuilt to include the updated credential-fix TASKS.tsv; under commit 89be5d9 fresh clone verification returns ok=true and all hashes match."
  }
 }
