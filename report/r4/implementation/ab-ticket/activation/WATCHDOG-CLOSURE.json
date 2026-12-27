@@ -1,0 +1,28 @@
+﻿{
+    "schema":  "cmitp-hermes-watchdog-closure-v1",
+    "mode":  "real",
+    "scenario":  "happy",
+    "completed_at":  "2026-12-27T09:41:56.4415024+08:00",
+    "status_path":  "$LOCALAPPDATA\\CMITP\\watchdog\\run-20261227-093933\\WATCHDOG-STATUS.json",
+    "log_path":  "$LOCALAPPDATA\\CMITP\\watchdog\\run-20261227-093933\\watchdog.log",
+    "relaunched":  true,
+    "cognitive_acceptance":  "PENDING_CONTINUATION",
+    "continuation_path":  "DETERMINISTIC_CLOSURE_REPORT_ON_DISK",
+    "doctor":  {
+                   "desktop_ok":  true,
+                   "hermes_ok":  true
+               },
+    "dual_host_consistency":  {
+                                  "schema":  "cmitp-dual-host-consistency-v1",
+                                  "checked_at":  "2026-12-27T09:42:03.6685731+08:00",
+                                  "desktop_doctor_ok":  true,
+                                  "hermes_doctor_ok":  true,
+                                  "desktop_effective_route":  "official_direct",
+                                  "hermes_effective_route":  "official_direct",
+                                  "same_effective_route_official_direct":  true,
+                                  "stage5_status":  "PENDING_CONTINUATION_COGNITIVE_VERIFICATION",
+                                  "note":  "Deterministic dual-host doctor/route consistency closure from watchdog; full Stage 5 real-task comparison and evidence writeback remain pending continuation."
+                              },
+    "result":  "CLOSURE_OK_PENDING_COGNITIVE",
+    "repo_evidence_copied":  true
+}

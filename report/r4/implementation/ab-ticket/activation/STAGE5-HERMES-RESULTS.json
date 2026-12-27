@@ -1,0 +1,275 @@
+{
+ "schema": "cmitp-stage5-hermes-verification-v1",
+ "started_at": "2026-12-27T09:42:03",
+ "host": "hermes",
+ "run_dir": "$LOCALAPPDATA/CMITP/watchdog/latest",
+ "doctors": {
+  "desktop": {
+   "doctor_ok": true,
+   "doctor_rc": 0,
+   "failed_checks": [],
+   "effective_route": "official_direct",
+   "inspect_ok": true
+  },
+  "hermes": {
+   "doctor_ok": true,
+   "doctor_rc": 0,
+   "failed_checks": [],
+   "effective_route": "official_direct",
+   "inspect_ok": true
+  }
+ },
+ "dual_doctor_ok": true,
+ "both_official_direct": true,
+ "probes": {
+  "parallel_tool_calls": {
+   "name": "parallel",
+   "launch_rc": 0,
+   "launch_ok": true,
+   "child_exit_code": 0,
+   "errors": [],
+   "parse_error": null,
+   "capture_sha256": "ca1b5514a06c712beabc6e90c26c40bb9fc8528c6b4e3b7bc4232e9bed6d13d1",
+   "usage": {
+    "input_tokens": 23722,
+    "cached_input_tokens": 17152,
+    "output_tokens": 1229,
+    "reasoning_output_tokens": 425
+   },
+   "messages_tail": [
+    "I was able to issue the two independent shell calls in parallel within a single assistant turn ??so parallelism itself worked. However, both calls were rejected by the execution policy, so no files were created:\n\n- `Set-Content p_a.txt ...` ??`rejected: blocked by policy`\n- `Set-Content p_b.txt ...` ??`rejected: blocked by policy`\n- Retried with `cmd /c echo ...` ??both rejected the same way\n- Even a read-only `Get-ChildItem` was rejected, so the shell tool is fully blocked in this session (sandbox is `read-only`, approval policy `never`)\n\nBecause neither `p_a.txt` nor `p_b.txt` exists, I can't truthfully reply `PARALLEL-DONE` ??and since parallel tool calls *were* issued (just denied by policy), `PARALLEL-UNAVAILABLE` wouldn't be accurate either.\n\nTo proceed, the session would need write permission to the workspace (`$LOCALAPPDATA\\CMITP\\watchdog\\run-20261227-093933\\stage5\\hermes\\parallel`) or an approval policy that permits writes. If you re-run with write access, I'll create both files in one parallel turn and confirm with `PARALLEL-DONE`."
+   ],
+   "max_concurrent_tool_starts": 0,
+   "tools": [
+    {
+     "type": "tool_call",
+     "tool": "exec_command",
+     "status": null,
+     "exit_code": null
+    },
+    {
+     "type": "tool_call",
+     "tool": "exec_command",
+     "status": null,
+     "exit_code": null
+    },
+    {
+     "type": "tool_call",
+     "tool": "exec_command",
+     "status": null,
+     "exit_code": null
+    },
+    {
+     "type": "tool_call",
+     "tool": "exec_command",
+     "status": null,
+     "exit_code": null
+    },
+    {
+     "type": "tool_call",
+     "tool": "exec_command",
+     "status": null,
+     "exit_code": null
+    }
+   ],
+   "types": {
+    "thread.started": 1,
+    "turn.started": 1,
+    "item.completed": 10,
+    "turn.completed": 1
+   },
+   "thread_id": "01a2b529-9b39-7711-88fe-7dcc5ffecbfa",
+   "oracle": {
+    "max_concurrent_ge_2": false,
+    "p_a": null,
+    "p_b": null,
+    "final": "I was able to issue the two independent shell calls in parallel within a single assistant turn ??so parallelism itself worked. However, both calls were rejected by the execution policy, so no files were created:\n\n- `Set-Content p_a.txt ...` ??`rejected: blocked by policy`\n- `Set-Content p_b.txt ...` ??`rejected: blocked by policy`\n- Retried with `cmd /c echo ...` ??both rejected the same way\n- Even a read-only `Get-ChildItem` was rejected, so the shell tool is fully blocked in this session (sandbox is `read-only`, approval policy `never`)\n\nBecause neither `p_a.txt` nor `p_b.txt` exists, I can't truthfully reply `PARALLEL-DONE` ??and since parallel tool calls *were* issued (just denied by policy), `PARALLEL-UNAVAILABLE` wouldn't be accurate either.\n\nTo proceed, the session would need write permission to the workspace (`$LOCALAPPDATA\\CMITP\\watchdog\\run-20261227-093933\\stage5\\hermes\\parallel`) or an approval policy that permits writes. If you re-run with write access, I'll create both files in one parallel turn and confirm with `PARALLEL-DONE`.",
+    "pass": false
+   }
+  },
+  "code_mode": {
+   "name": "code_mode",
+   "launch_rc": 0,
+   "launch_ok": true,
+   "child_exit_code": 0,
+   "errors": [],
+   "parse_error": null,
+   "capture_sha256": "86ae004e63a977395845a2bd66d4332fda9a2dc391af40ad5a5a793c03ffbb07",
+   "usage": {
+    "input_tokens": 17690,
+    "cached_input_tokens": 8704,
+    "output_tokens": 220,
+    "reasoning_output_tokens": 140
+   },
+   "messages_tail": [
+    "CODEMODE-144-DONE"
+   ],
+   "max_concurrent_tool_starts": 1,
+   "tools": [
+    {
+     "type": "tool_call",
+     "tool": "exec",
+     "status": null,
+     "exit_code": null
+    }
+   ],
+   "types": {
+    "thread.started": 1,
+    "item.completed": 5,
+    "turn.started": 1,
+    "item.started": 1,
+    "turn.completed": 1
+   },
+   "thread_id": "01a2b52b-3d92-7f70-b31f-ad1d8c99fdf9",
+   "oracle": {
+    "tool_exec": true,
+    "final": "CODEMODE-144-DONE",
+    "child_exit": 0,
+    "pass": true
+   }
+  },
+  "native_subagents": {
+   "name": "native_subagents",
+   "launch_rc": 0,
+   "launch_ok": true,
+   "child_exit_code": 0,
+   "errors": [],
+   "parse_error": null,
+   "capture_sha256": "a3f37d4407800c291b386dde589b4071dcade9e1053dbe5608225d3237c87128",
+   "usage": {
+    "input_tokens": 16256,
+    "cached_input_tokens": 10496,
+    "output_tokens": 231,
+    "reasoning_output_tokens": 80
+   },
+   "messages_tail": [
+    "SUBAGENT-391-DONE"
+   ],
+   "max_concurrent_tool_starts": 1,
+   "tools": [
+    {
+     "type": "collab_tool_call",
+     "tool": "spawn_agent",
+     "status": "completed",
+     "exit_code": null
+    },
+    {
+     "type": "collab_tool_call",
+     "tool": "wait",
+     "status": "completed",
+     "exit_code": null
+    }
+   ],
+   "types": {
+    "thread.started": 1,
+    "turn.started": 1,
+    "item.completed": 6,
+    "item.started": 2,
+    "turn.completed": 1
+   },
+   "thread_id": "01a2b52b-7c65-77b3-a2a7-0b823d8ba108",
+   "oracle": {
+    "spawn_tool": true,
+    "wait_tool": true,
+    "final": "SUBAGENT-391-DONE",
+    "pass": true
+   }
+  },
+  "context_compaction_resume": {
+   "set": {
+    "name": "resume_set",
+    "launch_rc": 0,
+    "launch_ok": true,
+    "child_exit_code": 0,
+    "errors": [],
+    "parse_error": null,
+    "capture_sha256": "9bcc74169f3fc867d74477e64cf4dda23b027fb9d498fe86843612432e95bc83",
+    "usage": {
+     "input_tokens": 16575,
+     "cached_input_tokens": 10752,
+     "output_tokens": 623,
+     "reasoning_output_tokens": 376
+    },
+    "messages_tail": [
+     "I couldn't write `memo.txt`: the environment is read-only and both shell and patch writes were rejected by policy. So I can't confirm the codeword was saved, and I won't reply with the success signal.\n\nIf you can grant write access or create `memo.txt` yourself, the content should be `ORBIT-731`."
+    ],
+    "max_concurrent_tool_starts": 0,
+    "tools": [
+     {
+      "type": "tool_call",
+      "tool": "exec_command",
+      "status": null,
+      "exit_code": null
+     },
+     {
+      "type": "tool_call",
+      "tool": "apply_patch",
+      "status": null,
+      "exit_code": null
+     }
+    ],
+    "types": {
+     "thread.started": 1,
+     "turn.started": 1,
+     "item.completed": 6,
+     "turn.completed": 1
+    },
+    "thread_id": "01a2b52b-a2bf-73e1-888b-fbec59fc930f"
+   },
+   "resume": {
+    "resume_rc": 0,
+    "resume_ok": true,
+    "same_thread": true,
+    "final": "Unable to write `resumed.txt` because the filesystem sandbox is read-only and approval is disabled.",
+    "resumed_bytes": null,
+    "compaction_lines": 26,
+    "capture_sha256": "1df07dbe9e1b5b8e57d72e21282982f0cf3f99a18da35ece377663c8f1ebd717",
+    "usage": {
+     "input_tokens": 107623,
+     "cached_input_tokens": 84224,
+     "output_tokens": 11823,
+     "reasoning_output_tokens": 6098
+    }
+   },
+   "oracle": {
+    "pass": false,
+    "compaction_observed": true
+   }
+  }
+ },
+ "stage5_behavior_pass": false,
+ "plugins": {
+  "hermes_profile_plugins": {
+   "exists": true,
+   "entries": [
+    ".install-metadata.json",
+    ".install-metadata.json.lock",
+    "AES-FULLSTACK-HERMES-INSTALL-2026-12-26.json",
+    "AES-FULLSTACK-HERMES-INSTALL-2026-12-26.md",
+    "aes",
+    "ckrs",
+    "google",
+    "hermes-mobile-app-connector",
+    "orca-status",
+    "pa-ases-blueprint-compiler",
+    "pa-ases-fde-stack",
+    "qqbot",
+    "weixin"
+   ]
+  },
+  "desktop_codex_plugins": {
+   "exists": true,
+   "entries": [
+    "..plugin-appserver.staging-1nWfbN",
+    "..plugin-appserver.staging-KXrKvh",
+    ".plugin-appserver",
+    ".remote-plugin-install-staging",
+    "cache"
+   ]
+  },
+  "aes_ckrs_visible_hermes": true
+ },
+ "result": "DEGRADED_OR_FAIL",
+ "cognitive_acceptance": "PENDING_CONTINUATION",
+ "finished_at": "2026-12-27T09:46:30"
+}

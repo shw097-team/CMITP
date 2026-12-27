@@ -1,0 +1,11 @@
+﻿{
+    "schema":  "cmitp-dual-host-consistency-v1",
+    "checked_at":  "2026-12-27T09:42:03.6685731+08:00",
+    "desktop_doctor_ok":  true,
+    "hermes_doctor_ok":  true,
+    "desktop_effective_route":  "official_direct",
+    "hermes_effective_route":  "official_direct",
+    "same_effective_route_official_direct":  true,
+    "stage5_status":  "PENDING_CONTINUATION_COGNITIVE_VERIFICATION",
+    "note":  "Deterministic dual-host doctor/route consistency closure from watchdog; full Stage 5 real-task comparison and evidence writeback remain pending continuation."
+}

@@ -36,8 +36,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 406,
-  "total_bytes": 25816872,
+  "file_count": 411,
+  "total_bytes": 25832214,
   "files": [
     {
       "path": ".gitattributes",
@@ -690,14 +690,39 @@
       "sha256": "a478f70078e7e297369d77ee79581b6e203f819b322987fe211d9ecca4694844"
     },
     {
+      "path": "report/r4/implementation/ab-ticket/activation/STAGE5-HERMES-RESULTS.json",
+      "bytes": 8934,
+      "sha256": "4b187f9109b54dfa5a911f810ac3a91e35db54486f433cf69d8a2f4e9ff29753"
+    },
+    {
       "path": "report/r4/implementation/ab-ticket/activation/TASKS.tsv",
       "bytes": 3941,
       "sha256": "0f8edd59fbbb85c7b471f4f1ca9642a247c56e186edd65f50a57f6502ca16348"
     },
     {
+      "path": "report/r4/implementation/ab-ticket/activation/WATCHDOG-CLOSURE.json",
+      "bytes": 1609,
+      "sha256": "1d9df40ce0f5b0e1c5ae5a5cd8a41e3c5ae2bf2cd7e33e4b29f3691da8ff8ce2"
+    },
+    {
       "path": "report/r4/implementation/ab-ticket/activation/WATCHDOG-DRYRUN-RESULTS.json",
       "bytes": 2897,
       "sha256": "7833e3f024574983cd51351ae3f054e22765fc83bd432d601274b2d27b3a354f"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/WATCHDOG-DUAL-HOST-CONSISTENCY.json",
+      "bytes": 580,
+      "sha256": "322525bf5a2c45e8cb2ae38deed731e509d9132a5d8afbe390037ed3b9e20ee3"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/WATCHDOG-REAL-TRIGGER.json",
+      "bytes": 627,
+      "sha256": "9446d193055f0aa3d78f9dcabfe3230f502fcadf21dbd4aed16cb2e5c10e6ae9"
+    },
+    {
+      "path": "report/r4/implementation/ab-ticket/activation/WATCHDOG-STATUS.json",
+      "bytes": 3592,
+      "sha256": "0e9fd9c60a9ed928ef90ccf44a8e3b627b7c8fce8d27ccc45cec39faae0d0bc1"
     },
     {
       "path": "report/r4/implementation/ab-ticket/activation/prior-blocked-20261227/BLOCKED-STATUS.md",
@@ -807,7 +832,7 @@
     {
       "path": "report/r4/implementation/evidence/secret-pii-scan.json",
       "bytes": 1826,
-      "sha256": "8fc7e4a9b0d5a42d84f174359f52c5ce0a241fc448f68218dffcf800c6dfe14b"
+      "sha256": "fab54ebd2410f907e2fe57664f6545534597e0502f70ae424d3b711cb6c9c31c"
     },
     {
       "path": "report/r4/implementation/implementation-disposition.tsv",
