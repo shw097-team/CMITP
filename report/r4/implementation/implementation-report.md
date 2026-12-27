@@ -211,3 +211,5 @@ CMITP v0.1.0 薄管理包主體（CLI、交易式 install/rollback/LKG、crash-r
 - Stage5 Hermes 重跑：補 `-c windows.sandbox="elevated"` + 預種 + vendor codex.exe；四項（parallel/code_mode/subagents/compaction-resume）全 PASS，與 Desktop 一致。
 - 證據：`report/r4/implementation/ab-ticket/activation/credential-fix/`（報告、completion checklist、evidence/*.json）。
 - 狀態不變：`NOT_RELEASED`/`CANDIDATE_HOLD`、44 PASS/47 HOLD、`NO_GAIN` 保留；cognitive acceptance 仍 `PENDING_CONTINUATION`。
+
+- R8 correction/audit addendum: independent read-only lanes A/B confirmed plugin dual-host readback + doctor 23/23 both, desktop real rollback→install and Hermes dry-run rollback; corrected security analysis: Owner key file ACL is broader than User env (BUILTIN\Users/CodexSandboxUsers), User env adds registry persistence but no new plaintext copy; launcher credential-source precedence observes process env first (residual contract note, no leak); rollback does not touch env var/key file/auth.json and baseline has no wrong pointer. Details in `credential-fix/CREDENTIAL-FIX-REPORT.md` §2/§7b.

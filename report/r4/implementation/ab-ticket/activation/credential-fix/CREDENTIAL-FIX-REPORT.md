@@ -13,9 +13,9 @@
 - 以 `[Environment]::SetEnvironmentVariable("OPENCODE_API_KEY", <自密鑰檔讀取>, "User")` 寫入 Windows 使用者環境變數（HKCU Environment），並以 `SendMessageTimeout(HWND_BROADCAST, WM_SETTINGCHANGE, "Environment")` 廣播。
 - 憑證值不經對話、不寫入 config.toml、repo、log、receipt、evidence、備份；只存於既有 Owner 密鑰檔與同使用者 HKCU 環境變數（Windows env_key 機制）。
 - 驗證：新程序/registry-only 環境可見 `OPENCODE_API_KEY`；與密鑰檔 sha256 比對 true；值長度 51；未回顯。
-- 安全核對：使用者環境變數與密鑰檔同一使用者邊界（同使用者程序可讀、子程序繼承），暴露面不小於檔案但零操作；`codex login --with-api-key`/auth.json 屬 OpenAI 帳號 auth，catalog 自訂 provider `env_key` 仍只讀環境變數，明文寫 config `api_key` 被政策禁止；故 User env 為現行官方機制下最小可行零操作方案。
+- 安全核對（已納入獨立唯讀 Lane A ACL 稽核修正）：密鑰檔現況 ACL 並非僅限本人——`BUILTIN\Users:(RX)`、`Authenticated Users:(M)`、`CodexSandboxUsers:(M)` 及一個未解析 SID `(M)`，父目錄同寬鬆；User env 只為 HKCU 登入使用者可讀並由子程序繼承（與 Owner 同 session 邊界），**不會新增第二份明文檔**，相對現有密鑰檔 ACL 反而較窄，但具持久性（登錄檔）與程序繼承面；本票依 Owner 明示採 User env。`codex login --with-api-key`/auth.json/keyring 屬 `requires_openai_auth`/OpenAI-auth 路徑，對現行 `env_key` 自訂 provider 無效且會改變 provider 契約；明文 `api_key` 入 config 被政策禁止；`auth` command-backed 也無法與 `env_key` 併用。故 User env 為零操作下唯一不改 provider 契約的方案。另註：`cmitp.ps1 launch` 憑證來源判定先看 process env 再看 `CMITP_OPENCODE_KEY_FILE`，User env 存在的新 shell 可能回報 `credential_source=process_env`（值與密鑰檔相同，仍只注入子程序，無回顯/落盤）；列為殘留契約觀察，未改 launcher（改動需重建 lock/requalify 超出本票）。
 - 移除回退：`[Environment]::SetEnvironmentVariable("OPENCODE_API_KEY",$null,"User")` + 同 WM_SETTINGCHANGE → 新程序讀不到；乾跑（移除→fresh 程序 false→自密鑰檔重建→fresh 程序 present true、長度匹配）通過（`evidence/credential-delivery-state.json.removal_dryrun`）。
-- rollback 指向：`cmitp.ps1 rollback --host desktop --to-lkg` 還原 baseline（legacy provider 用 `OPENCODE_GO_API_KEY`，不引用 `OPENCODE_API_KEY`）；殘留 User env var 無錯誤指向；重裝 official direct 後再次被使用。無憑證交付殘留壞指向。
+- rollback 指向（含 Lane A/B 唯讀稽核）：`rollback --host desktop --to-lkg` 移除 managed block/root keys（不再有 `env_key=OPENCODE_API_KEY` 指向）、還原 legacy baseline `model_provider=desktop_router`（legacy plugin provider 用 `OPENCODE_GO_API_KEY`）；**rollback 不動 env var、密鑰檔、auth.json**，殘留 User env var 不被 baseline 引用（無錯誤指向），重裝後再被使用。Rollback 會保留外部非管理編輯（doctor 可能 warning `EXTERNAL_NON_MANAGED_CHANGES_PRESERVED`；目前桌面 config 全檔 sha 與 state last_applied 因外部非管理差異不同、但 managed block `196ad003…` 一致）。Hermes rollback 證據為隔離乾跑（`DRYRUN_ROLLBACK_PATH_OK`）；Desktop 為實測一次 rollback→install requalify。
 
 ## 3. Owner 路徑驗證（不經 cmitp.ps1 launch；不手動注入）
 - 方法：以 Machine+User registry 重建全新程序環境（`OPENCODE_API_KEY` 只來自 HKCU Environment；移除所有 CMITP_*/HERMES_*/CODEX_HOME 覆寫），直接跑 `codex` 對真宿主 `$USER_HOME/.codex`（未指定 CODEX_HOME）：
@@ -46,6 +46,10 @@
 ## 7. AES/CKRS plugin 與 rollback 證明
 - Hermes profile plugins 有 `aes`、`ckrs` 目錄與 plugin.json；Codex desktop `~/.codex/plugins/cache` 有 `aes-fullstack-v112-20261226`、`created-by-me-remote/ckrs` 等；見 `evidence/plugin-rollback-evidence.json`。
 - Desktop rollback 已實測（rollback→install requalify，receipt+doctor 23/23）；Hermes rollback 乾跑 `DRYRUN_ROLLBACK_PATH_OK`（rc0、還原 baseline bytes）；兩邊 state/config 分離互不影響。
+
+## 7b. 獨立唯讀子代理稽核（Lane A/B）
+- Lane A（`scratch/lanes/cf-laneA/`）：ACL/替代方案/移除與 rollback 稽核，修正上述暴露比較並指出 launcher precedence 與 rollback 殘留（env var/key file/auth.json 不動）；皆已納入本報告。
+- Lane B（`scratch/lanes/cf-laneB/`）：AES/CKRS plugin 雙宿主讀回（Desktop/Hermes manifests byte-identical、doctor 兩邊 23/23 ok）、rollback 獨立性（desktop 實測、hermes 乾跑；state/config 分開）、Stage5 Hermes 根因確認（缺 `[windows]` sandbox；`-c windows.sandbox="elevated"` 修正）；皆與主執行證據一致。Lane B 觀察：desktop config 全檔 sha 與 state 因外部非管理編輯不同（managed block 一致，doctor warning）；Hermes 無實機 rollback（僅乾跑）。以上列為殘留觀察，不影響本票機械驗證。
 
 ## 8. 剩餘 HOLD / 未宣稱
 - 產品仍 `NOT_RELEASED`/`CANDIDATE_HOLD`；91 AC 仍 44 PASS/47 HOLD（disposition 只加備註）；A/B `NO_GAIN` 不變。
