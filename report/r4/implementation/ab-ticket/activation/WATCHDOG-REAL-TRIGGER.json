@@ -1,0 +1,10 @@
+{
+ "schema": "cmitp-watchdog-real-trigger-v1",
+ "triggered_at": "2026-12-27T01:39:34Z",
+ "task": "CMITP-Hermes-Watchdog",
+ "launcher": "Task Scheduler -> wscript.exe -> powershell -WindowStyle Hidden (outside Hermes process tree)",
+ "watchdog_pid": 21872,
+ "run_dir_ref": "$USER_HOME\\AppData\\Local\\CMITP\\watchdog\\run-20261227-093933",
+ "marker_path_ref": "$USER_HOME\\AppData\\Local\\CMITP\\watchdog\\run-20261227-093933\\WATCHDOG-READY.marker",
+ "self_exit_plan": "scheduled task CMITP-Hermes-SelfExit triggers Stop-Process Hermes; watchdog waits Hermes exit then install hermes/relaunch/closure/post_stage5"
+}
