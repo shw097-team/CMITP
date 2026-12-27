@@ -1,0 +1,114 @@
+{
+ "schema": "cmitp-credential-fix-plugin-rollback-evidence-v1",
+ "plugins": {
+  "hermes_profile_plugins": {
+   "exists": true,
+   "entries": [
+    ".install-metadata.json",
+    ".install-metadata.json.lock",
+    "AES-FULLSTACK-HERMES-INSTALL-2026-12-26.json",
+    "AES-FULLSTACK-HERMES-INSTALL-2026-12-26.md",
+    "aes",
+    "ckrs",
+    "google",
+    "hermes-mobile-app-connector",
+    "orca-status",
+    "pa-ases-blueprint-compiler",
+    "pa-ases-fde-stack",
+    "qqbot",
+    "weixin"
+   ]
+  },
+  "hermes_aes_dir": {
+   "exists": true,
+   "entries": [
+    ".codex-plugin",
+    "README.md",
+    "plugin.json",
+    "runtime",
+    "scripts",
+    "skills"
+   ]
+  },
+  "hermes_ckrs_dir": {
+   "exists": true,
+   "entries": [
+    "README.md",
+    "config",
+    "dependencies.json",
+    "plugin.json",
+    "scripts",
+    "skills"
+   ]
+  },
+  "desktop_codex_plugins": {
+   "exists": true,
+   "entries": [
+    "..plugin-appserver.staging-1nWfbN",
+    "..plugin-appserver.staging-KXrKvh",
+    ".plugin-appserver",
+    ".remote-plugin-install-staging",
+    "cache"
+   ]
+  },
+  "desktop_codex_plugins_cache": {
+   "exists": true,
+   "entries": [
+    "aes-fullstack-v112-20261226",
+    "created-by-me-remote",
+    "openai-bundled",
+    "openai-curated",
+    "openai-curated-remote",
+    "openai-primary-runtime",
+    "pi-oaea-local"
+   ]
+  },
+  "desktop_cache_ckrs": {
+   "exists": true,
+   "entries": [
+    ".codex-remote-plugin-install.json",
+    "0.9.0"
+   ]
+  },
+  "desktop_cache_aes": {
+   "exists": false
+  },
+  "hermes_install_manifest": {
+   "exists": true,
+   "sha256": "0eb75c60ecf93e5e07fa2afbb223329dd7aca888824f2c142ef969b290e18237"
+  },
+  "aes_ckrs_visible_dual_host": true
+ },
+ "rollback_proofs": {
+  "desktop_actual_rollback_requalify": {
+   "rollback_json_ref": "$LOCALAPPDATA/.../scratch/activation-requalify-rollback.json",
+   "rollback_ok": true,
+   "writes_performed": true,
+   "lkg_restored": true,
+   "legacy_provider_blocks_preserved": true,
+   "observed_non_target_hosts": {
+    "hermes": [
+     "Hermes"
+    ]
+   },
+   "install_after_rollback_ok": true,
+   "final_effective_route": "official_direct",
+   "doctor_ok": true,
+   "independence": "desktop state/receipts separate from hermes state; hermes config untouched during desktop rollback/install"
+  },
+  "hermes_dryrun_rollback": {
+   "ref": "$LOCALAPPDATA/CMITP/watchdog/dryrun-rollback/run/WATCHDOG-STATUS.json",
+   "result": "DRYRUN_ROLLBACK_PATH_OK",
+   "rollback_rc": 0,
+   "rollback_ok": true,
+   "restored_baseline_bytes": true,
+   "independence": "isolated fake hermes home/state under dryrun dir; desktop config untouched"
+  },
+  "hermes_real_install_backup": {
+   "backup_sha256": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+   "config_after_sha256": "(see state hermes current.json)",
+   "rollback_cmd": "cmitp.ps1 rollback --host hermes --to-lkg"
+  },
+  "dual_independent": true
+ }
+}

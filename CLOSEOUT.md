@@ -182,3 +182,9 @@ CMITP 軟體尚未實作；Desktop/Hermes native E2E、成功 native tool-result
 - Six real-host capability probes PASS; capability_matrix declarations opened via generator→lock→install receipt→doctor for 5 keys; conservative catalog flags unchanged.
 - Hermes binding root cause (`HERMES_CODEX_HOME_UNAVAILABLE`) remediated by creating `$HERMES_HOME/codex-home`+baseline; real Hermes install/relaunch routed through scheduled-task/wscript watchdog outside Hermes process tree; all dry-runs PASS; deterministic closure + post_stage5 outputs authoritative after real self-exit trigger.
 - Product remains `NOT_RELEASED` / `CANDIDATE_HOLD`; 91 AC = 44 PASS / 47 HOLD; A/B NO_GAIN unchanged (no gain certified).
+
+
+## R8 — Credential delivery fix ticket (2026-12-27)
+- Owner direct Codex Desktop/CLI now resolves env_key OPENCODE_API_KEY from HKCU User environment (zero manual action); key value never in config/repo/log/evidence.
+- Owner-path verification 3/3 PASS (no cmitp launch, no injection); Hermes entry 3/3 PASS; sandbox install prompt loop fixed by seeding valid installed sandbox state into Hermes codex-home (marker+secrets identical, zero prompt, probes marker unchanged); Stage5 Hermes rerun four behaviors PASS (desktop parity).
+- Rollback/removal dryrun PASS; AES/CKRS plugin dual-host readback PASS; 10-item completion checklist recorded with cognitive acceptance PENDING; NO_GAIN/CANDIDATE_HOLD unchanged.

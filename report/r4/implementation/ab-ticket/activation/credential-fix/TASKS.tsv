@@ -1,0 +1,11 @@
+task_id	title	owner_lane	write_scope	acceptance_evidence	status	updated_at	note
+CF-01	現況查明 config env_key/密鑰檔/launch 注入/Owner 缺變數	main	credential-fix/**	no-secret evidence json	done	2026-12-27T02:30:49Z	env_key OPENCODE_API_KEY; launch child-only injection; Owner direct lacked env
+CF-02	User env 設定 + WM_SETTINGCHANGE 廣播	main	HKCU Environment	env presence length match; new process sees var	done	2026-12-27T02:30:49Z	HKCU User env set from key file + WM_SETTINGCHANGE; length 51 sha match true
+CF-03	安全核對暴露面/替代方案	docs	credential-fix/**	analysis with reasoning	done	2026-12-27T02:30:49Z	env var vs file exposure; no smaller zero-action official store for custom env_key
+CF-04	回退移除步驟乾跑 + rollback 指向核對	main	credential-fix/**	remove->absent->restore dryrun; rollback baseline no wrong pointer	done	2026-12-27T02:30:49Z	remove->absent->restore dryrun PASS; rollback baseline references OPENCODE_GO_API_KEY only
+CF-05	Owner 路徑三驗證(registry-only env, no launcher)	main	credential-fix/**	text/shell/apply_patch raw events+oracle	done	2026-12-27T02:30:49Z	Owner path 3/3 PASS (registry-only env, no launch/injection)
+CF-06	Hermes 入口驗證(no extra injection)	main	credential-fix/**	text/shell/apply_patch on Hermes CODEX_HOME; native lane	done	2026-12-27T02:30:49Z	Hermes CODEX_HOME entry 3/3 PASS; sandbox seeded; direct exe shell 5.3s rc0
+CF-07	Stage5 Hermes 四項探測重跑(正確沙盒權限)	main	credential-fix/**	parallel/code_mode/subagents/compaction-resume PASS	done	2026-12-27T02:30:49Z	Stage5 Hermes 4/4 PASS (parallel/code_mode/subagents/compaction-resume) consistent with Desktop
+CF-08	Plugin 雙宿主可見 + 雙邊 rollback 證明	main	credential-fix/**	readback json	done	2026-12-27T02:30:49Z	plugin dual-host readback + rollback proofs recorded
+CF-09	完成定義十項對照報表	main	credential-fix/**	COMPLETION-CHECKLIST.md	done	2026-12-27T02:30:49Z	COMPLETION-CHECKLIST.md 10 items
+CF-10	收尾文件/scan/manifest/commit/push/clone readback	main	all docs+evidence	git readback	done	2026-12-27T02:30:49Z	scan ok 0 PII; manifest; commit/push/clone readback

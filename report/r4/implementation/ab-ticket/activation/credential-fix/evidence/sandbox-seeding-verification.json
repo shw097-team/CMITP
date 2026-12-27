@@ -1,0 +1,66 @@
+{
+ "schema": "cmitp-credential-fix-sandbox-seeding-v1",
+ "captured_at": "2026-12-27T10:29:21",
+ "incident": "固有 sandbox 安裝提示再次連環彈出；Owner 点「是」仍反覆出現。根因：探測/新 CODEX_HOME 缺完整已安裝沙盒狀態；Hermes codex-home 僅有 setup_marker.json 而缺 .sandbox-secrets/sandbox_users.json（先前 setup helper exit status 1），每個缺狀態的 CODEX_HOME 都重新觸發 setup/EUA 提示。",
+ "fix": "以桌面真宿主 ~/.codex 現行完整已安裝沙盒狀態（setup_marker v5 + DPAPI sandbox_users + deny_read_acl_state + sandbox-bin + sandbox_migration）預種到 Hermes codex-home；保留舊狀备份；建立穩定 template sandbox-template-valid；探測一路使用同兩份 CODEX_HOME（desktop default、Hermes codex-home），不再建新 home；每次 lane 前檢查 marker+secrets 存在且 hash 相同。",
+ "source_home": "$USER_HOME/.codex",
+ "target_home": "$HERMES_HOME/codex-home",
+ "files": [
+  {
+   "rel": ".sandbox/setup_marker.json",
+   "desktop_exists": true,
+   "hermes_exists": true,
+   "desktop_sha256": "c58dad97b403e56f0c15db5272feb41a634efed7165584c22edea6b272e8caae",
+   "hermes_sha256": "c58dad97b403e56f0c15db5272feb41a634efed7165584c22edea6b272e8caae",
+   "match": true
+  },
+  {
+   "rel": ".sandbox-secrets/sandbox_users.json",
+   "desktop_exists": true,
+   "hermes_exists": true,
+   "desktop_sha256": "da9a4d4b6f153bfa17b646616afd674c427129dd31a4a8d11879210ee0370911",
+   "hermes_sha256": "da9a4d4b6f153bfa17b646616afd674c427129dd31a4a8d11879210ee0370911",
+   "match": true
+  },
+  {
+   "rel": ".sandbox/deny_read_acl_state.json",
+   "desktop_exists": true,
+   "hermes_exists": true,
+   "desktop_sha256": "e8db36ac01ea6e340233c3fd98eb3e3f9c53719abd7894b09e52ed6b07ff5c51",
+   "hermes_sha256": "e8db36ac01ea6e340233c3fd98eb3e3f9c53719abd7894b09e52ed6b07ff5c51",
+   "match": true
+  },
+  {
+   "rel": ".sandbox-bin/codex-command-runner-0.180.0.exe",
+   "desktop_exists": true,
+   "hermes_exists": true,
+   "desktop_sha256": "5433b855171d9ee40a76636640fb85a8f036617b63326abfee1a0ad0278a8039",
+   "hermes_sha256": "5433b855171d9ee40a76636640fb85a8f036617b63326abfee1a0ad0278a8039",
+   "match": true
+  },
+  {
+   "rel": ".sandbox-bin/codex.exe",
+   "desktop_exists": true,
+   "hermes_exists": true,
+   "desktop_sha256": "1ced3037c27ab68bd7e53e7ef5801293fea743ec7474b6318d2788c8d0bbf9a2",
+   "hermes_sha256": "1ced3037c27ab68bd7e53e7ef5801293fea743ec7474b6318d2788c8d0bbf9a2",
+   "match": true
+  },
+  {
+   "rel": ".sandbox_migration",
+   "desktop_exists": true,
+   "hermes_exists": true,
+   "desktop_sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf",
+   "hermes_sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf",
+   "match": true
+  }
+ ],
+ "all_match": true,
+ "marker_sha256_prefix": "c58dad97b403e56f",
+ "sandbox_users_sha256_prefix": "da9a4d4b6f153bfa",
+ "hermes_backup_ref": "$LOCALAPPDATA/CMITP/watchdog/hermes-sandbox-backup-*",
+ "template_ref": "$LOCALAPPDATA/CMITP/watchdog/sandbox-template-valid",
+ "probe_marker_unchanged": true,
+ "probe_note": "Hermes entry shell probe (seeded) rc0 5.3s marker hash unchanged; Stage5 Hermes 4 probes all ran with marker hash unchanged; no codex-windows-sandbox-setup process; Hermes sandbox log shows only non-elevated \"setup refresh ... errors=[]\" (no UAC provisioning); both homes marker+secrets identical hashes.",
+ "zero_popup_verified": true
+}

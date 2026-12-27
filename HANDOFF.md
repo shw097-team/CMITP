@@ -203,3 +203,9 @@
 - Watchdog: scheduled-task/wscript outside Hermes tree; dry-run happy/timeout/rollback/install_fail/scheduled/idempotence PASS; real run triggered by self-exit; authoritative closure/status files under `report/r4/implementation/ab-ticket/activation/WATCHDOG-*.json`, `STAGE5-HERMES-RESULTS.json`, `GIT-CLOSURE-READBACK.json` (if real run and post_stage5 completed).
 - PENDING/stop: if `WATCHDOG-STATUS.json` stage is rolled_back/failed/timeout, report only (no completion claim). Stage-5 cognitive acceptance is PENDING_CONTINUATION; dual-host real-task consistency and full AES/CKRS/J5 remain open. Product stays CANDIDATE_HOLD/NOT_RELEASED; NO_GAIN record untouched.
 - Rollback: desktop `cmitp.ps1 rollback --host desktop --to-lkg` (rehearsed actual); hermes `--host hermes` independent state path; legacy blocks preserved; no auto fallback.
+
+
+## R8 Handoff — Credential delivery fix
+- Done: HKCU OPENCODE_API_KEY set + broadcast; Owner direct Codex verified 3/3 without launcher; Hermes CODEX_HOME direct verified 3/3; sandbox state seeded (Hermes codex-home = desktop valid marker+secrets; template+seeder under $LOCALAPPDATA/CMITP/watchdog); Stage5 Hermes parallel/code_mode/subagents/compaction-resume PASS.
+- Evidence under report/r4/implementation/ab-ticket/activation/credential-fix/; completion checklist 10 items PASS mechanically; cognitive acceptance PENDING_CONTINUATION; product CANDIDATE_HOLD/NOT_RELEASED; NO_GAIN unchanged.
+- Remaining: Hermes baseline lacks [windows] sandbox=elevated (probes use -c override); formal AES/CKRS/J5 + late security blockers + 47 HOLD rows unchanged.

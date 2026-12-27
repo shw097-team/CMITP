@@ -200,3 +200,14 @@ CMITP v0.1.0 薄管理包主體（CLI、交易式 install/rollback/LKG、crash-r
 - **Watchdog**：Task Scheduler 一次性任務→wscript 隱藏→powershell；marker/status/log；等待 Hermes 全結束上限 300s；備份附 sha256；`cmitp install --host hermes`；失敗 rollback（失敗再回退備份）；無論成敗重啟 Hermes 並驗證存在＋路徑（3 attempts×5s）；逾時分支重啟後結束；冪等（已安裝＋managed block→skip reinstall）；確定性收尾（雙宿主 doctor/route、post_stage5 Hermes 四項行為探測、git closure、clone readback），認知驗收標 `PENDING_CONTINUATION`。乾跑全 PASS（happy/timeout/rollback/install_fail/scheduled-wscript/idempotence；`activation/WATCHDOG-DRYRUN-RESULTS.json`）。**真跑結果見 `activation/WATCHDOG-STATUS.json`、`WATCHDOG-CLOSURE.json`、`STAGE5-HERMES-RESULTS.json`、`GIT-CLOSURE-READBACK.json`（由 watchdog/post_stage5 產生，可能於本提交後）。**
 - **狀態**：產品維持 `NOT_RELEASED`／`CANDIDATE_HOLD`；91 AC 仍 44 PASS／47 HOLD（disposition 相關列僅加備註）；A/B `NO_GAIN`、`gain_certified=false` 原樣保留；不改 AMBP、不加 REQ/AC/WO。
 - **剩餘／PENDING**：watchdog 真跑＋Hermes install/relaunch/closure outcome；Stage-5 兩入口完整行為一致性最終認知驗收（確定性探測由 post_stage5 執行，cognitive acceptance PENDING）；正式 AES/CKRS/J5 與 late security blockers 仍 HOLD。
+
+
+---
+
+## Revision 8 — 憑證交付修復票（Owner 直開 Codex 零操作）
+- 根因：config `env_key=OPENCODE_API_KEY`；cmitp launch 只為驗證子程序注入，Owner 直接開 Codex Desktop/CLI 無該 env → 被要求 API KEY。
+- 修復：HKCU 使用者環境變數 `OPENCODE_API_KEY` 自密鑰檔寫入（值不回顯/不入 repo/log/evidence/config）＋WM_SETTINGCHANGE 廣播；實測 registry-only 環境（無 launch、無手動注入）Owner 路徑 text/shell/apply_patch **3/3 PASS**；Hermes 入口同驗 3/3 PASS。
+- 沙盒提示連環彈出：Hermes codex-home 缺 `sandbox_users.json` 導致 setup/UAC 重複；自桌面有效狀態預種 marker+secrets+bin，兩 home hash 相同；seed 後 probes 全程 marker 不變、零彈窗。
+- Stage5 Hermes 重跑：補 `-c windows.sandbox="elevated"` + 預種 + vendor codex.exe；四項（parallel/code_mode/subagents/compaction-resume）全 PASS，與 Desktop 一致。
+- 證據：`report/r4/implementation/ab-ticket/activation/credential-fix/`（報告、completion checklist、evidence/*.json）。
+- 狀態不變：`NOT_RELEASED`/`CANDIDATE_HOLD`、44 PASS/47 HOLD、`NO_GAIN` 保留；cognitive acceptance 仍 `PENDING_CONTINUATION`。

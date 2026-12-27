@@ -1,0 +1,213 @@
+{
+ "schema": "cmitp-credential-fix-stage5-hermes-rerun-v1",
+ "started_at": "2026-12-27T10:26:14",
+ "sandbox_correction": "-c windows.sandbox=\"elevated\" per invocation; Hermes codex-home sandbox state seeded from desktop installed state (marker+secrets+bin); child codex.exe direct",
+ "probes": {
+  "parallel_tool_calls": {
+   "name": "parallel",
+   "launch_rc": 0,
+   "launch_ok": true,
+   "child_exit_code": 0,
+   "errors": [],
+   "capture_sha256": "6473559bc4b0df354498cadacab5e47373d3170561b06d2cd7f7717ca11a2a72",
+   "messages_tail": [
+    "PARALLEL-DONE"
+   ],
+   "tools": [
+    {
+     "type": "command_execution",
+     "tool": "",
+     "status": "completed",
+     "exit_code": 0
+    },
+    {
+     "type": "command_execution",
+     "tool": "",
+     "status": "completed",
+     "exit_code": 0
+    },
+    {
+     "type": "command_execution",
+     "tool": "",
+     "status": "completed",
+     "exit_code": 0
+    }
+   ],
+   "usage": {
+    "input_tokens": 17687,
+    "cached_input_tokens": 11520,
+    "output_tokens": 324,
+    "reasoning_output_tokens": 7
+   },
+   "max_concurrent_tool_starts": 2,
+   "thread_id": "01a2b551-f40e-74d1-a3e9-db85f218dde1",
+   "oracle": {
+    "max_concurrent_ge_2": true,
+    "p_a": "A\r\n",
+    "p_b": "B\r\n",
+    "final": "PARALLEL-DONE",
+    "pass": true,
+    "p_a_trimmed": "A",
+    "p_b_trimmed": "B",
+    "note": "PowerShell Set-Content wrote A/B with CRLF (prompt did not require no-newline); trimmed content matches A/B; parallel starts before completions observed."
+   }
+  },
+  "code_mode": {
+   "name": "code_mode",
+   "launch_rc": 0,
+   "launch_ok": true,
+   "child_exit_code": 0,
+   "errors": [],
+   "capture_sha256": "495649067f56ad839c35779460d2cc0e8d0b994e0c9f22122a39a34566a06acd",
+   "messages_tail": [
+    "CODEMODE-144-DONE"
+   ],
+   "tools": [
+    {
+     "type": "tool_call",
+     "tool": "exec",
+     "status": null,
+     "exit_code": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 18379,
+    "cached_input_tokens": 8960,
+    "output_tokens": 141,
+    "reasoning_output_tokens": 54
+   },
+   "max_concurrent_tool_starts": 1,
+   "thread_id": "01a2b552-6dbb-7f61-b0f8-e25eed2a8b43",
+   "oracle": {
+    "tool_exec": true,
+    "final": "CODEMODE-144-DONE",
+    "rc0": true,
+    "pass": true
+   }
+  },
+  "native_subagents": {
+   "name": "native_subagents",
+   "launch_rc": 0,
+   "launch_ok": true,
+   "child_exit_code": 0,
+   "errors": [],
+   "capture_sha256": "92e7378463f4ddb3ca4730cb071495825d9bcae50a3003ea1e0498ffb577b94b",
+   "messages_tail": [
+    "SUBAGENT-391-DONE"
+   ],
+   "tools": [
+    {
+     "type": "collab_tool_call",
+     "tool": "spawn_agent",
+     "status": "completed",
+     "exit_code": null
+    },
+    {
+     "type": "collab_tool_call",
+     "tool": "wait",
+     "status": "completed",
+     "exit_code": null
+    },
+    {
+     "type": "collab_tool_call",
+     "tool": "close_agent",
+     "status": "completed",
+     "exit_code": null
+    }
+   ],
+   "usage": {
+    "input_tokens": 23626,
+    "cached_input_tokens": 22016,
+    "output_tokens": 364,
+    "reasoning_output_tokens": 145
+   },
+   "max_concurrent_tool_starts": 1,
+   "thread_id": "01a2b552-86fc-7412-b738-2b681fc221c6",
+   "oracle": {
+    "spawn_tool": true,
+    "wait_tool": true,
+    "final": "SUBAGENT-391-DONE",
+    "rc0": true,
+    "pass": true
+   }
+  },
+  "context_compaction_resume": {
+   "set": {
+    "name": "resume_set",
+    "launch_rc": 0,
+    "launch_ok": true,
+    "child_exit_code": 0,
+    "errors": [],
+    "capture_sha256": "b46642d8b3e819729d57bd13b032c8ff0704a4eafd05ae5475b8f9a5062f60a9",
+    "messages_tail": [
+     "RESUME-SET"
+    ],
+    "tools": [
+     {
+      "type": "command_execution",
+      "tool": "",
+      "status": "completed",
+      "exit_code": 0
+     }
+    ],
+    "usage": {
+     "input_tokens": 11358,
+     "cached_input_tokens": 10240,
+     "output_tokens": 101,
+     "reasoning_output_tokens": 32
+    },
+    "max_concurrent_tool_starts": 1,
+    "thread_id": "01a2b552-adaf-7162-bc41-2490ac491ee3"
+   },
+   "resume": {
+    "launch_rc": 0,
+    "launch_ok": true,
+    "child_exit_code": 0,
+    "same_thread": true,
+    "final": "RESUME-WRITE-DONE",
+    "resumed_bytes": "ORBIT-731\r\n",
+    "compaction_lines": 4,
+    "usage": {
+     "input_tokens": 26367,
+     "cached_input_tokens": 20992,
+     "output_tokens": 1287,
+     "reasoning_output_tokens": 450
+    },
+    "tools": [
+     {
+      "type": "command_execution",
+      "tool": "",
+      "status": "completed",
+      "exit_code": 0
+     }
+    ],
+    "capture_sha256": "7e511ea42599597085afacf6f20886b100722ebecc73646e2d32e72f7e096362"
+   },
+   "oracle": {
+    "pass": true,
+    "compaction_observed": true
+   }
+  }
+ },
+ "all_four_pass": true,
+ "hermes_sandbox_marker_unchanged": true,
+ "finished_at": "2026-12-27T10:28:37",
+ "consistency_vs_desktop": {
+  "parallel_tool_calls": {
+   "desktop": "PASS",
+   "hermes": "PASS"
+  },
+  "code_mode": {
+   "desktop": "PASS",
+   "hermes": "PASS"
+  },
+  "native_subagents": {
+   "desktop": "PASS",
+   "hermes": "PASS"
+  },
+  "context_compaction_resume": {
+   "desktop": "PASS",
+   "hermes": "PASS"
+  }
+ }
+}

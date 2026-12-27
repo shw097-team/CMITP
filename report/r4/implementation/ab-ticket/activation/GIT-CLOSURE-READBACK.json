@@ -1,0 +1,78 @@
+{
+ "schema": "cmitp-watchdog-git-closure-v1",
+ "attempted_at": "2026-12-27T09:46:30",
+ "steps": {
+  "secret_scan": {
+   "rc": 0,
+   "ok": true,
+   "active_pii_hits": 0,
+   "pattern_hits": 0,
+   "exact_credential_hits": 0
+  },
+  "manifest": {
+   "rc": 0,
+   "out": "{\n  \"ok\": true,\n  \"manifest\": \"RELEASE-MANIFEST.json\",\n  \"file_count\": 411,\n  \"total_bytes\": 25832214,\n  \"manifest_sha256\": \"8223fbd20b17eb8ea7f6d1f5847dca4e791d820a880796a2ead98e0c0d936495\"\n}\n"
+  },
+  "add": {
+   "rc": 0,
+   "out": "",
+   "err": ""
+  },
+  "status": {
+   "rc": 0,
+   "out": "M  RELEASE-MANIFEST.json\nA  report/r4/implementation/ab-ticket/activation/STAGE5-HERMES-RESULTS.json\nA  report/r4/implementation/ab-ticket/activation/WATCHDOG-CLOSURE.json\nA  report/r4/implementation/ab-ticket/activation/WATCHDOG-DUAL-HOST-CONSISTENCY.json\nA  report/r4/implementation/ab-ticket/activation/WATCHDOG-STATUS.json\nM  report/r4/implementation/evidence/secret-pii-scan.json\n",
+   "err": ""
+  },
+  "commit": {
+   "rc": 0,
+   "out": "[main 8fdbeb0] Record Hermes dual-host watchdog closure and stage-5 verification\n 6 files changed, 412 insertions(+), 6 deletions(-)\n create mode 100644 report/r4/implementation/ab-ticket/activation/STAGE5-HERMES-RESULTS.json\n create mode 100644 report/r4/implementation/ab-ticket/activation/WATCHDOG-CLOSURE.json\n create mode 100644 report/r4/implementation/ab-ticket/activation/WATCHDOG-DUAL-HOST-CONSISTENCY.json\n create mode 100644 report/r4/implementation/ab-ticket/activation/WATCHDOG-STATUS.json\n",
+   "err": ""
+  },
+  "push": {
+   "rc": 0,
+   "out": "",
+   "err": "To https://github.com/shw097-team/CMITP.git\n   6880e9b..8fdbeb0  main -> main\n"
+  },
+  "head": {
+   "rc": 0,
+   "out": "8fdbeb03426db712b70ff99a301dd309f73073eb\n",
+   "err": ""
+  },
+  "remote": {
+   "rc": 0,
+   "out": "8fdbeb03426db712b70ff99a301dd309f73073eb\trefs/heads/main\n",
+   "err": ""
+  },
+  "clone": {
+   "rc": 0,
+   "err": "Cloning into '$LOCALAPPDATA\\CMITP\\watchdog\\fresh-clone-readback'...\n"
+  }
+ },
+ "readback": {
+  "clone_head": "8fdbeb03426db712b70ff99a301dd309f73073eb",
+  "local_head": "8fdbeb03426db712b70ff99a301dd309f73073eb",
+  "head_match": true,
+  "files": {
+   "CMITP/scripts/cmitp.ps1": {
+    "exists": true,
+    "hash_match": true
+   },
+   "CMITP/cmitp.lock.json": {
+    "exists": true,
+    "hash_match": true
+   },
+   "report/r4/implementation/evidence/capability-probes.json": {
+    "exists": true,
+    "hash_match": true
+   },
+   "report/r4/implementation/ab-ticket/activation/STAGE5-HERMES-RESULTS.json": {
+    "exists": true,
+    "hash_match": true
+   },
+   "report/r4/implementation/ab-ticket/activation/WATCHDOG-STATUS.json": {
+    "exists": true,
+    "hash_match": true
+   }
+  }
+ }
+}

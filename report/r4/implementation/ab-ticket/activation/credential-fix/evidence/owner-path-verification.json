@@ -1,0 +1,122 @@
+{
+ "schema": "cmitp-credential-fix-owner-path-v1",
+ "verified_at": "2026-12-27T10:02:27",
+ "method": "Fresh process environment built from Machine+User registry environment only (no cmitp.ps1 launch, no manual credential injection, no CODEX_HOME override -> default $USER_HOME/.codex real host config). OPENCODE_API_KEY presence sourced from HKCU Environment; value equals key file (sha256 match boolean only; value not recorded).",
+ "env_source": "registry_machine_plus_user",
+ "opencode_api_key_present_in_registry_env": true,
+ "opencode_api_key_sha256_matches_keyfile": true,
+ "used_cmitp_launch": false,
+ "manual_injection": false,
+ "checks": {
+  "owner_text": {
+   "rc": 0,
+   "child_exit_code": 0,
+   "final_message": "OWNER-TEXT-OK",
+   "messages_tail": [
+    "OWNER-TEXT-OK"
+   ],
+   "tools": [],
+   "usage": {
+    "input_tokens": 7298,
+    "output_tokens": 34
+   },
+   "types": {
+    "thread.started": 1,
+    "item.completed": 4,
+    "turn.started": 1,
+    "turn.completed": 1
+   },
+   "capture_sha256": "143a530a544717acd52365b811f2513423d8ef3f7da010b94802dad9c4cce7d3",
+   "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+   "oracle": {
+    "final": true,
+    "rc0": true
+   }
+  },
+  "owner_shell": {
+   "rc": 0,
+   "child_exit_code": 0,
+   "final_message": "OWNER-SHELL-DONE",
+   "messages_tail": [
+    "OWNER-SHELL-DONE"
+   ],
+   "tools": [
+    {
+     "type": "command_execution",
+     "tool": null,
+     "status": "completed",
+     "exit_code": 0
+    }
+   ],
+   "usage": {
+    "input_tokens": 15092,
+    "output_tokens": 338
+   },
+   "types": {
+    "thread.started": 1,
+    "item.completed": 5,
+    "turn.started": 1,
+    "item.started": 1,
+    "turn.completed": 1
+   },
+   "capture_sha256": "6b990080065d4e85f30fe2b2592bfb538cf8b8fdb4d952a398daf70d2d7aa02b",
+   "stderr_sha256": "f387f50142c211ba6b3fa22c23372d9ed57aee2ce67a1154242c123b5b4e031a",
+   "file": "OWNER-SHELL-OK",
+   "oracle": {
+    "final": true,
+    "file": true,
+    "rc0": true,
+    "tool_completed": true
+   }
+  },
+  "owner_apply_patch": {
+   "rc": 0,
+   "child_exit_code": 0,
+   "final_message": "OWNER-PATCH-DONE",
+   "messages_tail": [
+    "OWNER-PATCH-DONE"
+   ],
+   "tools": [
+    {
+     "type": "command_execution",
+     "tool": null,
+     "status": "completed",
+     "exit_code": 0
+    },
+    {
+     "type": "file_change",
+     "tool": null,
+     "status": "completed",
+     "exit_code": null
+    },
+    {
+     "type": "command_execution",
+     "tool": null,
+     "status": "completed",
+     "exit_code": 0
+    }
+   ],
+   "usage": {
+    "input_tokens": 37654,
+    "output_tokens": 568
+   },
+   "types": {
+    "thread.started": 1,
+    "item.completed": 10,
+    "turn.started": 1,
+    "item.started": 3,
+    "turn.completed": 1
+   },
+   "capture_sha256": "64b902a5e6e26da2777df86343b279ec6714b939da1cce5ed3a2bc279016eb11",
+   "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+   "file": "one\nTWO-CHANGED\nthree\n",
+   "oracle": {
+    "final": true,
+    "file": true,
+    "rc0": true,
+    "file_change": true
+   }
+  }
+ },
+ "all_pass": true
+}

@@ -1,0 +1,118 @@
+{
+ "schema": "cmitp-credential-fix-hermes-entry-v1",
+ "verified_at": "2026-12-27T10:19:50",
+ "method": "Fresh process environment from Machine+User registry environment (OPENCODE_API_KEY only from HKCU Environment; no cmitp.ps1 launch, no manual credential injection) + CODEX_HOME=$HERMES_HOME/codex-home. Per-invocation -c windows.sandbox=\"elevated\" because Hermes baseline lacks [windows] sandbox section present in desktop config.",
+ "opencode_api_key_present_in_registry_env": true,
+ "used_cmitp_launch": false,
+ "manual_injection": false,
+ "checks": {
+  "text": {
+   "rc": 0,
+   "final_message": "HERMES-ENTRY-TEXT-OK",
+   "tools": [],
+   "usage": {
+    "input_tokens": 5589,
+    "output_tokens": 40
+   },
+   "types": {
+    "thread.started": 1,
+    "turn.started": 1,
+    "item.completed": 2,
+    "turn.completed": 1
+   },
+   "capture_sha256": "dbc6f13d9c7e47c8d752db9577ce29daca39eb6fa83f88e0bcf62f7a889c97a4",
+   "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+   "oracle": {
+    "final": true,
+    "rc0": true
+   }
+  },
+  "shell": {
+   "oracle": {
+    "rc0": true,
+    "final": true,
+    "file": true,
+    "tool_completed": true
+   },
+   "primary_run": "shell_seeded_after_sandbox_seed",
+   "pre_seed_diagnostic": "previous codex.cmd run hung/helper failure before sandbox seeding; direct exe run passed; after seeding codex.cmd-class shell passes cleanly 5.3s with zero setup."
+  },
+  "apply_patch": {
+   "rc": 0,
+   "final_message": "HERMES-ENTRY-PATCH-DONE",
+   "tools": [
+    {
+     "type": "command_execution",
+     "tool": null,
+     "status": "completed",
+     "exit_code": 0
+    },
+    {
+     "type": "command_execution",
+     "tool": null,
+     "status": "failed",
+     "exit_code": 1
+    },
+    {
+     "type": "file_change",
+     "tool": null,
+     "status": "completed",
+     "exit_code": null
+    },
+    {
+     "type": "file_change",
+     "tool": null,
+     "status": "completed",
+     "exit_code": null
+    },
+    {
+     "type": "command_execution",
+     "tool": null,
+     "status": "completed",
+     "exit_code": 0
+    }
+   ],
+   "usage": {
+    "input_tokens": 49886,
+    "output_tokens": 1706
+   },
+   "types": {
+    "thread.started": 1,
+    "turn.started": 1,
+    "item.completed": 11,
+    "item.started": 5,
+    "turn.completed": 1
+   },
+   "capture_sha256": "b811e71380d3e88785446e8beb5280929db3cc283f9454c8cb1d449958b3aa7d",
+   "stderr_sha256": "131a4bc491e5e19c6a5dbe477f1006bb048ef7608b539afbc4cdfc0ccbc3e3fa",
+   "file": "one\nTWO-CHANGED\nthree\n",
+   "oracle": {
+    "final": true,
+    "file": true,
+    "rc0": true,
+    "file_change": true
+   }
+  },
+  "shell_runner": "direct codex.exe (avoids npm cmd/node wrapper); codex.cmd attempt hung after turn despite successful file+final (recorded as diagnostic)",
+  "shell_seeded_after_sandbox_seed": {
+   "rc": 0,
+   "seconds": 5.3,
+   "final_message": "HERMES-ENTRY-DONE",
+   "file_bytes": "HERMES-ENTRY-OK",
+   "tool_status": "completed exit 0",
+   "marker_hash_unchanged": true,
+   "oracle": {
+    "rc0": true,
+    "final": true,
+    "file": true,
+    "tool_completed": true
+   }
+  }
+ },
+ "all_pass": true,
+ "shell_prior_attempt": {
+  "rc": -9,
+  "note": "codex.cmd run produced valid file+final+turn.completed but process hung after completion (killed at 150s timeout); first tool attempt transient orchestrator_helper_incomplete then retry completed exit 0; direct exe rerun chosen for clean exit."
+ },
+ "sandbox_note": "After seeding valid installed sandbox state (marker+secrets+bin) into Hermes codex-home, shell write completes cleanly in 5.3s with marker unchanged and zero setup prompts."
+}

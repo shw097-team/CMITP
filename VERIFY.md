@@ -172,3 +172,10 @@
 - Capabilities: 6/6 probes PASS (`evidence/capability-probes.json`); 5 capability_matrix declarations opened via generator/lock/install/doctor; conservative model catalog flags untouched; long-context minimal 97,766 input tokens, not 1M saturation.
 - Hermes: binding root cause fixed (`$HERMES_HOME/codex-home` created + baseline; inspect available=true); real install via watchdog after Hermes quiesce; watchdog dry-runs all PASS (`activation/WATCHDOG-DRYRUN-RESULTS.json`); real run + post_stage5 closure artifacts authoritative (`activation/WATCHDOG-*.json`, `STAGE5-HERMES-RESULTS.json`, `GIT-CLOSURE-READBACK.json`).
 - Invariants: NO_GAIN record unchanged; product `NOT_RELEASED` / `CANDIDATE_HOLD`; 44 PASS / 47 HOLD unchanged; no AMBP/REQ/AC/WO change; credentials only via env_key.
+
+
+## Revision 8 — Credential delivery fix（Owner direct Codex zero-touch）
+- Root cause: env_key OPENCODE_API_KEY only injected by cmitp launch; Owner direct open had no env.
+- Fix: HKCU User env OPENCODE_API_KEY set from Owner key file (no value echoed/recorded) + WM_SETTINGCHANGE broadcast; removal+restore dryrun PASS; rollback baseline doesn't reference this var (no wrong pointer).
+- Owner-path fresh registry-only env (no launcher/manual injection): text/shell/apply_patch 3/3 PASS; Hermes entry 3/3 PASS; sandbox state seeded to Hermes codex-home (marker+secrets hash identical to desktop; zero prompt after seed); Stage5 Hermes four probes PASS with windows.sandbox=elevated override (desktop parity).
+- Evidence: `credential-fix/`; product remains CANDIDATE_HOLD/NOT_RELEASED; NO_GAIN unchanged; cognitive acceptance PENDING_CONTINUATION.

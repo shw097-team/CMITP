@@ -51,3 +51,15 @@
 - Desktop：`cmitp.ps1 rollback --host desktop --to-lkg --json` 已實際演練成功（restored LKG baseline），再由 install 回 official direct（receipt）。Legacy blocks 保留。
 - Hermes：`rollback --host hermes --to-lkg --json` 乾跑成功還原 baseline bytes（DRYRUN_ROLLBACK_PATH_OK）；watchdog 真跑 install 失敗時自動 rollback，失敗再回退備份。
 - 兩宿主 state/config 分離，互不影響；未新增 auto fallback。
+
+
+---
+
+## Addendum — 憑證交付修復票（2026-12-27）
+- 根因：`env_key="OPENCODE_API_KEY"` 只在 `cmitp.ps1 launch` 注入；Owner 直開 Codex Desktop/CLI 無此 env → 要求 API KEY。
+- 修復：HKCU User env `OPENCODE_API_KEY`（值自 Owner 密鑰檔讀入，未回顯/未入 repo/config/log/evidence）＋WM_SETTINGCHANGE 廣播；移除與還原乾跑通過；rollback --to-lkg baseline 不引用此 var，無錯誤指向。
+- Owner 路徑（registry-only fresh env，無 launch/無手動注入）：純文字、真實 shell loop、Apply Patch 3/3 PASS（`credential-fix/evidence/owner-path-verification.json`）。
+- Hermes 入口同驗 3/3 PASS（`credential-fix/evidence/hermes-entry-verification.json`）；Stage5 Hermes 四項重跑全 PASS（`stage5-hermes-rerun.json`），雙入口一致。
+- 沙盒提示連環彈出：Hermes codex-home 缺 `sandbox_users.json`；已自桌面有效狀態預種 marker+secrets+bin（兩 home hash 相同），seeding 後零彈窗、marker 不變（`sandbox-seeding-verification.json`）；template+seeder 留存 watchdog dir。
+- plugin/rollback 證據：`plugin-rollback-evidence.json`；完成定義十項對照：`COMPLETION-CHECKLIST.md`。
+- 詳見 `credential-fix/CREDENTIAL-FIX-REPORT.md`。
