@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCard34SealedReadback",
+  "sealed_at_utc": "2026-12-29T12:44:14Z",
+  "claim_ceiling": "PRIVATE_SELF_USE / NOT_RELEASED / LOCAL_TEST_ENV_ONLY",
+  "workspace_root_label": "$CMITP_WORKSPACE",
+  "git_head_at_closeout": "5c82d2c",
+  "lock": {
+    "accepted_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "actual_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "match": true
+  },
+  "sealed_evidence": {
+    "path": "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json",
+    "sha256": "baba92ada7b7f5bc49853d794ec0afa168b34795739bf273b3c0eae6208e9d50",
+    "file_count": 43,
+    "subject_digest": "dec472607dbd81975f879aa1c07a8ec35cbaa64082efd57d3ccfe3f33a3e0c80",
+    "readback_ok": true
+  },
+  "release_manifest": {
+    "path": "RELEASE-MANIFEST.json",
+    "sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864",
+    "verify": {
+      "ok": true,
+      "manifest_sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864",
+      "declared_files": 549,
+      "current_files": 549,
+      "missing": [],
+      "unlisted": [],
+      "hash_mismatch": [],
+      "bytes_mismatch": []
+    },
+    "verify_receipt": "scratch/card34-seal/manifest-verify.json"
+  },
+  "seal_zip": {
+    "path": "scratch/card34-seal/card34-key-switch-seal.zip",
+    "sha256": "a4e747d92874c0e0b8a20ec5d11a2b6cd4dbb3bc5cbfc19f359a3337cd74af1a",
+    "entry_count": 45,
+    "readback_ok": true,
+    "errors": [],
+    "entries": [
+      {
+        "path": "CMITP/scripts/cmitp_key_switch.py",
+        "bytes": 88410,
+        "sha256": "d94f59dc286fa6c6a51f47cca59a8a41c9e692d6ef9956bed9d9f4a47a9d5ead",
+        "match": true
+      },
+      {
+        "path": "CMITP/scripts/cmitp_key_switch_gui.py",
+        "bytes": 20439,
+        "sha256": "ca7dffa4b0d17facffdb40a22e8fe16b7f6938cc28bf6fcf2be2bfa5499705fd",
+        "match": true
+      },
+      {
+        "path": "CMITP/tests/qualification/test_cmitp_key_switch.py",
+        "bytes": 64371,
+        "sha256": "9c6acbf8da6b7b081d01222529c9af28dcddfe2b6672f8e4c0e5c617fdac39df",
+        "match": true
+      },
+      {
+        "path": "RELEASE-MANIFEST.json",
+        "bytes": 115602,
+        "sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/GOAL.md",
+        "bytes": 2964,
+        "sha256": "4956e9cc8b818bff1e2dab56152484b56eea391140efba1ec8dcdea152d566ed",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/PLAN.md",
+        "bytes": 3933,
+        "sha256": "f1254b6e8ea5a58ee405829c6bfc612e2427dc7028e4495d8f6836bc91697bbe",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/TASK-LIST.md",
+        "bytes": 2503,
+        "sha256": "1240dee7fb38ece71518d7ec3306b6b9dd3678319aa54e363103caf92b925af9",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/TASKS.tsv",
+        "bytes": 2513,
+        "sha256": "beb23f0966341b753ea0c145638b86dc9426be85897f4d85f1b486cec49ecbc9",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/activation-m2-final.json",
+        "bytes": 2346,
+        "sha256": "cdabecc3ee86fb44a657fa2a3b35cba056950acfb297655c0e215dd26a918411",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/aes-state.db",
+        "bytes": 229376,
+        "sha256": "42160a10c6175f66dc90bcb06f34210c7276dc2959a6eaaeca47c534ab4ffc4a",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/goal-binding.json",
+        "bytes": 828,
+        "sha256": "b39627450e63b7140a0827e1892355b3297198452e973b3319db6af57ddebaf3",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/goal-card.json",
+        "bytes": 1805,
+        "sha256": "a6afe32d2a1ca2ebdd519bdb128fba3688e34d04d818bd09a8494acefbaa8cfe",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/host-probe.json",
+        "bytes": 3635,
+        "sha256": "f896ae4958ae1a98ec2217049181aed5abbfb22d3aeab883ea4578aa54b99b41",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/lanes-validate.json",
+        "bytes": 309,
+        "sha256": "1c58d9cf719e3c50c2fd9239e97462a17a5e80c259d228b2fa48733d80ee64ce",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/lanes.json",
+        "bytes": 1206,
+        "sha256": "9b31a89cd030f4c31bc6175851ed0301606eb0530891199e78b3a8d39a8e0560",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/plan-active.json",
+        "bytes": 6208,
+        "sha256": "aae91cb41f8a02c7339887457f7c097d4ed3456a8b51619845643edfd4ef3848",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/plan-import.json",
+        "bytes": 7449,
+        "sha256": "c50b4e85061a3f99cdd8c1292367e7a7f32a6a39a95e134013db94cdd25d1729",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/plan-revision.json",
+        "bytes": 6208,
+        "sha256": "aae91cb41f8a02c7339887457f7c097d4ed3456a8b51619845643edfd4ef3848",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/plan-validate.json",
+        "bytes": 432,
+        "sha256": "b3bd07a61db134b3cab2de93aae729eb4f37a3584d1707785928b5f5569fbbe9",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/plan.json",
+        "bytes": 5377,
+        "sha256": "71568d68352ff154f725af45edc7a81f15bb24dc21bb00103437ecf5dcb70814",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/ticket-next.json",
+        "bytes": 1160,
+        "sha256": "1d845e9d15d58370366deb5ce05a20df92157dabc99136c5e8e0d4e379bbfd67",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/aes/tools.json",
+        "bytes": 279,
+        "sha256": "537087c2f862110968a9c5d53339e4b41599f546f0b8502bc5c7b6c74ff4b81f",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/closeout-report.md",
+        "bytes": 20004,
+        "sha256": "101ea7f7702aab4369bee728bea714477dd12e24cdd1862781498ea37464a57c",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/existing-82-cli-qualification.json",
+        "bytes": 14889,
+        "sha256": "68af76caaed19e1aab21d471eeeef0f24109aedae897cbccbe5c8a57eb360b01",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/existing-82-cli-raw.txt",
+        "bytes": 250,
+        "sha256": "13a41e35c43496f24d39f5120165b9f1f789406a815103bd35d87b1b71cc455c",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/existing-82-cli.exit.txt",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/integration-spot-review.md",
+        "bytes": 2585,
+        "sha256": "053acaa0935b6fcd1dc8b327690cf77a40abeea56f94b62617fe513214b0f3ed",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/key-switch-tests-raw.txt",
+        "bytes": 4654,
+        "sha256": "f6c882118f306087f47fd00c0805297b6ef0f265002937185fea9e4dfe2819bf",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/key-switch-tests.exit.txt",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/local-deployment.json",
+        "bytes": 627,
+        "sha256": "e55e7e759d4187d2b9036ff3b13904cd3f21cf51edc2d28b4e118c981c675fc2",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/lock-standing-invariance.json",
+        "bytes": 2265,
+        "sha256": "ab9e51638a650dcb9bdeb7cd0d928a5cb6e73eb11a9b2dd37faf08040a1acb6b",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/regression-readback.json",
+        "bytes": 882,
+        "sha256": "fce0208dbd55bb15b1adf140af610e264660751def0a2314e1b097abfac2480e",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/review-remediation.md",
+        "bytes": 5433,
+        "sha256": "f79115b0cf92db0db3adf81161b5aa465093bb89bd731b58ffdadef2adb1f904",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json",
+        "bytes": 9376,
+        "sha256": "baba92ada7b7f5bc49853d794ec0afa168b34795739bf273b3c0eae6208e9d50",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/second-seat-rereview.md",
+        "bytes": 1718,
+        "sha256": "80ff968e1b931b4e8d09369dee8307cf91f111f6fd58f9243e09f8682f3cf8b2",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/second-seat-review.md",
+        "bytes": 3294,
+        "sha256": "d658fdc037dc081741f8bed88a3108e1edc3c042da901732b27c4dc00aed2fc7",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/secret-pattern-scan.json",
+        "bytes": 3780,
+        "sha256": "869d9d44d3eb8eaa8e9c39ec083909135544ed69b0f55a351f2da37387d8136b",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/shortcut-doubleclick-readback.json",
+        "bytes": 1626,
+        "sha256": "bcc6437aea8f36966594f97598c4bd5787883d20f3c1aac521cbcc161b11c1f7",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/shortcut-gui-window.png",
+        "bytes": 18731,
+        "sha256": "a9563a199be7465889aa7f14762136363e85498bb3b0cb226b767074f389b061",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/standing-gate-readback.json",
+        "bytes": 1746,
+        "sha256": "bc051ca4f21a11442720eee2b8757ac96056d662d919c64e1d53d6656cae3bfb",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/test-summary.json",
+        "bytes": 7086,
+        "sha256": "05c12c6616a3fdafe0e8db0aaa9cbcbea32345203cbf1de8f2dfd128c4622b17",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/evidence/toolchain-receipt.json",
+        "bytes": 3891,
+        "sha256": "fc8aba0de6c4a0a6860094a09fa9dac3bc24bd02d631c21f1627e013ac8c0adc",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/review/L1/re-review-verdict.md",
+        "bytes": 1718,
+        "sha256": "80ff968e1b931b4e8d09369dee8307cf91f111f6fd58f9243e09f8682f3cf8b2",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/review/L1/second-seat-review.md",
+        "bytes": 3294,
+        "sha256": "d658fdc037dc081741f8bed88a3108e1edc3c042da901732b27c4dc00aed2fc7",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/card34-key-switch/review/L2/integration-spot-review.md",
+        "bytes": 2585,
+        "sha256": "053acaa0935b6fcd1dc8b327690cf77a40abeea56f94b62617fe513214b0f3ed",
+        "match": true
+      }
+    ]
+  },
+  "tests": {
+    "card34": {
+      "ran": 35,
+      "passed": 35,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "existing_cli": {
+      "exit_code": 0,
+      "raw_file": "existing-82-cli-raw.txt",
+      "qualification_file": "existing-82-cli-qualification.json",
+      "ok": true,
+      "case_count": 82,
+      "passed": 82,
+      "failed": 0,
+      "unique_case_names": 78,
+      "duplicate_case_names": [
+        "corrupt_state_doctor_fails_closed",
+        "corrupt_state_install_fails_closed",
+        "corrupt_state_launch_fails_closed",
+        "corrupt_state_rollback_fails_closed"
+      ],
+      "note": "Existing unchanged harness records 82 entries with 4 duplicate corrupt_state_* names (78 unique names); all 82 recorded entries passed with exit 0. This ticket did not edit the existing harness or claim 82 unique cases."
+    }
+  },
+  "secret_shape_scan": {
+    "ok": true,
+    "files": 43,
+    "hits": 0,
+    "exact_real_key_scan_performed": false
+  },
+  "second_seat_review": {
+    "verdict": "FINAL PASS",
+    "scope": "code/review; D-1 admin closure completed by this readback",
+    "files": [
+      "report/r4/implementation/card34-key-switch/review/L1/second-seat-review.md",
+      "report/r4/implementation/card34-key-switch/review/L1/re-review-verdict.md"
+    ]
+  },
+  "true_key_test_performed": false,
+  "push_performed": false,
+  "standing_tick_or_apply_run": false,
+  "desktop_shortcut": {
+    "path": "%USERPROFILE%/Desktop/CMITP 快捷換 KEY.lnk",
+    "launch_method": "ShellExecute on .lnk (double-click equivalent)",
+    "readback_file": "report/r4/implementation/card34-key-switch/evidence/shortcut-doubleclick-readback.json"
+  },
+  "ok": true
+}

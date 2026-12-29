@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_TRUE_PROVIDER_TRIAL_ACCOUNTING",
+  "generated_at_utc": "2026-12-29T15:55:00.946903+00:00",
+  "separate_from_routing_discriminator": true,
+  "already_paid_quota_only": true,
+  "new_purchase": false,
+  "new_credentials_touched": false,
+  "caps": {
+    "max_vercel_canary_tasks": 4,
+    "max_go_canary_tasks": 2,
+    "max_paid_calls_total": 8,
+    "already_paid_quota_only": true,
+    "no_new_purchase": true,
+    "no_new_credentials": true,
+    "separate_accounting_from_discriminator": true
+  },
+  "counts": {
+    "tasks": 4,
+    "vercel_tasks": 2,
+    "go_tasks": 2,
+    "paid_calls_total": 11,
+    "vercel_calls": 6,
+    "go_calls": 5
+  },
+  "within_caps": false,
+  "quota_before_file": "quota-before.json",
+  "quota_after_file": "quota-after.json",
+  "quota_reconciled": false,
+  "revert_triggered": true,
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "cap_breached": true,
+  "cap_limit": 8,
+  "paid_calls_total_observed": 11,
+  "overshoot_calls": 3,
+  "disposition": "REVERT_TRIGGERED_STOP_AND_REPORT_NO_RERUN",
+  "disposition_ref": "cap-breach-disposition.json",
+  "post_run_annotation_utc": "2026-12-29T16:11:56.622345+00:00"
+}

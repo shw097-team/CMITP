@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_CAP_BREACH_DISPOSITION",
+  "generated_at_utc": "2026-12-29T16:11:56.622345+00:00",
+  "blocker": "T58-B1",
+  "fact": {
+    "preregistered_cap_paid_calls": 8,
+    "observed_paid_calls": 11,
+    "vercel_calls": 6,
+    "go_calls": 5,
+    "overshoot": 3,
+    "within_caps": false
+  },
+  "root_cause": "run_canary.py 只在整件任務完成後檢查 total_calls > cap；G1 完成時已累計 8 次，仍續派 G2 造成 +3 次超額。",
+  "immediate_disposition": {
+    "revert_triggered": true,
+    "revert_state": "ALL_GO",
+    "no_rerun": true,
+    "no_new_purchase": true,
+    "no_new_credentials": true,
+    "report_to_owner": "撞預登記上限 8（實際 11，超額 3）→ 依預登記『撞預登記上限停下呈報』停止並回全 Go，不重跑、不自行改預登記上限。"
+  },
+  "remediation_applied": {
+    "file": "canary/cap_guard.py",
+    "behavior": "dispatch 前先以 check_before_task(total_calls, cap, per_task_estimate=3) 檢查；不足即 CAP_REACHED_STOP_BEFORE_DISPATCH 停工。",
+    "wired_into": "canary/run_canary.py (loop head: guard check before task; post-task stop when total_calls >= cap)",
+    "test": "canary/test_cap_guard.py (3 tests) — see evidence/pytest-all.txt",
+    "non_destructive_workdir": "run_canary.py 改用每次唯一新 run-<UTC> 目錄，不再對 ticket scratch 做 rmtree。"
+  },
+  "preregistration_unchanged": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

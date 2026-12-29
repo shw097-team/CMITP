@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-CARD34-SEAL-READBACK",
+  "captured_at_utc": "2026-12-29T14:06:20Z",
+  "source_readback": "CARD34-SEALED-READBACK.json",
+  "readback_file_sha256": "9c870121e81bcca738601e2603762659f5c0dec5e4ebc8fb532f7b8826c00a0d",
+  "sealed_evidence": {
+    "path": "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json",
+    "expected_sha256": "baba92ada7b7f5bc49853d794ec0afa168b34795739bf273b3c0eae6208e9d50",
+    "actual_sha256": "baba92ada7b7f5bc49853d794ec0afa168b34795739bf273b3c0eae6208e9d50",
+    "match": true
+  },
+  "manifest_snapshot": {
+    "path": "RELEASE-MANIFEST.json",
+    "expected_sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864",
+    "actual_sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864",
+    "match": true,
+    "note": "Snapshot at card34 seal time; ticket51 will build a new manifest afterwards."
+  },
+  "seal_zip": {
+    "path": "scratch/card34-seal/card34-key-switch-seal.zip",
+    "expected_sha256": "a4e747d92874c0e0b8a20ec5d11a2b6cd4dbb3bc5cbfc19f359a3337cd74af1a",
+    "actual_sha256": "a4e747d92874c0e0b8a20ec5d11a2b6cd4dbb3bc5cbfc19f359a3337cd74af1a",
+    "match": true,
+    "entry_count": 45,
+    "expected_entry_count": 45,
+    "entry_mismatches": []
+  },
+  "tests": {
+    "card34": {
+      "ran": 35,
+      "passed": 35,
+      "failed": 0,
+      "exit_code": 0,
+      "ok": true,
+      "fake_keys_only": true,
+      "real_key_values_read": false
+    },
+    "existing_cli": {
+      "case_count": 82,
+      "passed": 82,
+      "failed": 0,
+      "ok": true
+    }
+  },
+  "review": {
+    "verdict": "FINAL PASS",
+    "scope": "code/review; D-1 admin closure completed by this readback"
+  },
+  "assertions": {
+    "sealed_evidence_match": true,
+    "manifest_snapshot_match": true,
+    "zip_sha_match": true,
+    "zip_entries_match": true,
+    "card34_tests_35_35": true,
+    "existing_82_pass": true,
+    "readback_ok": true
+  }
+}

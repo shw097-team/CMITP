@@ -1,0 +1,29 @@
+{
+  "goal_id": "G-CMITP-KEYSW-20261229",
+  "mission_id": "M-CMITP-KEYSW-20261229",
+  "objective": "Implement and verify the CMITP quick key-switch tkinter window and shared mechanical core with fake-key full workflow, automatic rollback, security controls, invariant lock/standing preservation, second-seat review, desktop shortcut double-click proof, and honest closeout without reading real key values or pushing.",
+  "acceptance_ref": "report/r4/implementation/card34-key-switch/TASKS.tsv",
+  "scope_ref": "report/r4/implementation/card34-key-switch/",
+  "source": "PORTABLE_GOAL",
+  "constraints": [
+    "single canonical writer main; read-only subagent lanes only",
+    "do not modify CMITP/cmitp.lock.json, accepted-lock files, host config/profile, or standing automation state",
+    "never read, log, or record real key values; tests use fake keys only",
+    "never echo masked input, never write credentials to logs/receipts/argv/reports",
+    "no multi-account rotation, wall-hit auto-account switching, router, or task routing",
+    "no true-key test and no push in this ticket"
+  ],
+  "verification": [
+    "core and GUI tests green for positive, negative, rollback, interruption injection, ACL, lock, backup cleanup, and secret scan",
+    "existing CMITP CLI suite remains green",
+    "accepted lock sha256 unchanged and standing gate not invalidated",
+    "desktop shortcut double-click opens pythonw GUI without console and closes cleanly",
+    "fresh-context read-only second-seat review and sealed readback"
+  ],
+  "stop_conditions": [
+    "any secret value reaches repo/log/report/test fixture",
+    "lock digest changes or standing automation is invalidated",
+    "credential single-source-of-truth becomes ambiguous",
+    "a gate fails and cannot be repaired within bounded LOOP"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_READONLY_AND_BOUNDARY_CHECK",
+  "generated_at_utc": "2026-12-29T16:19:34.675256+00:00",
+  "truth_files_checked": 41,
+  "truth_changed": [],
+  "concurrent_card48_live_changed": [
+    "card48_tasks"
+  ],
+  "concurrent_note": "AES-CB01 (card48) room is still actively being written by its own session (newest mtime 15:40Z at preflight); ticket58 never writes AES/SWNF. Those live deltas are attributed to card48, not ticket58.",
+  "truth_missing": [],
+  "truth_unchanged_ok": true,
+  "live_desktop_config": {
+    "path": "C:\\Users\\user\\.codex\\config.toml",
+    "sha256": "22ad8da976edcd7cfe0d804964e4416ba6e03cb8715b676a1e3c5bdd31f22895",
+    "mtime_utc": "2026-12-29T13:48:19.148225+00:00",
+    "modified_by_ticket": false,
+    "note": "canary ran in isolated CODEX_HOME under CMITP_Workspace/scratch/ticket58-canary; live host config not touched"
+  },
+  "write_surface_touched": [
+    "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\report\\r4\\implementation\\ticket58-next-stage-enablement",
+    "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\scratch\\ticket58-canary"
+  ],
+  "no_publish": true,
+  "no_deletion": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

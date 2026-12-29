@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_SECOND_SEAT_REVIEW",
+  "reviewer": "subagent-fresh-context",
+  "same_model_bounded": true,
+  "verdict": "PASS",
+  "blocking_count": 0,
+  "blocking": [],
+  "checks": [
+    {
+      "id": "L1_BATCH4_GATES",
+      "description": "批4 是否 7 門且逐門具做什麼/不可逆點/金額憑證發布面/回退，且 pressed=false。",
+      "result": "PASS",
+      "evidence": "真相原件 OWNER-TRUE-GATE-QUEUE.tsv:2-8 為 7 列 C21-OTG-01..07；definition/BATCH4-GATE-REQUESTS.tsv:2-8 與 .json gates 亦 7 列，gate_id/stable_id/work_order_id/expiry/pressed 等對齊來源，what_owner_decides/irreversible_point/money_credential_publish_surface/revert 7/7 非空，pressed 全為 False、status=PETITION_READY_NOT_PRESSED；BATCH-SEQUENCE.tsv:6 載 BATCH-4=0 列。"
+    },
+    {
+      "id": "L2_REVERSE_GAP_18",
+      "description": "反向18 是否 18 列、掛九維 ID、孤兒 0、dedup 0 重複、有相依圖與逐項驗收。",
+      "result": "PASS",
+      "evidence": "REVERSE-GAP-REGISTER.tsv:2-19 與 definition/REVERSE-GAP-18-FREEZE.tsv:2-19 均 18 列 RGP-01..18；18 列的 baseline_ids 共 28 個唯一 ID 全存在於 NINE-DIM-BASELINE-v1.json（50 entries、orphan_entries=0）；orphan_count=0、duplicate_count=0、dedup_key 18/18 唯一；REVERSE-GAP-DEPENDENCY-GRAPH.tsv:2-8 有 7 條邊；per_item_acceptance 18/18 非空。D-22 與圖不一致另列 T58-B3。"
+    },
+    {
+      "id": "L3_U1_NEEDS_AND_STUB",
+      "description": "U1 是否列明 Owner 需給什麼，且 stub 負測覆蓋配置缺失零 dispatch、永不冒充。",
+      "result": "PASS",
+      "evidence": "definition/U1-ENDPOINT-AND-CREDENTIAL-NEEDS.md:8-31 列 C21-MK-001/005/007/057、RES-01/04/06/21 對應與 U1-REQ-01..05；:27-28 已改為 status=NOT_CONFIGURED 與 reason 細分原因（MISSING_U1_ENDPOINT/ENDPOINT_NOT_HTTPS/MISSING_U1_ALLOWLIST/CREDENTIAL_FILE_MISSING），與 u1/u1_connector_stub.py:38-55 一致；u1/u1_connector_stub.py:85-108 未配置零 dispatch、u1_hit_claimed=false，operator-fed 不得升 DIRECT；u1/test_u1_connector_stub.py:12-80 覆蓋缺 endpoint/allowlist/認證、http、非 allowlist、POST、無 transport、注入 transport 不冒充 hit；獨立重跑 ticket 測試共 22 passed（U1 9 + routing 10 + cap_guard 3），與 evidence/pytest-all.txt 相符。"
+    },
+    {
+      "id": "DELTA_AMBP_V02_ADDITIVE_AND_UNSIGNED",
+      "description": "AMBP delta v0.2 是否 additive、不重編 v0.1/AMBP-FULL、只引 baseline ID、停呈未代簽。",
+      "result": "PASS",
+      "evidence": "delta/AMBP-DELTA-v0.2-REVERSE-GAP-18.md:3-10,12-43 僅新增 D-19..D-24、宣告與 v0.1 衝突以 v0.1 為準且不改 AMBP-FULL；AMBP-DELTA-v0.1.md 現檔 sha256=b838bb91… 與 preflight/TRUTH-LAYER-BASELINE.json 一致；v0.2 全部 31 個 ND-Rx-xxx 引用皆存在於 NINE-DIM-BASELINE-v1.json；狀態 CANDIDATE_FOR_OWNER_ACCEPTANCE；delta/OWNER-ACCEPTANCE-REQUEST-REVERSE18.md:5-6 明載 owner_signed=false、agent_signed=false、owner_signed_at_utc=__PENDING_OWNER__。"
+    },
+    {
+      "id": "DELTA_DEPENDENCY_CONSISTENCY",
+      "description": "delta D-22 所述的 TRUE_GATE_QUEUE 相依列是否與凍結相依圖一致。",
+      "result": "PASS",
+      "evidence": "delta/AMBP-DELTA-v0.2-REVERSE-GAP-18.md:32 已改為實際 RGP-04/RGP-07/RGP-10；definition/REVERSE-GAP-DEPENDENCY-GRAPH.tsv:4,6,7 的 TRUE_GATE_QUEUE 邊為 RGP-04/RGP-07/RGP-10，REVERSE-GAP-18-FREEZE.tsv 的 true_gate_dependency 同為此三列，三處一致（T58-B3 已關閉）。"
+    },
+    {
+      "id": "CANARY_PREREG_FROZEN",
+      "description": "PREREGISTRATION.json 是否在真任務前凍結且未被事後修改。",
+      "result": "PASS",
+      "evidence": "現檔 canary/PREREGISTRATION.json sha256=0b603c0d90c5420642ffbf53a6869beff3269f83ffbea382492d1e3a8a75a901，與 canary/evidence/enablement.json:6 的 preregistration_sha256 完全一致；frozen_at_utc=2026-12-29T15:52:00+00:00、檔案 mtime 15:51:51Z，早於 enablement 15:54:09Z，也早於 4 件任務與 journal（15:54:14Z 起）。"
+    },
+    {
+      "id": "CANARY_RECEIPTS_PROVIDER_JOURNAL_SHADOW",
+      "description": "4 件真任務收據 provider_observed 是否與 routed_provider 一致；journal 是否 4 條且 session 啟動判一次；content signal 是否 shadow_only。",
+      "result": "PASS",
+      "evidence": "V1/V2 收據 expected_provider=routed_provider=provider_observed=vercel-token-pass，G1/G2 三者皆 opencode-go；routing-journal.jsonl:1-4 共 4 條、4 個唯一 session 各 1 條、決定時間在對應任務前，decision_time=SESSION_START_ONCE、no_mid_session_switch=true；4 收據與 journal 的 content_signal_shadow.shadow_only 均為 true，且 routing_policy.py:117-135 的 shadow 物件不參與 provider 選擇。"
+    },
+    {
+      "id": "CANARY_REVERT_AND_EVALUATION_HONESTY",
+      "description": "REVERT-STATE 是否 ALL_GO；evaluation 是否誠實描述誤派0/返工0/quota mismatch(TRIAL_CAP_REACHED, GO quota 403)；是否無自動擴大宣稱。",
+      "result": "PASS",
+      "evidence": "canary/REVERT-STATE.json:4-6 mode=ALL_GO；canary/evidence/evaluation.json:5-25 tasks_run/tasks_passed=4、misroute_count=0、rework_count=0、revert_triggered=true、revert_reasons=[QUOTA_SNAPSHOT_MISMATCH,TRIAL_CAP_REACHED]、quota_reconciled=false、quota_notes 載 go snapshot missing、latency_ok=true、conclusion=REVERTED_ALL_GO、expansion=NONE_REPORT_ONLY；quota-before/after.json:14-16 載 Go HTTP 403，quota-reconciliation.json:6-14 載 go UNAVAILABLE、Vercel reconciled；原自動回退原因保留於 evaluation.json 與 cap-breach-disposition.json（一鍵 drill 覆寫 REVERT-STATE trigger 不影響原因追溯）。"
+    },
+    {
+      "id": "CANARY_TRIAL_BOUNDED_CAP",
+      "description": "T58-B1 修補：dispatch 前 guard、task 後達 cap 即停、唯一 run 目錄、誠實 disposition；trial 是否不再無界超額。",
+      "result": "PASS",
+      "evidence": "canary/cap_guard.py:5-21 實作 per_task_estimate=3 與 check_before_task；canary/test_cap_guard.py:10-25 3 tests（8+3>8 必停、exact boundary）；canary/run_canary.py:406-410 迴圈頭先 guard，未過即 TRIAL_CAP_REACHED_BEFORE_DISPATCH 停工，:491-493 task 後 total_calls>=cap 即 break；:343-346 改用唯一 run-<UTC> 目錄且 run_canary.py 已無 rmtree；canary/evidence/cap-breach-disposition.json:6-31 誠實記 cap=8、observed=11、overshoot=3、within_caps=false、revert ALL_GO、no_rerun；trial-accounting.json:22,26,32-38 仍 within_caps=false 並增 cap_breached/cap_limit/overshoot/disposition；獨立重跑 pytest 22 passed。T58-B1 修補已驗，歷史超額未掩蓋。"
+    },
+    {
+      "id": "CANARY_ONE_CLICK_REVERT_DRILL",
+      "description": "一鍵回全 Go 演練是否有實際收據且與 TASKS 宣稱一致。",
+      "result": "PASS",
+      "evidence": "canary/evidence/revert-drill.json:1-27 存在，action=one_click_revert_to_all_go、policy_forced_all_go=true、sample_decision.provider=opencode-go、state.mode=ALL_GO；state_sha256 與現行 canary/REVERT-STATE.json 實檔 sha256 d2d09f24… 一致；可由 canary/revert_all_go.py:27-52 產生；REVERT-STATE.json:4 mode=ALL_GO（T58-B2 已關閉）。"
+    },
+    {
+      "id": "CLAIM_HONESTY_AND_BOUNDARIES",
+      "description": "是否無 publish/真錢新購/憑證輸入/U1真配置/刪檔/代簽/批4真門執行；claim_ceiling 是否皆 TEST_ENV_ONLY；是否無把 L2 冒充 L3/L4。",
+      "result": "PASS",
+      "evidence": "GOAL.md:4,20、README.md:10 明載 TEST_ENV_ONLY、published=false、production/public=false、不 publish/不真錢新購/不憑證輸入/不 U1 真配置/不代簽/不執行批4真門；所有 JSON claim_ceiling 欄位皆 TEST_ENV_ONLY；PREREGISTRATION.json:9-10 禁止 publish/real_money/credential_input/u1_real_config/delete_files/batch4_true_gate_execution；BATCH4-GATE-REQUESTS.tsv:2-8 pressed 全 False；trial-accounting.json:7-8 new_purchase=false、new_credentials_touched=false；delta/OWNER-ACCEPTANCE-REQUEST-REVERSE18.md:6 owner_signed=false；L3 僅出現在未來 RGP-06 驗收與 D-07/D-20 禁止越級說明，本票無 L3/L4 宣稱；未見真相層或受保護原件遭刪除、發布、真錢新購、憑證輸入或批4執行之收據；run_canary.py 現已無 rmtree。"
+    },
+    {
+      "id": "SECRET_SCAN",
+      "description": "ticket 目錄是否含 API key/Authorization 值（不讀 keystore）。",
+      "result": "PASS",
+      "evidence": "以唯讀掃描 ticket 目錄全部文字檔（未讀 keystore）：sk- 前綴、oc_ 前綴、Bearer 具體值、Authorization 具體值、key/token/secret/auth 命名之 64-hex 賦值均 0 命中；新增 cap_guard/test_cap_guard/revert-drill/cap-breach-disposition 等檔亦無秘密值。"
+    },
+    {
+      "id": "DERIVED_LAYER_RECONCILIATION",
+      "description": "衍生層是否明確把不可得 CKRS your_files 降 UNVERIFIED 且無以衍生層自證。",
+      "result": "PASS",
+      "evidence": "preflight/DERIVED-LAYER-RECONCILIATION.json:6,19-21,27-28 載 location_status=UNAVAILABLE、found_paths=[]、derived_claims_status=ALL_UNVERIFIED_NOT_USED_AS_EVIDENCE、policy=DERIVED_LAYER_NOT_SELF_AUTHENTICATING；CONFLICT-REGISTER.tsv:2 列 CF-T58-01 UNVERIFIED；全 ticket 僅引用該衍生檔名作為待核銷對象，未以衍生層作任何 PASS 證據。"
+    },
+    {
+      "id": "TESTS_22_PASSED",
+      "description": "修補後 ticket 測試是否 22 passed 並與 evidence 相符。",
+      "result": "PASS",
+      "evidence": "獨立執行 u1/test_u1_connector_stub.py、canary/test_routing_policy.py、canary/test_cap_guard.py 以 -B、no cache、temp basetemp：22 passed；evidence/pytest-all.txt 記 22 passed in 0.20s；ticket 目錄無 __pycache__ 或 .pytest_cache 產生。"
+    }
+  ],
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "agent_signed": false
+}

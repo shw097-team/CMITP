@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_POST_REVIEW_AMENDMENTS",
+  "generated_at_utc": "2026-12-29T16:14:30+00:00",
+  "amendments": [
+    {
+      "file": "canary/evidence/quota-reconciliation.json",
+      "change": "re-ran scripts/02_reconcile.py after review to persist note: /v1/credits total_used is null; reconciliation uses remaining delta == window_used delta",
+      "affects_verdict": false,
+      "reason": "second-seat non-blocking observation"
+    },
+    {
+      "file": "evidence/readonly-unchanged.json",
+      "change": "card48 live files attributed to concurrent AES-CB01 room; ticket58 truth originals unchanged (41 checked, 0 changed, 0 missing)",
+      "affects_verdict": false
+    }
+  ],
+  "review_verdict_at_amendment_time": "PASS",
+  "blocking_count": 0,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

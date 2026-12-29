@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-TOOLCHAIN-RECEIPT",
+  "captured_at_utc": "2026-12-29T13:56:58Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "git_head": "5c82d2cbbf5ba197d84e5057f3ba2ddc4f1e899c",
+  "git_status_before": " M RELEASE-MANIFEST.json\n?? CARD34-SEALED-READBACK.json\n?? CMITP/scripts/cmitp_key_switch.py\n?? CMITP/scripts/cmitp_key_switch_gui.py\n?? CMITP/tests/qualification/test_cmitp_key_switch.py\n?? report/r4/implementation/card34-key-switch/\n?? report/r4/implementation/ticket51-residual-clearance/\n",
+  "lock": {
+    "path": "CMITP/cmitp.lock.json",
+    "actual_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "accepted_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "match": true
+  },
+  "product_assets": {
+    "CMITP/scripts/cmitp.ps1": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+    "CMITP/config/models.json": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93",
+    "CMITP/config/vercel-models.json": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579",
+    "CMITP/config/deepseek-go.config.toml": "ba7c149446448380b8417bd7d1540ce7fd2b1ad0b8a43bf6ed6cede5dc38e2cb"
+  },
+  "python": {
+    "version": "3.12.16",
+    "executable": "$PINNED_PYTHON"
+  },
+  "aes": {
+    "version_command": {
+      "argv": [
+        "$PINNED_PYTHON",
+        "-B",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\aes\\1.1.2\\scripts\\aes_cli.py",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"product\": \"AES\",\n  \"version\": \"1.1.2\",\n  \"ambp_revision\": \"2026.12.26-r20-ckrs-0.9.0-fullstack-promotion\",\n  \"profile\": \"aes-joint\",\n  \"python\": \"3.12.16\",\n  \"construction_revision\": \"2026.12.27-r23-p0-rca-closure\",\n  \"release_status\": \"PRIVATE_DELIVERABLE_R23_TEST_ENV_ONLY\",\n  \"claim_ceiling\": \"TEST_ENV_ONLY\",\n  \"host_authenticity_verified\": false\n}\n",
+      "stderr": "",
+      "stdout_sha256": "0f388ed5550b955a0a080a9c77df4616b37fbe6b97bba312e40529ba16a6a9ec"
+    },
+    "doctor": {
+      "argv": [
+        "$PINNED_PYTHON",
+        "-B",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\aes\\1.1.2\\scripts\\aes_cli.py",
+        "doctor",
+        "--root",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\aes\\1.1.2\\runtime",
+        "--ckrs-root",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_sha256": "08037d299974e696d68410d53184f86615ff951e52be2eed91f439ed8b589cbe"
+    },
+    "doctor_stdout_json": null
+  },
+  "ckrs": {
+    "version_command": {
+      "argv": [
+        "$PINNED_PYTHON",
+        "-B",
+        "$USER_HOME\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0\\scripts\\ckrs.py",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"ok\": true,\n  \"schema_version\": 1,\n  \"name\": \"ckrs\",\n  \"version\": \"0.9.0\",\n  \"runtime_version\": \"0.9.0\",\n  \"manifest_version\": \"0.9.0\",\n  \"runtime_module_version\": \"0.9.0\",\n  \"runtime_module_sha256\": \"805ab1f5dd13aba9922eed2027fbd6ea9095fb11c60138f39980a1e24db2d187\",\n  \"plugin_root\": \"<USER_HOME>\\\\.codex\\\\plugins\\\\cache\\\\aes-fullstack-v112-20261226\\\\ckrs\\\\0.9.0\",\n  \"plugin_manifest_sha256\": \"86e6e5f1af4f2cdf3fe5d7a3d637ddf41aa18e4a22657e091f5eab0f1833c989\",\n  \"plugin_tree_sha256\": \"656278032f96737084e482d6beb7125b9865e663371d252d5a2c99f9d0c32ed3\",\n  \"plugin_identity\": {\n    \"name\": \"ckrs\",\n    \"version\": \"0.9.0\",\n    \"tree_sha256\": \"656278032f96737084e482d6beb7125b9865e663371d252d5a2c99f9d0c32ed3\",\n    \"identity_basis\": \"VERSION_AND_CONTENT_TREE_NOT_CACHE_PATH\"\n  },\n  \"schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\",\n  \"entries\": [\n    \"research\",\n    \"knowledge-search\",\n    \"technical-investigation\"\n  ],\n  \"runtime_dependency_on_pa_ases\": false,\n  \"dependency_metadata_source\": \"<USER_HOME>\\\\.codex\\\\plugins\\\\cache\\\\aes-fullstack-v112-20261226\\\\ckrs\\\\0.9.0\\\\dependencies.json\",\n  \"release_class\": \"formal_release\",\n  \"foundation_level\": \"PRIMARY_RELEASED_GPT_UPGRADE\",\n  \"release_status\": \"RELEASED_CKRS_0_9_0_MAIN_LOCAL_TEST_ENV_ONLY\",\n  \"claim_ceiling\": \"TEST_ENV_ONLY\",\n  \"host_authenticity_verified\": false\n}\n",
+      "stderr": "",
+      "stdout_sha256": "721076ae7a2bad90efc30409c7fa9a96e7cfd7feafda6491d88513ddc71cd731"
+    },
+    "version_stdout_json": {
+      "ok": true,
+      "schema_version": 1,
+      "name": "ckrs",
+      "version": "0.9.0",
+      "runtime_version": "0.9.0",
+      "manifest_version": "0.9.0",
+      "runtime_module_version": "0.9.0",
+      "runtime_module_sha256": "805ab1f5dd13aba9922eed2027fbd6ea9095fb11c60138f39980a1e24db2d187",
+      "plugin_root": "<USER_HOME>\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0",
+      "plugin_manifest_sha256": "86e6e5f1af4f2cdf3fe5d7a3d637ddf41aa18e4a22657e091f5eab0f1833c989",
+      "plugin_tree_sha256": "656278032f96737084e482d6beb7125b9865e663371d252d5a2c99f9d0c32ed3",
+      "plugin_identity": {
+        "name": "ckrs",
+        "version": "0.9.0",
+        "tree_sha256": "656278032f96737084e482d6beb7125b9865e663371d252d5a2c99f9d0c32ed3",
+        "identity_basis": "VERSION_AND_CONTENT_TREE_NOT_CACHE_PATH"
+      },
+      "schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "entries": [
+        "research",
+        "knowledge-search",
+        "technical-investigation"
+      ],
+      "runtime_dependency_on_pa_ases": false,
+      "dependency_metadata_source": "<USER_HOME>\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0\\dependencies.json",
+      "release_class": "formal_release",
+      "foundation_level": "PRIMARY_RELEASED_GPT_UPGRADE",
+      "release_status": "RELEASED_CKRS_0_9_0_MAIN_LOCAL_TEST_ENV_ONLY",
+      "claim_ceiling": "TEST_ENV_ONLY",
+      "host_authenticity_verified": false
+    }
+  },
+  "assertions": {
+    "aes_version_exit0": true,
+    "aes_doctor_exit0": true,
+    "ckrs_version_exit0": true,
+    "lock_unchanged": true
+  },
+  "notes": [
+    "No real credential values were read.",
+    "AES doctor ran read-only against installed cache; reviewer_gate READY supersedes earlier host observation K34-R7."
+  ],
+  "capture_note": "Raw CLI stdout hashes refer to original tool output; this stored JSON has workspace/user absolute path strings replaced by placeholders after capture. No credential values were present."
+}

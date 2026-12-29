@@ -1,0 +1,38 @@
+{
+  "lanes": [
+    {
+      "lane_id": "main",
+      "role": "implementer",
+      "read_only": false,
+      "write_scope": [
+        "CMITP/scripts/",
+        "CMITP/tests/",
+        "report/r4/implementation/card34-key-switch/GOAL.md",
+        "report/r4/implementation/card34-key-switch/PLAN.md",
+        "report/r4/implementation/card34-key-switch/TASKS.tsv",
+        "report/r4/implementation/card34-key-switch/TASK-LIST.md",
+        "report/r4/implementation/card34-key-switch/aes/",
+        "report/r4/implementation/card34-key-switch/evidence/",
+        "report/r4/implementation/card34-key-switch/closeout-report.md"
+      ],
+      "worktree": "worktrees/card34-main",
+      "base_commit": "5c82d2c"
+    },
+    {
+      "lane_id": "L1",
+      "role": "reviewer",
+      "read_only": true,
+      "write_scope": ["report/r4/implementation/card34-key-switch/review/L1/"],
+      "worktree": "worktrees/card34-L1",
+      "base_commit": "5c82d2c"
+    },
+    {
+      "lane_id": "L2",
+      "role": "verifier_readonly",
+      "read_only": true,
+      "write_scope": ["report/r4/implementation/card34-key-switch/review/L2/"],
+      "worktree": "worktrees/card34-L2",
+      "base_commit": "5c82d2c"
+    }
+  ]
+}

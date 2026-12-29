@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_CANARY_ENABLEMENT",
+  "enabled_at_utc": "2026-12-29T15:54:09.644698+00:00",
+  "mode": "ISOLATED_CANARY_ONLY",
+  "preregistration_sha256": "0b603c0d90c5420642ffbf53a6869beff3269f83ffbea382492d1e3a8a75a901",
+  "window_check_decision": "CANARY_ENABLE_ISOLATED_WITH_REVERT; NO_PROMOTION_NO_SUBJECT_REBIND_NO_ENFORCE",
+  "no_promotion": true,
+  "no_subject_rebind": true,
+  "no_enforce": true,
+  "no_live_host_config_change": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

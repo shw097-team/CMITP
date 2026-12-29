@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_SEAL_READBACK",
+  "generated_at_utc": "2026-12-29T16:19:34.824236+00:00",
+  "zip": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\report\\r4\\implementation\\ticket58-next-stage-enablement\\seal\\TICKET58-SEAL.zip",
+  "zip_sha256": "4301e337b4782793da85a3aa8f66942006750724141273140d7a7291c3273e00",
+  "zip_entries": 61,
+  "manifest_file_count": 60,
+  "manifest_content_digest": "1a46e3a10f15fc7f70322d362a1bd2b3e3491e6d2eb173a45da05bc30216d628",
+  "all_entries_match_manifest": true,
+  "ok": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

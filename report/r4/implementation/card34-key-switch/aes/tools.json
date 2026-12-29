@@ -1,0 +1,13 @@
+[
+  "goals_create_goal",
+  "goals_get_goal",
+  "goals_update_goal",
+  "multi_agent_v1_spawn_agent",
+  "multi_agent_v1_send_input",
+  "multi_agent_v1_wait_agent",
+  "multi_agent_v1_close_agent",
+  "multi_agent_v1_resume_agent",
+  "exec_command",
+  "apply_patch",
+  "view_image"
+]

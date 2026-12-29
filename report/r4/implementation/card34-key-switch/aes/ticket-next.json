@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "DISPATCH_TICKET",
+  "mission_id": "M-CMITP-KEYSW-20261229",
+  "plan_id": "P-CMITP-KEYSW-1",
+  "plan_revision": 1,
+  "plan_digest": "c771f5e70e90879358013c6e425fe8e0b78ffa32f45501e4318867da7c3839be",
+  "activation_id": "act2-c3328ba35ff04df7",
+  "task_id": "K34-P0",
+  "lane_id": "main",
+  "role": "implementer",
+  "write_scope": [
+    "report/r4/implementation/card34-key-switch/aes",
+    "report/r4/implementation/card34-key-switch/goal.md",
+    "report/r4/implementation/card34-key-switch/plan.md",
+    "report/r4/implementation/card34-key-switch/task-list.md",
+    "report/r4/implementation/card34-key-switch/tasks.tsv"
+  ],
+  "base_commit": "5c82d2c",
+  "expected_output_schema": "AES_TASK_RESULT_V1",
+  "single_use_nonce": "14e617d7f89e83c5adef620fce949e15",
+  "issued_by": "main",
+  "issued_at": "2026-12-29T12:08:26Z",
+  "expires_at": 1798546406.8169816,
+  "state": "ISSUED",
+  "host_authenticity_verified": false,
+  "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION",
+  "ticket_id": "tkt-1a6357075aa1d303",
+  "digest": "c7ca3bd14902880c936210a6539587a099b11b69abb62fa6b756646c192946a4"
+}

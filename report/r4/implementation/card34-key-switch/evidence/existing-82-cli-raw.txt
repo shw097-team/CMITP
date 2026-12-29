@@ -1,0 +1,8 @@
+{
+  "out": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\report\\r4\\implementation\\card34-key-switch\\evidence\\existing-82-cli-qualification.json",
+  "ok": true,
+  "case_count": 82,
+  "passed": 82,
+  "failed": 0,
+  "failed_cases": []
+}

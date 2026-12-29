@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCard34RegressionReadback",
+  "captured_at_utc": "2026-12-29T12:44:12Z",
+  "existing_cli_suite": {
+    "exit_code": 0,
+    "raw_file": "existing-82-cli-raw.txt",
+    "qualification_file": "existing-82-cli-qualification.json",
+    "ok": true,
+    "case_count": 82,
+    "passed": 82,
+    "failed": 0,
+    "unique_case_names": 78,
+    "duplicate_case_names": [
+      "corrupt_state_doctor_fails_closed",
+      "corrupt_state_install_fails_closed",
+      "corrupt_state_launch_fails_closed",
+      "corrupt_state_rollback_fails_closed"
+    ],
+    "note": "Existing unchanged harness records 82 entries with 4 duplicate corrupt_state_* names (78 unique names); all 82 recorded entries passed with exit 0. This ticket did not edit the existing harness or claim 82 unique cases."
+  },
+  "claim_scope": "LOCAL_TEST_ENV_ONLY"
+}

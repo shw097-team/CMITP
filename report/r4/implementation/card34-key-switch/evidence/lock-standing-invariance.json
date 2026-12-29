@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCard34LockStandingInvariance",
+  "captured_at_utc": "2026-12-29T12:44:12Z",
+  "accepted_lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+  "actual_lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+  "lock_digest_unchanged": true,
+  "locked_assets": [
+    {
+      "path": "CMITP/config/models.json",
+      "declared": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93",
+      "actual": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93",
+      "match": true
+    },
+    {
+      "path": "CMITP/config/vercel-models.json",
+      "declared": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579",
+      "actual": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579",
+      "match": true
+    },
+    {
+      "path": "CMITP/config/deepseek-go.config.toml",
+      "declared": "ba7c149446448380b8417bd7d1540ce7fd2b1ad0b8a43bf6ed6cede5dc38e2cb",
+      "actual": "ba7c149446448380b8417bd7d1540ce7fd2b1ad0b8a43bf6ed6cede5dc38e2cb",
+      "match": true
+    },
+    {
+      "path": "CMITP/scripts/cmitp.ps1",
+      "declared": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+      "actual": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+      "match": true
+    }
+  ],
+  "all_locked_assets_unchanged": true,
+  "standing_gate_readback": {
+    "gate": "WAIT",
+    "lock_match": true,
+    "accepted_default_provider": "opencode-go",
+    "host_root_default_providers": {
+      "hermes": "opencode-go",
+      "desktop": "opencode-go"
+    },
+    "provider_issues": [],
+    "hermes_converged": false,
+    "desktop_converged": false,
+    "applying": null,
+    "expired": false
+  },
+  "standing_local_state_non_secret_snapshot": {
+    "hosts": {},
+    "reported": {
+      "triggered_hermes": true
+    },
+    "blocked": {},
+    "applying": null
+  },
+  "tracked_protected_diff_name_only": [],
+  "tracked_protected_files_unchanged": true,
+  "note": "Only read-only standing gate was executed; tick/apply were never run by card34. The accepted standing authorization is not modified.",
+  "claim_scope": "LOCAL_TEST_ENV_ONLY"
+}

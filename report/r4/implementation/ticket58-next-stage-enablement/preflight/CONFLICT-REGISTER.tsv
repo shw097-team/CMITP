@@ -1,0 +1,5 @@
+id	topic	statement_a	verdict	resolution	next_trigger
+CF-T58-01	derived_total	CKRS_票55三線整包.md not found	UNVERIFIED	truth originals only	Owner may attach file for later reconciliation
+CF-T58-02	batch4_denominator	GENIE-MAKER BATCH-SEQUENCE: BATCH-4=0 rows	BATCH4=0 in 73 denominator; CARD21 OWNER-TRUE-GATE-QUEUE has 7 rows (C21-OTG-01..07)	批4逐項 = C21-OTG-01..07 true-gate queue; BATCH-4=0 kept as original	no denominator change
+CF-T58-03	card42_window	D-09 §3 ±72h window; no card42 receipt located on disk	UNVERIFIED_NOT_LOCATED	no promotion/subject-rebind/enforce performed; isolated canary only; one-click revert	if Owner provides card42 receipt showing active window -> defer canary expansion
+CF-T58-04	card48_rebind	D-11 subject rebind after card48 hotfix merge; AES-CB01 still in progress (files updating 23:40+)	IN_PROGRESS	zero write overlap: we do not write AES/SWNF; snapshot hash recorded; no rebind claimed	post-card48 receipt rebind handled by next ticket

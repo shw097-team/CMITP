@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-ROOT-DOCS-SYNC",
+  "captured_at_utc": "2026-12-29T14:04:28Z",
+  "files": {
+    "README.md": {
+      "before_sha256": "a1a66bd7ec8ece6d868ff15680bdb7bf6de9db380c3cacdf0ce0a4bfe01f1810",
+      "after_sha256": "221ebadbab268c46ea344ba753b904b415ab79564170cdea0daa6f34dc892365",
+      "before_bytes": 5917,
+      "after_bytes": 8131,
+      "old_body_bytes_preserved_suffix": true,
+      "superseded_markers_preserved": {
+        "47/47 隔離 CLI": 1,
+        "47 個仍 PARTIAL_HOLD／NOT_RUN_HOLD": 1,
+        "44 個為隔離/稽核 PASS": 1
+      }
+    },
+    "HANDOFF.md": {
+      "before_sha256": "b162cf52d2738b808c2c7386701ee280491c99d554a08b815ba3d4f65a2a444d",
+      "after_sha256": "a8833da22aa3a4495f3bb304fa224d56c12d21d1493d0b3da408702c9a5585f9",
+      "before_bytes": 21805,
+      "after_bytes": 24330,
+      "old_body_bytes_preserved_suffix": true,
+      "superseded_markers_preserved": {
+        "R4 — New Session HANDOFF (CURRENT)": 1,
+        "R5 Handoff — Next Ticket": 1,
+        "91 AC = 44 PASS / 47 HOLD": 1,
+        "47 HOLD；沿 `implementation-disposition.tsv` 逐項": 1
+      }
+    },
+    "CLOSEOUT.md": {
+      "before_sha256": "aba9e1e7133aac603017b3d93c8dc44cb4770bb4012277d9a0decaf4a129fdf7",
+      "after_sha256": "5ac81d492c182c7bf02386112c8eeb3b2bd1712274fd5c2221fab7b1ff203a39",
+      "before_bytes": 20214,
+      "after_bytes": 21785,
+      "old_body_bytes_preserved_suffix": true,
+      "superseded_markers_preserved": {
+        "R4 — Session CLOSEOUT (CURRENT)": 1,
+        "R5 Closeout — CMITP v0.1.0 Thin Management Pack Implementation": 1,
+        "R8 session closure": 1,
+        "44 PASS** (37 PASS_ISO + 7 PASS_AUDIT) / **47 HOLD**": 1
+      }
+    }
+  },
+  "method": "prepend CURRENT STATUS block; preserve old body bytes verbatim under explicit SUPERSEDED/HISTORICAL banner",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "ok": true
+}

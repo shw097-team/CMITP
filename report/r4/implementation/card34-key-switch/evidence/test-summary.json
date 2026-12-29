@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCard34TestSummary",
+  "captured_at_utc": "2026-12-29T12:44:12Z",
+  "raw_file": "key-switch-tests-raw.txt",
+  "exit_code": 0,
+  "ran": 35,
+  "duration_sec": 27.963,
+  "passed": 35,
+  "failed": 0,
+  "unittest_ok": true,
+  "fake_keys_only": true,
+  "real_key_values_read": false,
+  "cases": [
+    {
+      "name": "test_acl_loose_permissions_rejected",
+      "id": "__main__.TestCoreRotation.test_acl_loose_permissions_rejected",
+      "status": "ok"
+    },
+    {
+      "name": "test_backup_retention_and_unknown_file_untouched",
+      "id": "__main__.TestCoreRotation.test_backup_retention_and_unknown_file_untouched",
+      "status": "ok"
+    },
+    {
+      "name": "test_go_source_drift_fails_closed",
+      "id": "__main__.TestCoreRotation.test_go_source_drift_fails_closed",
+      "status": "ok"
+    },
+    {
+      "name": "test_http_timeout_and_body_too_large_rollback",
+      "id": "__main__.TestCoreRotation.test_http_timeout_and_body_too_large_rollback",
+      "status": "ok"
+    },
+    {
+      "name": "test_input_file_validation_and_hardlink_rejection",
+      "id": "__main__.TestCoreRotation.test_input_file_validation_and_hardlink_rejection",
+      "status": "ok"
+    },
+    {
+      "name": "test_invalid_inputs_fail_before_any_write",
+      "id": "__main__.TestCoreRotation.test_invalid_inputs_fail_before_any_write",
+      "status": "ok"
+    },
+    {
+      "name": "test_manual_rollback_only_selected_key",
+      "id": "__main__.TestCoreRotation.test_manual_rollback_only_selected_key",
+      "status": "ok"
+    },
+    {
+      "name": "test_minimal_session_failure_and_timeout_rollback",
+      "id": "__main__.TestCoreRotation.test_minimal_session_failure_and_timeout_rollback",
+      "status": "ok"
+    },
+    {
+      "name": "test_positive_go_rotation_syncs_file_and_hkcu",
+      "id": "__main__.TestCoreRotation.test_positive_go_rotation_syncs_file_and_hkcu",
+      "status": "ok"
+    },
+    {
+      "name": "test_positive_vercel_inference_rotation_and_secret_hygiene",
+      "id": "__main__.TestCoreRotation.test_positive_vercel_inference_rotation_and_secret_hygiene",
+      "status": "ok"
+    },
+    {
+      "name": "test_positive_vercel_monitor_rotation_never_inference",
+      "id": "__main__.TestCoreRotation.test_positive_vercel_monitor_rotation_never_inference",
+      "status": "ok"
+    },
+    {
+      "name": "test_probe_failures_rollback_all_codes",
+      "id": "__main__.TestCoreRotation.test_probe_failures_rollback_all_codes",
+      "status": "ok"
+    },
+    {
+      "name": "test_proxy_and_endpoint_env_overrides_do_not_affect_probe",
+      "id": "__main__.TestCoreRotation.test_proxy_and_endpoint_env_overrides_do_not_affect_probe",
+      "status": "ok"
+    },
+    {
+      "name": "test_rollback_no_backup",
+      "id": "__main__.TestCoreRotation.test_rollback_no_backup",
+      "status": "ok"
+    },
+    {
+      "name": "test_schema_failures_rollback",
+      "id": "__main__.TestCoreRotation.test_schema_failures_rollback",
+      "status": "ok"
+    },
+    {
+      "name": "test_store_validation_and_role_collision",
+      "id": "__main__.TestCoreRotation.test_store_validation_and_role_collision",
+      "status": "ok"
+    },
+    {
+      "name": "test_after_commit_raise_keeps_committed_journal_for_recovery",
+      "id": "__main__.TestFaultInjection.test_after_commit_raise_keeps_committed_journal_for_recovery",
+      "status": "ok"
+    },
+    {
+      "name": "test_after_probe_fault_rolls_back",
+      "id": "__main__.TestFaultInjection.test_after_probe_fault_rolls_back",
+      "status": "ok"
+    },
+    {
+      "name": "test_commit_cleanup_fault_keeps_committed_new_key",
+      "id": "__main__.TestFaultInjection.test_commit_cleanup_fault_keeps_committed_new_key",
+      "status": "ok"
+    },
+    {
+      "name": "test_exception_text_not_leaked",
+      "id": "__main__.TestFaultInjection.test_exception_text_not_leaked",
+      "status": "ok"
+    },
+    {
+      "name": "test_go_after_env_sync_fault_rolls_back_both_sources",
+      "id": "__main__.TestFaultInjection.test_go_after_env_sync_fault_rolls_back_both_sources",
+      "status": "ok"
+    },
+    {
+      "name": "test_inprocess_write_and_readback_faults_rollback",
+      "id": "__main__.TestFaultInjection.test_inprocess_write_and_readback_faults_rollback",
+      "status": "ok"
+    },
+    {
+      "name": "test_readback_corruption_triggers_rollback",
+      "id": "__main__.TestFaultInjection.test_readback_corruption_triggers_rollback",
+      "status": "ok"
+    },
+    {
+      "name": "test_rollback_failure_reports_recovery_required",
+      "id": "__main__.TestFaultInjection.test_rollback_failure_reports_recovery_required",
+      "status": "ok"
+    },
+    {
+      "name": "test_gui_cancel_idle_closes",
+      "id": "__main__.TestGui.test_gui_cancel_idle_closes",
+      "status": "ok"
+    },
+    {
+      "name": "test_gui_file_mode_passes_path_only_and_failure_statuses",
+      "id": "__main__.TestGui.test_gui_file_mode_passes_path_only_and_failure_statuses",
+      "status": "ok"
+    },
+    {
+      "name": "test_gui_startup_auto_recovers_pending_transaction",
+      "id": "__main__.TestGui.test_gui_startup_auto_recovers_pending_transaction",
+      "status": "ok"
+    },
+    {
+      "name": "test_gui_startup_recovery_failure_requires_recovery",
+      "id": "__main__.TestGui.test_gui_startup_recovery_failure_requires_recovery",
+      "status": "ok"
+    },
+    {
+      "name": "test_gui_widgets_masked_three_buttons_no_usage_and_paste_flow",
+      "id": "__main__.TestGui.test_gui_widgets_masked_three_buttons_no_usage_and_paste_flow",
+      "status": "ok"
+    },
+    {
+      "name": "test_cli_contract_and_secret_scan",
+      "id": "__main__.TestProcessLockingAndCrashRecovery.test_cli_contract_and_secret_scan",
+      "status": "ok"
+    },
+    {
+      "name": "test_duplicate_process_lock_returns_busy",
+      "id": "__main__.TestProcessLockingAndCrashRecovery.test_duplicate_process_lock_returns_busy",
+      "status": "ok"
+    },
+    {
+      "name": "test_go_real_process_crash_recovers_file_and_hkcu",
+      "id": "__main__.TestProcessLockingAndCrashRecovery.test_go_real_process_crash_recovers_file_and_hkcu",
+      "status": "ok"
+    },
+    {
+      "name": "test_real_process_crash_after_commit_keeps_new_key",
+      "id": "__main__.TestProcessLockingAndCrashRecovery.test_real_process_crash_after_commit_keeps_new_key",
+      "status": "ok"
+    },
+    {
+      "name": "test_real_process_crash_after_replace_recovers",
+      "id": "__main__.TestProcessLockingAndCrashRecovery.test_real_process_crash_after_replace_recovers",
+      "status": "ok"
+    },
+    {
+      "name": "test_real_process_crash_after_temp_ready_cleans_temp_on_recovery",
+      "id": "__main__.TestProcessLockingAndCrashRecovery.test_real_process_crash_after_temp_ready_cleans_temp_on_recovery",
+      "status": "ok"
+    }
+  ],
+  "claim_scope": "TEST_ENV_ONLY",
+  "ok": true
+}

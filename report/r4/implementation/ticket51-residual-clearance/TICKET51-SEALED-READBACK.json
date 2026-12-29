@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPTicket51SealedReadback",
+  "sealed_at_utc": "2026-12-29T14:29:00Z",
+  "claim_ceiling": "PRIVATE_SELF_USE / NOT_RELEASED / CANDIDATE_HOLD / TEST_ENV_ONLY",
+  "workspace_root_label": "$CMITP_WORKSPACE",
+  "git_head_at_closeout": "5c82d2cbbf5ba197d84e5057f3ba2ddc4f1e899c",
+  "push_performed": false,
+  "working_tree_note": "Ticket51 and card34 artifacts remain uncommitted per no-push ticket boundary; manifest and seal zip pin exact bytes.",
+  "lock": {
+    "accepted_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "actual_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "match": true
+  },
+  "locked_product_files": {
+    "CMITP/scripts/cmitp.ps1": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+    "CMITP/config/models.json": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93",
+    "CMITP/config/vercel-models.json": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579",
+    "CMITP/config/deepseek-go.config.toml": "ba7c149446448380b8417bd7d1540ce7fd2b1ad0b8a43bf6ed6cede5dc38e2cb"
+  },
+  "residual_disposition": {
+    "rows": 11,
+    "counts": {
+      "過規格降照帳": 7,
+      "擱置": 2,
+      "已驗銷帳": 1,
+      "本票實作或實測結清": 1
+    },
+    "ids": [
+      "R-01",
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11"
+    ]
+  },
+  "named_item_disposition": {
+    "rows": 7,
+    "counts": {
+      "已驗銷帳": 2,
+      "擱置": 2,
+      "本票實作或實測結清": 3
+    },
+    "ids": [
+      "T51-N01",
+      "T51-N02",
+      "T51-N03",
+      "T51-N04",
+      "T51-N05",
+      "T51-N06",
+      "T51-N07"
+    ]
+  },
+  "card34_reconciliation": {
+    "rows": 13,
+    "counts": {
+      "擱置": 3,
+      "過規格降照帳": 8,
+      "已驗銷帳": 2
+    },
+    "ids": [
+      "K34-R1",
+      "K34-R2",
+      "K34-R3",
+      "K34-R4",
+      "K34-R5",
+      "K34-R6",
+      "K34-R7",
+      "K34-R8",
+      "K34-R9",
+      "K34-R10",
+      "K34-R11",
+      "K34-R12",
+      "K34-R13"
+    ]
+  },
+  "second_seat_review": {
+    "verdict": "PASS",
+    "blocking_count": 0,
+    "r10_closure_supported": true,
+    "reviewer_provenance": {
+      "fresh_native_subagent": true,
+      "same_model_bounded": true,
+      "cross_family_independent": false,
+      "not_owner_countersign": true
+    },
+    "files": {
+      "second-seat-review.json": {
+        "sha256": "8d04b025cd45d0eb2ae0ba59cf368e2812798c9127d089bb58aaba3a681feaa6",
+        "bytes": 28411
+      },
+      "second-seat-review.md": {
+        "sha256": "692e0d1239e6c28cda8f96f637ab26e35bfd1add563fb2a5fd70367fced0c548",
+        "bytes": 7358
+      }
+    },
+    "reviewed_manifest_sha256": "b8b294f80e31188ec6badbe2ea4939c5ec36cfd8030e8f90419100eb21a3182a",
+    "non_blocking_count": 7,
+    "post_review_manifest_rebuilt": true,
+    "post_review_note": "Review verdict PASS/0 blocking; manifest was rebuilt after review to include both review files, then sealed."
+  },
+  "secret_scan": {
+    "ok": true,
+    "scanned_files": 599,
+    "pattern_hits": 0,
+    "active_pii_hits": 0,
+    "real_key_files_opened": false,
+    "exact_credential_hit_scan": "NOT_RUN_BY_TICKET_HARD_CONSTRAINT (no real KEY read)"
+  },
+  "acceptance_selfcheck": {
+    "all_ok": true,
+    "checks": {
+      "residual_source_11": true,
+      "disposition_11_complete": true,
+      "disposition_ids_match": true,
+      "deferrals_have_trigger_date_owner": true,
+      "named_items_complete": true,
+      "card34_rows_13": true,
+      "source_audit_counts": true,
+      "aes_ckrs_calls": true,
+      "rollback_isolated": true,
+      "stage5_acceptance": true,
+      "standing_gate_readonly": true,
+      "card34_seal": true,
+      "root_docs_sync": true,
+      "secret_scan_ok": true,
+      "second_seat_pass": true,
+      "lock_sha_unchanged": true
+    }
+  },
+  "root_docs": {
+    "README.md": {
+      "sha256": "221ebadbab268c46ea344ba753b904b415ab79564170cdea0daa6f34dc892365",
+      "bytes": 8131
+    },
+    "HANDOFF.md": {
+      "sha256": "a8833da22aa3a4495f3bb304fa224d56c12d21d1493d0b3da408702c9a5585f9",
+      "bytes": 24330
+    },
+    "CLOSEOUT.md": {
+      "sha256": "5ac81d492c182c7bf02386112c8eeb3b2bd1712274fd5c2221fab7b1ff203a39",
+      "bytes": 21785
+    }
+  },
+  "release_manifest": {
+    "path": "RELEASE-MANIFEST.json",
+    "sha256": "1a2a0a73aa8d2fdb88a693249d2b713e2f05aa36d71670702dbe16a669ab552d",
+    "bytes": 121528,
+    "verify": {
+      "ok": true,
+      "manifest_sha256": "1a2a0a73aa8d2fdb88a693249d2b713e2f05aa36d71670702dbe16a669ab552d",
+      "declared_files": 576,
+      "current_files": 576,
+      "missing": [],
+      "unlisted": [],
+      "hash_mismatch": [],
+      "bytes_mismatch": []
+    }
+  },
+  "seal_zip": {
+    "path": "scratch/ticket51-seal/ticket51-residual-clearance-seal.zip",
+    "sha256": "1da1780b57d597f64f532438603d4f1d20471f6bb632c2de39f9a81ec78964bb",
+    "bytes": 133902,
+    "entry_count": 31,
+    "readback_ok": true,
+    "errors": [],
+    "entries": [
+      {
+        "path": "CLOSEOUT.md",
+        "bytes": 21785,
+        "sha256": "5ac81d492c182c7bf02386112c8eeb3b2bd1712274fd5c2221fab7b1ff203a39",
+        "match": true
+      },
+      {
+        "path": "HANDOFF.md",
+        "bytes": 24330,
+        "sha256": "a8833da22aa3a4495f3bb304fa224d56c12d21d1493d0b3da408702c9a5585f9",
+        "match": true
+      },
+      {
+        "path": "README.md",
+        "bytes": 8131,
+        "sha256": "221ebadbab268c46ea344ba753b904b415ab79564170cdea0daa6f34dc892365",
+        "match": true
+      },
+      {
+        "path": "RELEASE-MANIFEST.json",
+        "bytes": 121528,
+        "sha256": "1a2a0a73aa8d2fdb88a693249d2b713e2f05aa36d71670702dbe16a669ab552d",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/CARD34-RECONCILIATION.tsv",
+        "bytes": 3137,
+        "sha256": "2e6b9f5b43de27f914bbcaa1d5214b6366e65b08f143b473506b250625abc019",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/GOAL.md",
+        "bytes": 1878,
+        "sha256": "72b67fd08bb8c81bb643304799d237c6c1818eeefe5f1e93e872e859e8c648b5",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/LOOP-LOG.md",
+        "bytes": 1642,
+        "sha256": "88213ae491be7019f28609b2b15024b696ae33c35e18d5c90a8eb9628d77e4c8",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/NAMED-ITEM-DISPOSITION.tsv",
+        "bytes": 3688,
+        "sha256": "dd643602f16fe44cfd7e1f21daa7507ad55457a2fa02cd5606c1a9d859d9ce14",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/NINE-DIM.md",
+        "bytes": 9286,
+        "sha256": "470a3c22bcdc5133b5b6db831641addff3febc49fdb2c367856ec57e3919a081",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/PLAN.md",
+        "bytes": 2851,
+        "sha256": "4bb45db475c619dcc0b245fe70142d24ff2246e014d5d1ff2ab9736622004587",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/RESIDUAL-DISPOSITION.tsv",
+        "bytes": 7194,
+        "sha256": "bd202e49601a88c003ec35938456cfc622f19bbc7ed0404c54a2aded8bf9762c",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/SOURCE-RECONCILIATION.md",
+        "bytes": 2541,
+        "sha256": "cebef7fa5d9197ed380883f035e260835cdeed3cbaa80b16a446789d1f7b74dd",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/SOURCE-RECONCILIATION.tsv",
+        "bytes": 7457,
+        "sha256": "1ee00eaf09b1e08b67c2586173db0f434663c1b57156ac32762e208569eebd64",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/TASK-LIST.md",
+        "bytes": 1922,
+        "sha256": "bff16b2097e2654c8ff0e45dcae464758e872157e7de3ab03d1c9a3d0cb259bf",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/TASKS.tsv",
+        "bytes": 3510,
+        "sha256": "807de010b4975b4502c87d66df6c949e390b9e0146a71cd3f3f722d8c8be350c",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/closeout-report.md",
+        "bytes": 12425,
+        "sha256": "517eea0611b0adbe774a8d41bb175aea0750070fa7a172cf4c5264ffa4fe5bae",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/acceptance-selfcheck.json",
+        "bytes": 2148,
+        "sha256": "ca0dc7892690485ef79b5d69ea9445d6b00d5a7648ccf457eceaaa0ea71b6711",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/aes-ckrs-dual-entry-call.json",
+        "bytes": 24694,
+        "sha256": "781db5f1d198d229941d82059f5ce3dde46780811843e6846c1665cb6b4cbe27",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/card34-seal-readback.json",
+        "bytes": 2026,
+        "sha256": "a3519436c0362e5e5143457a17a074d7aa9ef868a7d996ace6750ce7b93759a4",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/hermes-rollback-isolated.json",
+        "bytes": 17786,
+        "sha256": "9e1b4d69afcaea36a00c16b88fe128afad6e40f3bf42654157d2d3d04462b496",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/hermes-rollback-isolated.stderr.raw.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/hermes-rollback-isolated.stdout.raw.json",
+        "bytes": 2262,
+        "sha256": "ea30aab8feb6d5346d71d5532beaed68440e6760af3d164c1790b3e606d329c3",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/repair-log.json",
+        "bytes": 1429,
+        "sha256": "4912dc7549ede2bbba5abbab8816a01d07852a2620de05890878d84dfa627433",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/root-docs-sync.json",
+        "bytes": 1973,
+        "sha256": "4d69688ef4636222c78b9347fad8d593a5fa9ed925564c6e0c5710ab97f72d09",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/secret-pii-scan.json",
+        "bytes": 1650,
+        "sha256": "19b67cbf2ccaf0487b0c3d8c27e7e1f840a17425f4ea494d19293ddccfb02874",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/source-audit.json",
+        "bytes": 32587,
+        "sha256": "5f34f2da70d032bd529f70e1e79ab9d9df5359cd3509602ab01aa8edbeaacc99",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/stage5-cognitive-acceptance.json",
+        "bytes": 3243,
+        "sha256": "26be57029d680de3dc16f35ca22442643285ceb0fbc0a8c7e0081f297733f7dd",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/standing-gate-readonly.json",
+        "bytes": 3199,
+        "sha256": "1370049ea743619ee69eecc95167ea0a1f9f170f64e0d0de6a0e2d0b320cbcee",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/evidence/toolchain-receipt.json",
+        "bytes": 6764,
+        "sha256": "bfe7a827ca65c299553c62875be8407250f12f95f613f00e53a74988585f305d",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/review/second-seat-review.json",
+        "bytes": 28411,
+        "sha256": "8d04b025cd45d0eb2ae0ba59cf368e2812798c9127d089bb58aaba3a681feaa6",
+        "match": true
+      },
+      {
+        "path": "report/r4/implementation/ticket51-residual-clearance/review/second-seat-review.md",
+        "bytes": 7358,
+        "sha256": "692e0d1239e6c28cda8f96f637ab26e35bfd1add563fb2a5fd70367fced0c548",
+        "match": true
+      }
+    ]
+  },
+  "constraints": {
+    "true_key_test_performed": false,
+    "real_key_values_read": false,
+    "push_performed": false,
+    "standing_tick_or_apply_run": false,
+    "interrupted_owner_session": false,
+    "created_router_or_proxy": false
+  },
+  "ok": true
+}

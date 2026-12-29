@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "plan_id": "P-CMITP-KEYSW-1",
+  "plan_version": 1,
+  "goal_id": "G-CMITP-KEYSW-20261229",
+  "topological_order": [
+    "K34-P0",
+    "K34-01",
+    "K34-02",
+    "K34-03",
+    "K34-04",
+    "K34-05",
+    "K34-06",
+    "K34-06B",
+    "K34-07"
+  ],
+  "task_count": 9,
+  "lane_count": 2,
+  "lanes": [
+    "L1",
+    "L2"
+  ],
+  "independent_slices": 1,
+  "leaf_slices": [],
+  "warnings": []
+}

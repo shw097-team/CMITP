@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-STAGE5-COGNITIVE-ACCEPTANCE",
+  "captured_at_utc": "2026-12-29T13:57:44Z",
+  "definition_anchor": {
+    "file": "report/r4/implementation/ab-ticket/activation/ACTIVATION-REPORT.md",
+    "line": 48,
+    "quote": "Stage-5 兩入口行為一致性最終認知驗收"
+  },
+  "receipts": {
+    "desktop_probes": {
+      "path": "report/r4/implementation/evidence/capability-probes.json",
+      "sha256": "8abd386f726bed4c32a8084944fb2e8dc186b0184b0649d9ead019ef07dcc7bb"
+    },
+    "hermes_stage5_rerun": {
+      "path": "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/stage5-hermes-rerun.json",
+      "sha256": "161a7109b5feb2c94a854d71ff8ccc9edaba34d0ff0bbeacedec2227f2be4972"
+    },
+    "hermes_stage5_initial": {
+      "path": "report/r4/implementation/ab-ticket/activation/STAGE5-HERMES-RESULTS.json",
+      "sha256": "4b187f9109b54dfa5a911f810ac3a91e35db54486f433cf69d8a2f4e9ff29753"
+    },
+    "watchdog_status": {
+      "path": "report/r4/implementation/ab-ticket/activation/WATCHDOG-STATUS.json",
+      "sha256": "0e9fd9c60a9ed928ef90ccf44a8e3b627b7c8fce8d27ccc45cec39faae0d0bc1"
+    },
+    "completion_checklist": {
+      "path": "report/r4/implementation/ab-ticket/activation/credential-fix/COMPLETION-CHECKLIST.md",
+      "sha256": "d81f5cc6cd6f0b42628de51f6048639f22a6fb1335488aa9ec5b2f67d67d301a"
+    },
+    "activation_report": {
+      "path": "report/r4/implementation/ab-ticket/activation/ACTIVATION-REPORT.md",
+      "sha256": "98ae251b42915d0e117f7825ca309250ea54a0dbaa234329ff3a0af6470cdcc6"
+    }
+  },
+  "desktop_four": {
+    "parallel_tool_calls": true,
+    "code_mode": true,
+    "native_subagents": true,
+    "context_compaction_resume": true
+  },
+  "hermes_four": {
+    "parallel_tool_calls": true,
+    "code_mode": true,
+    "native_subagents": true,
+    "context_compaction_resume": true
+  },
+  "consistency_vs_desktop": {
+    "parallel_tool_calls": true,
+    "code_mode": true,
+    "native_subagents": true,
+    "context_compaction_resume": true
+  },
+  "hermes_all_four_pass": true,
+  "hermes_sandbox_marker_unchanged": true,
+  "initial_stage5_status": {
+    "stage5_behavior_pass": false,
+    "cognitive_acceptance": "PENDING_CONTINUATION",
+    "result": "DEGRADED_OR_FAIL",
+    "superseded_by": "credential-fix/evidence/stage5-hermes-rerun.json (read-only sandbox initial failure; rerun with correct sandbox state + windows.sandbox=elevated passed 4/4)"
+  },
+  "watchdog": {
+    "result": "CLOSURE_OK_PENDING_COGNITIVE",
+    "cognitive_acceptance": "PENDING_CONTINUATION",
+    "dual_host_doctor": {
+      "desktop_ok": true,
+      "hermes_ok": true
+    }
+  },
+  "verdict": "PASS_BY_RECEIPT_REVIEW",
+  "new_execution_performed": false,
+  "basis": "Per ticket instruction, existing receipts are sufficient for private-use residual clearance; no enterprise/paid re-run required.",
+  "not_claimed": [
+    "new Native E2E",
+    "A/B gain",
+    "product release",
+    "formal J5 or host attestation"
+  ],
+  "assertions": {
+    "desktop_four_pass": true,
+    "hermes_four_pass": true,
+    "dual_host_consistency_pass": true,
+    "initial_degraded_superseded": true
+  }
+}

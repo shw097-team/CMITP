@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-ACCEPTANCE-SELFCHECK",
+  "captured_at_utc": "2026-12-29T14:28:02Z",
+  "lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+  "accepted_lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+  "checks": {
+    "residual_source_11": true,
+    "disposition_11_complete": true,
+    "disposition_ids_match": true,
+    "deferrals_have_trigger_date_owner": true,
+    "named_items_complete": true,
+    "card34_rows_13": true,
+    "source_audit_counts": true,
+    "aes_ckrs_calls": true,
+    "rollback_isolated": true,
+    "stage5_acceptance": true,
+    "standing_gate_readonly": true,
+    "card34_seal": true,
+    "root_docs_sync": true,
+    "secret_scan_ok": true,
+    "second_seat_pass": true,
+    "lock_sha_unchanged": true
+  },
+  "all_ok": true,
+  "evidence_files": {
+    "aes-ckrs-dual-entry-call.json": "781db5f1d198d229941d82059f5ce3dde46780811843e6846c1665cb6b4cbe27",
+    "card34-seal-readback.json": "a3519436c0362e5e5143457a17a074d7aa9ef868a7d996ace6750ce7b93759a4",
+    "hermes-rollback-isolated.json": "9e1b4d69afcaea36a00c16b88fe128afad6e40f3bf42654157d2d3d04462b496",
+    "hermes-rollback-isolated.stdout.raw.json": "ea30aab8feb6d5346d71d5532beaed68440e6760af3d164c1790b3e606d329c3",
+    "repair-log.json": "4912dc7549ede2bbba5abbab8816a01d07852a2620de05890878d84dfa627433",
+    "root-docs-sync.json": "4d69688ef4636222c78b9347fad8d593a5fa9ed925564c6e0c5710ab97f72d09",
+    "source-audit.json": "5f34f2da70d032bd529f70e1e79ab9d9df5359cd3509602ab01aa8edbeaacc99",
+    "stage5-cognitive-acceptance.json": "26be57029d680de3dc16f35ca22442643285ceb0fbc0a8c7e0081f297733f7dd",
+    "standing-gate-readonly.json": "1370049ea743619ee69eecc95167ea0a1f9f170f64e0d0de6a0e2d0b320cbcee",
+    "toolchain-receipt.json": "bfe7a827ca65c299553c62875be8407250f12f95f613f00e53a74988585f305d"
+  },
+  "review_files": {
+    "second-seat-review.json": "8d04b025cd45d0eb2ae0ba59cf368e2812798c9127d089bb58aaba3a681feaa6",
+    "second-seat-review.md": "692e0d1239e6c28cda8f96f637ab26e35bfd1add563fb2a5fd70367fced0c548"
+  }
+}

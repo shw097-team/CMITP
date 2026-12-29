@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_CANARY_TASK_RECEIPT",
+  "task_id": "T58-CANARY-V2",
+  "session_id": "t58-V2-review",
+  "task_class": "review",
+  "expected_provider": "vercel-token-pass",
+  "routed_provider": "vercel-token-pass",
+  "routing_reason": "CANARY_LANE_TO_VERCEL",
+  "routing_lane": "review",
+  "routing_confidence": 1.0,
+  "content_signal_shadow": {
+    "shadow_only": true,
+    "predicted_lane": "review",
+    "confidence": 1.0,
+    "scores": {
+      "review": 2,
+      "research": 0,
+      "document": 0,
+      "repair": 0,
+      "patch": 0,
+      "construction": 0
+    }
+  },
+  "launch_rc": 0,
+  "timed_out": false,
+  "elapsed_s": 10.5,
+  "envelope_ok": true,
+  "provider_observed": "vercel-token-pass",
+  "request_count": 3,
+  "last_usage": {
+    "input_tokens": 7278,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6,
+    "reasoning_output_tokens": 1,
+    "total_tokens": 7284
+  },
+  "final_text": "REVIEW-DONE",
+  "verification": {
+    "passed": true,
+    "reasons": [],
+    "output_present": true
+  },
+  "passed": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

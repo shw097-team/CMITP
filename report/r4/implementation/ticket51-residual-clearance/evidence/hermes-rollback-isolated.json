@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "kind": "CMITP-T51-HERMES-ROLLBACK-ISOLATED",
+  "ticket": "ticket51",
+  "subagent": "B",
+  "captured_at_utc": "2026-12-29T14:00:52.424Z",
+  "scope": "ISOLATED_BYTE_COPY_ONLY",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "not_claimed": "NOT_REAL_HOST_ROLLBACK",
+  "pre_state_captured_at_utc": "2026-12-29T13:58:27.996Z",
+  "post_state_captured_at_utc": "2026-12-29T13:59:30.554Z",
+  "real_inputs_sha256": {
+    "hermes_config": {
+      "path_placeholder": "<USER_HOME>/AppData/Local/hermes/profiles/aes-u5168-u68e7/codex-home/config.toml",
+      "before_sha256": "a7a768e5108e5ccc34feb468ed227b3d4445cec423edcdeaa16b04d69cdfebdb",
+      "after_sha256": "a7a768e5108e5ccc34feb468ed227b3d4445cec423edcdeaa16b04d69cdfebdb",
+      "sha256_equal": true
+    },
+    "hermes_state_current": {
+      "path_placeholder": "<USER_HOME>/AppData/Local/CMITP/state/hermes/current.json",
+      "before_sha256": "3f4842b5c2bf960e4d9dec03ea4a2b52b9cb98062c2add6b5abce248dd47d78a",
+      "after_sha256": "3f4842b5c2bf960e4d9dec03ea4a2b52b9cb98062c2add6b5abce248dd47d78a",
+      "sha256_equal": true
+    },
+    "hermes_state_lkg": {
+      "path_placeholder": "<USER_HOME>/AppData/Local/CMITP/state/hermes/lkg.json",
+      "before_sha256": "f6d99016c7b381990858d769f67da8b29fc718d8a170a345fde62aa24c6f1fe8",
+      "after_sha256": "f6d99016c7b381990858d769f67da8b29fc718d8a170a345fde62aa24c6f1fe8",
+      "sha256_equal": true
+    },
+    "product_lock": {
+      "path_placeholder": "<WORKSPACE_ROOT>/CMITP/cmitp.lock.json",
+      "before_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+      "after_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+      "sha256_equal": true
+    },
+    "cmitp_script": {
+      "path_placeholder": "<WORKSPACE_ROOT>/CMITP/scripts/cmitp.ps1",
+      "before_sha256": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+      "after_sha256": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+      "sha256_equal": true
+    }
+  },
+  "isolated_paths_label": "scratch/ticket51-rollback-isolated [HERMES_HOME=scratch/ticket51-rollback-isolated/hermes-home; CMITP_HERMES_CODEX_HOME=scratch/ticket51-rollback-isolated/hermes-home/codex-home; CMITP_STATE_ROOT=scratch/ticket51-rollback-isolated/state]",
+  "isolated_paths": {
+    "workspace_root_placeholder": "<WORKSPACE_ROOT>",
+    "scratch_root": "scratch/ticket51-rollback-isolated",
+    "hermes_home": "scratch/ticket51-rollback-isolated/hermes-home",
+    "codex_home": "scratch/ticket51-rollback-isolated/hermes-home/codex-home",
+    "state_root": "scratch/ticket51-rollback-isolated/state",
+    "state_host_dir": "scratch/ticket51-rollback-isolated/state/state/hermes",
+    "receipts_dir": "scratch/ticket51-rollback-isolated/state/receipts/hermes",
+    "backups_dir": "scratch/ticket51-rollback-isolated/state/backups",
+    "isolated_config": "scratch/ticket51-rollback-isolated/hermes-home/codex-home/config.toml",
+    "isolated_current": "scratch/ticket51-rollback-isolated/state/state/hermes/current.json",
+    "isolated_lkg": "scratch/ticket51-rollback-isolated/state/state/hermes/lkg.json"
+  },
+  "isolated_fixture": {
+    "byte_copy_inputs": [
+      "real hermes config.toml -> isolated codex-home/config.toml",
+      "real state current.json -> isolated state/state/hermes/current.json",
+      "real state lkg.json -> isolated state/state/hermes/lkg.json"
+    ],
+    "byte_copy_sha256": {
+      "isolated_config_pre_rollback": "a7a768e5108e5ccc34feb468ed227b3d4445cec423edcdeaa16b04d69cdfebdb",
+      "isolated_lkg_pre_rollback": "f6d99016c7b381990858d769f67da8b29fc718d8a170a345fde62aa24c6f1fe8",
+      "isolated_current_pre_rollback_after_path_rewrite": "f04736130c1e684365be7bdae37a9d526ead17fa04f173ef125595756ea6f9f5"
+    },
+    "only_mutated_fields_in_copy": [
+      "current.json:codex_home",
+      "current.json:config_path"
+    ],
+    "lkg_catalog_path_mutated": false,
+    "lkg_catalog_path_target_placeholder": "<WORKSPACE_ROOT>/CMITP/config/models.json",
+    "recorded_config_path_equals_binding_config_path": true
+  },
+  "command": {
+    "host_executable": "pwsh.exe",
+    "argv": [
+      "<POWERSHELL>",
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "<WORKSPACE_ROOT>/CMITP/scripts/cmitp.ps1",
+      "rollback",
+      "--host",
+      "hermes",
+      "--to-lkg",
+      "--json"
+    ],
+    "working_directory": "<WORKSPACE_ROOT>",
+    "env_present": {
+      "CMITP_STATE_ROOT": true,
+      "HERMES_HOME": true,
+      "CMITP_HERMES_CODEX_HOME": true,
+      "CMITP_QUIESCE_ACK": true
+    },
+    "credential_env_absent_in_child": true,
+    "sensitive_env_removed_count": 2,
+    "quiesce_ack_note": "CMITP_QUIESCE_ACK=1 is accepted by cmitp.ps1 only with an explicit non-default CMITP_STATE_ROOT; this is an isolated test attestation and NOT real-host quiescence proof.",
+    "started_at_utc": "2026-12-29T13:59:09.277Z",
+    "finished_at_utc": "2026-12-29T13:59:13.311Z",
+    "duration_ms": 4013.0,
+    "timed_out": false,
+    "standing_tick_or_apply_invoked": false
+  },
+  "command_result": {
+    "exit_code": 0,
+    "envelope": {
+      "schema_version": 1,
+      "kind": "CMITPCLIEnvelope",
+      "ok": true,
+      "command": "rollback",
+      "host": "hermes",
+      "subject_ref": "CMITP:v0.1.0/tree:4b44cae1c4a74638",
+      "receipt_path": "$WORKSPACE\\scratch\\ticket51-rollback-isolated\\state\\receipts\\hermes\\rollback-receipt.json",
+      "data": {
+        "no_op": false,
+        "writes_performed": true,
+        "host": "hermes",
+        "config_path": "$WORKSPACE\\scratch\\ticket51-rollback-isolated\\hermes-home\\codex-home\\config.toml",
+        "restored_config_sha256": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+        "managed_block_present": false,
+        "preserved_surface_digest": "73e2fd2f627d67e6082a3bc7bfbc51ec7aa3b2c3ca34acae0a1ae29334ac7d6f",
+        "baseline_preserved_surface_digest": "73e2fd2f627d67e6082a3bc7bfbc51ec7aa3b2c3ca34acae0a1ae29334ac7d6f",
+        "external_non_managed_changes_preserved": true,
+        "legacy_provider_blocks_preserved": true,
+        "lkg_restored": true,
+        "observed_non_target_hosts": {},
+        "receipt": {
+          "schema_version": 2,
+          "kind": "CMITPRollbackReceipt",
+          "subject_ref": "CMITP:v0.1.0/tree:4b44cae1c4a74638",
+          "candidate_sha256": "4b44cae1c4a74638df18645c3c6b30816917e3662f034fd80d43fc72b3908183",
+          "run_id": "e1234da421c64e6f",
+          "captured_at": "2026-12-29T13:59:13.22903Z",
+          "phase/stage": "S2",
+          "actor": "controller",
+          "producer": "cmitp.ps1 rollback",
+          "environment_ref": "host=hermes;version=codex-cli 0.180.0;codex_home=$WORKSPACE\\scratch\\ticket51-rollback-isolated\\hermes-home\\codex-home",
+          "tool_version": "cmitp 0.1.0; powershell 7.7.0; codex codex-cli 0.180.0",
+          "oracle_id": "ORACLE-R4-TRANSACTION",
+          "test_id": "rollback-to-lkg",
+          "command_or_operation": "rollback(--to-lkg)",
+          "input_digest": "a7a768e5108e5ccc34feb468ed227b3d4445cec423edcdeaa16b04d69cdfebdb",
+          "output_digest": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+          "observed_at": "2026-12-29T13:59:13.233029Z",
+          "exit_code": 0,
+          "result": "PASS",
+          "raw_evidence": "state/hermes/journal-e1234da421c64e6f.json",
+          "error_class": "",
+          "claims": "TEST_ENV_ONLY"
+        }
+      },
+      "warnings": [],
+      "errors": []
+    },
+    "stdout_raw": {
+      "path": "hermes-rollback-isolated.stdout.raw.json",
+      "bytes": 2262,
+      "sha256": "ea30aab8feb6d5346d71d5532beaed68440e6760af3d164c1790b3e606d329c3"
+    },
+    "stderr_raw": {
+      "path": "hermes-rollback-isolated.stderr.raw.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "isolated_result": {
+    "isolated_config_file_sha256_post": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+    "isolated_lkg_file_sha256_post": "f6d99016c7b381990858d769f67da8b29fc718d8a170a345fde62aa24c6f1fe8",
+    "isolated_current_post_sha256": "25133e8fb33afbe3b7d4f12152678add65bd06dc187b517f308bcf2e63908585",
+    "isolated_current_installed": false,
+    "isolated_current_rolled_back_at": "2026-12-29T13:59:13.18272Z",
+    "isolated_current_rolled_back_config_sha256": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+    "receipt_file_sha256": "617d52d1a52aefe6eba6c06e778dec97d0a322c9c54e42de0f032d00a04d16a0",
+    "journal_name": "journal-e1234da421c64e6f.json",
+    "journal_sha256": "ded08c6894f6372e042fc774c3d014e1df6cee81df7057a16ade9f7223ce588f",
+    "journal_phase": "ROLLBACK_COMMITTED",
+    "journal_readback_sha256": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+    "raw_config_backup_stored": false,
+    "secret_values_recorded": false,
+    "backups_dir_file_count": 0
+  },
+  "assertions": {
+    "all_pass": true,
+    "exit_code_zero": true,
+    "command_timed_out_false": true,
+    "envelope_ok_true": true,
+    "envelope_command_rollback": true,
+    "envelope_host_hermes": true,
+    "envelope_errors_empty": true,
+    "envelope_warnings_empty": true,
+    "data_lkg_restored_true": true,
+    "managed_block_present_false": true,
+    "restored_config_sha256_expected": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+    "restored_config_sha256_actual": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+    "restored_config_sha256_matches_lkg_original_sha256": true,
+    "isolated_config_file_sha256_post": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+    "isolated_config_file_matches_restored_hash": true,
+    "preserved_surface_digest_expected": "73e2fd2f627d67e6082a3bc7bfbc51ec7aa3b2c3ca34acae0a1ae29334ac7d6f",
+    "preserved_surface_digest_actual": "73e2fd2f627d67e6082a3bc7bfbc51ec7aa3b2c3ca34acae0a1ae29334ac7d6f",
+    "baseline_preserved_surface_digest_actual": "73e2fd2f627d67e6082a3bc7bfbc51ec7aa3b2c3ca34acae0a1ae29334ac7d6f",
+    "preserved_surface_digest_matches_baseline": true,
+    "isolated_current_installed_false": true,
+    "isolated_current_rolled_back_config_sha256": "fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d",
+    "isolated_current_rolled_back_config_sha256_matches_restored": true,
+    "recorded_config_path_equals_binding_config_path": true,
+    "receipt_result_pass": true,
+    "journal_phase_rollback_committed": true,
+    "journal_readback_sha256_matches_restored": true,
+    "raw_config_backup_not_stored": true,
+    "backups_directory_empty": true,
+    "secret_values_recorded_false": true,
+    "credential_env_absent_in_child": true,
+    "raw_capture_secret_pattern_hits_zero": true,
+    "real_host_unchanged_all": true
+  },
+  "real_host_unchanged": {
+    "all_unchanged": true,
+    "named_inputs_sha256_equal": true,
+    "files": {
+      "before": {
+        "hermes_config": {
+          "sha256": "a7a768e5108e5ccc34feb468ed227b3d4445cec423edcdeaa16b04d69cdfebdb",
+          "size_bytes": 781,
+          "mtime_utc": "2026-12-27T01:41:52.8964472Z"
+        },
+        "hermes_state_current": {
+          "sha256": "3f4842b5c2bf960e4d9dec03ea4a2b52b9cb98062c2add6b5abce248dd47d78a",
+          "size_bytes": 3182,
+          "mtime_utc": "2026-12-27T01:41:52.9394308Z"
+        },
+        "hermes_state_lkg": {
+          "sha256": "f6d99016c7b381990858d769f67da8b29fc718d8a170a345fde62aa24c6f1fe8",
+          "size_bytes": 1067,
+          "mtime_utc": "2026-12-27T01:41:52.9414261Z"
+        },
+        "product_lock": {
+          "sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+          "size_bytes": 16652,
+          "mtime_utc": "2026-12-29T05:43:44.2171866Z"
+        },
+        "cmitp_script": {
+          "sha256": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+          "size_bytes": 202232,
+          "mtime_utc": "2026-12-29T05:36:10.5423576Z"
+        }
+      },
+      "after": {
+        "hermes_config": {
+          "sha256": "a7a768e5108e5ccc34feb468ed227b3d4445cec423edcdeaa16b04d69cdfebdb",
+          "size_bytes": 781,
+          "mtime_utc": "2026-12-27T01:41:52.8964472Z"
+        },
+        "hermes_state_current": {
+          "sha256": "3f4842b5c2bf960e4d9dec03ea4a2b52b9cb98062c2add6b5abce248dd47d78a",
+          "size_bytes": 3182,
+          "mtime_utc": "2026-12-27T01:41:52.9394308Z"
+        },
+        "hermes_state_lkg": {
+          "sha256": "f6d99016c7b381990858d769f67da8b29fc718d8a170a345fde62aa24c6f1fe8",
+          "size_bytes": 1067,
+          "mtime_utc": "2026-12-27T01:41:52.9414261Z"
+        },
+        "product_lock": {
+          "sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+          "size_bytes": 16652,
+          "mtime_utc": "2026-12-29T05:43:44.2171866Z"
+        },
+        "cmitp_script": {
+          "sha256": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+          "size_bytes": 202232,
+          "mtime_utc": "2026-12-29T05:36:10.5423576Z"
+        }
+      }
+    },
+    "directory_metadata": {
+      "before": {
+        "hermes_codex_home": {
+          "exists": true,
+          "entry_count": 8631,
+          "metadata_fingerprint_sha256": "9234586e53c438d6819a459ec1c5f6617f1737ba703279cb640c228479f2a522"
+        },
+        "hermes_state_dir": {
+          "exists": true,
+          "entry_count": 17,
+          "metadata_fingerprint_sha256": "dcc800184285d913656ba7f3965a5e170b7b1ff0863cdc51aa25d420aec34272"
+        },
+        "hermes_receipts_dir": {
+          "exists": true,
+          "entry_count": 28,
+          "metadata_fingerprint_sha256": "99402cd3c1f1523000e68721c8bcbcf86ef2ce8f279453f682f1ca5067b3df2c"
+        }
+      },
+      "after": {
+        "hermes_codex_home": {
+          "exists": true,
+          "entry_count": 8631,
+          "metadata_fingerprint_sha256": "9234586e53c438d6819a459ec1c5f6617f1737ba703279cb640c228479f2a522"
+        },
+        "hermes_state_dir": {
+          "exists": true,
+          "entry_count": 17,
+          "metadata_fingerprint_sha256": "dcc800184285d913656ba7f3965a5e170b7b1ff0863cdc51aa25d420aec34272"
+        },
+        "hermes_receipts_dir": {
+          "exists": true,
+          "entry_count": 28,
+          "metadata_fingerprint_sha256": "99402cd3c1f1523000e68721c8bcbcf86ef2ce8f279453f682f1ca5067b3df2c"
+        }
+      }
+    },
+    "checks": {
+      "files": {
+        "hermes_config": {
+          "sha256_equal": true,
+          "size_equal": true,
+          "mtime_utc_equal": true,
+          "unchanged": true
+        },
+        "hermes_state_current": {
+          "sha256_equal": true,
+          "size_equal": true,
+          "mtime_utc_equal": true,
+          "unchanged": true
+        },
+        "hermes_state_lkg": {
+          "sha256_equal": true,
+          "size_equal": true,
+          "mtime_utc_equal": true,
+          "unchanged": true
+        },
+        "product_lock": {
+          "sha256_equal": true,
+          "size_equal": true,
+          "mtime_utc_equal": true,
+          "unchanged": true
+        },
+        "cmitp_script": {
+          "sha256_equal": true,
+          "size_equal": true,
+          "mtime_utc_equal": true,
+          "unchanged": true
+        }
+      },
+      "directories": {
+        "hermes_codex_home": {
+          "exists_equal": true,
+          "entry_count_equal": true,
+          "metadata_fingerprint_equal": true,
+          "unchanged": true
+        },
+        "hermes_state_dir": {
+          "exists_equal": true,
+          "entry_count_equal": true,
+          "metadata_fingerprint_equal": true,
+          "unchanged": true
+        },
+        "hermes_receipts_dir": {
+          "exists_equal": true,
+          "entry_count_equal": true,
+          "metadata_fingerprint_equal": true,
+          "unchanged": true
+        }
+      }
+    },
+    "mutation_observed": false
+  },
+  "blocking": [],
+  "notes": [
+    "ISOLATED_BYTE_COPY_ONLY: real Hermes config.toml, state current.json and lkg.json were byte-copied into scratch/ticket51-rollback-isolated; only isolated current.json codex_home/config_path were rewritten to the isolated codex-home; lkg catalog_path remained pointed at read-only workspace product CMITP/config/models.json.",
+    "Child PowerShell ran cmitp.ps1 rollback --host hermes --to-lkg --json with explicit isolated HERMES_HOME/CMITP_HERMES_CODEX_HOME/CMITP_STATE_ROOT and CMITP_QUIESCE_ACK=1; all credential-like environment variables were removed from the child environment before launch and none remained.",
+    "Result is TEST_ENV_ONLY evidence for a rollback controller isolated simulation; it is NOT_REAL_HOST_ROLLBACK and does not assert real-host quiescence, real Hermes rollback, route qualification, or Native E2E.",
+    "Pre/post SHA-256 of real Hermes config, real state current/lkg, product lock and controller script are identical; metadata fingerprints of real Hermes codex-home, real CMITP hermes state dir and real hermes receipts dir are identical; no real-host mutation was observed in the measured surfaces.",
+    "No real credential value is recorded in this evidence or raw captures; secret-pattern scan hits in raw captures = 0. No real KEY file was read. No standing tick/apply or push was invoked."
+  ],
+  "status": "PASS"
+}

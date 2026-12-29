@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_CANARY_TASK_RECEIPT",
+  "task_id": "T58-CANARY-V1",
+  "session_id": "t58-V1-research",
+  "task_class": "research",
+  "expected_provider": "vercel-token-pass",
+  "routed_provider": "vercel-token-pass",
+  "routing_reason": "CANARY_LANE_TO_VERCEL",
+  "routing_lane": "research",
+  "routing_confidence": 1.0,
+  "content_signal_shadow": {
+    "shadow_only": true,
+    "predicted_lane": "research",
+    "confidence": 1.0,
+    "scores": {
+      "review": 0,
+      "research": 1,
+      "document": 0,
+      "repair": 0,
+      "patch": 0,
+      "construction": 0
+    }
+  },
+  "launch_rc": 0,
+  "timed_out": false,
+  "elapsed_s": 14.6,
+  "envelope_ok": true,
+  "provider_observed": "vercel-token-pass",
+  "request_count": 3,
+  "last_usage": {
+    "input_tokens": 7162,
+    "cached_input_tokens": 7040,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6,
+    "reasoning_output_tokens": 1,
+    "total_tokens": 7168
+  },
+  "final_text": "RESEARCH-DONE",
+  "verification": {
+    "passed": true,
+    "reasons": [],
+    "output_present": true
+  },
+  "passed": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

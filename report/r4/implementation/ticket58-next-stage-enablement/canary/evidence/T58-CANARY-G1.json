@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_CANARY_TASK_RECEIPT",
+  "task_id": "T58-CANARY-G1",
+  "session_id": "t58-G1-construction",
+  "task_class": "construction",
+  "expected_provider": "opencode-go",
+  "routed_provider": "opencode-go",
+  "routing_reason": "CONSTRUCTION_OR_REPAIR_ALWAYS_GO",
+  "routing_lane": "construction",
+  "routing_confidence": 1.0,
+  "content_signal_shadow": {
+    "shadow_only": true,
+    "predicted_lane": "construction",
+    "confidence": 1.0,
+    "scores": {
+      "review": 0,
+      "research": 0,
+      "document": 0,
+      "repair": 0,
+      "patch": 0,
+      "construction": 2
+    }
+  },
+  "launch_rc": 0,
+  "timed_out": false,
+  "elapsed_s": 9.5,
+  "envelope_ok": true,
+  "provider_observed": "opencode-go",
+  "request_count": 2,
+  "last_usage": {
+    "input_tokens": 7720,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 38,
+    "reasoning_output_tokens": 33,
+    "total_tokens": 7758
+  },
+  "final_text": "BUILD-DONE",
+  "verification": {
+    "passed": true,
+    "reasons": [],
+    "output_present": true
+  },
+  "passed": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

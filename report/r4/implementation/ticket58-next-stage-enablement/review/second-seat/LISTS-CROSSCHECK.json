@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_LISTS_CROSSCHECK",
+  "reviewer": "subagent-crosscheck",
+  "same_model_bounded": true,
+  "orphan_count": 0,
+  "duplicate_count": 0,
+  "all_checks": [
+    {
+      "id": "L1_BATCH4_GATE_QUEUE",
+      "result": "PASS",
+      "detail": "來源 OWNER-TRUE-GATE-QUEUE.tsv 為 7 筆資料列，BATCH4-GATE-REQUESTS.tsv 亦 7 筆；C21-OTG-01..07 全數對齊，無缺漏或額外列。逐列比對 gate_id（對應來源 carrier_id）、stable_id、expiry、pressed 及 work_order_id/legacy_ref/severity/single_act/trigger_condition/post_expiry_consequence/petition_ready/evidence_refs 全部一致；gate_type、what_owner_decides、irreversible_point、money_credential_publish_surface、revert 7/7 非空。"
+    },
+    {
+      "id": "L2_REVERSE_GAP_18_FREEZE",
+      "result": "PASS",
+      "detail": "來源 REVERSE-GAP-REGISTER.tsv 18 筆與 REVERSE-GAP-18-FREEZE.tsv 18 筆 RGP-01..18 全數對齊，frozen_seq=1..18。baseline_ids 18/18 與原件逐字一致；orphan_flag=NO 18/18；dedup_key 18 個全部唯一（duplicate=0）；depends_on 與 REVERSE-GAP-DEPENDENCY-GRAPH.tsv 之 4 條 RGP_PREREQUISITE 邊一致，true_gate_dependency 與 3 條 TRUE_GATE_QUEUE 邊一致；per_item_acceptance 18/18 非空。"
+    },
+    {
+      "id": "L3_TRUTH_LAYER_SHA256",
+      "result": "PASS",
+      "detail": "重算 preflight/TRUTH-LAYER-BASELINE.json 全部 41 檔 sha256，並核對 bytes：41/41 一致、mismatch=0（超過 ≥8 抽樣要求）。指定 6 檔全過：genie_closeout_report (CLOSEOUT-REPORT.md)、baseline_v1_json (NINE-DIM-BASELINE-v1.json)、delta_ambp_v01 (AMBP-DELTA-v0.1.md)、reverse_gap_register (REVERSE-GAP-REGISTER.tsv)、card21_owner_true_gate_queue (OWNER-TRUE-GATE-QUEUE.tsv)、card44_interface_manifest (INTERFACE-MANIFEST.json)；另含 genie_construction_manifest、dependency_graph 等。digest_of_digests 亦與現值一致。"
+    },
+    {
+      "id": "L4_CANARY_EVIDENCE",
+      "result": "PASS",
+      "detail": "canary/evidence/T58-CANARY-*.json 共 4 件（G1、G2、V1、V2）；每件 expected_provider=routed_provider=provider_observed（G1/G2=opencode-go，V1/V2=vercel-token-pass）；passed=true 且 verification.passed=true 4/4。routing-journal.jsonl 為 4 條有效 JSONL，4 個 session 各恰 1 條，session 集合與 4 收據一致且 provider 對應一致。canary/REVERT-STATE.json mode=ALL_GO。"
+    },
+    {
+      "id": "L5_SECRET_SCAN",
+      "result": "PASS",
+      "detail": "掃描 ticket 目錄 42 個非 .pyc 檔：指定秘密前綴、Authorization Bearer 後實值、及以 key/token/secret 命名之 32+ 高熵 hex 字串皆 0 命中（sha256 欄位排除）；相鄰出現之普通字串、程式變數與文件佔位文字經人工核對非實值。"
+    },
+    {
+      "id": "L6_PYTEST_U1_CANARY",
+      "result": "PASS",
+      "detail": "evidence/pytest-u1-canary.txt 讀回 '19 passed in 0.36s'，為 19 passed，無失敗標記。"
+    }
+  ],
+  "blocking_count": 0,
+  "blocking": [],
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

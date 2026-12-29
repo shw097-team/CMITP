@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "lane_count": 3,
+  "shared_max_active_children": 3,
+  "waves": [
+    3
+  ],
+  "lane_ids": [
+    "main",
+    "L1",
+    "L2"
+  ],
+  "ckrs_full": false,
+  "worktree_isolation_verified": true,
+  "worktree_isolation_basis": "DECLARED_PLANNED_PATHS_ONLY_NOT_FILESYSTEM_ATTESTED"
+}

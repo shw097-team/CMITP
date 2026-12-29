@@ -1,0 +1,17 @@
+{
+  "captured_at_utc": "2026-12-29T15:55:00.353920+00:00",
+  "go": null,
+  "vercel": {
+    "granted": "5",
+    "remaining": "4.9361077634",
+    "total_used": null,
+    "resets_at": "2027-01-28T08:00:00.000Z",
+    "window_limit": "1",
+    "window_used": "0.0001822986",
+    "window_resets_at": "2026-12-29T20:54:21.092Z",
+    "value_recorded": false
+  },
+  "errors": [
+    "go_quota:HTTPError:HTTP Error 403: Forbidden"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCard34ToolchainReceipt",
+  "captured_at_utc": "2026-12-29T12:44:12Z",
+  "checks": [
+    {
+      "name": "git",
+      "rc": 0,
+      "out": "git version 2.53.0.windows.1",
+      "err": ""
+    },
+    {
+      "name": "powershell",
+      "rc": 0,
+      "out": "5.1.26100.10248",
+      "err": ""
+    },
+    {
+      "name": "python",
+      "rc": 0,
+      "out": "Python 3.12.16",
+      "err": ""
+    },
+    {
+      "name": "codex",
+      "rc": 0,
+      "out": "codex-cli 0.180.0",
+      "err": ""
+    },
+    {
+      "name": "aes",
+      "rc": 0,
+      "out": "{\r\n  \"ok\": true,\r\n  \"product\": \"AES\",\r\n  \"version\": \"1.1.2\",\r\n  \"ambp_revision\": \"2026.12.26-r20-ckrs-0.9.0-fullstack-promotion\",\r\n  \"profile\": \"aes-joint\",\r\n  \"python\": \"3.12.16\",\r\n  \"construction_revision\": \"2026.12.27-r23-p0-rca-closure\",\r\n  \"release_status\": \"PRIVATE_DELIVERABLE_R23_TEST_ENV_ONLY\",\r\n  \"claim_ceiling\": \"TEST_ENV_ONLY\",\r\n  \"host_authenticity_verified\": false\r\n}",
+      "err": ""
+    },
+    {
+      "name": "aes_doctor",
+      "rc": 1,
+      "out": "{\r\n  \"ok\": false,\r\n  \"checks\": {\r\n    \"profile\": {\r\n      \"ok\": true,\r\n      \"profile\": \"aes-joint\",\r\n      \"version\": \"1.1.2\"\r\n    },\r\n    \"ambp_bundle\": {\r\n      \"ok\": true,\r\n      \"bundle_digest\": \"c9447bcb4943ce7139f943f8ab351e102b9de14b12c1f692ab04662f2a8b2f30\",\r\n      \"revision\": \"2026.12.26-r20-ckrs-0.9.0-fullstack-promotion\",\r\n      \"files_verified\": 6\r\n    },\r\n    \"ckrs_live_binding\": {\r\n      \"ok\": null,\r\n      \"checked\": false,\r\n      \"status\": \"NOT_PROVIDED\",\r\n      \"note\": \"pass --ckrs-root to verify live ckrs@0.9.0 version/tree\"\r\n    },\r\n    \"v1_live_bindings\": {\r\n      \"ok\": true,\r\n      \"checked\": true,\r\n      \"status\": \"INSTALLED_CACHE_RESOLVED\",\r\n      \"ckrs_root\": \"$USER_HOME\\\\.codex\\\\plugins\\\\cache\\\\aes-fullstack-v112-20261226\\\\ckrs\\\\0.9.0\",\r\n      \"pa_root\": \"$USER_HOME\\\\.codex\\\\plugins\\\\cache\\\\aes-fullstack-v112-20261226\\\\pa-ases-blueprint-compiler\\\\0.6.1\\\\src\"\r\n    },\r\n    \"runtime_distribution\": {\r\n      \"ok\": true,\r\n      \"artifact_count\": 1,\r\n      \"errors\": []\r\n    },\r\n    \"reviewer_gate\": {\r\n      \"schema_version\": 1,\r\n      \"kind\": \"AES_REVIEWER_GATE_READINESS_CHECK\",\r\n      \"ok\": false,\r\n      \"status\": \"NOT_READY\",\r\n      \"errors\": [\r\n        \"TASK_QUERY_UNOBSERVABLE:AES-Reviewer-R1-Keygen\",\r\n        \"TASK_QUERY_UNOBSERVABLE:AES-Reviewer-R1-Review\",\r\n        \"TASK_QUERY_UNOBSERVABLE:AES-Reviewer-R2-Keygen\",\r\n        \"TASK_QUERY_UNOBSERVABLE:AES-Reviewer-R2-Review\"\r\n      ],\r\n      \"remediation\": [\r\n        \"aes bootstrap-reviewers\"\r\n      ],\r\n      \"program_root\": \"C:\\\\ProgramData\\\\AES\",\r\n      \"checks\": {\r\n        \"bootstrap_config\": {\r\n          \"ok\": true,\r\n          \"path\": \"C:\\\\ProgramData\\\\AES\\\\trust\\\\reviewers\\\\bootstrap-config.json\",\r\n          \"credential_mode\": \"Password\",\r\n          \"schema_version\": 2,\r\n          \"runtime_kind\": \"APPX_CODEX_EXE\",\r\n          \"codex_exe\": \"C:\\\\Program Files\\\\WindowsApps\\\\OpenAI.Codex_26.1218.6710.0_x64__2p2nqsd0c76g0\\\\app\\\\resources\\\\codex.exe\",\r\n          \"codex_exe_sha256\": \"35429",
+      "err": ""
+    }
+  ],
+  "ok": true,
+  "required_checks_passed": [
+    "git",
+    "powershell",
+    "python",
+    "codex",
+    "aes"
+  ],
+  "aes_doctor_nonfatal": {
+    "rc": 1,
+    "note": "AES doctor reviewer-gate readiness reports TASK_QUERY_UNOBSERVABLE under this host context; AES version and profile checks passed. Recorded as environment residual, not a product gate."
+  },
+  "claim_scope": "LOCAL_TEST_ENV_ONLY"
+}

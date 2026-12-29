@@ -1,0 +1,40 @@
+test_acl_loose_permissions_rejected (__main__.TestCoreRotation.test_acl_loose_permissions_rejected) ... ok
+test_backup_retention_and_unknown_file_untouched (__main__.TestCoreRotation.test_backup_retention_and_unknown_file_untouched) ... ok
+test_go_source_drift_fails_closed (__main__.TestCoreRotation.test_go_source_drift_fails_closed) ... ok
+test_http_timeout_and_body_too_large_rollback (__main__.TestCoreRotation.test_http_timeout_and_body_too_large_rollback) ... ok
+test_input_file_validation_and_hardlink_rejection (__main__.TestCoreRotation.test_input_file_validation_and_hardlink_rejection) ... ok
+test_invalid_inputs_fail_before_any_write (__main__.TestCoreRotation.test_invalid_inputs_fail_before_any_write) ... ok
+test_manual_rollback_only_selected_key (__main__.TestCoreRotation.test_manual_rollback_only_selected_key) ... ok
+test_minimal_session_failure_and_timeout_rollback (__main__.TestCoreRotation.test_minimal_session_failure_and_timeout_rollback) ... ok
+test_positive_go_rotation_syncs_file_and_hkcu (__main__.TestCoreRotation.test_positive_go_rotation_syncs_file_and_hkcu) ... ok
+test_positive_vercel_inference_rotation_and_secret_hygiene (__main__.TestCoreRotation.test_positive_vercel_inference_rotation_and_secret_hygiene) ... ok
+test_positive_vercel_monitor_rotation_never_inference (__main__.TestCoreRotation.test_positive_vercel_monitor_rotation_never_inference) ... ok
+test_probe_failures_rollback_all_codes (__main__.TestCoreRotation.test_probe_failures_rollback_all_codes) ... ok
+test_proxy_and_endpoint_env_overrides_do_not_affect_probe (__main__.TestCoreRotation.test_proxy_and_endpoint_env_overrides_do_not_affect_probe) ... ok
+test_rollback_no_backup (__main__.TestCoreRotation.test_rollback_no_backup) ... ok
+test_schema_failures_rollback (__main__.TestCoreRotation.test_schema_failures_rollback) ... ok
+test_store_validation_and_role_collision (__main__.TestCoreRotation.test_store_validation_and_role_collision) ... ok
+test_after_commit_raise_keeps_committed_journal_for_recovery (__main__.TestFaultInjection.test_after_commit_raise_keeps_committed_journal_for_recovery) ... ok
+test_after_probe_fault_rolls_back (__main__.TestFaultInjection.test_after_probe_fault_rolls_back) ... ok
+test_commit_cleanup_fault_keeps_committed_new_key (__main__.TestFaultInjection.test_commit_cleanup_fault_keeps_committed_new_key) ... ok
+test_exception_text_not_leaked (__main__.TestFaultInjection.test_exception_text_not_leaked) ... ok
+test_go_after_env_sync_fault_rolls_back_both_sources (__main__.TestFaultInjection.test_go_after_env_sync_fault_rolls_back_both_sources) ... ok
+test_inprocess_write_and_readback_faults_rollback (__main__.TestFaultInjection.test_inprocess_write_and_readback_faults_rollback) ... ok
+test_readback_corruption_triggers_rollback (__main__.TestFaultInjection.test_readback_corruption_triggers_rollback) ... ok
+test_rollback_failure_reports_recovery_required (__main__.TestFaultInjection.test_rollback_failure_reports_recovery_required) ... ok
+test_gui_cancel_idle_closes (__main__.TestGui.test_gui_cancel_idle_closes) ... ok
+test_gui_file_mode_passes_path_only_and_failure_statuses (__main__.TestGui.test_gui_file_mode_passes_path_only_and_failure_statuses) ... ok
+test_gui_startup_auto_recovers_pending_transaction (__main__.TestGui.test_gui_startup_auto_recovers_pending_transaction) ... ok
+test_gui_startup_recovery_failure_requires_recovery (__main__.TestGui.test_gui_startup_recovery_failure_requires_recovery) ... ok
+test_gui_widgets_masked_three_buttons_no_usage_and_paste_flow (__main__.TestGui.test_gui_widgets_masked_three_buttons_no_usage_and_paste_flow) ... ok
+test_cli_contract_and_secret_scan (__main__.TestProcessLockingAndCrashRecovery.test_cli_contract_and_secret_scan) ... ok
+test_duplicate_process_lock_returns_busy (__main__.TestProcessLockingAndCrashRecovery.test_duplicate_process_lock_returns_busy) ... ok
+test_go_real_process_crash_recovers_file_and_hkcu (__main__.TestProcessLockingAndCrashRecovery.test_go_real_process_crash_recovers_file_and_hkcu) ... ok
+test_real_process_crash_after_commit_keeps_new_key (__main__.TestProcessLockingAndCrashRecovery.test_real_process_crash_after_commit_keeps_new_key) ... ok
+test_real_process_crash_after_replace_recovers (__main__.TestProcessLockingAndCrashRecovery.test_real_process_crash_after_replace_recovers) ... ok
+test_real_process_crash_after_temp_ready_cleans_temp_on_recovery (__main__.TestProcessLockingAndCrashRecovery.test_real_process_crash_after_temp_ready_cleans_temp_on_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 27.963s
+
+OK

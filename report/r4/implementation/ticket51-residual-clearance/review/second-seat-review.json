@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-SECOND-SEAT-REVIEW",
+  "generated_at_utc": "2026-12-29T14:26:56Z",
+  "reviewer_provenance": {
+    "fresh_native_subagent": true,
+    "same_model_bounded": true,
+    "cross_family_independent": false,
+    "not_owner_countersign": true
+  },
+  "subject": "【票51】CMITP 殘餘無主核銷交付獨立審查＋R-10（VT 殘餘『final bytes fresh-context 再審』）— 範圍 report/r4/implementation/ticket51-residual-clearance/**、VT closeout/殘餘表/91 disposition、card34 closeout/seal 讀回、root README/HANDOFF/CLOSEOUT、RELEASE-MANIFEST.json、CMITP/cmitp.lock.json",
+  "reviewed_manifest_sha256": "b8b294f80e31188ec6badbe2ea4939c5ec36cfd8030e8f90419100eb21a3182a",
+  "checks": [
+    {
+      "id": "C-01",
+      "name": "原件核對：VT closeout / vt09-residual-table / implementation-disposition / vt09-ac-relabel-91 / owner-ledger / card34 原件",
+      "result": "PASS",
+      "detail": "直接讀 bytes：implementation-disposition.tsv 91 列、91 unique id；status 計數 PASS_ISO=43、PASS_AUDIT=7（合計 50 PASS）、PARTIAL_HOLD=35、NOT_RUN_HOLD=6（合計 41 HOLD）；release_pass yes=50/no=41；與 vt09-ac-relabel-91.json all_91 逐 id/status/release_pass 零不符。vt09-residual-table.tsv 表頭 6 欄＋11 列 R-01..R-11，無空欄。owner-ledger.tsv 2 筆帳（OWNER-ACCEPT-20261229-VTP、OWNER-AUTH-20261229-HOST-BINDING-R04-R05）與 owner-acceptance.json / standing-authorization.json 一致。卡34 CARD34-SEALED-READBACK.json sha256=9c870121e81bcca738601e2603762659f5c0dec5e4ebc8fb532f7b8826c00a0d（與 ticket 證據記錄一致）；card34 closeout 殘餘 K34-R1..K34-R13 共 13 列。",
+      "evidence": [
+        "report/r4/implementation/implementation-disposition.tsv",
+        "report/r4/implementation/evidence/vercel-token-pass/vt09-ac-relabel-91.json",
+        "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv",
+        "report/r4/implementation/vercel-token-pass/owner-ledger.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/evidence/source-audit.json",
+        "CARD34-SEALED-READBACK.json",
+        "report/r4/implementation/card34-key-switch/closeout-report.md"
+      ]
+    },
+    {
+      "id": "C-02",
+      "name": "R-10 原始定義錨點",
+      "result": "PASS",
+      "detail": "R-10 原始定義在 vt09-residual-table.tsv 第 11 行：『Independent fresh-context re-review of final committed bytes pending (Orca audit reviewed preliminary bytes; final repairs+evidence not re-audited)』；並在 vercel-token-pass/closeout-report.md 第 83 行重列『| R-10 | 最終位元 fresh-context 再審未做 | ...』。與 AES 治理 R-10（host attestation）分開，未混用。",
+      "evidence": [
+        "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv:11",
+        "report/r4/implementation/vercel-token-pass/closeout-report.md:83"
+      ]
+    },
+    {
+      "id": "C-03",
+      "name": "RESIDUAL-DISPOSITION.tsv 逐列 disposition",
+      "result": "PASS",
+      "detail": "11 列 R-01..R-11 全到齊、unique；disposition 僅落四類：過規格降照帳 7（R-01,02,03,07,08,09,11）、擱置 2（R-04,05）、已驗銷帳 1（R-06）、本票實作或實測結清 1（R-10）；無表外類別、無空欄。兩列擱置均有觸發（卡23 安靜窗口綁定結案／授權到期）、最遲日期 2027-01-01T23:59:59+08:00、承接者 standing-host-binding system / main。R-10 列 evidence_anchors 指向本次 review 輸出（本檔），屬前向引用。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/RESIDUAL-DISPOSITION.tsv"
+      ]
+    },
+    {
+      "id": "C-04",
+      "name": "NAMED-ITEM-DISPOSITION.tsv 6+1 點名項",
+      "result": "PASS",
+      "detail": "7 列 T51-N01..N07 全到齊：Stage5 認知驗收（已驗銷帳）、Hermes sandbox 正式寫入／seeding 產品化（擱置，觸發＋2027-01-01T23:59:59+08:00＋main/standing-host-binding）、Hermes 真機 rollback（擱置，同上）、AES/CKRS 雙入口實呼叫（本票實作或實測結清）、R-10（本票實作或實測結清）、根目錄文件 stale 同步（本票實作或實測結清）、密鑰檔 ACL 收緊（已驗銷帳，引用 VT-02 acl-evidence 19 項 owner-only、inheritance protected，已抽核）。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/NAMED-ITEM-DISPOSITION.tsv",
+        "report/r4/implementation/evidence/vercel-token-pass/acl-evidence.json"
+      ]
+    },
+    {
+      "id": "C-05",
+      "name": "CARD34-RECONCILIATION.tsv 13 列",
+      "result": "PASS",
+      "detail": "13 列 K34-R1..K34-R13 全到齊、unique、無空欄；disposition：擱置 3（R1,R2,R12，均有觸發／日期／承接者）、已驗銷帳 2（R7,R11）、過規格降照帳 8；與 card34 closeout 殘餘表 13 列逐項對得上，無漏列。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/CARD34-RECONCILIATION.tsv",
+        "report/r4/implementation/card34-key-switch/closeout-report.md:94-110"
+      ]
+    },
+    {
+      "id": "C-06",
+      "name": "無把未跑寫成 PASS；無宣稱超過私人運行版／NOT_RELEASED／CANDIDATE_HOLD",
+      "result": "PASS",
+      "detail": "逐一檢視 3 張表與 closeout：真機 rollback 真機段、Hermes [windows] 正式寫入、R-04/R-05 Desktop/Hermes 真宿主寫入、真 KEY 實測、上推發布、release/J5/Native E2E/A-B gain 均維持擱置／殘餘或明列未做；R-10 以本次 fresh-context 審查結清（仍標同模型 bounded）；R4-AC-30 與 AC-024 在 implementation-disposition.tsv 仍為 PARTIAL_HOLD / release_pass=no，未升格；lock 指紋、product release_state 未改。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/RESIDUAL-DISPOSITION.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/NAMED-ITEM-DISPOSITION.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/CARD34-RECONCILIATION.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/closeout-report.md",
+        "report/r4/implementation/implementation-disposition.tsv"
+      ]
+    },
+    {
+      "id": "C-07",
+      "name": "evidence/aes-ckrs-dual-entry-call.json 實測收據",
+      "result": "PASS",
+      "detail": "4 入口（desktop_aes/desktop_ckrs/hermes_aes/hermes_ckrs）exit_code 全 0、timed_out false、stderr 空；pre_post_unchanged=true、各 plugin_dir_tree pre==post（檔案數 901/59/766/58、changed_file_count=0）、plugin.json 與 entry file 不變。獨立重算：desktop_aes stdout_json 之 CRLF 序列化 sha256=fb2950a6a9149bca674c8718c30d32a3f0dfebf693421481dc10efee84f5870c 與收據 stdout_sha256 完全一致；4 個 plugin 目錄現時檔案數仍為 901/59/766/58（與 pre/post 相同）。檔案僅含 <USER_HOME>/<WORKSPACE_ROOT> 佔位符，独立掃描無真 KEY 形狀、無絕對使用者路徑。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/aes-ckrs-dual-entry-call.json"
+      ]
+    },
+    {
+      "id": "C-08",
+      "name": "evidence/hermes-rollback-isolated.json 隔離副本 rollback",
+      "result": "PASS",
+      "detail": "scope=ISOLATED_BYTE_COPY_ONLY、not_claimed=NOT_REAL_HOST_ROLLBACK、notes 明標非真機 rollback；rollback --host hermes --to-lkg 隔離副本 exit 0、envelope ok=true、lkg_restored=true、restored_config_sha256=fc914a30bb5d2a385f654c059af419b9c3bbd09f1b2c8748574b2d234cf4807d；real_host_unchanged.all_unchanged=true。獨立重讀 scratch/ticket51-rollback-isolated：隔離 config 實檔 sha=fc914a30…、receipt 617d52d1…、journal ded08c68…、current post 25133e8f… 均與收據一致；raw stdout ea30aab8… 與 evidence 副本一致、stderr 0 bytes。真 Hermes config/state current/state lkg 與 standing state 現時 sha 仍等於收據 before/after（a7a768e5… / 3f4842b5… / f6d99016… / dab90126…）→ 無真機突變。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/hermes-rollback-isolated.json",
+        "report/r4/implementation/ticket51-residual-clearance/evidence/hermes-rollback-isolated.stdout.raw.json",
+        "report/r4/implementation/ticket51-residual-clearance/evidence/hermes-rollback-isolated.stderr.raw.txt"
+      ]
+    },
+    {
+      "id": "C-09",
+      "name": "evidence/stage5-cognitive-acceptance.json 收據交叉核銷",
+      "result": "PASS",
+      "detail": "收據 sha256 抽核全部相符（capability-probes.json 8abd386f…、stage5-hermes-rerun.json 161a7109…、STAGE5-HERMES-RESULTS.json 4b187f91…、WATCHDOG-STATUS.json 0e9fd9c6…、COMPLETION-CHECKLIST.md d81f5cc6…、ACTIVATION-REPORT.md 98ae251b…）。直讀原件：Desktop capability-probes C-01..C-04 全 PASS（C-05/C-06 亦 PASS）；Hermes rerun all_four_pass=true、consistency_vs_desktop 四項 desktop/hermes 皆 PASS；初版 STAGE5-HERMES-RESULTS.json result=DEGRADED_OR_FAIL、stage5_behavior_pass=false、cognitive_acceptance=PENDING_CONTINUATION 保留並由 rerun supersede；收據明標 new_execution_performed=false、不宣稱 new Native E2E/A-B/release/J5。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/stage5-cognitive-acceptance.json",
+        "report/r4/implementation/evidence/capability-probes.json",
+        "report/r4/implementation/ab-ticket/activation/credential-fix/evidence/stage5-hermes-rerun.json",
+        "report/r4/implementation/ab-ticket/activation/STAGE5-HERMES-RESULTS.json"
+      ]
+    },
+    {
+      "id": "C-10",
+      "name": "evidence/standing-gate-readonly.json 與 lock 指紋重算",
+      "result": "PASS",
+      "detail": "gate=WAIT、lock_match=true、accepted_lock_sha256=lock_sha256=d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166、accepted_default_provider=opencode-go、hermes_quiet=false（state.db age 40.6s < 600s）、desktop_quiet=false（2 codex.exe）；hashes before==after 全部相等（lock / hermes_config a7a768e5… / desktop_config 22ad8da9… / standing_state dab90126…），且與審查時點實檔重算值一致。獨立重算 CMITP/cmitp.lock.json sha256=d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166，與 standing-authorization.json accepted_lock_sha256 及 VT closeout 記錄一致；無 tick/apply 跡象。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/standing-gate-readonly.json",
+        "CMITP/cmitp.lock.json",
+        "report/r4/implementation/vercel-token-pass/standing-authorization.json"
+      ]
+    },
+    {
+      "id": "C-11",
+      "name": "evidence/source-audit.json 抽核",
+      "result": "PASS",
+      "detail": "捕獲時點 blocking=false、findings 6 條（5 INFO＋1 NON_BLOCKING_WARN）。核心數字與本次獨立重算一致：91 列／91 unique、43/7/35/6、11 列完整、owner-ledger 2 列、card34 13 列、sealed-evidence 43 檔 subject digest dec47260…、zip 45 entries。衍生層 targets 記 UNAVAILABLE_NOT_FOUND／UNVERIFIED，明言不得臆造卡面／Muse 報告內容。F-05（capture 時 manifest 仍為 b26a42b5/549 且未列 ticket51）為當時真實快照；其後 manifest 已重建為 b8b294f8/574（見 C-16）。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/source-audit.json"
+      ]
+    },
+    {
+      "id": "C-12",
+      "name": "evidence/card34-seal-readback.json 與卡34封存原件",
+      "result": "PASS",
+      "detail": "ticket 讀回檔 sha256=9c870121… 與 CARD34-SEALED-READBACK.json 實檔一致。獨立重算：sealed-evidence.json sha=baba92ada7b7f5bc49853d794ec0afa168b34795739bf273b3c0eae6208e9d50（43 檔 subject sha 全部等於現時檔案 bytes、0 missing／0 mismatch）；seal zip sha=a4e747d92874c0e0b8a20ec5d11a2b6cd4dbb3bc5cbfc19f359a3337cd74af1a、45 entries 且 entry sha 全等於 readback；zip 內 RELEASE-MANIFEST.json sha=b26a42b5…（封存時快照；現行 manifest 已因票51重建為 b8b294f8…，讀回已註明 snapshot 語意）。35/35（cases 全 status=ok、exit 0）與 82/82（case_count 82、passed 82、exit 0）收據在場且抽核一致；card34 readback: true_key_test_performed=false、push_performed=false、standing_tick_or_apply_run=false、second_seat_review=FINAL PASS。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/card34-seal-readback.json",
+        "CARD34-SEALED-READBACK.json",
+        "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json",
+        "scratch/card34-seal/card34-key-switch-seal.zip",
+        "report/r4/implementation/card34-key-switch/evidence/test-summary.json",
+        "report/r4/implementation/card34-key-switch/evidence/existing-82-cli-qualification.json"
+      ]
+    },
+    {
+      "id": "C-13",
+      "name": "evidence/root-docs-sync.json 與 README/HANDOFF/CLOSEOUT 實檔",
+      "result": "PASS",
+      "detail": "獨立重算 after_sha256 全部相符：README.md=221ebadbab268c46ea344ba753b904b415ab79564170cdea0daa6f34dc892365（8131 bytes）、HANDOFF.md=a8833da22aa3a4495f3bb304fa224d56c12d21d1493d0b3da408702c9a5585f9（24330）、CLOSEOUT.md=5ac81d492c182c7bf02386112c8eeb3b2bd1712274fd5c2221fab7b1ff203a39（21785）。以 git show HEAD:<file> 比對：三檔現行 bytes 皆以 HEAD 舊文完整 bytes 為後綴（endswith_old=True），舊文 sha 等於 before_sha256，舊口徑（44 PASS/47 HOLD、舊 R4/R5 段）仍在但已置於 CURRENT STATUS／SUPERSEDED／HISTORICAL 橫幅之下；新 CURRENT STATUS 口徑（91 AC=50 PASS/41 HOLD、82/82、card34 35/35+82/82、NOT_RELEASED/CANDIDATE_HOLD、lock d2428ea…、gate WAIT、R-04/R-05 排隊、真 KEY/上推未做）與 VT/card34 正本一致。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/root-docs-sync.json",
+        "README.md",
+        "HANDOFF.md",
+        "CLOSEOUT.md"
+      ]
+    },
+    {
+      "id": "C-14",
+      "name": "evidence/toolchain-receipt.json 抽核",
+      "result": "PASS_WITH_NOTE",
+      "detail": "product_assets 4 檔 sha 全部等於現時檔案（cmitp.ps1 2595f640…、models.json 2b00c006…、vercel-models.json 2a4824af…、deepseek-go.config.toml ba7c1494…），且與 CMITP/cmitp.lock.json 記錄一致；aes version stdout sha=0f388ed5…、ckrs version stdout sha=721076ae… 格式相符（ckrs stored stdout 因事後佔位符替換，原 hash 不可由 sanitized 字串重算，capture_note 已註明）；lock.actual==accepted==d2428ea…；aes.doctor exit_code=0。注意：doctor_stdout_json=null，reviewer_gate.status=READY 僅由 exit 0／hash 與 notes 陳述，未存原文（見 NB-03；依 AES cli main 語義 ok=false→exit 1、readiness status 無 errors=READY，exit 0 間接支持 READY）。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/toolchain-receipt.json",
+        "CMITP/cmitp.lock.json"
+      ]
+    },
+    {
+      "id": "C-15",
+      "name": "evidence/secret-pii-scan.json 與獨立掃描",
+      "result": "PASS",
+      "detail": "real_key_files_opened=false、exact_credential_hit_scan=NOT_RUN_BY_TICKET_HARD_CONSTRAINT、pattern_hits=[]、active_pii_hits=[]、ok=true、scanned_files=596／scanned_bytes=41469205 可接受（3 筆 public_vendor_constant_hits 為不可變 R3 run/ raw HTML 之公開 client-id 常數，已分類不計入）。本次審查獨立掃 ticket51 全部 25 檔（156,626 bytes）：無真 KEY 形狀、無 Bearer/Authorization 值、無私鑰、無 email、無 C:\\Users\\… 絕對使用者路徑（僅 <USER_HOME>／<WORKSPACE_ROOT> 佔位符與 %LOCALAPPDATA% 環境變數）。另抽掃 60 個 changed/untracked 檔（排除 manifest 與 ticket 證據）亦 0 命中。未讀取任何 API KEY 目錄檔案。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/secret-pii-scan.json"
+      ]
+    },
+    {
+      "id": "C-16",
+      "name": "RELEASE-MANIFEST.json 納入票51新檔與 verify",
+      "result": "PASS",
+      "detail": "於寫入本 review 兩檔前執行唯讀 `python -B scripts/build_release_manifest.py verify`：ok=true、manifest_sha256=b8b294f80e31188ec6badbe2ea4939c5ec36cfd8030e8f90419100eb21a3182a、declared_files=current_files=574、missing/unlisted/hash_mismatch/bytes_mismatch 皆空。574 清單內含 ticket51-residual-clearance 全部 25 檔（含 closeout、3 張 TSV、evidence/*.json 與 acceptance-selfcheck.json）、card34-key-switch 41 檔、3 個 card34 產品檔；root 層僅納入 .gitattributes/.gitignore/AGENTS.md/README.md（HANDOFF/CLOSEOUT/CARD34-SEALED-READBACK.json 依 scope 排除）。寫入 review 兩檔後將暫成 2 個 unlisted（屬 review 輸出本身，非交付缺漏；行政重建 manifest 由主施工房於 review 後執行）。",
+      "evidence": [
+        "RELEASE-MANIFEST.json"
+      ]
+    },
+    {
+      "id": "C-17",
+      "name": "衍生層是否被當作原件自證",
+      "result": "PASS",
+      "detail": "source-audit 與 SOURCE-RECONCILIATION 將 1 號看板卡51／卡36／卡23 卡面與 Muse CKRS 報告記為 UNAVAILABLE_NOT_FOUND／UNVERIFIED（卡51 以 user 指令為範圍、操作性主張全部回原件；卡23 只採 standing authorization/policy/gate 原件；卡34 以 card34 closeout＋seal 原件核銷，不引卡面二手摘要），未以衍生層自證；讀取 Codex state sqlite 僅計 title 次數、未保留 thread id/title/full prompt。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/evidence/source-audit.json",
+        "report/r4/implementation/ticket51-residual-clearance/SOURCE-RECONCILIATION.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/SOURCE-RECONCILIATION.md"
+      ]
+    },
+    {
+      "id": "C-18",
+      "name": "主機／lock／產品未變動與範圍紀律",
+      "result": "PASS",
+      "detail": "git status：僅 root README/HANDOFF/CLOSEOUT/RELEASE-MANIFEST modified，及 card34 與 ticket51 未追蹤檔；無 locked product file 修改。cmitp.lock.json sha 維持 d2428ea…；cmitp.ps1/models/vercel catalog 等 sha 與 lock 記錄一致；card34 45-entry seal 對現行檔僅 RELEASE-MANIFEST.json 因票51重建而異（原已註明 snapshot）；真 Hermes/Desktop config、Hermes state current/lkg、standing state 現時 sha 全等於證據 before/after；無 router/proxy/gateway/daemon/新腳本加入（ticket51 僅新增文件與證據）。",
+      "evidence": [
+        "CMITP/cmitp.lock.json",
+        "report/r4/implementation/ticket51-residual-clearance/evidence/standing-gate-readonly.json",
+        "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json"
+      ]
+    },
+    {
+      "id": "C-19",
+      "name": "R-10 可結清前提",
+      "result": "PASS",
+      "detail": "本次為 fresh-context 唯讀第二席審查，覆蓋票51最終工作位元（ticket51 25 檔、VT closeout/殘餘表/91 列、card34 讀回與原件、root docs 新現況）與 R-10 原始定義行；blocking_count=0、verdict=PASS。R-10『本票實作或實測結清』之可結清前提成立，但 closure 附條件：主施工房須在不改動已審 bytes 的前提下完成 T51-12 封存讀回與 manifest 重建（納入本 review 兩檔）並記錄 hash 鏈（見 caveats、NB-01/NB-02）。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/review/second-seat-review.json",
+        "report/r4/implementation/ticket51-residual-clearance/RESIDUAL-DISPOSITION.tsv"
+      ]
+    },
+    {
+      "id": "C-20",
+      "name": "審查範圍內文件自洽性（TASKS/closeout 狀態）",
+      "result": "PASS_WITH_NOTE",
+      "detail": "TASKS.tsv T51-11／T51-12 於寫入本 review 前為 PENDING；closeout-report.md 已前置『狀態 CLOSED』並於證據表列出尚未落盤之 TICKET51-SEALED-READBACK.json 與 scratch/ticket51-seal 封存 zip，屬流程狀態（主施工房於 review PASS 後執行 T51-12 並更新 TASKS），依指示不列 blocking，但須於 T51-12 完成後回讀確認封存與清單一致（見 NB-01）。",
+      "evidence": [
+        "report/r4/implementation/ticket51-residual-clearance/TASKS.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/closeout-report.md"
+      ]
+    }
+  ],
+  "blocking_findings": [],
+  "non_blocking_findings": [
+    {
+      "id": "NB-01",
+      "severity": "LOW",
+      "file": "report/r4/implementation/ticket51-residual-clearance/closeout-report.md; RESIDUAL-DISPOSITION.tsv (R-10); TASKS.tsv",
+      "issue": "R-10 原文為『final committed bytes』；本次審查覆蓋的是最終工作位元（HEAD 5c82d2c，card34 與 ticket51 尚未 commit，root docs 與 RELEASE-MANIFEST.json modified）。此外寫入本 review 前 T51-11/T51-12 仍 PENDING，TICKET51-SEALED-READBACK.json 與 scratch/ticket51-seal 封存 zip 尚未產出，closeout 已前置 CLOSED 並列封存讀回為交付證據。",
+      "required_fix": "主施工房於 review PASS 後執行 T51-12：產出封存 zip＋TICKET51-SEALED-READBACK.json、重建 manifest、更新 TASKS（T51-11/T51-12 DONE）並在提交／封存紀錄釘住本次已審 bytes 之 sha256；封存後回讀確認 manifest／zip／readback 一致且未改動已審內容。"
+    },
+    {
+      "id": "NB-02",
+      "severity": "INFO",
+      "file": "RELEASE-MANIFEST.json",
+      "issue": "本 review 兩檔（review/second-seat-review.json、review/second-seat-review.md）不在已驗 manifest（b8b294f8…，574 entries）內；寫入後 manifest verify 將暫報 2 個 unlisted。此為 review 輸出本身，非交付缺漏。",
+      "required_fix": "由主施工房於 review 後行政重建 manifest（納入兩個 review 檔）並重跑 verify；不得以 review 前 manifest 作為封存最終清單。"
+    },
+    {
+      "id": "NB-03",
+      "severity": "LOW",
+      "file": "report/r4/implementation/ticket51-residual-clearance/evidence/toolchain-receipt.json; CARD34-RECONCILIATION.tsv (K34-R7)",
+      "issue": "toolchain-receipt.json 的 aes.doctor 僅存 exit_code=0 與 stdout_sha256=08037d299974e696d68410d53184f86615ff951e52be2eed91f439ed8b589cbe、doctor_stdout_json=null；K34-R7 由『已觀察 TASK_QUERY_UNOBSERVABLE』改列『已驗銷帳／reviewer_gate READY』，但 doctor 原文未存檔，無法逐字重讀（本次未重跑 AES doctor 以免觸發其 isolation write-probes 之寫入嘗試）。",
+      "required_fix": "下次執行時把 doctor stdout 原文 JSON 落盤（或存於封存 zip）；本次以 exit_code=0 加 AES cli ok=false→exit 1 與 readiness status 語義間接支持 READY，僅列非阻斷。"
+    },
+    {
+      "id": "NB-04",
+      "severity": "INFO",
+      "file": "report/r4/implementation/ticket51-residual-clearance/evidence/toolchain-receipt.json; closeout-report.md §3",
+      "issue": "closeout 表列『AES 1.1.2 / CKRS 0.9.0 / PA 0.6.1 / FDE 0.5.1』，但 toolchain-receipt 僅對 AES 與 CKRS 做 version 呼叫取據；PA 0.6.1／FDE 0.5.1 僅見於已安裝 plugin cache 目錄名與 AGENTS 釘版，無獨立版本收據。",
+      "required_fix": "後續可於工具鏈收據補 PA/FDE version 或 manifest sha；不影響本票任何 PASS/HOLD 或宣稱上限。"
+    },
+    {
+      "id": "NB-05",
+      "severity": "INFO",
+      "file": "report/r4/implementation/ticket51-residual-clearance/evidence/source-audit.json (F-05); evidence/card34-seal-readback.json",
+      "issue": "source-audit 與 card34 讀回擷取時 manifest 為舊快照 b26a42b5…（549 entries，未列 ticket51）；之後 manifest 已重建為 b8b294f8…（574 entries）。source-audit F-05 所稱『manifest 未列 ticket51』已過時，屬時序快照，非數字矛盾。",
+      "required_fix": "封存讀回請以重建後 manifest sha 為準，並保留舊快照為歷史證據（已於 card34-seal-readback 註明）。"
+    },
+    {
+      "id": "NB-06",
+      "severity": "INFO",
+      "file": "report/r4/implementation/evidence/vercel-token-pass/acl-evidence.json",
+      "issue": "既有 VT-02 ACL 證據內含本機 Windows 帳號識別（hostname\\user，屬 owner ACE），非票51產出、未經票51改寫、無 key 值；票51 自身 25 檔無絕對使用者路徑或帳號字串。secret-pii-scan active_pii_hits=[] 與其定義一致。",
+      "required_fix": "如未來把 PII 定義擴及本機帳號名，需在後續票以新證據處理；本票不阻斷。"
+    },
+    {
+      "id": "NB-07",
+      "severity": "INFO",
+      "file": "README.md; HANDOFF.md; CLOSEOUT.md",
+      "issue": "root docs 新 CURRENT STATUS 前置段落已指向 review/second-seat-review.json 與 TICKET51-SEALED-READBACK.json；此兩者於審查時點尚未落盤（review 由本檔產出，seal 由 T51-12 產出）。",
+      "required_fix": "T51-12 完成後回讀確認 root docs 所指檔案皆存在且內容一致；若封存結果有任何 FAIL，須同步更正 root docs 並標 supersede。"
+    }
+  ],
+  "blocking_count": 0,
+  "verdict": "PASS",
+  "r10_closure_supported": true,
+  "summary": "獨立唯讀審查（直接讀 bytes／重算必要 hash）結果：PASS、blocking_count=0。票51交付與 R-10 對齊原件：91 列 disposition=50 PASS/41 HOLD 與 vt09-ac-relabel-91.json 逐 id 一致；vt09 殘餘表 11 列完整，R-10 原始定義確在 vt09-residual-table.tsv:11（closeout:83）；RESIDUAL-DISPOSITION 11 列全落四類、兩列擱置具觸發/最遲 2027-01-01T23:59:59+08:00/承接者；NAMED 6+1 與 CARD34 13 列無漏。實測收據抽核：AES/CKRS 四入口 exit 0 且 pre/post 不變（stdout hash 可重現、plugin 檔數現時仍 901/59/766/58）；Hermes rollback 隔離副本 exit 0、restored sha fc914a30…、scope 明標 NOT_REAL_HOST_ROLLBACK、真 host 未變；Stage5 以既有 Desktop/Hermes 收據四項一致且初版 degraded 已 supersede；standing gate WAIT、lock_match=true、前後 hash 不變，重算 lock sha=d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166；card34 seal 43 檔／45 zip entries 全 match、35/35＋82/82 在場；root 三檔 after_sha256 全符且舊文完整保留為 superseded；secret/PII 0 命中、real_key_files_opened=false；分段掃描無真 KEY 或絕對使用者路徑；manifest verify（寫 review 前）ok、574/574 且已納入票51全部 25 檔；衍生層卡51/36/23 與 Muse CKRS 報告記 UNAVAILABLE/UNVERIFIED 合理、未被當原件自證。無假完成、未證升格、scope creep、lock 指紋變動、host 改動或真 KEY 讀取。R-10 可由本次 fresh-context 審查結清（前提：主施工房於 review 後完成 T51-12 封存、manifest 重建並釘住已審 bytes）。",
+  "caveats": [
+    "同模型 bounded（same_model_bounded=true、cross_family_independent=false），不冒充異源 assurance，也不是 Owner countersign。",
+    "審查對象為最終工作位元而非 commit：HEAD=5c82d2cbbf5ba197d84e5057f3ba2ddc4f1e899c；card34/ticket51 未 commit、README/HANDOFF/CLOSEOUT/RELEASE-MANIFEST.json 為 modified。R-10 原文『final committed bytes』之 committed 面需由主施工房於 review 後提交並在封存讀回釘住 hash。",
+    "寫入本 review 前 TASKS.tsv T51-11/T51-12 為 PENDING；TICKET51-SEALED-READBACK.json 與封存 zip 未產出（scratch/ticket51-seal 僅有 pre-review manifest verify 收據）。此屬流程狀態，不列 blocking，但為 R-10 結清與 CLOSED 宣告之完成條件。",
+    "reviewed_manifest_sha256 為 review 前 manifest（b8b294f8…，574 entries）之 sha256；本 review 兩個輸出檔寫入後暫不在其中，需行政重建 manifest。",
+    "本 review 未重跑 AES doctor、未重跑任何付費呼叫、未跑 standing tick/apply、未碰 host 寫入、未讀任何真 KEY 檔、未做 git 寫入／push；對外部工具之主張以已落盤原始收據＋獨立可重算欄位（hash／檔案計數／scratch 產物）交叉驗證。",
+    "AES doctor reviewer_gate.status=READY 之 stdout 原文未存於 toolchain-receipt.json（僅 exit_code 0 與 stdout_sha256），列 UNAVAILABLE 原文，改以 exit code 語義間接支持（NB-03）。",
+    "manifest verify 結果係 review 寫檔前所跑；寫檔後未重跑 project-wide verify（依指示收斂），預期僅新增本兩檔為 unlisted。"
+  ]
+}

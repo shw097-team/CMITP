@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-REPAIR-LOG",
+  "captured_at_utc": "2026-12-29T14:09:59Z",
+  "repairs": [
+    {
+      "id": "T51-FIX-01",
+      "issue": "Root README/HANDOFF/CLOSEOUT stale versus VT/card34 truth",
+      "root_cause": "Later tickets updated subdirectory closeouts but did not refresh root entry documents",
+      "fix": "Prepend CURRENT STATUS blocks; retained old body bytes verbatim under explicit SUPERSEDED/HISTORICAL banners",
+      "evidence": "evidence/root-docs-sync.json",
+      "regression": "old_body_bytes_preserved_suffix=true and superseded markers retained"
+    },
+    {
+      "id": "T51-FIX-02",
+      "issue": "Produced JSON evidence contained nested absolute workspace/user paths",
+      "root_cause": "Sanitization applied before parsing nested stdout JSON only for some outputs",
+      "fix": "Recursive post-parse placeholder replacement in ticket evidence; raw stdout hash retained with sanitization note",
+      "evidence": "evidence/aes-ckrs-dual-entry-call.json; evidence/toolchain-receipt.json; evidence/source-audit.json",
+      "regression": "pattern/PII scan 0 hits"
+    }
+  ],
+  "no_locked_product_changes": true,
+  "lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+  "notes": [
+    "No false-completion blocker required product-file changes; real-host writes intentionally deferred by card23 binding."
+  ]
+}

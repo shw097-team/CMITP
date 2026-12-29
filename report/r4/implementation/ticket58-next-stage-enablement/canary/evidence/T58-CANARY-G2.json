@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_CANARY_TASK_RECEIPT",
+  "task_id": "T58-CANARY-G2",
+  "session_id": "t58-G2-repair",
+  "task_class": "repair",
+  "expected_provider": "opencode-go",
+  "routed_provider": "opencode-go",
+  "routing_reason": "CONSTRUCTION_OR_REPAIR_ALWAYS_GO",
+  "routing_lane": "repair",
+  "routing_confidence": 1.0,
+  "content_signal_shadow": {
+    "shadow_only": true,
+    "predicted_lane": "repair",
+    "confidence": 1.0,
+    "scores": {
+      "review": 0,
+      "research": 0,
+      "document": 0,
+      "repair": 1,
+      "patch": 0,
+      "construction": 0
+    }
+  },
+  "launch_rc": 0,
+  "timed_out": false,
+  "elapsed_s": 11.5,
+  "envelope_ok": true,
+  "provider_observed": "opencode-go",
+  "request_count": 3,
+  "last_usage": {
+    "input_tokens": 7909,
+    "cached_input_tokens": 7680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7,
+    "reasoning_output_tokens": 1,
+    "total_tokens": 7916
+  },
+  "final_text": "REPAIR-DONE",
+  "verification": {
+    "passed": true,
+    "reasons": [],
+    "output_present": true
+  },
+  "passed": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

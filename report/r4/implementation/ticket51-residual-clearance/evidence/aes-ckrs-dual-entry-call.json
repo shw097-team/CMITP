@@ -1,0 +1,608 @@
+{
+  "schema_version": "1.0",
+  "kind": "CMITP-T51-AES-CKRS-DUAL-ENTRY-CALL",
+  "captured_at_utc": "2026-12-29T13:56:56.598Z",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "pre_state_captured_at_utc": "2026-12-29T13:56:56.598Z",
+  "post_state_captured_at_utc": "2026-12-29T13:57:25.917Z",
+  "entries": [
+    {
+      "entry_id": "desktop_aes",
+      "surface": "desktop",
+      "component": "AES",
+      "entry_path_placeholder": "<USER_HOME>/.codex/plugins/cache/aes-fullstack-v112-20261226/aes/1.1.2/scripts/aes_cli.py",
+      "plugin_dir_placeholder": "<USER_HOME>/.codex/plugins/cache/aes-fullstack-v112-20261226/aes/1.1.2",
+      "command_argv": [
+        "<PRIMARY_RUNTIME_PYTHON>",
+        "-B",
+        "<USER_HOME>/.codex/plugins/cache/aes-fullstack-v112-20261226/aes/1.1.2/scripts/aes_cli.py",
+        "version"
+      ],
+      "working_directory_placeholder": "<WORKSPACE_ROOT>",
+      "started_at_utc": "2026-12-29T13:57:22.738Z",
+      "finished_at_utc": "2026-12-29T13:57:23.374Z",
+      "duration_ms": 641.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "stdout_sha256": "fb2950a6a9149bca674c8718c30d32a3f0dfebf693421481dc10efee84f5870c",
+      "stdout_bytes": 384,
+      "stdout_json": {
+        "ok": true,
+        "product": "AES",
+        "version": "1.1.2",
+        "ambp_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+        "profile": "aes-joint",
+        "python": "3.12.16",
+        "construction_revision": "2026.12.27-r23-p0-rca-closure",
+        "release_status": "PRIVATE_DELIVERABLE_R23_TEST_ENV_ONLY",
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "host_authenticity_verified": false
+      },
+      "stdout_json_parsed": true,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redaction_applied": false,
+      "plugin_metadata": {
+        "source_relative_path": "plugin.json",
+        "name": "aes",
+        "version": "1.1.2",
+        "buildRevision": "p2-20261229"
+      },
+      "plugin_json": {
+        "pre": {
+          "relative_path": "plugin.json",
+          "sha256": "a1aa280d9e6bc6a9ced101d24b28434cffd1b1ea2cd8cd48e1a20738099b2581",
+          "size_bytes": 984,
+          "mtime_ns": 1798536671721397400,
+          "mtime_utc": "2026-12-29T09:31:11.721Z"
+        },
+        "post": {
+          "relative_path": "plugin.json",
+          "sha256": "a1aa280d9e6bc6a9ced101d24b28434cffd1b1ea2cd8cd48e1a20738099b2581",
+          "size_bytes": 984,
+          "mtime_ns": 1798536671721397400,
+          "mtime_utc": "2026-12-29T09:31:11.721Z"
+        },
+        "unchanged": true
+      },
+      "entry_file": {
+        "pre": {
+          "relative_path": "scripts/aes_cli.py",
+          "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+          "size_bytes": 419,
+          "mtime_ns": 1798536673359674700,
+          "mtime_utc": "2026-12-29T09:31:13.359Z"
+        },
+        "post": {
+          "relative_path": "scripts/aes_cli.py",
+          "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+          "size_bytes": 419,
+          "mtime_ns": 1798536673359674700,
+          "mtime_utc": "2026-12-29T09:31:13.359Z"
+        },
+        "unchanged": true
+      },
+      "key_files": {
+        "plugin.json": {
+          "pre": {
+            "relative_path": "plugin.json",
+            "sha256": "a1aa280d9e6bc6a9ced101d24b28434cffd1b1ea2cd8cd48e1a20738099b2581",
+            "size_bytes": 984,
+            "mtime_ns": 1798536671721397400,
+            "mtime_utc": "2026-12-29T09:31:11.721Z"
+          },
+          "post": {
+            "relative_path": "plugin.json",
+            "sha256": "a1aa280d9e6bc6a9ced101d24b28434cffd1b1ea2cd8cd48e1a20738099b2581",
+            "size_bytes": 984,
+            "mtime_ns": 1798536671721397400,
+            "mtime_utc": "2026-12-29T09:31:11.721Z"
+          },
+          "unchanged": true
+        },
+        "scripts/aes_cli.py": {
+          "pre": {
+            "relative_path": "scripts/aes_cli.py",
+            "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+            "size_bytes": 419,
+            "mtime_ns": 1798536673359674700,
+            "mtime_utc": "2026-12-29T09:31:13.359Z"
+          },
+          "post": {
+            "relative_path": "scripts/aes_cli.py",
+            "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+            "size_bytes": 419,
+            "mtime_ns": 1798536673359674700,
+            "mtime_utc": "2026-12-29T09:31:13.359Z"
+          },
+          "unchanged": true
+        },
+        ".codex-plugin/plugin.json": {
+          "pre": {
+            "relative_path": ".codex-plugin/plugin.json",
+            "sha256": "02054f537e3c5177adbf480823bbd97018fd915115d53e904a758d017cd04648",
+            "size_bytes": 960,
+            "mtime_ns": 1798536671717407900,
+            "mtime_utc": "2026-12-29T09:31:11.717Z"
+          },
+          "post": {
+            "relative_path": ".codex-plugin/plugin.json",
+            "sha256": "02054f537e3c5177adbf480823bbd97018fd915115d53e904a758d017cd04648",
+            "size_bytes": 960,
+            "mtime_ns": 1798536671717407900,
+            "mtime_utc": "2026-12-29T09:31:11.717Z"
+          },
+          "unchanged": true
+        }
+      },
+      "plugin_dir_tree": {
+        "pre": {
+          "file_count": 901,
+          "tree_sha256": "274f5187a117c4931b7c87ddc9de1f79e8e6c1a3263a864fb009d7fd566f8f49"
+        },
+        "post": {
+          "file_count": 901,
+          "tree_sha256": "274f5187a117c4931b7c87ddc9de1f79e8e6c1a3263a864fb009d7fd566f8f49"
+        },
+        "changed_file_count": 0,
+        "changed_files": [],
+        "changed_files_truncated": false,
+        "unchanged": true
+      },
+      "pre_post_unchanged": true
+    },
+    {
+      "entry_id": "desktop_ckrs",
+      "surface": "desktop",
+      "component": "CKRS",
+      "entry_path_placeholder": "<USER_HOME>/.codex/plugins/cache/aes-fullstack-v112-20261226/ckrs/0.9.0/scripts/ckrs.py",
+      "plugin_dir_placeholder": "<USER_HOME>/.codex/plugins/cache/aes-fullstack-v112-20261226/ckrs/0.9.0",
+      "command_argv": [
+        "<PRIMARY_RUNTIME_PYTHON>",
+        "-B",
+        "<USER_HOME>/.codex/plugins/cache/aes-fullstack-v112-20261226/ckrs/0.9.0/scripts/ckrs.py",
+        "version"
+      ],
+      "working_directory_placeholder": "<WORKSPACE_ROOT>",
+      "started_at_utc": "2026-12-29T13:57:23.374Z",
+      "finished_at_utc": "2026-12-29T13:57:24.480Z",
+      "duration_ms": 1093.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "stdout_sha256": "9c75b785d65da3df03dca1e65b159528d5ccabd679396cdc298e09abfc077339",
+      "stdout_bytes": 1394,
+      "stdout_json": {
+        "ok": true,
+        "schema_version": 1,
+        "name": "ckrs",
+        "version": "0.9.0",
+        "runtime_version": "0.9.0",
+        "manifest_version": "0.9.0",
+        "runtime_module_version": "0.9.0",
+        "runtime_module_sha256": "805ab1f5dd13aba9922eed2027fbd6ea9095fb11c60138f39980a1e24db2d187",
+        "plugin_root": "<USER_HOME>\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0",
+        "plugin_manifest_sha256": "86e6e5f1af4f2cdf3fe5d7a3d637ddf41aa18e4a22657e091f5eab0f1833c989",
+        "plugin_tree_sha256": "656278032f96737084e482d6beb7125b9865e663371d252d5a2c99f9d0c32ed3",
+        "plugin_identity": {
+          "name": "ckrs",
+          "version": "0.9.0",
+          "tree_sha256": "656278032f96737084e482d6beb7125b9865e663371d252d5a2c99f9d0c32ed3",
+          "identity_basis": "VERSION_AND_CONTENT_TREE_NOT_CACHE_PATH"
+        },
+        "schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "entries": [
+          "research",
+          "knowledge-search",
+          "technical-investigation"
+        ],
+        "runtime_dependency_on_pa_ases": false,
+        "dependency_metadata_source": "<USER_HOME>\\.codex\\plugins\\cache\\aes-fullstack-v112-20261226\\ckrs\\0.9.0\\dependencies.json",
+        "release_class": "formal_release",
+        "foundation_level": "PRIMARY_RELEASED_GPT_UPGRADE",
+        "release_status": "RELEASED_CKRS_0_9_0_MAIN_LOCAL_TEST_ENV_ONLY",
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "host_authenticity_verified": false
+      },
+      "stdout_json_parsed": true,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redaction_applied": false,
+      "plugin_metadata": {
+        "source_relative_path": "plugin.json",
+        "name": "ckrs",
+        "version": "0.9.0",
+        "buildRevision": "p1-20261228"
+      },
+      "plugin_json": {
+        "pre": {
+          "relative_path": "plugin.json",
+          "sha256": "86e6e5f1af4f2cdf3fe5d7a3d637ddf41aa18e4a22657e091f5eab0f1833c989",
+          "size_bytes": 1196,
+          "mtime_ns": 1798536678529521000,
+          "mtime_utc": "2026-12-29T09:31:18.529Z"
+        },
+        "post": {
+          "relative_path": "plugin.json",
+          "sha256": "86e6e5f1af4f2cdf3fe5d7a3d637ddf41aa18e4a22657e091f5eab0f1833c989",
+          "size_bytes": 1196,
+          "mtime_ns": 1798536678529521000,
+          "mtime_utc": "2026-12-29T09:31:18.529Z"
+        },
+        "unchanged": true
+      },
+      "entry_file": {
+        "pre": {
+          "relative_path": "scripts/ckrs.py",
+          "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+          "size_bytes": 1074,
+          "mtime_ns": 1798536678532356900,
+          "mtime_utc": "2026-12-29T09:31:18.532Z"
+        },
+        "post": {
+          "relative_path": "scripts/ckrs.py",
+          "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+          "size_bytes": 1074,
+          "mtime_ns": 1798536678532356900,
+          "mtime_utc": "2026-12-29T09:31:18.532Z"
+        },
+        "unchanged": true
+      },
+      "key_files": {
+        "plugin.json": {
+          "pre": {
+            "relative_path": "plugin.json",
+            "sha256": "86e6e5f1af4f2cdf3fe5d7a3d637ddf41aa18e4a22657e091f5eab0f1833c989",
+            "size_bytes": 1196,
+            "mtime_ns": 1798536678529521000,
+            "mtime_utc": "2026-12-29T09:31:18.529Z"
+          },
+          "post": {
+            "relative_path": "plugin.json",
+            "sha256": "86e6e5f1af4f2cdf3fe5d7a3d637ddf41aa18e4a22657e091f5eab0f1833c989",
+            "size_bytes": 1196,
+            "mtime_ns": 1798536678529521000,
+            "mtime_utc": "2026-12-29T09:31:18.529Z"
+          },
+          "unchanged": true
+        },
+        "scripts/ckrs.py": {
+          "pre": {
+            "relative_path": "scripts/ckrs.py",
+            "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+            "size_bytes": 1074,
+            "mtime_ns": 1798536678532356900,
+            "mtime_utc": "2026-12-29T09:31:18.532Z"
+          },
+          "post": {
+            "relative_path": "scripts/ckrs.py",
+            "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+            "size_bytes": 1074,
+            "mtime_ns": 1798536678532356900,
+            "mtime_utc": "2026-12-29T09:31:18.532Z"
+          },
+          "unchanged": true
+        }
+      },
+      "plugin_dir_tree": {
+        "pre": {
+          "file_count": 59,
+          "tree_sha256": "b2a45be867b3fe918c4092968fa860156f71161a2c8a273dcf5bfd30ca79250d"
+        },
+        "post": {
+          "file_count": 59,
+          "tree_sha256": "b2a45be867b3fe918c4092968fa860156f71161a2c8a273dcf5bfd30ca79250d"
+        },
+        "changed_file_count": 0,
+        "changed_files": [],
+        "changed_files_truncated": false,
+        "unchanged": true
+      },
+      "pre_post_unchanged": true
+    },
+    {
+      "entry_id": "hermes_aes",
+      "surface": "hermes",
+      "component": "AES",
+      "entry_path_placeholder": "<USER_HOME>/AppData/Local/hermes/profiles/aes-u5168-u68e7/plugins/aes/scripts/aes_cli.py",
+      "plugin_dir_placeholder": "<USER_HOME>/AppData/Local/hermes/profiles/aes-u5168-u68e7/plugins/aes",
+      "command_argv": [
+        "<PRIMARY_RUNTIME_PYTHON>",
+        "-B",
+        "<USER_HOME>/AppData/Local/hermes/profiles/aes-u5168-u68e7/plugins/aes/scripts/aes_cli.py",
+        "version"
+      ],
+      "working_directory_placeholder": "<WORKSPACE_ROOT>",
+      "started_at_utc": "2026-12-29T13:57:24.481Z",
+      "finished_at_utc": "2026-12-29T13:57:25.065Z",
+      "duration_ms": 594.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "stdout_sha256": "9a8bf9da31366b534cb70b977da4da5116078fefefaab5fbcfb1a2a1fb95719f",
+      "stdout_bytes": 184,
+      "stdout_json": {
+        "ok": true,
+        "product": "AES",
+        "version": "1.1.2",
+        "ambp_revision": "2026.12.26-r20-ckrs-0.9.0-fullstack-promotion",
+        "profile": "aes-joint",
+        "python": "3.12.16"
+      },
+      "stdout_json_parsed": true,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redaction_applied": false,
+      "plugin_metadata": {
+        "source_relative_path": "plugin.json",
+        "name": "aes",
+        "version": "1.1.2",
+        "buildRevision": "r20-20261226"
+      },
+      "plugin_json": {
+        "pre": {
+          "relative_path": "plugin.json",
+          "sha256": "b6c0ce531f772948569f3268e067ac7f682fd9cf8d2e302e0a659ddb8b87dfc8",
+          "size_bytes": 1030,
+          "mtime_ns": 1798286125881853800,
+          "mtime_utc": "2026-12-26T11:55:25.881Z"
+        },
+        "post": {
+          "relative_path": "plugin.json",
+          "sha256": "b6c0ce531f772948569f3268e067ac7f682fd9cf8d2e302e0a659ddb8b87dfc8",
+          "size_bytes": 1030,
+          "mtime_ns": 1798286125881853800,
+          "mtime_utc": "2026-12-26T11:55:25.881Z"
+        },
+        "unchanged": true
+      },
+      "entry_file": {
+        "pre": {
+          "relative_path": "scripts/aes_cli.py",
+          "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+          "size_bytes": 419,
+          "mtime_ns": 1798286126275092200,
+          "mtime_utc": "2026-12-26T11:55:26.275Z"
+        },
+        "post": {
+          "relative_path": "scripts/aes_cli.py",
+          "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+          "size_bytes": 419,
+          "mtime_ns": 1798286126275092200,
+          "mtime_utc": "2026-12-26T11:55:26.275Z"
+        },
+        "unchanged": true
+      },
+      "key_files": {
+        "plugin.json": {
+          "pre": {
+            "relative_path": "plugin.json",
+            "sha256": "b6c0ce531f772948569f3268e067ac7f682fd9cf8d2e302e0a659ddb8b87dfc8",
+            "size_bytes": 1030,
+            "mtime_ns": 1798286125881853800,
+            "mtime_utc": "2026-12-26T11:55:25.881Z"
+          },
+          "post": {
+            "relative_path": "plugin.json",
+            "sha256": "b6c0ce531f772948569f3268e067ac7f682fd9cf8d2e302e0a659ddb8b87dfc8",
+            "size_bytes": 1030,
+            "mtime_ns": 1798286125881853800,
+            "mtime_utc": "2026-12-26T11:55:25.881Z"
+          },
+          "unchanged": true
+        },
+        "scripts/aes_cli.py": {
+          "pre": {
+            "relative_path": "scripts/aes_cli.py",
+            "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+            "size_bytes": 419,
+            "mtime_ns": 1798286126275092200,
+            "mtime_utc": "2026-12-26T11:55:26.275Z"
+          },
+          "post": {
+            "relative_path": "scripts/aes_cli.py",
+            "sha256": "30f12c584ca249d769365265253a051de6df0a349f90dde526d938503707c0c9",
+            "size_bytes": 419,
+            "mtime_ns": 1798286126275092200,
+            "mtime_utc": "2026-12-26T11:55:26.275Z"
+          },
+          "unchanged": true
+        },
+        ".codex-plugin/plugin.json": {
+          "pre": {
+            "relative_path": ".codex-plugin/plugin.json",
+            "sha256": "462e366ccec5abf3abf1e21fbfaf2e3015178089f46d927b3d592067c5f9812d",
+            "size_bytes": 1006,
+            "mtime_ns": 1798286125881853800,
+            "mtime_utc": "2026-12-26T11:55:25.881Z"
+          },
+          "post": {
+            "relative_path": ".codex-plugin/plugin.json",
+            "sha256": "462e366ccec5abf3abf1e21fbfaf2e3015178089f46d927b3d592067c5f9812d",
+            "size_bytes": 1006,
+            "mtime_ns": 1798286125881853800,
+            "mtime_utc": "2026-12-26T11:55:25.881Z"
+          },
+          "unchanged": true
+        }
+      },
+      "plugin_dir_tree": {
+        "pre": {
+          "file_count": 766,
+          "tree_sha256": "62443ae92a39fb0f559be9b135b34fb1bf854b83fc3524154047ae34fbee7f94"
+        },
+        "post": {
+          "file_count": 766,
+          "tree_sha256": "62443ae92a39fb0f559be9b135b34fb1bf854b83fc3524154047ae34fbee7f94"
+        },
+        "changed_file_count": 0,
+        "changed_files": [],
+        "changed_files_truncated": false,
+        "unchanged": true
+      },
+      "pre_post_unchanged": true
+    },
+    {
+      "entry_id": "hermes_ckrs",
+      "surface": "hermes",
+      "component": "CKRS",
+      "entry_path_placeholder": "<USER_HOME>/AppData/Local/hermes/profiles/aes-u5168-u68e7/plugins/ckrs/scripts/ckrs.py",
+      "plugin_dir_placeholder": "<USER_HOME>/AppData/Local/hermes/profiles/aes-u5168-u68e7/plugins/ckrs",
+      "command_argv": [
+        "<PRIMARY_RUNTIME_PYTHON>",
+        "-B",
+        "<USER_HOME>/AppData/Local/hermes/profiles/aes-u5168-u68e7/plugins/ckrs/scripts/ckrs.py",
+        "version"
+      ],
+      "working_directory_placeholder": "<WORKSPACE_ROOT>",
+      "started_at_utc": "2026-12-29T13:57:25.065Z",
+      "finished_at_utc": "2026-12-29T13:57:25.917Z",
+      "duration_ms": 844.0,
+      "timed_out": false,
+      "exit_code": 0,
+      "stdout_sha256": "b22ccf297694be9e1896ea6a3620a8cb89f74c1c33b01c992a51bc6b2da8a29c",
+      "stdout_bytes": 1394,
+      "stdout_json": {
+        "ok": true,
+        "schema_version": 1,
+        "name": "ckrs",
+        "version": "0.9.0",
+        "runtime_version": "0.9.0",
+        "manifest_version": "0.9.0",
+        "runtime_module_version": "0.9.0",
+        "runtime_module_sha256": "c9cb109121e72a29bab909f0048716bd79a0ca2d2ba6fe405480ce66c74b2311",
+        "plugin_root": "<USER_HOME>\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\plugins\\ckrs",
+        "plugin_manifest_sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858",
+        "plugin_tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+        "plugin_identity": {
+          "name": "ckrs",
+          "version": "0.9.0",
+          "tree_sha256": "7ed12f868107d82673d44a333c0cb4d9a499a3e1efd0271f8bdeaf365e2236aa",
+          "identity_basis": "VERSION_AND_CONTENT_TREE_NOT_CACHE_PATH"
+        },
+        "schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "entries": [
+          "research",
+          "knowledge-search",
+          "technical-investigation"
+        ],
+        "runtime_dependency_on_pa_ases": false,
+        "dependency_metadata_source": "<USER_HOME>\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\plugins\\ckrs\\dependencies.json",
+        "release_class": "formal_release",
+        "foundation_level": "PRIMARY_RELEASED_GPT_UPGRADE",
+        "release_status": "RELEASED_CKRS_0_9_0_MAIN_LOCAL_TEST_ENV_ONLY",
+        "claim_ceiling": "TEST_ENV_ONLY",
+        "host_authenticity_verified": false
+      },
+      "stdout_json_parsed": true,
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "redaction_applied": false,
+      "plugin_metadata": {
+        "source_relative_path": "plugin.json",
+        "name": "ckrs",
+        "version": "0.9.0",
+        "buildRevision": "r20-20261226"
+      },
+      "plugin_json": {
+        "pre": {
+          "relative_path": "plugin.json",
+          "sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858",
+          "size_bytes": 1197,
+          "mtime_ns": 1798278492685681200,
+          "mtime_utc": "2026-12-26T09:48:12.685Z"
+        },
+        "post": {
+          "relative_path": "plugin.json",
+          "sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858",
+          "size_bytes": 1197,
+          "mtime_ns": 1798278492685681200,
+          "mtime_utc": "2026-12-26T09:48:12.685Z"
+        },
+        "unchanged": true
+      },
+      "entry_file": {
+        "pre": {
+          "relative_path": "scripts/ckrs.py",
+          "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+          "size_bytes": 1074,
+          "mtime_ns": 1798278492688363300,
+          "mtime_utc": "2026-12-26T09:48:12.688Z"
+        },
+        "post": {
+          "relative_path": "scripts/ckrs.py",
+          "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+          "size_bytes": 1074,
+          "mtime_ns": 1798278492688363300,
+          "mtime_utc": "2026-12-26T09:48:12.688Z"
+        },
+        "unchanged": true
+      },
+      "key_files": {
+        "plugin.json": {
+          "pre": {
+            "relative_path": "plugin.json",
+            "sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858",
+            "size_bytes": 1197,
+            "mtime_ns": 1798278492685681200,
+            "mtime_utc": "2026-12-26T09:48:12.685Z"
+          },
+          "post": {
+            "relative_path": "plugin.json",
+            "sha256": "c49a420bf1dea7be51af47d6e385ce03a9bd01b07db15de37ed672904573b858",
+            "size_bytes": 1197,
+            "mtime_ns": 1798278492685681200,
+            "mtime_utc": "2026-12-26T09:48:12.685Z"
+          },
+          "unchanged": true
+        },
+        "scripts/ckrs.py": {
+          "pre": {
+            "relative_path": "scripts/ckrs.py",
+            "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+            "size_bytes": 1074,
+            "mtime_ns": 1798278492688363300,
+            "mtime_utc": "2026-12-26T09:48:12.688Z"
+          },
+          "post": {
+            "relative_path": "scripts/ckrs.py",
+            "sha256": "51277ace9f5592eee78592351008e6bda476415d1ebb935f27ae454b8d364d4b",
+            "size_bytes": 1074,
+            "mtime_ns": 1798278492688363300,
+            "mtime_utc": "2026-12-26T09:48:12.688Z"
+          },
+          "unchanged": true
+        }
+      },
+      "plugin_dir_tree": {
+        "pre": {
+          "file_count": 58,
+          "tree_sha256": "66206bf010682744fac43e9d9b862462f51897c9f09a54eec7f5153fefa4abdc"
+        },
+        "post": {
+          "file_count": 58,
+          "tree_sha256": "66206bf010682744fac43e9d9b862462f51897c9f09a54eec7f5153fefa4abdc"
+        },
+        "changed_file_count": 0,
+        "changed_files": [],
+        "changed_files_truncated": false,
+        "unchanged": true
+      },
+      "pre_post_unchanged": true
+    }
+  ],
+  "pre_post_unchanged": true,
+  "checks": {
+    "all_exit_codes_zero": true,
+    "all_plugin_json_unchanged": true,
+    "all_entry_files_unchanged": true,
+    "all_plugin_dir_trees_unchanged": true
+  },
+  "notes": [
+    "TEST_ENV_ONLY read-only CLI evidence for the R8 residual item 'AES/CKRS dual-entry real invocation'.",
+    "Each of the four entries was invoked with the supplied primary-runtime Python using -B and subcommand 'version', from the CMITP workspace root.",
+    "No real credential value was read into this evidence or logged; no environment values are recorded.",
+    "Pre/post snapshots hash every file (content, size, mtime_ns) across each of the four plugin directories, and explicitly record plugin.json and entry-script state.",
+    "This proves read-only invocation metadata only; it is not route, credential, functional-qualification, or Native E2E certification.",
+    "No tick/apply, live-host write, or push operation was performed by this evidence lane."
+  ],
+  "capture_note": "Raw CLI stdout hashes refer to original tool output; this stored JSON has workspace/user absolute path strings replaced by placeholders after capture. No credential values were present."
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_QUOTA_RECONCILIATION",
+  "generated_at_utc": "2026-12-29T16:16:45.360618+00:00",
+  "vercel_reconciled": true,
+  "go_quota_status": "UNAVAILABLE",
+  "go_reconciled": null,
+  "quota_reconciled_overall": false,
+  "notes": [
+    "vercel: remaining delta=0.0001822986; window_used delta=0.0001822986; reconciled=True",
+    "vercel: granted=5 before_remaining=4.936290062 after_remaining=4.9361077634; no purchase; no overdraft",
+    "vercel: total_used field is null from /v1/credits response; reconciliation uses remaining delta == window_used delta (authoritative)",
+    "go before: go_quota:HTTPError:HTTP Error 403: Forbidden",
+    "go after: go_quota:HTTPError:HTTP Error 403: Forbidden",
+    "go: usage endpoint returned 403 Forbidden with current credential; fail-closed -> UNAVAILABLE (no retry storm; no new credential)"
+  ],
+  "tool_used": "https://ai-gateway.vercel.sh/v1/credits (monitor key only); https://opencode.ai/inference/go/v1/usage (403)",
+  "value_recorded": false,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

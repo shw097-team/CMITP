@@ -1,0 +1,13 @@
+task_id	title	depends_on	status	evidence
+T00	control: goal plan tasks task-list + truth-layer snapshot		DONE	GOAL.md;PLAN.md;TASKS.tsv;TASK-LIST.md
+T01	preflight: truth rehash + derived reconcile + conflict + window check	T00	DONE	preflight/
+T02	list1: batch4 true-gate inventory + per-gate petition list	T01	DONE	definition/BATCH4-GATE-REQUESTS.tsv
+T03	list2: reverse-gap-18 freeze + research + delta AMBP v0.2	T01	DONE	definition/REVERSE-GAP-18-FREEZE.tsv;delta/AMBP-DELTA-v0.2-REVERSE-GAP-18.md
+T04	list3: U1 needs + fail-closed stub + negative tests	T01	DONE	u1/
+T05	canary preregistration + routing policy + unit tests	T01	DONE	canary/PREREGISTRATION.json;canary/routing_policy.py
+T06	canary real tasks (vercel research/review; go construction) + journal + quota snapshots	T05	DONE	canary/evidence/
+T07	canary evaluation + one-click revert drill	T06	DONE	canary/evidence/evaluation.json;canary/evidence/revert-drill.json
+T08	true provider trial bounded accounting + caps	T06	DONE	canary/evidence/trial-accounting.json
+T09	second-seat fresh-context review blocking=0 + fixes	T02,T03,T04,T07,T08	DONE	review/second-seat/SECOND-SEAT-REVIEW.json
+T10	seal + readback + restore drill + owner acceptance request + final report	T09	DONE	seal/;OWNER-ACCEPTANCE-REQUEST.md;FINAL-REPORT.md
+T11	final verification: secret scan + manifest verify + read-only unchanged	T10	DONE	evidence/

@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "schema_version": 1,
+  "kind": "GOAL_BINDING",
+  "mission_id": "M-CMITP-KEYSW-20261229",
+  "goal_key": "38ae41c621db0757c07cb710023df507ef491d66d1c1c25a89e78116b1eb5422",
+  "goal_id": "G-CMITP-KEYSW-20261229",
+  "goal_digest": "38ae41c621db0757c07cb710023df507ef491d66d1c1c25a89e78116b1eb5422",
+  "objective_digest": "3a45c1d87bb0601278c390be2ef5aa203017ffca668ae0135d31b09190b9efcc",
+  "native_goal_ref": null,
+  "source": "PORTABLE_GOAL",
+  "bound_at": "2026-12-29T11:36:07Z",
+  "host_receipt_id": null,
+  "host_authenticity_verified": false,
+  "intent_status": "UNVERIFIED_LEGACY",
+  "claim_ceiling": "UNVERIFIED_LEGACY",
+  "intent_ledger_digest": null,
+  "intent_projection_id": null,
+  "digest": "45bf6269f29a214fcd46e721b817cba7d06812733028d7ee9aa759604d4f1856",
+  "reused": false
+}

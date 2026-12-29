@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_RESTORE_DRILL",
+  "generated_at_utc": "2026-12-29T16:19:35.000648+00:00",
+  "restored_to": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\report\\r4\\implementation\\ticket58-next-stage-enablement\\seal\\restore-drill\\restored",
+  "files_expected": 60,
+  "files_restored": 71,
+  "mismatches": [],
+  "ok": true,
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

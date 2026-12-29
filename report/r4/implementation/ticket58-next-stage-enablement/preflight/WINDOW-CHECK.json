@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_WINDOW_CHECK",
+  "generated_at_utc": "2026-12-29T15:49:43.818965+00:00",
+  "rules_source": {
+    "D-09": "卡42 首啟/enforce 前後 ±72 小時窗內禁止 promotion／升級／subject 重綁／排程切換",
+    "D-11": "卡42 ±72h 窗結束、卡46 hotfix 合併、卡48 hotfix 合併、Owner 接受 delta、AES baseline 變更、sealed artifact 變更 → 必重算 subject digest + rebind receipt"
+  },
+  "card42": {
+    "status": "UNVERIFIED_NOT_LOCATED",
+    "basis": "limited disk search for CARD42/卡42 receipts across authorized workspaces returned no card42 receipt; only delta references",
+    "treatment": "no promotion, no subject rebind, no schedule switch, no enforce performed; isolated canary routing only with one-click revert to all-Go"
+  },
+  "card48": {
+    "workspace": "C:\\Projects\\Agent_Workspace\\AES_Workspace\\construction\\AES-CB01-2026-12-29",
+    "status": "IN_PROGRESS_AT_TICKET58_START",
+    "snapshot": {
+      "C:\\Projects\\Agent_Workspace\\AES_Workspace\\construction\\AES-CB01-2026-12-29\\TASKS.tsv": {
+        "sha256": "0c5ea225206b008c508f27417b39e50f040bf209197ce96bd90f1087340f34e7",
+        "mtime_utc": "2026-12-29T15:40:47.950636+00:00"
+      },
+      "C:\\Projects\\Agent_Workspace\\AES_Workspace\\construction\\AES-CB01-2026-12-29\\GOAL.md": {
+        "sha256": "d6e3265b9babdaf5b5f3b38e1c3861b2310893cabbb39785a3fe0a6e7abab79e",
+        "mtime_utc": "2026-12-29T14:09:37.109439+00:00"
+      },
+      "C:\\Projects\\Agent_Workspace\\AES_Workspace\\construction\\AES-CB01-2026-12-29\\OWNER-TICKET-CARD48.md": {
+        "sha256": "a297bf1eb849315402bcc8040930a63c5d599d31854754eb27e97a335b24a89f",
+        "mtime_utc": "2026-12-29T15:07:59.330932+00:00"
+      }
+    },
+    "newest_mtime_utc": "2026-12-29T15:40:47.950636+00:00",
+    "write_surface_overlap": false,
+    "treatment": "read-only; zero writes to AES/SWNF; no AES subject rebind claimed; rebind receipt deferred to post-card48-receipt ticket"
+  },
+  "our_write_surface": [
+    "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\report\\r4\\implementation\\ticket58-next-stage-enablement",
+    "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\scratch\\ticket58-canary"
+  ],
+  "collision": false,
+  "decision": "CANARY_ENABLE_ISOLATED_WITH_REVERT; NO_PROMOTION_NO_SUBJECT_REBIND_NO_ENFORCE",
+  "deferral_note": "若 Owner 提供卡42有效窗收據或卡48收據宣告 subject 重綁，本票 canary 立即一鍵回全 Go 並停止擴大，順延啟用不順延本票交付。"
+}

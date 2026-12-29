@@ -1,0 +1,14 @@
+id	card34_residual	disposition	rationale	evidence_or_trigger	latest_review_date	owner
+K34-R1	真 KEY 在場實測尚未執行	擱置	Owner-gated real-credential boundary; this ticket explicitly forbids reading/using real KEY values. Fake-KEY suite already green; in-person steps in card34 closeout §8.	trigger: Owner 在場授權做真 KEY 換鑰實測	2027-01-31	Owner + main
+K34-R2	未上推	擱置	This ticket explicitly forbids push/release; local commit/manifest/seal readback remains traceable.	trigger: Owner 授權上推發布	2027-01-31	Owner
+K34-R3	同帳號無身分驗證	過規格降照帳	Scope explicitly excludes multi-account rotation and account identity proof; docs state any valid KEY accepted.	trigger: future multi-account requirement (must be new Owner scope)	n/a	main
+K34-R4	Python str 無硬性 zeroization	過規格降照帳	Python runtime cannot guarantee zeroization; widget/local refs cleared, no disk persistence claimed.	trigger: security review or runtime change	n/a	main
+K34-R5	Go 舊程序保留舊 env	過規格降照帳	OS process env inheritance is expected; status tells Owner new Codex/terminal needed after key switch.	trigger: hot-reload requirement (not in scope)	n/a	Owner + main
+K34-R6	捷徑指向版本化 WindowsApps runtime	過規格降照帳	Shortcut verified with ShellExecute .lnk; runtime update may require shortcut rebuild.	trigger: Codex runtime update	n/a	main
+K34-R7	AES doctor reviewer-gate readiness TASK_QUERY_UNOBSERVABLE	已驗銷帳	Fresh read-only `aes_cli.py doctor` returned reviewer_gate.status=READY, ok=true; prior host observation superseded.	evidence/toolchain-receipt.json	n/a	main
+K34-R8	精確真 KEY 值掃描未跑	過規格降照帳	Constraint prohibits reading true KEY values; shape/PII scan zero hits; repo pattern scan is separate.	trigger: formal release scan under Owner-controlled process	n/a	Owner + main
+K34-R9	備份政策張力	過規格降照帳	Key-switch backups live only owner-only `.cmitp-key-rotation/backups`, <=5/key/30d, not repo/log/report; lock unchanged.	trigger: next lock revision/security review	n/a	main
+K34-R10	最小 Codex session 會消耗少量真供應額度	過規格降照帳	Real KEY flow is Owner-gated; minimal_session_smoke can be disabled in local config; fake-KEY tests cover behavior.	trigger: Owner chooses non-billing-only mode	n/a	Owner + main
+K34-R11	既有 CLI 82 紀錄含 4 重複名（78 unique）	已驗銷帳	Evidence and card34 closeout explicitly state 82 recorded / 78 unique; no harness change.	card34-key-switch/closeout-report.md; CARD34-SEALED-READBACK.json	n/a	main
+K34-R12	standing 真宿主綁定仍 queued	擱置	Same as VT R-04/R-05: card23 binding WAIT; lock digest unchanged; no tick/apply run.	trigger: 卡23 綁定結案或 2027-01-01 授權到期	2027-01-01T23:59:59+08:00	standing-host-binding / main
+K34-R13	捷徑開啟採 ShellExecute .lnk 非物理滑鼠事件	過規格降照帳	OS-level .lnk ShellExecute is the operational double-click equivalent; window title/process/responding/close verified with screenshot.	trigger: physical-input automation requirement	n/a	main

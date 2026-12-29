@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "shortcut_path": "$USER_HOME\\Desktop\\CMITP 快捷換 KEY.lnk",
+  "shortcut_exists": true,
+  "target_path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\pythonw.exe",
+  "arguments": "\"C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\CMITP\\scripts\\cmitp_key_switch_gui.py\"",
+  "working_directory": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace",
+  "description": "CMITP 快捷換 KEY",
+  "window_style": 1,
+  "launch_method": "Start-Process -FilePath <shortcut.lnk> (ShellExecute; double-click equivalent)",
+  "key_action_performed": false,
+  "real_key_read": false,
+  "pid": 12184,
+  "process_name": "pythonw.exe",
+  "process_path": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\pythonw.exe",
+  "command_line": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1221-1159-0_26.1221.1159.0_x64__3k8sg7r9htsxt\\dependencies\\python\\pythonw.exe\" \"C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\CMITP\\scripts\\cmitp_key_switch_gui.py\"",
+  "main_window_title": "CMITP 快捷換 KEY",
+  "main_window_handle": 5704952,
+  "responding": true,
+  "window_rect": {
+    "left": 208,
+    "top": 208,
+    "right": 784,
+    "bottom": 517
+  },
+  "screenshot_path": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\report\\r4\\implementation\\card34-key-switch\\evidence\\shortcut-gui-window.png",
+  "pythonw_no_console": true,
+  "close_requested": true,
+  "process_exited_after_close": true
+}

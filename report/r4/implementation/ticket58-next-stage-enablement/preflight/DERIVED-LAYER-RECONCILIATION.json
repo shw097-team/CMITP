@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_DERIVED_LAYER_RECONCILIATION",
+  "generated_at_utc": "2026-12-29T15:49:43.815169+00:00",
+  "derived_reference": "CKRS_【票55】下一階段啟用幫我選_三線整包_2026-12-29.md（your_files）",
+  "location_status": "UNAVAILABLE",
+  "search_roots": [
+    "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\your_files",
+    "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\scratch",
+    "C:\\Projects\\Agent_Workspace\\E12 & SUNF-VNMCE_Workspace",
+    "C:\\Users\\user\\.codex\\attachments"
+  ],
+  "search_patterns": [
+    "票55",
+    "三線整包",
+    "下一階段啟用",
+    "CKRS_*票55*"
+  ],
+  "found_paths": [],
+  "derived_claims_status": "ALL_UNVERIFIED_NOT_USED_AS_EVIDENCE",
+  "policy": "DERIVED_LAYER_NOT_SELF_AUTHENTICATING; TRUTH_LAYER_ORIGINALS_WIN; NOT_FOUND_DOWNGRADES_TO_UNVERIFIED",
+  "conflicts_registered": [
+    {
+      "id": "CF-T58-01",
+      "topic": "衍生層 CKRS 三線整包文件本體未檢得（your_files 未落磁碟、attachments 無此檔）",
+      "derived_claim": "三線整包（三清單/active routing canary/真provider trial）之主張待對照原件核銷",
+      "truth_layer_status": "UNVERIFIED (derived file unavailable)",
+      "resolution": "全部改以 truth layer 原件為準；本票三線範圍以 Owner 票面授權文字 + 原件錨點為準，衍生層 0 條被引用為證據",
+      "claim_ceiling": "TEST_ENV_ONLY"
+    }
+  ]
+}

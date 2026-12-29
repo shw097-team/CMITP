@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "AES_ACTIVATION_RECEIPT_V2",
+  "ok": true,
+  "status": "LOCAL_TEST_ENV_ONLY",
+  "activation_id": "act2-c3328ba35ff04df7",
+  "profile": "aes-joint",
+  "mission_id": "M-CMITP-KEYSW-20261229",
+  "mode": "M2",
+  "goal_binding_digest": "45bf6269f29a214fcd46e721b817cba7d06812733028d7ee9aa759604d4f1856",
+  "goal_digest": "38ae41c621db0757c07cb710023df507ef491d66d1c1c25a89e78116b1eb5422",
+  "plan_id": "P-CMITP-KEYSW-1",
+  "plan_revision": 1,
+  "plan_digest": "c771f5e70e90879358013c6e425fe8e0b78ffa32f45501e4318867da7c3839be",
+  "lane_matrix_digest": "17612fb91455a489d17db9264071b6fd80073e01f00ee9e30d70c21f41a87bd2",
+  "host_capability_digest": "ecbd0c13ddc001da048392bb0c43859bae940c5cee7713166a8b13e109c0cd4e",
+  "ckrs_binding_digest": null,
+  "lanes": [
+    {
+      "lane_id": "main",
+      "role": "implementer",
+      "read_only": false,
+      "write_scope": [
+        "CMITP/scripts/",
+        "CMITP/tests/",
+        "report/r4/implementation/card34-key-switch/GOAL.md",
+        "report/r4/implementation/card34-key-switch/PLAN.md",
+        "report/r4/implementation/card34-key-switch/TASKS.tsv",
+        "report/r4/implementation/card34-key-switch/TASK-LIST.md",
+        "report/r4/implementation/card34-key-switch/aes/",
+        "report/r4/implementation/card34-key-switch/evidence/",
+        "report/r4/implementation/card34-key-switch/closeout-report.md"
+      ],
+      "worktree": "worktrees/card34-main",
+      "base_commit": "5c82d2c"
+    },
+    {
+      "lane_id": "L1",
+      "role": "reviewer",
+      "read_only": true,
+      "write_scope": [
+        "report/r4/implementation/card34-key-switch/review/L1/"
+      ],
+      "worktree": "worktrees/card34-L1",
+      "base_commit": "5c82d2c"
+    },
+    {
+      "lane_id": "L2",
+      "role": "verifier_readonly",
+      "read_only": true,
+      "write_scope": [
+        "report/r4/implementation/card34-key-switch/review/L2/"
+      ],
+      "worktree": "worktrees/card34-L2",
+      "base_commit": "5c82d2c"
+    }
+  ],
+  "lane_waves": [
+    3
+  ],
+  "authorized_by": "main",
+  "host_authenticity_verified": false,
+  "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION",
+  "created_at": "2026-12-29T11:36:09Z",
+  "digest": "ef4ba5245086d56d4b72965880cb003203de9a3641de8db77d44ea5bd5698c05"
+}

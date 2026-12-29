@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_CANARY_REVERT_DRILL",
+  "generated_at_utc": "2026-12-29T16:11:56.702158+00:00",
+  "action": "one_click_revert_to_all_go",
+  "post_run_drill": true,
+  "note": "本次一鍵回全 Go 演練在真任務結束、自動回退(ALL_GO)之後執行；只寫狀態與收據，不重新派工。",
+  "state_file": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\report\\r4\\implementation\\ticket58-next-stage-enablement\\canary\\REVERT-STATE.json",
+  "state_sha256": "d2d09f248807025d406e43fec496d88a508eb8c811a2afc9e5b84c98dd83ef93",
+  "state": {
+    "schema_version": 1,
+    "kind": "CANARY_REVERT_STATE",
+    "mode": "ALL_GO",
+    "set_at_utc": "2026-12-29T16:11:56.690923+00:00",
+    "trigger": "owner_one_click_revert_or_pre_registered_trigger",
+    "effect": "all routing decisions resolve to opencode-go; no vercel dispatch",
+    "claim_ceiling": "TEST_ENV_ONLY"
+  },
+  "policy_forced_all_go": true,
+  "sample_decision": {
+    "session_id": "t58-revert-drill-readonly-check",
+    "provider": "opencode-go",
+    "reason": "FORCE_ALL_GO",
+    "forced_all_go": true
+  },
+  "verified_by": "unit tests test_one_click_revert_all_go + live decision check",
+  "claim_ceiling": "TEST_ENV_ONLY"
+}

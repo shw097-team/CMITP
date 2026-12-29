@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCard34LocalDeploymentCheck",
+  "captured_at_utc": "2026-12-29T12:44:13Z",
+  "config_present": true,
+  "config_keys": [
+    "backup_keep_per_key",
+    "backup_retention_days",
+    "codex_smoke_timeout_sec",
+    "keystore_file",
+    "minimal_session_smoke",
+    "opencode_key_file",
+    "probe_timeout_sec",
+    "registry_root",
+    "registry_value_name",
+    "test_mode"
+  ],
+  "contains_secret_values": false,
+  "tcl_library_present": true,
+  "tk_library_present": true,
+  "local_paths_source": "standing/local-paths.json non-secret path mapping",
+  "ok": true
+}

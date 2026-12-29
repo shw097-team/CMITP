@@ -1,0 +1,173 @@
+{
+  "ok": true,
+  "goal_binding": {
+    "ok": true,
+    "schema_version": 1,
+    "kind": "GOAL_BINDING",
+    "mission_id": "M-CMITP-KEYSW-20261229",
+    "goal_key": "38ae41c621db0757c07cb710023df507ef491d66d1c1c25a89e78116b1eb5422",
+    "goal_id": "G-CMITP-KEYSW-20261229",
+    "goal_digest": "38ae41c621db0757c07cb710023df507ef491d66d1c1c25a89e78116b1eb5422",
+    "objective_digest": "3a45c1d87bb0601278c390be2ef5aa203017ffca668ae0135d31b09190b9efcc",
+    "native_goal_ref": null,
+    "source": "PORTABLE_GOAL",
+    "bound_at": "2026-12-29T11:36:07Z",
+    "host_receipt_id": null,
+    "host_authenticity_verified": false,
+    "intent_status": "UNVERIFIED_LEGACY",
+    "claim_ceiling": "UNVERIFIED_LEGACY",
+    "intent_ledger_digest": null,
+    "intent_projection_id": null,
+    "digest": "45bf6269f29a214fcd46e721b817cba7d06812733028d7ee9aa759604d4f1856",
+    "reused": false
+  },
+  "plan_revision": {
+    "schema_version": 1,
+    "kind": "PLAN_REVISION",
+    "plan_id": "P-CMITP-KEYSW-1",
+    "revision": 1,
+    "mission_id": "M-CMITP-KEYSW-20261229",
+    "base_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "goal_id": "G-CMITP-KEYSW-20261229",
+    "status": "ACTIVE",
+    "tasks": [
+      {
+        "task_id": "K34-P0",
+        "depends_on": [],
+        "lane_id": "main",
+        "write_scope": [
+          "report/r4/implementation/card34-key-switch/aes",
+          "report/r4/implementation/card34-key-switch/goal.md",
+          "report/r4/implementation/card34-key-switch/plan.md",
+          "report/r4/implementation/card34-key-switch/task-list.md",
+          "report/r4/implementation/card34-key-switch/tasks.tsv"
+        ],
+        "expected": "Goal/plan/tasks/task-list, AES bindings and toolchain receipt with baseline lock digest",
+        "input_digest": "d181d105f17da881058e306055f32bf2cde5d3da76f214cb0f338ab187fa99ce",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/TASKS.tsv",
+        "rollback_ref": "delete report/r4/implementation/card34-key-switch/"
+      },
+      {
+        "task_id": "K34-01",
+        "depends_on": [
+          "K34-P0"
+        ],
+        "lane_id": "main",
+        "write_scope": [
+          "cmitp/scripts/cmitp_key_switch.py"
+        ],
+        "expected": "Mechanical core with single-source update, ACL, backup/cleanup, lock, atomic write/readback, probes, minimal-session smoke, rollback and masked reports",
+        "input_digest": "95fda6ee461c7abc6865dd8a57ea02832280262e611bd7ebfd008d55f3a4befc",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/evidence/",
+        "rollback_ref": "delete CMITP/scripts/cmitp_key_switch.py"
+      },
+      {
+        "task_id": "K34-02",
+        "depends_on": [
+          "K34-01"
+        ],
+        "lane_id": "main",
+        "write_scope": [
+          "cmitp/scripts/cmitp_key_switch_gui.py"
+        ],
+        "expected": "pythonw tkinter GUI with provider dropdown, masked key or txt path, three buttons, one status line, no usage display",
+        "input_digest": "acd686dc629eb3b006b151313ad949575db792921058a35cbedd34661b1864cf",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/evidence/",
+        "rollback_ref": "delete CMITP/scripts/cmitp_key_switch_gui.py"
+      },
+      {
+        "task_id": "K34-03",
+        "depends_on": [
+          "K34-01",
+          "K34-02"
+        ],
+        "lane_id": "main",
+        "write_scope": [
+          "cmitp/tests/qualification/test_cmitp_key_switch.py"
+        ],
+        "expected": "Fake-key full workflow and fault-injection tests green with zero secret leakage",
+        "input_digest": "3cd0337b4f2f50040e8f26786793f9f60b550baedb2f0312f1d0503a5a950909",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/evidence/",
+        "rollback_ref": "delete CMITP/tests/qualification/test_cmitp_key_switch.py"
+      },
+      {
+        "task_id": "K34-04",
+        "depends_on": [
+          "K34-03"
+        ],
+        "lane_id": "main",
+        "write_scope": [
+          "report/r4/implementation/card34-key-switch/evidence"
+        ],
+        "expected": "Existing 82 CLI tests green; lock digest and standing gate/state unchanged",
+        "input_digest": "a1b1fe77de11ba6a42511ad859ca95ac27c6dded57aa0e3056d536ecd67cc542",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/evidence/regression-readback.json",
+        "rollback_ref": "delete report/r4/implementation/card34-key-switch/evidence/"
+      },
+      {
+        "task_id": "K34-05",
+        "depends_on": [
+          "K34-02"
+        ],
+        "lane_id": "main",
+        "write_scope": [
+          "report/r4/implementation/card34-key-switch/evidence"
+        ],
+        "expected": "Desktop shortcut created and actual double-click opens pythonw window then closes",
+        "input_digest": "46934d64add18eefb58c3eebe8b196faaf2d0a59da007c833960464fb55d3ee3",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/evidence/shortcut-doubleclick-readback.json",
+        "rollback_ref": "delete desktop shortcut and evidence"
+      },
+      {
+        "task_id": "K34-06",
+        "depends_on": [
+          "K34-04",
+          "K34-05"
+        ],
+        "lane_id": "L1",
+        "write_scope": [
+          "report/r4/implementation/card34-key-switch/review/l1"
+        ],
+        "expected": "Fresh-context read-only second-seat review with findings, remediation and sealed evidence readback",
+        "input_digest": "41866e52c9d9eaecd86d7cc294df74897c12cee1a2e76fbc0a223d4f63273b44",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/evidence/second-seat-review.md",
+        "rollback_ref": "delete review/L1 artifacts"
+      },
+      {
+        "task_id": "K34-06B",
+        "depends_on": [
+          "K34-04",
+          "K34-05"
+        ],
+        "lane_id": "L2",
+        "write_scope": [
+          "report/r4/implementation/card34-key-switch/review/l2"
+        ],
+        "expected": "Independent integration/security spot review of actual bytes and test evidence",
+        "input_digest": "1a49a91822ad695cf6076c1a5e9392fe4653e032b79db39d1cef271cf60b9b7c",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/evidence/integration-spot-review.md",
+        "rollback_ref": "delete review/L2 artifacts"
+      },
+      {
+        "task_id": "K34-07",
+        "depends_on": [
+          "K34-06",
+          "K34-06B"
+        ],
+        "lane_id": "main",
+        "write_scope": [
+          "report/r4/implementation/card34-key-switch/closeout-report.md"
+        ],
+        "expected": "Closeout with evidence, residuals, worst cases, exact owner-present true-key steps and stop point",
+        "input_digest": "57edb08e99447c7ab1bc670db28e32e0f98a4a4c00b85292b53cad2799c9a1ab",
+        "acceptance_ref": "report/r4/implementation/card34-key-switch/closeout-report.md",
+        "rollback_ref": "delete closeout-report.md"
+      }
+    ],
+    "change_reason": "initial card34 plan: mechanical key-switch core, tkinter GUI, fake-key fault-injection harness, invariant regression, second-seat review, shortcut proof, closeout",
+    "actor": "main",
+    "created_at": "2026-12-29T11:36:08Z",
+    "digest": "c771f5e70e90879358013c6e425fe8e0b78ffa32f45501e4318867da7c3839be"
+  },
+  "reused": false
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "TICKET58_ACTIVE_ROUTING_CANARY_PREREGISTRATION",
+  "frozen_at_utc": "2026-12-29T15:52:00+00:00",
+  "ticket": "ticket58-next-stage-enablement",
+  "authority": "Owner 2026-12-29 23:27 整包序列化啟用（本票授權原文）",
+  "claim_ceiling": "TEST_ENV_ONLY",
+  "scope": {
+    "allowed_task_classes": ["research", "review", "document", "isolated_small_construction"],
+    "forbidden_task_classes": ["publish", "real_money", "credential_input", "u1_real_config", "full_enforce", "suno_assembly", "delete_files", "approve_delegation", "batch4_true_gate_execution"],
+    "per_item_owner_approval_unchanged": true
+  },
+  "lanes": {
+    "research": "vercel-token-pass",
+    "review": "vercel-token-pass",
+    "document": "vercel-token-pass",
+    "construction": "opencode-go",
+    "patch": "opencode-go",
+    "repair": "opencode-go",
+    "unknown": "opencode-go"
+  },
+  "rules": {
+    "construction_and_repair_always_go": true,
+    "content_signal_layer": "SHADOW_ONLY",
+    "decision_time": "SESSION_START_ONCE",
+    "no_mid_session_switch": true,
+    "low_confidence_default": "opencode-go",
+    "confidence_threshold": 0.75,
+    "decisions_journal": "canary/evidence/routing-journal.jsonl",
+    "one_click_revert": "canary/revert_all_go.py + canary/REVERT-STATE.json -> ALL_GO",
+    "environment_override": "CMITP_ROUTING_FORCE_ALL_GO=1"
+  },
+  "models": {
+    "opencode-go": {"base_url": "https://opencode.ai/inference/go/openai/v1", "wire_api": "responses", "env_key": "OPENCODE_API_KEY", "model": "deepseek-v4.1-flash"},
+    "vercel-token-pass": {"base_url": "https://ai-gateway.vercel.sh/codex/v1", "wire_api": "responses", "env_key": "AI_GATEWAY_API_KEY", "model": "deepseek/deepseek-v4.1-flash-1214"}
+  },
+  "revert_triggers": {
+    "misroute_count_gte": 1,
+    "rework_count_gte": 1,
+    "provider_error_any": ["429", "403", "5xx", "timeout"],
+    "latency_regression_ratio_gte": 2.0,
+    "quota_snapshot_mismatch": true,
+    "trial_cap_reached": true,
+    "any_true_gate_attempt": true
+  },
+  "success_criteria": {
+    "real_task_receipts_pass": "4/4",
+    "misroute_count": 0,
+    "rework_count": 0,
+    "revert_triggered": false,
+    "quota_reconciled": true,
+    "conclusion": "CANARY_PASS_REPORT_ONLY_NO_AUTO_EXPANSION"
+  },
+  "expansion_policy": "達標只回報；逐類擴大須另呈 Owner 核准，不自動擴大。",
+  "caps": {
+    "max_vercel_canary_tasks": 4,
+    "max_go_canary_tasks": 2,
+    "max_paid_calls_total": 8,
+    "already_paid_quota_only": true,
+    "no_new_purchase": true,
+    "no_new_credentials": true,
+    "separate_accounting_from_discriminator": true
+  },
+  "window_check_ref": "preflight/WINDOW-CHECK.json",
+  "frozen": true
+}

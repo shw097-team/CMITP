@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "kind": "CMITP-T51-SOURCE-AUDIT",
+  "captured_at_utc": "2026-12-29T14:07:01Z",
+  "workspace_root": "<WORKSPACE_ROOT>",
+  "disposition_91": {
+    "path": "report/r4/implementation/implementation-disposition.tsv",
+    "count": 91,
+    "unique_ids": 91,
+    "ids": [
+      "AC-001",
+      "AC-002",
+      "AC-003",
+      "AC-004",
+      "AC-005",
+      "AC-006",
+      "AC-007",
+      "AC-008",
+      "AC-009",
+      "AC-010",
+      "AC-011",
+      "AC-012",
+      "AC-013",
+      "AC-014",
+      "AC-015",
+      "AC-016",
+      "AC-017",
+      "AC-018",
+      "AC-019",
+      "AC-020",
+      "AC-021",
+      "AC-022",
+      "AC-023",
+      "AC-024",
+      "AC-025",
+      "AC-026",
+      "AC-027",
+      "AC-028",
+      "AC-029",
+      "AC-030",
+      "AC-031",
+      "AC-032",
+      "AC-033",
+      "AC-034",
+      "AC-035",
+      "AC-036",
+      "AC-037",
+      "AC-038",
+      "AC-039",
+      "AC-040",
+      "AC-041",
+      "AC-042",
+      "AC-043",
+      "AC-044",
+      "AC-045",
+      "AC-046",
+      "AC-047",
+      "AC-048",
+      "AC-049",
+      "D-AC-01",
+      "D-AC-02",
+      "D-AC-03",
+      "D-AC-04",
+      "D-AC-05",
+      "D-AC-06",
+      "D-AC-07",
+      "D-AC-08",
+      "D-AC-09",
+      "D-AC-10",
+      "D-AC-11",
+      "D-AC-12",
+      "R4-AC-01",
+      "R4-AC-02",
+      "R4-AC-03",
+      "R4-AC-04",
+      "R4-AC-05",
+      "R4-AC-06",
+      "R4-AC-07",
+      "R4-AC-08",
+      "R4-AC-09",
+      "R4-AC-10",
+      "R4-AC-11",
+      "R4-AC-12",
+      "R4-AC-13",
+      "R4-AC-14",
+      "R4-AC-15",
+      "R4-AC-16",
+      "R4-AC-17",
+      "R4-AC-18",
+      "R4-AC-19",
+      "R4-AC-20",
+      "R4-AC-21",
+      "R4-AC-22",
+      "R4-AC-23",
+      "R4-AC-24",
+      "R4-AC-25",
+      "R4-AC-26",
+      "R4-AC-27",
+      "R4-AC-28",
+      "R4-AC-29",
+      "R4-AC-30"
+    ],
+    "status_counts": {
+      "PASS_ISO": 43,
+      "PARTIAL_HOLD": 35,
+      "NOT_RUN_HOLD": 6,
+      "PASS_AUDIT": 7
+    },
+    "release_pass_counts": {
+      "yes": 50,
+      "no": 41
+    },
+    "vt09": {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt09-ac-relabel-91.json",
+      "total_ac": 91,
+      "all_91_len": 91,
+      "summary_statuses": {
+        "NOT_RUN_HOLD": 6,
+        "PARTIAL_HOLD": 35,
+        "PASS_AUDIT": 7,
+        "PASS_ISO": 43
+      },
+      "order_same": true,
+      "status_mismatches": [],
+      "release_pass_mismatches": [],
+      "only_in_disposition": [],
+      "only_in_vt09": []
+    },
+    "matches_vt09": true,
+    "violations": [],
+    "r4_ac_30": {
+      "id": "R4-AC-30",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no",
+      "evidence": "native-direct-qualification.json;capability-matrix.json;release-gate.json orca-lanes/vt-audit/AUDIT-REPORT.md;vercel-token-pass/cli-qualification-final.json",
+      "note": "2026-12-29 independent Orca read-only audit on preliminary bytes found VT-A-01/VT-B-01 HIGH plus medium residuals; Hermes repaired HIGH + key MEDIUMs (multiline TOML, orphan grandchild kill, state schema, journal kind, profile conflict, provider/profile mismatch, publish dirty gate, plan surface) and added red->green tests (82/82); fresh-context re-review of final committed bytes still required for full PASS -> HOLD. | 2026-12-29 Owner 接受入帳 (OWNER-ACCEPT-20261229-VTP; owner-acceptance.json)：接受 VT-01..VT-10 結案與殘餘 11 列照帳；R-04/R-05 轉常設條件授權 OWNER-AUTH-20261229-HOST-BINDING-R04-R05（policy/HOST-BINDING-STANDING-POLICY.md），等待安靜窗口自動套用並收斂；本 AC 狀態維持 PARTIAL_HOLD 不升格。",
+      "vt09_status": "PARTIAL_HOLD"
+    },
+    "ac_024": {
+      "id": "AC-024",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no",
+      "evidence": "capability-matrix.json;ab-status.json;host-binding-readonly.json;release-gate.json;evidence/ab-attempts.json;evidence/ab-status.json host-binding-readonly.json;vercel-token-pass/key-inventory.json",
+      "note": "2026-12-29 Hermes real-host config remains prior installed profile; new Vercel profile/provider write requires watchdog self-restart path and was not executed in this session (residual); isolated Hermes binding checks unchanged. | 2026-12-29 Owner 接受入帳 (OWNER-ACCEPT-20261229-VTP; owner-acceptance.json)：接受 VT-01..VT-10 結案與殘餘 11 列照帳；R-04/R-05 轉常設條件授權 OWNER-AUTH-20261229-HOST-BINDING-R04-R05（policy/HOST-BINDING-STANDING-POLICY.md），等待安靜窗口自動套用並收斂；本 AC 狀態維持 PARTIAL_HOLD 不升格。",
+      "vt09_status": "PARTIAL_HOLD"
+    }
+  },
+  "residual_11": {
+    "path": "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv",
+    "header": [
+      "residual_id",
+      "residual",
+      "impact",
+      "trigger",
+      "owner_ticket",
+      "compensation"
+    ],
+    "header_column_count": 6,
+    "row_count": 11,
+    "ids": [
+      "R-01",
+      "R-02",
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-06",
+      "R-07",
+      "R-08",
+      "R-09",
+      "R-10",
+      "R-11"
+    ],
+    "missing": [],
+    "fields_complete": true,
+    "empty_cells": [],
+    "rows": [
+      {
+        "residual_id": "R-01",
+        "residual": "Q3 freeform apply_patch FAIL: vercel-token-pass via Codex 0.180 does not expose native apply_patch custom tool (catalog schema accepts only freeform/null; function shape rejected)",
+        "impact": "Editing slower/fewer native diff events on Vercel; shell edit still works",
+        "trigger": "Any session requesting apply_patch on Vercel profile",
+        "owner_ticket": "VT-05/VT-08",
+        "compensation": "Catalog keeps apply_patch_tool_type=null; route freeform-dependent tasks to Go or use shell edit; re-qualify if Codex/provider changes"
+      },
+      {
+        "residual_id": "R-02",
+        "residual": "Q4 code_mode_only FAIL: tool_mode=code_mode_only exposes no exec custom tool for vercel-token-pass",
+        "impact": "Code Mode workflows cannot run on Vercel profile",
+        "trigger": "Any Code Mode-only session on Vercel",
+        "owner_ticket": "VT-05/VT-08",
+        "compensation": "tool_mode stays null; keep Code Mode workloads on Go route (Go probe PASS with --enable code_mode)"
+      },
+      {
+        "residual_id": "R-03",
+        "residual": "Q8 5h-window 429 wall-hit NOT_EXERCISED (only 403 model-scope refusal clean stop + credits unchanged verified)",
+        "impact": "Exact 429/Retry-After handling unverified on real wall",
+        "trigger": "Actual Token Pass 5h window exhaustion",
+        "owner_ticket": "VT-06/VT-08",
+        "compensation": "doctor --quota 80% warn (exit 10) + Resets_at exposure; wall handling manual confirm; no auto-purchase; fresh run when natural wall hit occurs"
+      },
+      {
+        "residual_id": "R-04",
+        "residual": "Desktop real-host write deferred: real Desktop config lacks vercel-token-pass provider/profile (quiesce; Desktop Codex running; branch B)",
+        "impact": "Desktop Desktop app remains Go-only; Desktop doctor against new product lock fails drift until reinstalled; dual-host doctor not fully green",
+        "trigger": "Quiescent Desktop window / Owner closes Codex sessions",
+        "owner_ticket": "VT-03/VT-05/VT-09",
+        "compensation": "Branch B degradation accepted: Desktop stays opencode-go; Vercel used only CLI/Hermes lanes; run transactional `cmitp install --host desktop` when quiescent"
+      },
+      {
+        "residual_id": "R-05",
+        "residual": "Hermes real-host binding not rewritten to new Vercel profile in this session (watchdog self-restart path not triggered to avoid killing active chat session)",
+        "impact": "Hermes host config still previous CMITP block/lock; Hermes doctor needs reinstall/re-qualification",
+        "trigger": "Next Hermes self-restart/watchdog real run",
+        "owner_ticket": "VT-03/VT-09",
+        "compensation": "Watchdog key file already points current Go key shw0968; run watchdog real path with updated lock; keep no manual secret paste"
+      },
+      {
+        "residual_id": "R-06",
+        "residual": "Design assumption C4 mismatch: dedicated restricted inference key can read GET /v1/credits (200) instead of expected 403",
+        "impact": "Separation is policy/code-enforced not server-enforced for read-only quota metadata; true-money balance is 0 and inference key is scoped to Token Pass models (403 for non-Token-Pass)",
+        "trigger": "Misuse of inference key for monitoring or leak of metadata",
+        "owner_ticket": "VT-02/VT-06",
+        "compensation": "CMITP uses monitor key exclusively for credits; monitor/inference equality fails closed; key ACL owner-only; no credits balance means no true-money fallback"
+      },
+      {
+        "residual_id": "R-07",
+        "residual": "Credential grandchild isolation remains UNVERIFIED_PENDING (shell/tool children inherit direct-child env key; sandbox helper unavailable in non-interactive isolated home used danger-full-access for qualification tool arms)",
+        "impact": "A detached grandchild could inherit injected key; launcher now kills descendants on normal/timeout exit but not a security sandbox boundary",
+        "trigger": "Tool spawning long-lived detached processes and key leakage audit",
+        "owner_ticket": "VT-01/VT-04/VT-09",
+        "compensation": "Launcher tree cleanup verified by test; minimal env + no persistent processes; keep RESIDUAL/HOLD credential_grandchild_isolation until Owner security review"
+      },
+      {
+        "residual_id": "R-08",
+        "residual": "Q1-Q8 tool-execution arms ran with --sandbox danger-full-access in disposable scratch workspaces because Windows elevated/unelevated sandbox helper failed non-interactively in isolated CODEX_HOME",
+        "impact": "Capability results do not claim sandbox isolation; real hosts rely on their own configured Codex sandbox",
+        "trigger": "Native-host security/qualification claim",
+        "owner_ticket": "VT-04/VT-09",
+        "compensation": "Isolated temp dirs only; no repo/real config mutation; note in evidence; do not round up to Native E2E"
+      },
+      {
+        "residual_id": "R-09",
+        "residual": "1M context saturation/truncation not tested (Q8 passed 256k/512k; declared context 1,048,576 per plan §4.4)",
+        "impact": "Ultra-long tasks near 1M could truncate/fail",
+        "trigger": "Tasks approaching 1M tokens",
+        "owner_ticket": "VT-04/VT-05",
+        "compensation": "auto_compact_token_limit 900000 observed; keep 1M declared only as metadata per plan proviso; residual until saturation oracle run"
+      },
+      {
+        "residual_id": "R-10",
+        "residual": "Independent fresh-context re-review of final committed bytes pending (Orca audit reviewed preliminary bytes; final repairs+evidence not re-audited)",
+        "impact": "Final-byte assurance not yet independent PASS",
+        "trigger": "Release gate / final acceptance",
+        "owner_ticket": "VT-09/VT-10",
+        "compensation": "R4-AC-30 stays PARTIAL_HOLD; local full suite 82/82 + scan + manifest verify; schedule fresh review before any release promotion"
+      },
+      {
+        "residual_id": "R-11",
+        "residual": "Product remains NOT_RELEASED / CANDIDATE_HOLD; A/B gain NO_GAIN unchanged; no Owner release authorization",
+        "impact": "Cannot be marketed/released",
+        "trigger": "Any release/publish claim",
+        "owner_ticket": "VT-09/VT-10",
+        "compensation": "Keep claim ceiling private runtime; report explicitly; do not inflate HTTP/isolated CLI to Native E2E"
+      }
+    ],
+    "r10_anchor": {
+      "file": "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv",
+      "line": 11,
+      "raw": "R-10\tIndependent fresh-context re-review of final committed bytes pending (Orca audit reviewed preliminary bytes; final repairs+evidence not re-audited)\tFinal-byte assurance not yet independent PASS\tRelease gate / final acceptance\tVT-09/VT-10\tR4-AC-30 stays PARTIAL_HOLD; local full suite 82/82 + scan + manifest verify; schedule fresh review before any release promotion"
+    },
+    "r10_closeout_anchor": {
+      "file": "report/r4/implementation/vercel-token-pass/closeout-report.md",
+      "line": 83,
+      "section": "8",
+      "raw": "| R-10 | 最終位元 fresh-context 再審未做 | 最終位元獨立保證未完成 | 驗收/發布 | VT-09/VT-10 | R4-AC-30 留 HOLD；本地 82/82＋scan＋manifest |"
+    }
+  },
+  "owner_ledger": {
+    "path": "report/r4/implementation/vercel-token-pass/owner-ledger.tsv",
+    "row_count": 2,
+    "entry_ids": [
+      "OWNER-ACCEPT-20261229-VTP",
+      "OWNER-AUTH-20261229-HOST-BINDING-R04-R05"
+    ],
+    "authorization_ids": [
+      "OWNER-AUTH-20261229-HOST-BINDING-R04-R05"
+    ],
+    "owner_acceptance_id": "OWNER-ACCEPT-20261229-VTP",
+    "standing_authorization_id": "OWNER-AUTH-20261229-HOST-BINDING-R04-R05",
+    "ids_match_ledger": true,
+    "rows": [
+      {
+        "entry_id": "OWNER-ACCEPT-20261229-VTP",
+        "entry_type": "owner_acceptance",
+        "owner_date": "2026-12-29",
+        "recorded_at_utc": "2026-12-29T06:04:44Z",
+        "summary": "Owner accepts CMITP Vercel Token Pass VT-01..VT-10 closure: 82/82 tests, push commit eb5663d fresh clone readback green, Q3/Q4 degraded declarations, claim ceiling private runtime / NOT_RELEASED unchanged; residual 11 rows accepted as-is.",
+        "ref": "owner-acceptance.json",
+        "ref_resolved_path": "report/r4/implementation/vercel-token-pass/owner-acceptance.json",
+        "ref_exists": true
+      },
+      {
+        "entry_id": "OWNER-AUTH-20261229-HOST-BINDING-R04-R05",
+        "entry_type": "standing_conditional_authorization",
+        "owner_date": "2026-12-29",
+        "recorded_at_utc": "2026-12-29T06:04:44Z",
+        "summary": "Standing conditional authorization: auto-apply the accepted closure lock (commit eb5663d113316a027462d073aafe7d6003d86796; lock sha256 d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166) binding to Hermes (watchdog self-restart canary, then doctor + real task) and Desktop (transactional install, doctor, rollback on fail) when deterministic quiet windows hold; lock/provider changes auto-escalate; 3-day expiry 2027-01-01; close R-04/R-05 only both hosts converged + doctor green.",
+        "ref": "standing-authorization.json",
+        "ref_resolved_path": "report/r4/implementation/vercel-token-pass/standing-authorization.json",
+        "ref_exists": true
+      }
+    ],
+    "refs_exist": true,
+    "owner_acceptance_evidence_refs": [
+      {
+        "ref": "report/r4/implementation/vercel-token-pass/closeout-report.md",
+        "exists": true
+      },
+      {
+        "ref": "report/r4/implementation/vercel-token-pass/TASKS.tsv",
+        "exists": true
+      },
+      {
+        "ref": "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback-final.json",
+        "exists": true
+      },
+      {
+        "ref": "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback.json",
+        "exists": true
+      },
+      {
+        "ref": "report/r4/implementation/evidence/vercel-token-pass/qualification-report.json",
+        "exists": true
+      }
+    ],
+    "owner_acceptance_evidence_refs_exist": true,
+    "closeout_report": {
+      "path": "report/r4/implementation/vercel-token-pass/closeout-report.md",
+      "section": "12",
+      "checked_references": [
+        {
+          "ref": "owner-acceptance.json",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/vercel-token-pass/owner-acceptance.json"
+        },
+        {
+          "ref": "owner-ledger.tsv",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/vercel-token-pass/owner-ledger.tsv"
+        },
+        {
+          "ref": "evidence/vercel-token-pass/vt09-residual-table.tsv",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv"
+        },
+        {
+          "ref": "implementation-disposition.tsv",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/implementation-disposition.tsv"
+        },
+        {
+          "ref": "standing-authorization.json",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/vercel-token-pass/standing-authorization.json"
+        },
+        {
+          "ref": "policy/HOST-BINDING-STANDING-POLICY.md",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/vercel-token-pass/policy/HOST-BINDING-STANDING-POLICY.md"
+        },
+        {
+          "ref": "CMITP/cmitp.lock.json",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "CMITP/cmitp.lock.json"
+        },
+        {
+          "ref": "standing/standing_host_gate.py",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/vercel-token-pass/standing/standing_host_gate.py"
+        },
+        {
+          "ref": "standing/standing_host_tick.py",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/vercel-token-pass/standing/standing_host_tick.py"
+        },
+        {
+          "ref": "standing/standing_host_apply.py",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/vercel-token-pass/standing/standing_host_apply.py"
+        },
+        {
+          "ref": "evidence/vercel-token-pass/standing-initial-gate.json",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/evidence/vercel-token-pass/standing-initial-gate.json"
+        },
+        {
+          "ref": "fresh-clone-readback-final.json",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback-final.json"
+        },
+        {
+          "ref": "fresh-clone-readback.json",
+          "scope": "repo",
+          "exists": true,
+          "resolved_path": "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback.json"
+        },
+        {
+          "ref": "%LOCALAPPDATA%/CMITP/standing/state.json",
+          "scope": "host_local",
+          "exists": true,
+          "resolved_path": "%LOCALAPPDATA%/CMITP/standing/state.json"
+        },
+        {
+          "ref": "%LOCALAPPDATA%/CMITP/standing/local-paths.json",
+          "scope": "host_local",
+          "exists": true,
+          "resolved_path": "%LOCALAPPDATA%/CMITP/standing/local-paths.json"
+        },
+        {
+          "ref": "watchdog.ps1.pre-standing-20261229.bak",
+          "scope": "host_local",
+          "exists": true,
+          "resolved_path": "%LOCALAPPDATA%/CMITP/watchdog/watchdog.ps1.pre-standing-20261229.bak"
+        }
+      ],
+      "all_checked_references_exist": true
+    }
+  },
+  "card34": {
+    "closeout_report": "report/r4/implementation/card34-key-switch/closeout-report.md",
+    "sealed_readback": {
+      "path": "CARD34-SEALED-READBACK.json",
+      "sha256": "9c870121e81bcca738601e2603762659f5c0dec5e4ebc8fb532f7b8826c00a0d",
+      "sealed_at_utc": "2026-12-29T12:44:14Z",
+      "git_head_at_closeout": "5c82d2c",
+      "ok": true
+    },
+    "snapshot_vs_current": {
+      "readback_snapshot": {
+        "sealed_evidence": {
+          "path": "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json",
+          "claimed_sha256": "baba92ada7b7f5bc49853d794ec0afa168b34795739bf273b3c0eae6208e9d50",
+          "claimed_file_count": 43,
+          "claimed_subject_digest": "dec472607dbd81975f879aa1c07a8ec35cbaa64082efd57d3ccfe3f33a3e0c80"
+        },
+        "release_manifest": {
+          "path": "RELEASE-MANIFEST.json",
+          "claimed_sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864",
+          "claimed_declared_files": 549
+        },
+        "seal_zip": {
+          "path": "scratch/card34-seal/card34-key-switch-seal.zip",
+          "claimed_sha256": "a4e747d92874c0e0b8a20ec5d11a2b6cd4dbb3bc5cbfc19f359a3337cd74af1a",
+          "claimed_entry_count": 45
+        }
+      },
+      "current": {
+        "sealed_evidence": {
+          "path": "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json",
+          "exists": true,
+          "bytes": 9376,
+          "sha256": "baba92ada7b7f5bc49853d794ec0afa168b34795739bf273b3c0eae6208e9d50",
+          "matches_readback_claim": true,
+          "file_count_field": 43,
+          "files_len": 43,
+          "subject_digest": "dec472607dbd81975f879aa1c07a8ec35cbaa64082efd57d3ccfe3f33a3e0c80",
+          "subject_files_current_mismatches": []
+        },
+        "release_manifest": {
+          "path": "RELEASE-MANIFEST.json",
+          "exists": true,
+          "bytes": 115602,
+          "sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864",
+          "matches_readback_claim": true,
+          "file_count_field": 549,
+          "entries_len": 549,
+          "total_bytes": 40976661,
+          "contains_ticket51_residual_clearance": false,
+          "git_head": "5c82d2c",
+          "head_manifest_sha256": "cdb589e2a39baf25098d356597442c28c006733ea6ade4f27e7c0652d28105e2",
+          "head_manifest_file_count": 505,
+          "head_manifest_entries_len": 505,
+          "worktree_modified_vs_head": true
+        },
+        "seal_zip": {
+          "path": "scratch/card34-seal/card34-key-switch-seal.zip",
+          "exists": true,
+          "bytes": 152848,
+          "sha256": "a4e747d92874c0e0b8a20ec5d11a2b6cd4dbb3bc5cbfc19f359a3337cd74af1a",
+          "entry_count": 45,
+          "matches_readback_claim": true,
+          "entries_match_readback": true,
+          "entry_mismatches": [],
+          "contains_manifest_snapshot": true,
+          "manifest_snapshot_sha256": "b26a42b5c66124a0d8375fdc8682a8a4027eb73d6d1f27147b7aec6ccbfd9864"
+        }
+      },
+      "assessment": "At capture time the current working copies match the historical card34 readback hashes for sealed-evidence.json, RELEASE-MANIFEST.json, and the seal zip. The current working manifest is modified relative to git HEAD and does not list ticket51-residual-clearance files."
+    },
+    "tests": {
+      "card34_35": {
+        "receipt_path": "report/r4/implementation/card34-key-switch/evidence/test-summary.json",
+        "exists": true,
+        "sha256": "05c12c6616a3fdafe0e8db0aaa9cbcbea32345203cbf1de8f2dfd128c4622b17",
+        "ran": 35,
+        "passed": 35,
+        "failed": 0,
+        "exit_code": 0,
+        "unittest_ok": true,
+        "fake_keys_only": true,
+        "real_key_values_read": false,
+        "cases_len": 35,
+        "all_cases_ok": true,
+        "raw_path": "report/r4/implementation/card34-key-switch/evidence/key-switch-tests-raw.txt",
+        "raw_exists": true,
+        "raw_sha256": "f6c882118f306087f47fd00c0805297b6ef0f265002937185fea9e4dfe2819bf",
+        "exit_path": "report/r4/implementation/card34-key-switch/evidence/key-switch-tests.exit.txt",
+        "exit_exists": true,
+        "exit_content": "0"
+      },
+      "existing_cli_82": {
+        "receipt_path": "report/r4/implementation/card34-key-switch/evidence/existing-82-cli-qualification.json",
+        "exists": true,
+        "sha256": "68af76caaed19e1aab21d471eeeef0f24109aedae897cbccbe5c8a57eb360b01",
+        "ok": true,
+        "case_count": 82,
+        "passed": 82,
+        "failed": 0,
+        "cases_len": 82,
+        "all_cases_ok": true,
+        "unique_case_names": 78,
+        "duplicate_case_names": {
+          "corrupt_state_install_fails_closed": 2,
+          "corrupt_state_doctor_fails_closed": 2,
+          "corrupt_state_rollback_fails_closed": 2,
+          "corrupt_state_launch_fails_closed": 2
+        },
+        "raw_path": "report/r4/implementation/card34-key-switch/evidence/existing-82-cli-raw.txt",
+        "raw_exists": true,
+        "raw_sha256": "13a41e35c43496f24d39f5120165b9f1f789406a815103bd35d87b1b71cc455c",
+        "raw_summary": {
+          "ok": true,
+          "case_count": 82,
+          "passed": 82,
+          "failed": 0
+        },
+        "exit_path": "report/r4/implementation/card34-key-switch/evidence/existing-82-cli.exit.txt",
+        "exit_exists": true,
+        "exit_content": "0",
+        "note": "Per-case exit_code values reflect expected CLI behaviors; all 82 cases have ok=true and the suite exit file is 0."
+      }
+    },
+    "k34_residuals": {
+      "count": 13,
+      "ids": [
+        "K34-R1",
+        "K34-R2",
+        "K34-R3",
+        "K34-R4",
+        "K34-R5",
+        "K34-R6",
+        "K34-R7",
+        "K34-R8",
+        "K34-R9",
+        "K34-R10",
+        "K34-R11",
+        "K34-R12",
+        "K34-R13"
+      ],
+      "r12": {
+        "id": "K34-R12",
+        "line": 109,
+        "raw": "| K34-R12 | standing 真宿主綁定仍 queued（gate WAIT，兩宿主未 converged） | 既有 R-04/R-05 未關 | 安靜窗口 | standing system | 本票未跑 tick/apply、未改 standing state；gate readback 證明 lock match 且未失效 |"
+      },
+      "r12_standing_queued": true,
+      "standing_gate_readback": {
+        "path": "report/r4/implementation/card34-key-switch/evidence/standing-gate-readback.json",
+        "gate": "WAIT",
+        "lock_match": true,
+        "hermes_converged": false,
+        "desktop_converged": false,
+        "both_converged": false,
+        "applying": null,
+        "authorization_id": "OWNER-AUTH-20261229-HOST-BINDING-R04-R05"
+      }
+    }
+  },
+  "derivative_sources": {
+    "workspace_root": "<WORKSPACE_ROOT>",
+    "search_terms": [
+      "卡51",
+      "卡36",
+      "卡23",
+      "卡34",
+      "1 號看板",
+      "Muse CKRS 報告"
+    ],
+    "file_name_search": {
+      "scope": "CMITP_Workspace recursive, including ignored files, excluding .git",
+      "files_scanned": 74223,
+      "matches": [],
+      "result": "UNAVAILABLE_NOT_FOUND"
+    },
+    "content_search_completed": {
+      "max_file_bytes": 5242880,
+      "matched_file_count": 13,
+      "matched_files": [
+        "CMITP/scripts/cmitp_key_switch.py",
+        "CMITP/scripts/cmitp_key_switch_gui.py",
+        "report/r4/implementation/card34-key-switch/TASK-LIST.md",
+        "report/r4/implementation/card34-key-switch/PLAN.md",
+        "report/r4/implementation/card34-key-switch/GOAL.md",
+        "report/r4/implementation/card34-key-switch/closeout-report.md",
+        "report/r4/implementation/ticket51-residual-clearance/TASKS.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/TASK-LIST.md",
+        "report/r4/implementation/ticket51-residual-clearance/SOURCE-RECONCILIATION.tsv",
+        "report/r4/implementation/ticket51-residual-clearance/SOURCE-RECONCILIATION.md",
+        "report/r4/implementation/ticket51-residual-clearance/PLAN.md",
+        "report/r4/implementation/ticket51-residual-clearance/NINE-DIM.md",
+        "report/r4/implementation/ticket51-residual-clearance/GOAL.md"
+      ],
+      "derivative_source_file_count": 0,
+      "classification": "All content hits are producer/self-referential docs (key-switch scripts, card34 ticket docs, ticket51 working docs); no standalone derivative board card or Muse CKRS report file."
+    },
+    "targets": {
+      "board_1_card51": {
+        "status": "UNAVAILABLE_NOT_FOUND"
+      },
+      "board_1_card36": {
+        "status": "UNAVAILABLE_NOT_FOUND"
+      },
+      "board_1_card23": {
+        "status": "UNAVAILABLE_NOT_FOUND"
+      },
+      "board_1": {
+        "status": "UNAVAILABLE_NOT_FOUND"
+      },
+      "muse_ckrs_report": {
+        "status": "UNAVAILABLE_NOT_FOUND"
+      }
+    },
+    "codex_state_sqlite_threads_title": {
+      "path": "<USER_HOME>/.codex/state_5.sqlite",
+      "read_only": true,
+      "table": "threads",
+      "column": "title",
+      "exists": true,
+      "counts_by_term": {
+        "卡23": 2,
+        "卡36": 2,
+        "卡51": 2,
+        "卡34": 6,
+        "1 號看板": 3,
+        "Muse CKRS": 4
+      },
+      "unique_matching_threads": 8,
+      "short_title_matches_le_200_chars": 0,
+      "note": "Only thread titles were counted; full prompt text omitted.",
+      "matched_threads_summary": {
+        "count": 8,
+        "note": "Local thread ids/titles omitted for privacy; only term counts retained."
+      }
+    },
+    "note": "No derivative source artifact was found to quote as evidence. Do not infer or fabricate derivative card/report contents."
+  },
+  "blocking": false,
+  "blocking_findings": [],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "INFO",
+      "blocking": false,
+      "summary": "Disposition has 91 rows, 91 unique ids, status counts PASS_ISO=43/PARTIAL_HOLD=35/NOT_RUN_HOLD=6/PASS_AUDIT=7; statuses and release_pass match vt09 all_91 with zero mismatches. R4-AC-30 and AC-024 remain PARTIAL_HOLD.",
+      "evidence": [
+        "report/r4/implementation/implementation-disposition.tsv",
+        "report/r4/implementation/evidence/vercel-token-pass/vt09-ac-relabel-91.json"
+      ]
+    },
+    {
+      "id": "F-02",
+      "severity": "INFO",
+      "blocking": false,
+      "summary": "Residual table has header + 11 rows R-01..R-11 with all six fields non-empty. R-10 raw definition is at line 11 and is also listed in closeout-report.md section 8 at line 83.",
+      "evidence": [
+        "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv",
+        "report/r4/implementation/vercel-token-pass/closeout-report.md"
+      ]
+    },
+    {
+      "id": "F-03",
+      "severity": "INFO",
+      "blocking": false,
+      "summary": "Owner ledger has 2 rows with ids OWNER-ACCEPT-20261229-VTP and OWNER-AUTH-20261229-HOST-BINDING-R04-R05; both refs exist and closeout report referenced repository/host-local files were found.",
+      "evidence": [
+        "report/r4/implementation/vercel-token-pass/owner-ledger.tsv",
+        "report/r4/implementation/vercel-token-pass/owner-acceptance.json",
+        "report/r4/implementation/vercel-token-pass/standing-authorization.json"
+      ]
+    },
+    {
+      "id": "F-04",
+      "severity": "INFO",
+      "blocking": false,
+      "summary": "Card34 seal snapshot matches current working bytes: sealed-evidence sha, release-manifest sha, zip sha/45 entries, 43 subject files, and 35/35 + 82/82 receipts are present and consistent. K34-R1..R13 count is 13; K34-R12 records standing queued and gate readback is WAIT.",
+      "evidence": [
+        "CARD34-SEALED-READBACK.json",
+        "report/r4/implementation/card34-key-switch/evidence/sealed-evidence.json",
+        "RELEASE-MANIFEST.json",
+        "scratch/card34-seal/card34-key-switch-seal.zip"
+      ]
+    },
+    {
+      "id": "F-05",
+      "severity": "NON_BLOCKING_WARN",
+      "blocking": false,
+      "summary": "Current working RELEASE-MANIFEST.json equals the card34 readback snapshot hash but differs from git HEAD (working 549 entries; HEAD 505 entries) and does not list ticket51-residual-clearance files. This does not contradict the card34 readback but requires manifest rebuild/verify at final closure.",
+      "evidence": [
+        "RELEASE-MANIFEST.json",
+        "CARD34-SEALED-READBACK.json"
+      ]
+    },
+    {
+      "id": "F-06",
+      "severity": "INFO",
+      "blocking": false,
+      "summary": "Derivative layer artifacts (1 號看板 cards 51/36/23/34 and Muse CKRS report) were not found in CMITP_Workspace; recorded UNAVAILABLE_NOT_FOUND. SQLite threads.title has 8 long prompt-title mentions and 0 short card/board title matches; no full prompt content recorded.",
+      "evidence": [
+        "derivative_sources"
+      ]
+    }
+  ],
+  "sanitization_note": "Local absolute paths and thread ids omitted; counts/results unchanged."
+}
