@@ -37,8 +37,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 495,
-  "total_bytes": 40342722,
+  "file_count": 505,
+  "total_bytes": 40414470,
   "files": [
     {
       "path": ".gitattributes",
@@ -936,6 +936,11 @@
       "sha256": "92a76ae832079aa52cbba64df4a3d3c58006c65ff3a0dfce7d8f2ce33b8a6d52"
     },
     {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback-final.json",
+      "bytes": 1855,
+      "sha256": "d35f41d364f2f96ecd400e47d0818c70a1acee4e43e4d8ac8f8dad2e2b973900"
+    },
+    {
       "path": "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback.json",
       "bytes": 1878,
       "sha256": "0a3fdb327d9b5d0878c5d97b9095406ee944ddad8d96b03b469242cda0830909"
@@ -968,7 +973,17 @@
     {
       "path": "report/r4/implementation/evidence/vercel-token-pass/secret-pii-scan.json",
       "bytes": 1826,
-      "sha256": "5b5097e0e3fdf5f5a4351bbcb40291724387c15237ed0506af09f19cbe574fa7"
+      "sha256": "c91ec7ea72c246b6ec817b8504c700512a1cef1dacd14d8719ed3eaf3deb7f75"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/standing-cron-status.json",
+      "bytes": 1303,
+      "sha256": "615a2ff80839737ead9e977183a44ae0c6886e583151755761a012de92724f30"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/standing-initial-gate.json",
+      "bytes": 2917,
+      "sha256": "7752318ba24103dc492cdb110b4bebb446de6fde06c72b218b0056daf1ec64d4"
     },
     {
       "path": "report/r4/implementation/evidence/vercel-token-pass/vt-cost-record.json",
@@ -1032,8 +1047,8 @@
     },
     {
       "path": "report/r4/implementation/implementation-disposition.tsv",
-      "bytes": 17629,
-      "sha256": "8b1a3823da56bc26ed697243a3e194b037852a022073aa67740237b648826147"
+      "bytes": 18315,
+      "sha256": "93f0de421e553aea09ef745d1881775aa19786cdfdbc1f532fa2d5b2a3c10215"
     },
     {
       "path": "report/r4/implementation/implementation-report.md",
@@ -1047,23 +1062,23 @@
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/GOAL.md",
-      "bytes": 2996,
-      "sha256": "851b48f83d388f715ee7f5a125c508916ff0a0e36cabd06e958f6cf11b73671c"
+      "bytes": 4664,
+      "sha256": "5f84773b820c8193c518a8e65b9e3e02243a0191804334a991351a65c25d41cb"
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/PLAN.md",
-      "bytes": 3266,
-      "sha256": "a2fbeba98d074770fc5e0bfd48f645a43850b654378b5b780b743f04610c7ebd"
+      "bytes": 5076,
+      "sha256": "42f41bdbb043c6f8d7fdbd9faaacdefb510dece87919b910650d42dd8ab8c970"
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/TASK-LIST.md",
-      "bytes": 2862,
-      "sha256": "e763b9303b9a99897ae567b787cc2c75c703196a3c9110b99aaae8c525c26ac5"
+      "bytes": 4809,
+      "sha256": "1403a8a83b8cf0044f6852bee86f9c18c4f40261d8933bec7899edc3103109dc"
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/TASKS.tsv",
-      "bytes": 6244,
-      "sha256": "65f564a3d1bcd878bab249042f23b9a07c9e8602efaf660d3a0d607c88ceb60f"
+      "bytes": 10001,
+      "sha256": "711442e44035b78f46d545ccb3d990b6e4ff2b3b5e7d782c57564e5b6168bd69"
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/aes/activation-m2-final.json",
@@ -1202,8 +1217,43 @@
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/closeout-report.md",
-      "bytes": 16332,
-      "sha256": "d3fce721e50db14fee97ae66119b3cc3dd9daf86c09311a5e7f835a1d0aa3596"
+      "bytes": 20602,
+      "sha256": "6a90c6c69eba63be849454cda25426cd330eea840f5d9ce89368b739036d978d"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/owner-acceptance.json",
+      "bytes": 2709,
+      "sha256": "a1631a8bd342a0d8911155e712b66a33039d23e514488d6393ff45a3c6b205eb"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/owner-ledger.tsv",
+      "bytes": 1027,
+      "sha256": "9ff8c8e9c5165566a6b9f34ae2c8f534a38e0a5c6d3af10245852d98842d6980"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/policy/HOST-BINDING-STANDING-POLICY.md",
+      "bytes": 6549,
+      "sha256": "6adc6f48af7ebbadda10acdc91f3bfe28506a6a944868e4a816def4a6a99a3e9"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/standing-authorization.json",
+      "bytes": 4724,
+      "sha256": "a18b9158459ac7e7819cd7784c06c60e559be4f17c71864ac44e18ecc4e764e6"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/standing/standing_host_apply.py",
+      "bytes": 15935,
+      "sha256": "3b7bd4e765d15c29c6d784d853035e055fb41e53f81bdee56bfbfa047c18f21d"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/standing/standing_host_gate.py",
+      "bytes": 13455,
+      "sha256": "fdbb4f294e81519ec80ebf9bd36b367fb27ea8ef5bbc6da8291f42fb61f5a347"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/standing/standing_host_tick.py",
+      "bytes": 7136,
+      "sha256": "232723ab2052340a84d8df997115cd0f9c6c1e6fc578efce7881ec0fdb266751"
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/toolchain-receipt.json",

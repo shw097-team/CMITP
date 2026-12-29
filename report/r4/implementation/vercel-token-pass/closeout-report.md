@@ -98,5 +98,25 @@
 
 ## 11. 結案狀態與停點
 - 已完成 Owner 本票 VT-01～VT-10 全量可施工範圍與證據落盤；全量可跑測試綠；推送後 fresh clone 讀回一致（見 `evidence/vercel-token-pass/fresh-clone-readback.json`）。
-- fresh clone 讀回（2026-12-29）：推送 commit `5af1e5e9f788b71fc06e33e537b2221ee41bc6d3`；`ok=true`；clone head 與 local/remote 一致；clone clean=true；clone 內 `build_cmitp_lock.py` 可重現（lock_reproduces=true）；clone 內 manifest verify 494/494 全綠；clone 內 CLI 測試 82/82 PASS（exit 0）；push exit 0。
+- fresh clone 讀回（2026-12-29）：最終 HEAD commit `eb5663d113316a027462d073aafe7d6003d86796`；`ok=true`；clone head 與 local/remote 一致；clone clean=true；clone 內 `build_cmitp_lock.py` 可重現（lock_reproduces=true）；clone 內 manifest verify 495/495 全綠；clone 內 CLI 測試 82/82 PASS（exit 0）。證據：`evidence/vercel-token-pass/fresh-clone-readback-final.json`（前一個技術 commit `5af1e5e9f788b71fc06e33e537b2221ee41bc6d3` 的 readback 為 `fresh-clone-readback.json`，manifest 494/494）。
 - 停點＝本票結案；下一階段（含換 KEY GUI）待 Owner 授權。AES 帳本保持 `LOCAL_TEST_ENV_ONLY`、`host_authenticity_verified=false`，未更動 AES 本體。
+
+## 12. Owner 接受入帳與常設條件授權（2026-12-29，一次按壓、兩筆帳；不重開不重做）
+### 12.1 Owner 接受入帳
+- 帳目：`owner-acceptance.json`（entry `OWNER-ACCEPT-20261229-VTP`）；兩筆帳帳本 `owner-ledger.tsv` 第 1 列；日期 **2026-12-29**。
+- 接受內容：VT-01～VT-10 全 DONE、82/82 測試、上推 `shw097-team/CMITP` 最終 commit `eb5663d113316a027462d073aafe7d6003d86796` fresh clone 讀回全綠、Q3/Q4 降級宣告、宣稱上限維持私人運行版／`NOT_RELEASED` 不變。
+- 殘餘 11 列照帳（`evidence/vercel-token-pass/vt09-residual-table.tsv` 未改列）；`implementation-disposition.tsv` 91 列保留（50 PASS／41 HOLD），僅在 AC-024／R4-AC-30 note 同步接受入帳與常設授權引用，狀態不升格。
+
+### 12.2 常設條件授權（真宿主綁定 R-04／R-05）
+- 授權正本：`standing-authorization.json`（`OWNER-AUTH-20261229-HOST-BINDING-R04-R05`）；Owner 授權引用：2026-12-29「結案定案＋常設條件授權」訊息；帳本第 2 列在 `owner-ledger.tsv`。
+- 政策包常設區：`policy/HOST-BINDING-STANDING-POLICY.md`（含範圍釘死、確定性查核、順序、到期兜底、關閉條件）。
+- Accepted lock digest：`d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166`（`CMITP/cmitp.lock.json` sha256；與 accepted commit 一致）。任何 lock 內容變更／預設 provider 變更／對外動作自動回升 Owner；不修改 lock 內容、不切換預設 provider、不建換 KEY GUI、不支出真金。
+- 確定性觸發：lock digest 相符 ＋ 宿主 root `model_provider=opencode-go` ＋ Hermes 無 active session entries 且相關狀態檔閒置 ≥600 秒 ＋ Desktop 零 `codex.exe` 進程；條件不成立即排隊，永不中斷任何進行中 session、不升級。
+- 順序：Hermes 看門員自我重啟先行（canary）→ 醒來 `doctor --host hermes` rc0＋真任務驗證（`codex exec` 回 `HERMES_BINDING_OK`）→ Desktop 交易式 install（備份→寫入→`doctor --host desktop`→失敗自動 `rollback --to-lkg`）。
+- 到期兜底：自 2026-12-29 起 3 天，deadline `2027-01-01T23:59:59+08:00`；到期仍無安靜窗口由 tick 主動呈報 Owner 一次（只報事件與選項：維持等待／Owner 指定窗口／調整撤銷授權）。
+- 落地自動化：`standing/standing_host_gate.py`（gate）、`standing/standing_host_tick.py`（Hermes cron no_agent 每 10 分鐘）、`standing/standing_host_apply.py`（detached apply）；本機狀態 `%LOCALAPPDATA%/CMITP/standing/state.json`；本機路徑 `%LOCALAPPDATA%/CMITP/standing/local-paths.json`（repo 內無 key 值、無使用者絕對路徑）。本機看門員已加 `-SkipPostStage5` 與 lock-aware idempotent skip，供 standing 模式使用（備份 `watchdog.ps1.pre-standing-20261229.bak`）。
+- 初始安靜窗口查核（2026-12-29）：`evidence/vercel-token-pass/standing-initial-gate.json` — `gate=WAIT`，lock_match=true，provider 無漂移，`hermes_quiet=false`（進行中回合／狀態檔新鮮），`desktop_quiet=false`（2 個 codex.exe 進程；LOOP-tail=0）。未做任何宿主寫入，排隊等安靜窗口。
+- 獨立唯讀稽核（2 lanes）與硬化：修掉 worker recheck 自我死鎖（改 `ignore_applying=True` 重算）、加入 `state.lock` 單寫者鎖＋合併式狀態寫回、1800 秒 stale applying 重排、程序探測／設定檔／active_sessions／到期解析全部 fail-closed、Desktop 新增 LOOP-tail 進程檢查、apply 保留 `HERMES_HOME`、文件 stale commit/494→495 修正並補 `fresh-clone-readback-final.json`（eb5663d，495/495）。
+- 關閉條件：只有 Hermes 與 Desktop 兩宿主都套用 accepted lock 且 doctor 全綠，才關閉 R-04／R-05。之前宣稱維持「CLI/Hermes lane 可用、Desktop Go-only」；drift 為已知殘餘，不得誤讀為故障。
+- 本授權不含：lock 內容變更、預設 provider 切換、換 KEY GUI 施工、真金支出、對外發布宣稱升格。停等安靜窗口觸發，不主動中斷任何 session。
+

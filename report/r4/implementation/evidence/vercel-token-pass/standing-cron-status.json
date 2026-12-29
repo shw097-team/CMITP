@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPStandingHostBindingCronRegistration",
+  "captured_at_utc": "2026-12-29T06:18:13Z",
+  "cron_job_id": "fddc60085ab0",
+  "name": "standing-host-binding-r04-r05",
+  "schedule": "every 10m",
+  "no_agent": true,
+  "script": "standing_host_tick.py",
+  "workdir": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace",
+  "deliver": "origin",
+  "origin_platform": "local",
+  "origin_chat_id_masked": "local-…c8a",
+  "profile_launcher": "%LOCALAPPDATA%/hermes/profiles/aes-u5168-u68e7/scripts/standing_host_tick.py -> repo standing/standing_host_tick.py",
+  "manual_verification": "hermes cron run fddc60085ab0 -> succeeded; runs record delivery=nothing sent (gate=WAIT empty stdout, as designed)",
+  "note": "No_agent script tick every 10m; empty stdout silent. Events trigger/apply/failure/expiry/closure deliver origin local chat/inbox note. State lives outside repo at %LOCALAPPDATA%/CMITP/standing/state.json.",
+  "final_cron_state": "active (resumed after audit fixes; paused only during finalization)",
+  "audit_fixes": "worker deadlock fixed via ignore_applying=True recheck; state.lock + merge; fail-closed probes; loop-tail process check; HERMES_HOME preserved; expiry fail-closed; TASK-LIST/owner-ledger/closeout/readback evidence corrected."
+}

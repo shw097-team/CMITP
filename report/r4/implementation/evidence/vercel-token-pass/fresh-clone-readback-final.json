@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPImplementationPublicationReadback",
+  "captured_at": "2026-12-29T05:49:12.189460+00:00",
+  "claim_scope": "OWNER_AUTHORIZED_PUBLICATION_READBACK; credential value never recorded; public clone verification",
+  "repository": "https://github.com/shw097-team/CMITP.git",
+  "branch": "main",
+  "local_head_before": "eb5663d113316a027462d073aafe7d6003d86796",
+  "working_tree_clean_before": true,
+  "remote_head_after_push": "eb5663d113316a027462d073aafe7d6003d86796",
+  "local_equals_remote": true,
+  "fresh_clone": {
+    "ok": true,
+    "stderr_sanitized": "Cloning into '%USERPROFILE%\\AppData\\Local\\Temp\\cmitp-pub-clone-uaeeka48\\CMITP'...\n",
+    "head": "eb5663d113316a027462d073aafe7d6003d86796",
+    "head_matches_local": true,
+    "clean": true,
+    "lock_reproduces": true,
+    "manifest_verify": {
+      "ok": true,
+      "summary": {
+        "ok": true,
+        "manifest_sha256": "70074d3ff505c0a2961d6378ab8e9b8035155e03b442fe93f80a371da2c0eda4",
+        "declared_files": 495,
+        "current_files": 495,
+        "missing": [],
+        "unlisted": [],
+        "hash_mismatch": [],
+        "bytes_mismatch": []
+      },
+      "note": "Verification executed the clone's own scripts/build_release_manifest.py with cwd=clone_dir (VT-01 fix)."
+    },
+    "cli_qualification_in_clone": {
+      "exit_code": 0,
+      "timeout_error": null,
+      "summary": {
+        "ok": true,
+        "passed": 82,
+        "failed": 0,
+        "case_count": 82
+      }
+    }
+  },
+  "ok": true,
+  "sanitized_note": "Owner home/temp paths replaced with %USERPROFILE% placeholders; credential values never recorded. This is the final-HEAD readback for eb5663d (manifest 495/495); fresh-clone-readback.json is the earlier technical commit 5af1e5e readback (manifest 494/494)."
+}

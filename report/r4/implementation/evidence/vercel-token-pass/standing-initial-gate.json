@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPStandingHostBindingInitialGate",
+  "captured_at_utc": "2026-12-29T06:27:01Z",
+  "authorization_id": "OWNER-AUTH-20261229-HOST-BINDING-R04-R05",
+  "accepted_lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+  "gate_snapshot": {
+    "schema_version": 1,
+    "kind": "CMITPStandingHostBindingGate",
+    "evaluated_at_epoch": 1798525620.14,
+    "gate": "WAIT",
+    "lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "accepted_lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "lock_match": true,
+    "product_default_provider_verified_via_lock_digest": true,
+    "accepted_default_provider": "opencode-go",
+    "host_root_default_providers": {
+      "hermes": "opencode-go",
+      "desktop": "opencode-go"
+    },
+    "provider_issues": [],
+    "hermes_quiet": false,
+    "hermes_quiet_detail": {
+      "active_sessions_readable": true,
+      "active_session_entries": 0,
+      "newest_activity_file": "state.db-wal",
+      "newest_activity_age_sec": 1.0,
+      "threshold_sec": 600,
+      "hermes_home_exists": true,
+      "fail_closed": "unreadable active_sessions or no activity files => not quiet"
+    },
+    "desktop_quiet": false,
+    "desktop_quiet_detail": {
+      "codex_process_count": 2,
+      "pids": [
+        "21772",
+        "42388"
+      ],
+      "codex_probe_error": null,
+      "loop_tail_process_count": 0,
+      "loop_tail_processes": [],
+      "loop_probe_error": null,
+      "rule": "zero codex.exe target-host processes AND zero workspace LOOP-tail processes; unknown/probe error => not quiet (fail closed); strict zero because accepted cmitp quiesce refuses any codex.exe"
+    },
+    "hermes_converged": false,
+    "desktop_converged": false,
+    "both_converged": false,
+    "applying": null,
+    "blocked": {},
+    "expired": false,
+    "expiry_at": "2027-01-01T23:59:59+08:00",
+    "expiry_error": null,
+    "authorization_id": "OWNER-AUTH-20261229-HOST-BINDING-R04-R05"
+  },
+  "interpretation": "Initial deterministic quiet-window check at acceptance time: gate=WAIT. Lock digest matches accepted closure lock; no provider drift/missing; Hermes not quiet (active session/state activity within 600s threshold); Desktop not quiet (codex.exe processes present; loop-tail count 0). No host write performed; queued for Hermes cron standing tick every 10m.",
+  "hardening_note": "Gate has fail-closed unknown handling for process probes, unreadable active_sessions/config/expiry, exact lock sha match, host root provider must equal accepted_default_provider, strict zero codex + zero workspace LOOP-tail; apply worker rechecks with ignore_applying=True and state writes use a single-writer state.lock; 1800s stale applying requeue.",
+  "no_session_interrupted": true,
+  "value_recorded": false
+}

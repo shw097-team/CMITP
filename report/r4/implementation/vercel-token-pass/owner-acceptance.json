@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPOwnerAcceptance",
+  "entry_id": "OWNER-ACCEPT-20261229-VTP",
+  "owner_acceptance": true,
+  "accepted_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T06:04:44Z",
+  "accepted_by": "Owner",
+  "accepted_via": "Owner 2026-12-29 message '結案定案＋常設條件授權（一次按壓、兩筆帳）'",
+  "scope": {
+    "ticket": "CMITP Vercel Token Pass second-provider profile VT-01..VT-10",
+    "vt_status": "VT-01..VT-10 DONE",
+    "test_suite": {
+      "passed": 82,
+      "failed": 0,
+      "case_count": 82,
+      "evidence": "report/r4/implementation/evidence/vercel-token-pass/cli-qualification-final.json"
+    },
+    "pushed_final_commit": "eb5663d113316a027462d073aafe7d6003d86796",
+    "accepted_lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "fresh_clone_readback": "ok=true; head eb5663d113316a027462d073aafe7d6003d86796 matches local/remote; clean; lock_reproduces=true; manifest 495/495; clone CLI 82/82 (report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback-final.json; earlier technical commit 5af1e5e readback is fresh-clone-readback.json with manifest 494/494)",
+    "qualification": {
+      "Q1": "PASS",
+      "Q2": "PASS",
+      "Q3": "FAIL_DEGRADED_apply_patch_null",
+      "Q4": "FAIL_DEGRADED_tool_mode_null",
+      "Q5": "PASS",
+      "Q6": "PASS",
+      "Q7": "PASS",
+      "Q8": "PASS_CONTEXT_WALL_DEGRADED_429_NOT_EXERCISED"
+    },
+    "catalog_finalization": "parallel_tool_calls=true; apply_patch_tool_type=null; tool_mode=null; reasoning low/high/max retained; context 1,048,576 declared per plan proviso; auto_compact_token_limit=900000",
+    "claim_ceiling": "private self-use runtime edition; CMITP NOT_RELEASED / CANDIDATE_HOLD; no Native E2E / A/B gain / release claim",
+    "residual_table_ref": "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv",
+    "residual_count": 11,
+    "residuals_accepted_as_is": true,
+    "standing_authorization_ref": "standing-authorization.json; OWNER-AUTH-20261229-HOST-BINDING-R04-R05"
+  },
+  "disposition_sync": "implementation-disposition.tsv notes updated on AC-024 and R4-AC-30 (statuses unchanged; 91 AC rows preserved; 50 PASS / 41 HOLD)",
+  "evidence_files": [
+    "report/r4/implementation/vercel-token-pass/closeout-report.md",
+    "report/r4/implementation/vercel-token-pass/TASKS.tsv",
+    "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback-final.json",
+    "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback.json",
+    "report/r4/implementation/evidence/vercel-token-pass/qualification-report.json"
+  ]
+}

@@ -33,3 +33,17 @@
 
 - Product state rollback via `cmitp.ps1 rollback --to-lkg`; Vercel profile kept for re-enable; keys revoked in dashboard (Owner action) would cut inference path.
 - All repo changes revertible via git commit before/after; R3/archive read-only untouched.
+
+## 常設階段（2026-12-29 Owner 接受入帳＋常設條件授權；併入本 plan，不重開）
+
+| ID | Depends | Work | Acceptance evidence | State |
+|---|---|---|---|---|
+| ACC-01 | VT-10 | owner_acceptance 入帳（附日期）；同步 closeout/TASKS/disposition 狀態行；殘餘 11 列照帳 | `owner-acceptance.json`, `owner-ledger.tsv`, 同步後文件 | DONE |
+| STD-01 | ACC-01 | 常設授權正本＋政策包＋gate/tick/apply 腳本＋Hermes cron 註冊 | `standing-authorization.json`, `policy/HOST-BINDING-STANDING-POLICY.md`, `standing/*.py`, cron job | DONE |
+| STD-02 | STD-01 | 初始安靜窗口查核（queue 狀態；不中斷任何 session） | `evidence/vercel-token-pass/standing-initial-gate.json`（gate=WAIT, hermes_quiet=false, desktop_quiet=false） | DONE（queue） |
+| STD-03 | STD-02 + Hermes quiet | Hermes 看門員自我重啟 canary → doctor → 真任務驗證 | local standing state + watchdog run evidence；gate ready 後自動 | QUEUED_QUIET_WINDOW |
+| STD-04 | STD-03 converged + Desktop quiet | Desktop 交易式 install → doctor → 失敗自動 rollback | local standing state + cmitp envelopes；gate ready 後自動 | QUEUED_QUIET_WINDOW |
+| STD-05 | STD-01 | 3 天到期兜底呈報 Owner 一次（事件＋選項） | tick 到期事件（deadline 2027-01-01T23:59:59+08:00） | ARMED |
+| STD-06 | STD-03 + STD-04 | 兩宿主 doctor 全綠才關 R-04／R-05；更新殘餘與宣稱 | closure report/state | QUEUED |
+
+動態 DAG：ACC-01 → STD-01 → STD-02；STD-02 每個 10 分鐘 tick 重查，READY_HERMES 觸發 STD-03；STD-03 converged 後 Desktop quiet 觸發 STD-04；STD-03+STD-04 皆綠觸發 STD-06；任何 lock/provider 變更或 apply 失敗走自動呈報分支（不寫入）。條件不成立即排隊續等，不升級 Owner。

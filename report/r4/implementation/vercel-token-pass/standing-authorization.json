@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPStandingConditionalAuthorization",
+  "authorization_id": "OWNER-AUTH-20261229-HOST-BINDING-R04-R05",
+  "granted_date": "2026-12-29",
+  "recorded_at_utc": "2026-12-29T06:04:44Z",
+  "granted_by": "Owner",
+  "granted_via": "Owner 2026-12-29 message '結案定案＋常設條件授權（一次按壓、兩筆帳）'",
+  "executor": "Hermes (AES全棧) standing system",
+  "scope": "Apply the accepted CMITP closure lock to real Desktop and Hermes host bindings (residuals R-04, R-05) when and only when the deterministic quiet-window conditions hold.",
+  "accepted_product_commit": "eb5663d113316a027462d073aafe7d6003d86796",
+  "accepted_lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+  "accepted_default_provider": "opencode-go",
+  "trigger": {
+    "deterministic_checks": [
+      {
+        "id": "lock_digest_match",
+        "rule": "sha256(CMITP/cmitp.lock.json) == accepted_lock_sha256; mismatch => STOP and report Owner (escalate)"
+      },
+      {
+        "id": "default_provider_unchanged",
+        "rule": "product default provider remains opencode-go and each host root model_provider equals accepted_default_provider; missing/unreadable host config or root model_provider, or product lock digest mismatch, => STOP and report Owner"
+      },
+      {
+        "id": "hermes_quiet",
+        "rule": "Hermes runtime active_sessions.json readable with zero active entries AND newest modification time among Hermes state.db, state.db-wal, runtime/active_sessions.json, logs/agent.log, .hermes_history is older than 600 seconds; unreadable active_sessions or no activity files => NOT quiet (fail closed, queue)"
+      },
+      {
+        "id": "desktop_quiet",
+        "rule": "zero codex.exe target-host processes AND zero workspace LOOP-tail processes (process commandline references Agent_Workspace and matches loop); process probe error => NOT quiet (fail closed); strict zero codex.exe because accepted cmitp Test-HostQuiesce refuses any codex.exe (stricter than Owner 'no process or idle only'; changing quiesce requires a new lock/Owner decision); otherwise queue"
+      },
+      {
+        "id": "sequence",
+        "rule": "Hermes canary first (watchdog self-restart + post-restart doctor + real task verification), then Desktop transactional install (backup/write/doctor/failure auto-rollback)"
+      }
+    ],
+    "queue_behavior": "If conditions are not met, remain queued and re-check on next tick; never interrupt a running session and never escalate for busy hosts."
+  },
+  "order": [
+    "hermes_watchdog_self_restart",
+    "hermes_post_restart_doctor_plus_real_task_verification",
+    "desktop_transactional_install_doctor_rollback_on_failure"
+  ],
+  "prohibitions": [
+    "never interrupt an active session",
+    "never modify cmitp.lock.json or lock content",
+    "never switch default provider",
+    "never do external actions",
+    "never build key-switch GUI",
+    "never spend real money",
+    "never upgrade external release claims (claim ceiling stays private runtime / NOT_RELEASED / CANDIDATE_HOLD)"
+  ],
+  "escalate_to_owner_automatically_on": [
+    "lock content/digest change",
+    "default provider change",
+    "external action request",
+    "unexpected install/verification failure"
+  ],
+  "escalation_note": "Unexpected install/verification failure is a deliberate fail-closed safety extension (prevents silent retries/stuck); it does not widen automatic actions.",
+  "expiry": {
+    "from_date": "2026-12-29",
+    "days": 3,
+    "deadline_at": "2027-01-01T23:59:59+08:00",
+    "fallback": "if still no quiet window at deadline: report Owner once with event and options only; do not act"
+  },
+  "closure": {
+    "rule": "Close R-04/R-05 only after both Hermes and Desktop host bindings converge and doctor is green for both",
+    "claim_until_closure": "CLI/Hermes lane available; Desktop Go-only; drift is known residual, not a fault"
+  },
+  "implementation_refs": {
+    "policy": "policy/HOST-BINDING-STANDING-POLICY.md",
+    "gate_script": "standing/standing_host_gate.py",
+    "tick_script": "standing/standing_host_tick.py",
+    "apply_script": "standing/standing_host_apply.py",
+    "local_state": "%LOCALAPPDATA%/CMITP/standing/state.json",
+    "local_paths": "%LOCALAPPDATA%/CMITP/standing/local-paths.json",
+    "cron_job": "standing-host-binding-r04-r05 (Hermes cron job id fddc60085ab0, every 10m, no_agent script standing_host_tick.py, deliver origin/local chat, workdir repo)",
+    "profile_launcher": "%LOCALAPPDATA%/hermes/profiles/aes-u5168-u68e7/scripts/standing_host_tick.py -> repo standing/standing_host_tick.py"
+  }
+}
