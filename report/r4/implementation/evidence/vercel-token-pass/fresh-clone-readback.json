@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPImplementationPublicationReadback",
+  "captured_at": "2026-12-29T05:44:25.129140+00:00",
+  "claim_scope": "OWNER_AUTHORIZED_PUBLICATION_READBACK; credential value never recorded; public clone verification",
+  "repository": "https://github.com/shw097-team/CMITP.git",
+  "branch": "main",
+  "local_head_before": "5af1e5e9f788b71fc06e33e537b2221ee41bc6d3",
+  "working_tree_clean_before": true,
+  "push": {
+    "exit_code": 0,
+    "ok": true,
+    "stderr_sanitized": "To https://github.com/shw097-team/CMITP.git\n   06e1f1d..5af1e5e  main -> main\n"
+  },
+  "remote_head_after_push": "5af1e5e9f788b71fc06e33e537b2221ee41bc6d3",
+  "local_equals_remote": true,
+  "fresh_clone": {
+    "ok": true,
+    "stderr_sanitized": "Cloning into '%USERPROFILE%\\AppData\\Local\\Temp\\cmitp-pub-clone-9nmmrrnw\\CMITP'...\n",
+    "head": "5af1e5e9f788b71fc06e33e537b2221ee41bc6d3",
+    "head_matches_local": true,
+    "clean": true,
+    "lock_reproduces": true,
+    "manifest_verify": {
+      "ok": true,
+      "summary": {
+        "ok": true,
+        "manifest_sha256": "f242d2cdd74645ca06b177b88cd74dbc12846cfff63d2dbb7474543aec5c8186",
+        "declared_files": 494,
+        "current_files": 494,
+        "missing": [],
+        "unlisted": [],
+        "hash_mismatch": [],
+        "bytes_mismatch": []
+      },
+      "note": "Verification executed the clone's own scripts/build_release_manifest.py with cwd=clone_dir (VT-01 fix)."
+    },
+    "cli_qualification_in_clone": {
+      "exit_code": 0,
+      "timeout_error": null,
+      "summary": {
+        "ok": true,
+        "passed": 82,
+        "failed": 0,
+        "case_count": 82
+      }
+    }
+  },
+  "ok": true,
+  "sanitized_note": "Owner home/temp paths replaced with %USERPROFILE% placeholders in recorded copy; credential values never recorded."
+}

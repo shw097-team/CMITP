@@ -37,8 +37,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 494,
-  "total_bytes": 40340469,
+  "file_count": 495,
+  "total_bytes": 40342722,
   "files": [
     {
       "path": ".gitattributes",
@@ -936,6 +936,11 @@
       "sha256": "92a76ae832079aa52cbba64df4a3d3c58006c65ff3a0dfce7d8f2ce33b8a6d52"
     },
     {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/fresh-clone-readback.json",
+      "bytes": 1878,
+      "sha256": "0a3fdb327d9b5d0878c5d97b9095406ee944ddad8d96b03b469242cda0830909"
+    },
+    {
       "path": "report/r4/implementation/evidence/vercel-token-pass/key-inventory.json",
       "bytes": 11638,
       "sha256": "85e98af13a9fdfcde3df69a883f099109969a5ac246115aa9b52b54333055f08"
@@ -963,7 +968,7 @@
     {
       "path": "report/r4/implementation/evidence/vercel-token-pass/secret-pii-scan.json",
       "bytes": 1826,
-      "sha256": "24819f5b343474802fdece1d401bbd19d7d141f03572ab2fd67ff803693322d7"
+      "sha256": "5b5097e0e3fdf5f5a4351bbcb40291724387c15237ed0506af09f19cbe574fa7"
     },
     {
       "path": "report/r4/implementation/evidence/vercel-token-pass/vt-cost-record.json",
@@ -1057,8 +1062,8 @@
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/TASKS.tsv",
-      "bytes": 6209,
-      "sha256": "ddd6a3dacf7eaa27ca9647f0f0441ba20a421f528b6d8c0af9e19af38cd6faeb"
+      "bytes": 6244,
+      "sha256": "65f564a3d1bcd878bab249042f23b9a07c9e8602efaf660d3a0d607c88ceb60f"
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/aes/activation-m2-final.json",
@@ -1197,8 +1202,8 @@
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/closeout-report.md",
-      "bytes": 15992,
-      "sha256": "82afcff3f225cb1f3243bf0a810347d7f3b66dea18ff90ff58cbd19e3b47852a"
+      "bytes": 16332,
+      "sha256": "d3fce721e50db14fee97ae66119b3cc3dd9daf86c09311a5e7f835a1d0aa3596"
     },
     {
       "path": "report/r4/implementation/vercel-token-pass/toolchain-receipt.json",

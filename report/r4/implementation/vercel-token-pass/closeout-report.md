@@ -98,4 +98,5 @@
 
 ## 11. 結案狀態與停點
 - 已完成 Owner 本票 VT-01～VT-10 全量可施工範圍與證據落盤；全量可跑測試綠；推送後 fresh clone 讀回一致（見 `evidence/vercel-token-pass/fresh-clone-readback.json`）。
+- fresh clone 讀回（2026-12-29）：推送 commit `5af1e5e9f788b71fc06e33e537b2221ee41bc6d3`；`ok=true`；clone head 與 local/remote 一致；clone clean=true；clone 內 `build_cmitp_lock.py` 可重現（lock_reproduces=true）；clone 內 manifest verify 494/494 全綠；clone 內 CLI 測試 82/82 PASS（exit 0）；push exit 0。
 - 停點＝本票結案；下一階段（含換 KEY GUI）待 Owner 授權。AES 帳本保持 `LOCAL_TEST_ENV_ONLY`、`host_authenticity_verified=false`，未更動 AES 本體。
