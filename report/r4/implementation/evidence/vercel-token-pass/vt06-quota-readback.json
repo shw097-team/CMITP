@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPVT06DualPoolQuotaEvidence",
+  "captured_at": "2026-12-29T05:15:43Z",
+  "claim_scope": "READ_ONLY_VENDOR_QUOTA_READBACK; no secret values recorded; exit-code contract 0 ok / 10 warn>=80% / 3 query-or-check-fail",
+  "real_query": {
+    "rc": 0,
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "quota": {
+      "threshold_percent": 80,
+      "go": {
+        "source": "owner_controlled_file",
+        "windows": {
+          "rolling": {
+            "percent": 13,
+            "status": "ok",
+            "resets_at": "2026-12-29T08:49:47.000Z",
+            "warn_threshold": 80,
+            "warn": false
+          },
+          "weekly": {
+            "percent": 5,
+            "status": "ok",
+            "resets_at": "2027-01-04T00:00:00.000Z",
+            "warn_threshold": 80,
+            "warn": false
+          },
+          "monthly": {
+            "percent": 52,
+            "status": "ok",
+            "resets_at": "2027-01-23T12:01:04.000Z",
+            "warn_threshold": 80,
+            "warn": false
+          }
+        },
+        "all_three_windows_present": true,
+        "value_recorded": false
+      },
+      "vercel": {
+        "source": "owner_key_store",
+        "granted": 5,
+        "remaining": 4.936290062,
+        "total_used": 0,
+        "monthly_percent_used": 0,
+        "monthly_resets_at": "2027-01-28T08:00:00.000Z",
+        "window_limit": 1,
+        "window_used": 0.063709938,
+        "window_percent_used": 6.37,
+        "window_resets_at": "2026-12-29T09:22:44.661Z",
+        "warn_threshold": 80,
+        "monthly_warn": false,
+        "window_warn": false,
+        "value_recorded": false
+      },
+      "warnings": [],
+      "ok": true
+    },
+    "quota_checks": {
+      "quota_go_query": {
+        "ok": true,
+        "detail": "windows=rolling,weekly,monthly; value_recorded=false"
+      },
+      "quota_vercel_query": {
+        "ok": true,
+        "detail": "monthly_percent=0; window_percent=6.37; monitor_key_only=true"
+      }
+    }
+  },
+  "monitor_key_required_negative": {
+    "rc": 3,
+    "errors": [
+      "QUOTA_QUERY_FAILED",
+      "DOCTOR_QUOTA_VERCEL_QUERY"
+    ],
+    "quota_checks": {
+      "quota_go_query": true,
+      "quota_vercel_query": false
+    },
+    "expect_fail_closed": true
+  },
+  "credential_role_probe": {
+    "inference_key_get_v1_credits_status": 200,
+    "monitor_key_get_v1_credits_status": 200,
+    "plan_C4_expectation": "dedicated restricted key returns 403 on /v1/credits (community report)",
+    "observed": "both keys returned 200 in this account; plan assumption C4 not reproduced. Product still uses monitor key exclusively for quota; inference key never used for credits call; scoped inference key remains restricted to Token Pass models via 403 RestrictedModelsError (see VT-08 drill).",
+    "risk": "inference key can read credit balance metadata; read-only, not inference; balance=0 provides double insurance against true-money fallback."
+  },
+  "thresholds_percent": 80,
+  "exit_code_contract": {
+    "ok": 0,
+    "warn_ge_80": 10,
+    "query_or_check_fail": 3
+  },
+  "value_recorded": false
+}

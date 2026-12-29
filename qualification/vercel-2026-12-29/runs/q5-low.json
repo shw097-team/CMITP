@@ -1,0 +1,63 @@
+{
+  "tag": "q5-low",
+  "rc": 0,
+  "timed_out": false,
+  "elapsed_s": 2.0,
+  "rollout_present": true,
+  "parsed": {
+    "session_meta": {
+      "session_id": "01a2c00b-6097-7092-9b79-090b66a28704",
+      "model_provider": "vercel-token-pass",
+      "cli_version": "0.180.0",
+      "originator": "codex_exec",
+      "context_window": {
+        "window_id": "01a2c00b-609b-7b21-ac02-98373f72222c"
+      },
+      "cwd": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\scratch\\qual\\vercel-2026-12-29\\base-agent"
+    },
+    "assistant_texts": [
+      "5"
+    ],
+    "final_text": "5",
+    "tool_calls": [],
+    "tool_call_names": [],
+    "tool_outputs_count": 0,
+    "parallel_batches": [],
+    "max_parallel_batch": 0,
+    "request_count": 1,
+    "last_usages": [
+      {
+        "input_tokens": 6869,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 21,
+        "total_tokens": 6892
+      }
+    ],
+    "input_tokens": [
+      6869
+    ],
+    "cached_input_tokens": [
+      0
+    ],
+    "reasoning_tokens": [
+      21
+    ],
+    "output_tokens": [
+      23
+    ],
+    "task_complete": [
+      {
+        "duration_ms": 1345,
+        "ttft_ms": 1278,
+        "error": null,
+        "last_agent_message": "5"
+      }
+    ],
+    "errors": [],
+    "mentions_429": 0
+  },
+  "envelope_ok": null,
+  "envelope_error_codes": null
+}

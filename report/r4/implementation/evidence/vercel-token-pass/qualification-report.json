@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPVercelTokenPassQualificationReport",
+  "generated_at": "2026-12-29T04:49:50.389617+00:00",
+  "claim_scope": "PRIVATE_RUNTIME_QUALIFICATION_EVIDENCE; isolated CODEX_HOME; no secret values recorded",
+  "plan_reference": "CKRS_Vercel-Token-Pass-5_CMITP導入完整可執行方案_2026-12-29.md §八 (frozen thresholds)",
+  "base_setup": {
+    "install_rc": 0,
+    "install_ok": true,
+    "install_no_op": false,
+    "doctor_rc": 0,
+    "doctor_ok": true,
+    "doctor_failed_checks": []
+  },
+  "results": {
+    "Q1": {
+      "status": "PASS",
+      "criteria": "isolated CODEX_HOME + dedicated key via CMITP launcher; real shell tool loop; provider evidence == vercel-token-pass",
+      "rc": 0,
+      "elapsed_s": 10.6,
+      "final_text": "Q1-DONE",
+      "shell_proof_file": "Q1-SHELL-OK",
+      "tool_call_names": [
+        "exec_command"
+      ],
+      "session_meta": {
+        "session_id": "01a2c01c-75aa-7ad1-94ef-0864a7fd24ef",
+        "model_provider": "vercel-token-pass",
+        "cli_version": "0.180.0",
+        "originator": "codex_exec",
+        "context_window": {
+          "window_id": "01a2c01c-75ae-7832-8d2d-4416285ed93a"
+        },
+        "cwd": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\scratch\\qual\\w-c\\base-agent"
+      },
+      "request_count": 2,
+      "usage_last": {
+        "input_tokens": 6981,
+        "cached_input_tokens": 6784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 10,
+        "total_tokens": 6996
+      },
+      "task_complete": {
+        "duration_ms": 4143,
+        "ttft_ms": 1557,
+        "error": null,
+        "last_agent_message": "Q1-DONE"
+      },
+      "sandbox_mode": "danger-full-access (isolated scratch agent dir; Windows sandbox helper unavailable non-interactively)",
+      "evidence_file": "runs/q1-launch.json"
+    },
+    "Q5": {
+      "status": "PASS",
+      "criteria": "same task low/high/max reasoning tokens or latency discernibly layered; declare only effective levels",
+      "runs": {
+        "low": {
+          "rc": 0,
+          "elapsed_s": 2.0,
+          "final_text": "5",
+          "reasoning_tokens_total": 21,
+          "output_tokens_total": 23,
+          "duration_ms": 1345,
+          "ttft_ms": 1278,
+          "errors": [],
+          "request_count": 1
+        },
+        "high": {
+          "rc": 0,
+          "elapsed_s": 2.0,
+          "final_text": "5",
+          "reasoning_tokens_total": 22,
+          "output_tokens_total": 24,
+          "duration_ms": 1237,
+          "ttft_ms": 1169,
+          "errors": [],
+          "request_count": 1
+        },
+        "max": {
+          "rc": 0,
+          "elapsed_s": 2.3,
+          "final_text": "5",
+          "reasoning_tokens_total": 58,
+          "output_tokens_total": 60,
+          "duration_ms": 1561,
+          "ttft_ms": 1504,
+          "errors": [],
+          "request_count": 1
+        }
+      },
+      "distinct_metrics": true,
+      "declared_effective_levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "evidence_files": [
+        "runs/q5-low.json",
+        "runs/q5-high.json",
+        "runs/q5-max.json"
+      ]
+    },
+    "Q2": {
+      "status": "PASS",
+      "criteria": "same turn multiple parallel tool calls for 3-5 independent files (variant catalog supports_parallel_tool_calls=true arm)",
+      "rc": 0,
+      "elapsed_s": 5.8,
+      "max_parallel_batch": 5,
+      "parallel_batches": [
+        5
+      ],
+      "tool_call_names": [
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command"
+      ],
+      "final_text": "Q2TOKEN-1-a,Q2TOKEN-2-b,Q2TOKEN-3-c,Q2TOKEN-4-d,Q2TOKEN-5-e",
+      "expected_tokens_present": true,
+      "request_count": 2,
+      "variant_note": "probe used isolated throwaway catalog with supports_parallel_tool_calls=true; shipped catalog unchanged until VT-05",
+      "evidence_file": "runs/q2.json"
+    },
+    "Q3": {
+      "status": "FAIL",
+      "criteria": "freeform apply_patch custom tool reaches model and applies exact file change (variant catalog freeform arm)",
+      "rc": 0,
+      "elapsed_s": 24.0,
+      "tool_call_names": [
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command"
+      ],
+      "tool_call_types": [
+        "function_call",
+        "function_call",
+        "function_call",
+        "function_call",
+        "function_call",
+        "function_call"
+      ],
+      "patched_file": "CMITP-Q3-FREEFORM-OK\n",
+      "final_text": "已建立 `patched.txt`，內容為單行 `CMITP-Q3-FREEFORM-OK`（含結尾換行，共 21 bytes）。\n\n說明：此工作階段沒有原生的 `apply_patch` freeform 工具可呼叫，因此我改以環境中位於",
+      "variant_note": "probe used isolated throwaway catalog with apply_patch_tool_type=freeform; shipped catalog unchanged until VT-05",
+      "evidence_file": "runs/q3.json"
+    },
+    "Q4": {
+      "status": "FAIL",
+      "criteria": "tool_mode=code_mode_only real task with exec custom tool usable (variant catalog code_mode_only arm)",
+      "rc": 0,
+      "elapsed_s": 5.0,
+      "tool_call_names": [],
+      "file_content": "",
+      "final_text": "EXEC-FAIL",
+      "errors": [],
+      "variant_note": "probe used isolated throwaway catalog with tool_mode=code_mode_only; shipped catalog unchanged until VT-05",
+      "evidence_file": "runs/q4.json"
+    },
+    "Q7": {
+      "status": "PASS",
+      "criteria": "2/4 read-only subagents in parallel; no 429 storm, bounded retries, usage recorded",
+      "rc": 0,
+      "elapsed_s": 23.4,
+      "agent_tool_calls": [
+        "spawn_agent",
+        "spawn_agent",
+        "spawn_agent",
+        "spawn_agent",
+        "wait_agent",
+        "wait_agent",
+        "wait_agent"
+      ],
+      "tool_call_names": [
+        "spawn_agent",
+        "spawn_agent",
+        "spawn_agent",
+        "spawn_agent",
+        "wait_agent",
+        "wait_agent",
+        "wait_agent",
+        "exec_command"
+      ],
+      "max_parallel_batch": 4,
+      "final_text": "All four subagents have completed.\n\n**Tokens (literal first whitespace-delimited token of each file, which includes the trailing colon):**\n\n`SUBAGENT-INPUT-1:,SUBAGENT-INPUT-2:,SUBAGENT-INPUT-3:,SUBAGENT-INPUT-4:`\n\nSubagent results: sub1 → `SUBAGENT-INPUT-1:`, sub2 → `SUBAGENT-INPUT-2`, sub3 → `SUBAGENT-INPUT-3:`, sub4 → `SUBAGENT-INPUT-4` (subagents 2 and 4 dropped the trailing colon; the file fi",
+      "tokens_found_in_final": 4,
+      "mentions_429": 0,
+      "request_count": 6,
+      "usage_total_tokens": 51162,
+      "errors": [],
+      "evidence_file": "runs/q7.json"
+    },
+    "Q8": {
+      "status": "PASS_CONTEXT_WALL_DEGRADED",
+      "criteria": "256k->512k needle recall no truncation; TTFT/usage recorded; 429 wall hit clean stop with credits unchanged",
+      "runs": {
+        "256k": {
+          "rc": 0,
+          "elapsed_s": 5.3,
+          "timed_out": false,
+          "prompt_chars": 399177,
+          "input_tokens_last": 286251,
+          "output_tokens_last": 101,
+          "reasoning_tokens_last": 88,
+          "final_text": "NEEDLE-256-OK-7F3A",
+          "recall_ok": true,
+          "errors": [],
+          "evidence_file": "runs/q8-256k.json"
+        },
+        "512k": {
+          "rc": 0,
+          "elapsed_s": 8.0,
+          "timed_out": false,
+          "prompt_chars": 759177,
+          "input_tokens_last": 537421,
+          "output_tokens_last": 77,
+          "reasoning_tokens_last": 64,
+          "final_text": "NEEDLE-512-OK-9C2D",
+          "recall_ok": true,
+          "errors": [],
+          "evidence_file": "runs/q8-512k.json"
+        }
+      },
+      "context_pass": true,
+      "wall_hit_429": {
+        "exercised": false,
+        "status": "UNVERIFIED_NOT_EXERCISED",
+        "note": "No 429 window exhaustion observed during planned qualification traffic; deliberate burn was not performed. Downgrade rule applies: wall-hit handling = manual confirm (human check) unless observed naturally."
+      },
+      "evidence_files": [
+        "runs/q8-256k.json",
+        "runs/q8-512k.json"
+      ]
+    },
+    "Q6": {
+      "status": "PASS",
+      "criteria": "same session >=50 requests, context >=200k tokens, second-half cached/input >=85%, miss frequency recorded",
+      "rc": 0,
+      "timed_out": false,
+      "elapsed_s": 169.5,
+      "request_count": 59,
+      "max_input_tokens": 904664,
+      "last_input_tokens": 7105,
+      "second_half_cached_over_input": 0.9315,
+      "overall_cached_over_input": 0.9317,
+      "miss_request_count": 2,
+      "second_half_requests": 30,
+      "final_text": "DONE-Q6-55",
+      "tool_call_count": 55,
+      "sample_tail_usage": [
+        {
+          "input_tokens": 904664,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 245,
+          "reasoning_output_tokens": 101,
+          "total_tokens": 904909
+        },
+        {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 2678
+        },
+        {
+          "input_tokens": 7105,
+          "cached_input_tokens": 6784,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 31,
+          "reasoning_output_tokens": 24,
+          "total_tokens": 7136
+        }
+      ],
+      "input_tokens_head": [
+        6884,
+        23393,
+        39839,
+        56120,
+        72557
+      ],
+      "input_tokens_tail": [
+        893031,
+        893031,
+        904664,
+        0,
+        7105
+      ],
+      "evidence_file": "runs/q6.json"
+    }
+  },
+  "verdict": {
+    "Q1": "PASS",
+    "Q5": "PASS",
+    "Q2": "PASS",
+    "Q3": "FAIL",
+    "Q4": "FAIL",
+    "Q7": "PASS",
+    "Q8": "PASS_CONTEXT_WALL_DEGRADED",
+    "Q6": "PASS"
+  },
+  "evidence_bindings": {
+    "lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "cmitp_ps1_sha256": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+    "vercel_models_sha256": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579",
+    "test_cmitp_cli_sha256": "ad2ded7c848458bbcb55a0910deb0eb387d7e12b76db6716756b25f46bdf4f89",
+    "probe_harness_sha256": "a713be8f269e24a9fcea822fdf152b4cf6cb1d8ccb70c472288e8c1e22f2ec89",
+    "cli_qualification_final_sha256": "a7220aa56f75903e15acb7e063aab2bbb75f22e7f2207d76119f80482d4073e5",
+    "binding_time": "2026-12-29T05:43:44Z",
+    "note": "Q1-Q8 runs executed on 2026-12-29 with product code near-final; catalog declaration finalized afterward from Q2/Q5/Q6/Q7/Q8 PASS and Q3/Q4 FAIL; final lock/script hashes are bound here; CLI suite re-run green on final bytes (82/82)."
+  },
+  "degradation_summary": {
+    "Q3": "FAIL -> apply_patch_tool_type null; shell edit via exec_command available",
+    "Q4": "FAIL -> tool_mode null; no code_mode_only",
+    "Q8_wall": "429 window wall not exercised -> wall handling manual confirm; 256k/512k context recall PASS",
+    "Q2": "PASS -> catalog supports_parallel_tool_calls true",
+    "Q6": "PASS -> hourly/long workflow cache 93.15% second-half; 59 req; max input 904664; compaction near 900k continued",
+    "Q7": "PASS -> 4 parallel read-only subagents, 0 429",
+    "Q5": "PASS -> low/high/max reasoning tokens 21/22/58",
+    "Q1": "PASS -> isolated CODEX_HOME, real shell loop, model_provider=vercel-token-pass"
+  }
+}

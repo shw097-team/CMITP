@@ -1,0 +1,24 @@
+{
+  "lanes": [
+    {
+      "lane_id": "L1",
+      "role": "researcher",
+      "read_only": true,
+      "write_scope": [
+        "scratch/orca-lanes/"
+      ],
+      "worktree": "worktrees/L1",
+      "base_commit": "06e1f1d"
+    },
+    {
+      "lane_id": "L2",
+      "role": "verifier_readonly",
+      "read_only": true,
+      "write_scope": [
+        "scratch/verify-lane/"
+      ],
+      "worktree": "worktrees/L2",
+      "base_commit": "06e1f1d"
+    }
+  ]
+}

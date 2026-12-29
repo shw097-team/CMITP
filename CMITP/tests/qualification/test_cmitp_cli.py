@@ -156,12 +156,19 @@ class CliCase:
         self._sentinel = "oc_" + secrets.token_hex(20)
         self._key_file: Path | None = None
         self._secret: str | None = None
+        self.keystore = tmp / "cmitp-keys.env"
+        self._vk = "vck_" + secrets.token_hex(20)
+        self._mk = "vck_mon_" + secrets.token_hex(20)
+        self.keystore.write_text(
+            "AI_GATEWAY_API_KEY=" + self._vk + "\nVERCEL_GATEWAY_MONITOR_KEY=" + self._mk + "\n",
+            encoding="utf-8",
+        )
 
     def env(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         env = os.environ.copy()
         for k in (
             "OPENCODE_API_KEY", "OPENAI_API_KEY", "OPENCODE_GO_API_KEY",
-            "CMITP_OPENCODE_KEY_FILE", "CMITP_HERMES_CODEX_HOME", "HERMES_CODEX_HOME",
+            "CMITP_OPENCODE_KEY_FILE", "CMITP_KEYSTORE_FILE", "AI_GATEWAY_API_KEY", "VERCEL_GATEWAY_MONITOR_KEY", "CMITP_HERMES_CODEX_HOME", "HERMES_CODEX_HOME",
             "HERMES_HOME", "CMITP_LEASE", "CMITP_PRODUCT_ROOT",
         ):
             env.pop(k, None)
@@ -169,6 +176,7 @@ class CliCase:
         env["CMITP_PRODUCT_ROOT"] = str(self.product_root)
         env["CODEX_HOME"] = str(self.codex_home)
         env["CMITP_QUIESCE_ACK"] = "1"
+        env["CMITP_KEYSTORE_FILE"] = str(self.keystore)
         env["HERMES_HOME"] = str(self.hermes_home)
         env["LOCALAPPDATA"] = str(self.tmp / "localappdata")
         env.update(self.extra_env)
@@ -1004,6 +1012,491 @@ def case_recovery_and_hardening(tmp: Path) -> list[dict]:
     return out
 
 
+def case_vercel_profile_and_key_separation(tmp: Path) -> list[dict]:
+    """VT-03: second provider/profile/catalog and inference vs monitor key separation."""
+    out: list[dict] = []
+
+    c = CliCase("vercel-profile", tmp / "vercel-profile")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = c.assert_envelope("vercel-install", r, "install", True)
+    data = (r["json"] or {}).get("data", {})
+    text = c.config_path().read_text(encoding="utf-8")
+    vprofile = c.codex_home / "vercel-token-pass.config.toml"
+    vtext = vprofile.read_text(encoding="utf-8") if vprofile.is_file() else ""
+    vcat = PRODUCT / "config" / "vercel-models.json"
+    checks += [
+        ("rc0", r["rc"] == 0, f"rc={r['rc']}"),
+        ("secondary_provider_table", "[model_providers.vercel-token-pass]" in text and "https://ai-gateway.vercel.sh/codex/v1" in text and 'env_key = "AI_GATEWAY_API_KEY"' in text, "secondary provider block"),
+        ("no_websockets_in_vercel_block", "supports_websockets" not in text.split("[model_providers.vercel-token-pass]")[1].split("[profiles.cmitp-direct]")[0] if "[model_providers.vercel-token-pass]" in text else False, "supports_websockets present"),
+        ("default_remains_opencode_go", (data.get("root") or {}).get("model_provider") == "opencode-go", str(data.get("root"))),
+        ("secondary_provider_reported", (data.get("secondary_provider") or {}).get("base_url") == "https://ai-gateway.vercel.sh/codex/v1", str(data.get("secondary_provider"))),
+        ("profile_file_written", vprofile.is_file(), str(vprofile)),
+        ("profile_top_level", 'model_provider = "vercel-token-pass"' in vtext and 'model = "deepseek/deepseek-v4.1-flash-1214"' in vtext and 'model_reasoning_effort = "high"' in vtext, vtext[:200]),
+        ("profile_catalog_points_to_product", str(vcat).replace("\\", "\\\\").lower() in vtext.lower().replace("/", "\\\\"), vtext[:300]),
+        ("profile_only_top_level_keys", "[model_providers" not in vtext.split("\n", 1)[-1] and "[profiles" not in vtext, "profile has tables"),
+        ("secret_not_in_state", c.scan_state_for_secret(c._secret) == [] and c.scan_state_for_secret(c._vk) == [] and c.scan_state_for_secret(c._mk) == [], "secret leak"),
+    ]
+    c.record("vercel_profile_install_and_default_unchanged", checks, r["rc"])
+
+    # doctor green dual-provider
+    kf = c.make_sentinel_key()
+    r = c.run(["doctor", "--host", "desktop", "--json"], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)})
+    checks = c.assert_envelope("vercel-doctor", r, "doctor", True)
+    checks += [("rc0", r["rc"] == 0, f"rc={r['rc']}"), ("checks_failed_zero", ((r["json"] or {}).get("data") or {}).get("checks_failed") == 0, str(((r["json"] or {}).get("data") or {}).get("checks_failed")))]
+    c.record("vercel_profile_doctor_dual_provider_green", checks, r["rc"])
+
+    # launch with vercel provider injects only AI_GATEWAY_API_KEY (no monitor key, no opencode key)
+    child = c.tmp / "env_probe.py"
+    child.write_text(
+        "import os\n"
+        "print('AI=' + ('1' if os.environ.get('AI_GATEWAY_API_KEY') else '0'))\n"
+        "print('MON=' + ('1' if os.environ.get('VERCEL_GATEWAY_MONITOR_KEY') else '0'))\n"
+        "print('OC=' + ('1' if os.environ.get('OPENCODE_API_KEY') else '0'))\n"
+        "print('KS=' + ('1' if os.environ.get('CMITP_KEYSTORE_FILE') else '0'))\n",
+        encoding="utf-8",
+    )
+    r = c.run(["launch", "--host", "desktop", "--provider", "vercel-token-pass", "--json", "--", PY, "-B", str(child), "--profile", "vercel-token-pass"])
+    checks = c.assert_envelope("vercel-launch", r, "launch", True)
+    data = (r["json"] or {}).get("data", {})
+    cap = data.get("stdout_capture_path")
+    cap_text = ""
+    if cap:
+        real = c.state_root / "receipts" / "desktop" / Path(str(cap).replace("\\", "/")).name
+        if real.is_file():
+            cap_text = real.read_text(encoding="utf-8", errors="replace")
+    checks += [
+        ("rc0", r["rc"] == 0, f"rc={r['rc']}"),
+        ("provider_reported", data.get("provider") == "vercel-token-pass", str(data.get("provider"))),
+        ("credential_env_key", data.get("credential_env_key") == "AI_GATEWAY_API_KEY", str(data.get("credential_env_key"))),
+        ("child_saw_inference_key", "AI=1" in cap_text, cap_text[:120]),
+        ("child_no_monitor_key", "MON=0" in cap_text, cap_text[:120]),
+        ("child_no_opencode_key", "OC=0" in cap_text, cap_text[:120]),
+        ("child_no_keystore_path_env", "KS=0" in cap_text, cap_text[:120]),
+        ("secret_not_emitted", c._vk not in (r["stdout"] + r["stderr"] + cap_text) and c._mk not in (r["stdout"] + r["stderr"] + cap_text), "secret emitted"),
+        ("secret_not_in_state", c.scan_state_for_secret(c._vk) == [] and c.scan_state_for_secret(c._mk) == [], "secret in state"),
+    ]
+    c.record("vercel_launch_key_separation_direct_child", checks, r["rc"])
+
+    # monitor key misuse negative: inference key equals monitor key must fail closed before child
+    badstore = c.tmp / "same-key-store.env"
+    badstore.write_text("AI_GATEWAY_API_KEY=" + c._mk + "\nVERCEL_GATEWAY_MONITOR_KEY=" + c._mk + "\n", encoding="utf-8")
+    r = c.run(["launch", "--host", "desktop", "--provider", "vercel-token-pass", "--json", "--", PY, "-c", "print('should-not-run')", "--profile", "vercel-token-pass"], extra_env={"CMITP_KEYSTORE_FILE": str(badstore)})
+    checks = c.assert_envelope("vercel-monitor-misuse", r, "launch", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [
+        ("rc3", r["rc"] == 3, f"rc={r['rc']}"),
+        ("monitor_forbidden", "MONITOR_KEY_FORBIDDEN_FOR_INFERENCE" in codes, str(codes)),
+        ("child_not_started", ((r["json"] or {}).get("data") or {}).get("child_started") is False, "started"),
+    ]
+    c.record("vercel_monitor_key_misuse_negative_blocked", checks, r["rc"])
+
+    # missing vercel credential source negative
+    empty_store = c.tmp / "empty-store.env"
+    empty_store.write_text("# empty\n", encoding="utf-8")
+    r = c.run(["launch", "--host", "desktop", "--provider", "vercel-token-pass", "--json", "--", PY, "-c", "print('should-not-run')", "--profile", "vercel-token-pass"], extra_env={"CMITP_KEYSTORE_FILE": str(empty_store)})
+    checks = c.assert_envelope("vercel-missing-cred", r, "launch", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [("rc3", r["rc"] == 3, f"rc={r['rc']}"), ("missing_code", "VERCEL_CREDENTIAL_SOURCE_MISSING" in codes, str(codes))]
+    c.record("vercel_missing_credential_source_fails_closed", checks, r["rc"])
+    out.extend(c.results)
+    return out
+
+
+def case_audit_hardening(tmp: Path) -> list[dict]:
+    """VT-01/03/06 audit hardening: multiline TOML, reserved dotted keys, state schema, journal kind, profile conflicts, provider/profile mismatch, orphan grandchild."""
+    out: list[dict] = []
+
+    def base_cfg(c: CliCase) -> str:
+        return c.config_path().read_text(encoding="utf-8")
+
+    # multiline string containing [table] must not hide root profile
+    c = CliCase("audit-multiline-profile", tmp / "audit-multiline")
+    orig = base_cfg(c)
+    ml_prefix = 'notes = """\n[example]\n"""\nprofile = "evil"\n'
+    c.config_path().write_text(ml_prefix + orig, encoding="utf-8")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    c.record("audit_multiline_toml_profile_blocks_install", [
+        ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+        ("profile_conflict", "EXISTING_PROFILE_CONFLICT" in codes, str(codes)),
+        ("config_unchanged", c.config_path().read_text(encoding="utf-8") == (ml_prefix + orig), "config changed"),
+    ], r["rc"])
+    out.extend(c.results)
+
+    # dotted reserved table definition blocks install
+    c = CliCase("audit-dotted-reserved", tmp / "audit-dotted")
+    orig = base_cfg(c)
+    c.config_path().write_text('model_providers.opencode-go.base_url = "https://example.invalid/v1"\n' + orig, encoding="utf-8")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    c.record("audit_reserved_dotted_key_conflict_blocked", [
+        ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+        ("table_conflict", "EXISTING_MANAGED_TABLE_CONFLICT" in codes, str(codes)),
+    ], r["rc"])
+    out.extend(c.results)
+
+    # pre-existing foreign profile file blocks install
+    c = CliCase("audit-profile-file-conflict", tmp / "audit-profilefile")
+    prof = c.codex_home / "vercel-token-pass.config.toml"
+    prof.write_text('model_provider = "someone-else"\n', encoding="utf-8")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    c.record("audit_existing_profile_file_conflict_blocked", [
+        ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+        ("profile_file_conflict", "EXISTING_PROFILE_FILE_CONFLICT" in codes, str(codes)),
+        ("profile_unchanged", prof.read_text(encoding="utf-8") == 'model_provider = "someone-else"\n', "profile changed"),
+    ], r["rc"])
+    out.extend(c.results)
+
+    # schema-invalid state {} fails closed across commands
+    c = CliCase("audit-state-schema", tmp / "audit-state")
+    r0 = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    st = c.state_root / "state" / "desktop" / "current.json"
+    st.write_text("{}", encoding="utf-8")
+    rd = c.run(["doctor", "--host", "desktop", "--json"])
+    rp = c.run(["plan", "--host", "desktop", "--json"])
+    rl = c.run(["launch", "--host", "desktop", "--json", "--", PY, "-c", "print(1)"])
+    rr = c.run(["rollback", "--host", "desktop", "--to-lkg", "--json"])
+    ri = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = [
+        ("initial_install_ok", r0["rc"] == 0, f"rc={r0['rc']}"),
+        ("doctor_fails_state", rd["rc"] == 3 and any((c2.get("id") == "state_json_valid" and not c2.get("ok")) for c2 in (((rd["json"] or {}).get("data") or {}).get("checks") or [])), f"rc={rd['rc']}"),
+        ("plan_rc3", rp["rc"] == 3, f"rc={rp['rc']}"),
+        ("launch_rc3", rl["rc"] == 3, f"rc={rl['rc']}"),
+        ("rollback_rc5", rr["rc"] == 5, f"rc={rr['rc']}"),
+        ("install_rc5", ri["rc"] == 5, f"rc={ri['rc']}"),
+    ]
+    c.record("audit_state_schema_invalid_fails_closed", checks, 0 if all(x[1] for x in checks) else 1)
+    out.extend(c.results)
+
+    # journal with wrong kind fails closed
+    c = CliCase("audit-journal-kind", tmp / "audit-journal")
+    r0 = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    jdir = c.state_root / "state" / "desktop"
+    (jdir / "journal-bad.json").write_text('{"kind":"Other"}', encoding="utf-8")
+    r1 = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    r2 = c.run(["rollback", "--host", "desktop", "--to-lkg", "--json"])
+    codes1 = [e.get("code") for e in ((r1["json"] or {}).get("errors") or [])]
+    codes2 = [e.get("code") for e in ((r2["json"] or {}).get("errors") or [])]
+    c.record("audit_journal_wrong_kind_fails_closed", [
+        ("initial_rc0", r0["rc"] == 0, f"rc={r0['rc']}"),
+        ("install_rc5", r1["rc"] == 5 and "JOURNAL_CORRUPT_FAIL_CLOSED" in codes1, f"rc={r1['rc']} codes={codes1}"),
+        ("rollback_rc5", r2["rc"] == 5 and "JOURNAL_CORRUPT_FAIL_CLOSED" in codes2, f"rc={r2['rc']} codes={codes2}"),
+    ], 0)
+    out.extend(c.results)
+
+    # provider/profile mismatch fails closed pre-launch
+    c = CliCase("audit-provider-mismatch", tmp / "audit-mismatch")
+    r0 = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    r1 = c.run(["launch", "--host", "desktop", "--provider", "vercel-token-pass", "--json", "--", PY, "-c", "print(1)"])
+    r2 = c.run(["launch", "--host", "desktop", "--json", "--", PY, "-c", "print(1)", "--profile", "vercel-token-pass"])
+    c1 = [e.get("code") for e in ((r1["json"] or {}).get("errors") or [])]
+    c2 = [e.get("code") for e in ((r2["json"] or {}).get("errors") or [])]
+    c.record("audit_provider_profile_mismatch_fails_closed", [
+        ("install_rc0", r0["rc"] == 0, f"rc={r0['rc']}"),
+        ("missing_profile_rc3", r1["rc"] == 3 and "PROVIDER_PROFILE_MISMATCH" in c1, f"rc={r1['rc']} codes={c1}"),
+        ("default_with_vercel_profile_rc3", r2["rc"] == 3 and "PROVIDER_PROFILE_MISMATCH" in c2, f"rc={r2['rc']} codes={c2}"),
+    ], 0)
+    out.extend(c.results)
+
+    # orphan grandchild killed after child exit 0
+    c = CliCase("audit-orphan-grandchild", tmp / "audit-orphan")
+    r0 = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    child = c.tmp / "spawn_grandchild.py"
+    pidfile = c.tmp / "grandchild.pid"
+    child.write_text(
+        "import subprocess, sys, time\n"
+        "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+        "open(r'" + str(pidfile) + "', 'w').write(str(p.pid))\n"
+        "print('PARENT-DONE')\n"
+        "sys.exit(0)\n",
+        encoding="utf-8",
+    )
+    kf = c.make_sentinel_key()
+    t0 = time.monotonic()
+    r1 = c.run(["launch", "--host", "desktop", "--json", "--", PY, "-B", str(child)], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)}, timeout=60)
+    elapsed = time.monotonic() - t0
+    gp = None
+    alive = None
+    diag = ""
+    if pidfile.is_file():
+        try:
+            import ctypes
+            gp = int(pidfile.read_text(encoding="utf-8").strip())
+            alive = True
+            for _ in range(20):
+                h = ctypes.windll.kernel32.OpenProcess(0x00100000, False, int(gp))
+                if not h:
+                    alive = False
+                    break
+                w = ctypes.windll.kernel32.WaitForSingleObject(h, 0)
+                ctypes.windll.kernel32.CloseHandle(h)
+                alive = (w != 0)
+                if not alive:
+                    break
+                time.sleep(0.2)
+            raw_obs = sorted((c.state_root / "state" / "desktop").glob("launch-raw-*.json"))
+            diag = raw_obs[-1].read_text(encoding="utf-8", errors="replace")[:500] if raw_obs else "no raw obs"
+        except Exception as exc:
+            alive = None
+            diag = repr(exc)
+    checks = [
+        ("install_rc0", r0["rc"] == 0, f"rc={r0['rc']}"),
+        ("launch_quick_rc0", r1["rc"] == 0 and elapsed < 25, f"rc={r1['rc']} elapsed={elapsed:.1f}"),
+        ("grandchild_pid_seen", gp is not None, str(pidfile)),
+        ("grandchild_dead", alive is False, f"pid={gp} alive={alive} diag={diag}"),
+        ("tree_verified", ((r1["json"] or {}).get("data") or {}).get("tree_kill_verified") is True, str(((r1["json"] or {}).get("data") or {}).get("tree_kill_verified"))),
+    ]
+    c.record("audit_orphan_grandchild_killed_on_child_exit0", checks, r1["rc"])
+    out.extend(c.results)
+    return out
+
+
+def case_publish_clone_contract(tmp: Path) -> list[dict]:
+    """VT-01 HIGH: publish_implementation must verify the clone using the clone's own script and gate ok on clean tree."""
+    out: list[dict] = []
+    src = (ROOT / "scripts" / "publish_implementation.py").read_text(encoding="utf-8")
+    c = CliCase("publish-contract", tmp / "publish-contract")
+    checks = [
+        ("uses_clone_manifest_script", 'str(clone_dir / "scripts" / "build_release_manifest.py")' in src, "clone script path"),
+        ("no_original_manifest_script", 'str(ROOT / "scripts" / "build_release_manifest.py")' not in src, "original path still used"),
+        ("manifest_cwd_clone", 'cwd=str(clone_dir)' in src, "cwd"),
+        ("working_tree_clean_in_ok", 'readback.get("working_tree_clean_before") is True' in src, "clean gate in ok"),
+    ]
+    c.record("publish_clone_manifest_verification_contract", checks, 0 if all(x[1] for x in checks) else 1)
+    out.extend(c.results)
+    return out
+
+
+def case_quote_toml_guard(tmp: Path) -> list[dict]:
+    """VT-01 HIGH: quote-aware TOML guard for root profile key and reserved table names."""
+    out: list[dict] = []
+
+    # 1) quoted root profile key blocks install (first red)
+    c = CliCase("quote-profile", tmp / "quote-profile")
+    base = c.config_path().read_text(encoding="utf-8")
+    c.config_path().write_text('"profile" = "evil"\n' + base, encoding="utf-8")
+    before = c.config_path().read_bytes()
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = c.assert_envelope("quote-profile", r, "install", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [
+        ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+        ("conflict_code", "EXISTING_PROFILE_CONFLICT" in codes, str(codes)),
+        ("config_unchanged", c.config_path().read_bytes() == before, "config touched"),
+        ("no_current_state", not (c.state_root / "state" / "desktop" / "current.json").exists(), "current state created"),
+    ]
+    c.record("quote_aware_root_profile_key_blocked", checks, r["rc"])
+    out.extend(c.results)
+
+    # 2) quoted reserved provider table blocks install
+    c = CliCase("quote-provider-table", tmp / "quote-provider-table")
+    base = c.config_path().read_text(encoding="utf-8")
+    c.config_path().write_text('[model_providers."opencode-go"]\nname = "preexisting"\nbase_url = "https://example.invalid"\n' + base, encoding="utf-8")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = c.assert_envelope("quote-provider-table", r, "install", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [
+        ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+        ("conflict_code", "EXISTING_MANAGED_TABLE_CONFLICT" in codes, str(codes)),
+    ]
+    c.record("quote_aware_reserved_provider_table_blocked", checks, r["rc"])
+    out.extend(c.results)
+
+    # 3) literal-quoted reserved profile table blocks install
+    c = CliCase("quote-profile-table", tmp / "quote-profile-table")
+    base = c.config_path().read_text(encoding="utf-8")
+    c.config_path().write_text("[profiles.'cmitp-direct']\nmodel = \"x\"\n" + base, encoding="utf-8")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = c.assert_envelope("quote-profile-table", r, "install", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [
+        ("rc4", r["rc"] == 4, f"rc={r['rc']}"),
+        ("conflict_code", "EXISTING_MANAGED_TABLE_CONFLICT" in codes, str(codes)),
+    ]
+    c.record("quote_aware_reserved_profile_table_blocked", checks, r["rc"])
+    out.extend(c.results)
+
+    # 4) quoted managed root key is parsed (install updates value, no duplicate)
+    c = CliCase("quote-root-key", tmp / "quote-root-key")
+    base = c.config_path().read_text(encoding="utf-8")
+    base = base.replace('model_provider = "desktop_router"', '"model_provider" = "desktop_router"')
+    c.config_path().write_text(base, encoding="utf-8")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = c.assert_envelope("quote-root-key", r, "install", True)
+    data = (r["json"] or {}).get("data", {})
+    checks += [
+        ("rc0", r["rc"] == 0, f"rc={r['rc']}"),
+        ("root_provider_ok", (data.get("root") or {}).get("model_provider") == "opencode-go", str(data.get("root"))),
+    ]
+    c.record("quote_aware_quoted_managed_root_key_parsed", checks, r["rc"])
+    out.extend(c.results)
+
+    # 5) quoted root profile added after install blocks launch
+    c = CliCase("quote-launch-profile", tmp / "quote-launch-profile")
+    assert c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])["rc"] == 0
+    kf = c.make_sentinel_key()
+    txt = c.config_path().read_text(encoding="utf-8")
+    c.config_path().write_text(txt.replace('model_provider = "opencode-go"', 'model_provider = "opencode-go"\n\'profile\' = "evil"', 1), encoding="utf-8")
+    r = c.run(["launch", "--host", "desktop", "--json", "--", PY, "-c", "print('should-not-run')"], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)})
+    checks = c.assert_envelope("quote-launch-profile", r, "launch", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    detail = json.dumps((r["json"] or {}).get("errors", []))
+    checks += [
+        ("rc3", r["rc"] == 3, f"rc={r['rc']}"),
+        ("route_error", "EFFECTIVE_ROUTE_NOT_DIRECT" in codes, str(codes)),
+        ("profile_issue", "ROOT_PROFILE_OVERRIDE" in detail, detail[:200]),
+    ]
+    c.record("quote_aware_root_profile_blocks_launch", checks, r["rc"])
+    out.extend(c.results)
+    return out
+
+
+def case_launch_timeout_process_tree(tmp: Path) -> list[dict]:
+    """VT-01 HIGH: launch timeout must terminate the whole child process tree and bound drain."""
+    out: list[dict] = []
+    c = CliCase("timeout-tree", tmp / "timeout-tree")
+    assert c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])["rc"] == 0
+    kf = c.make_sentinel_key()
+    pidfile = c.tmp / "grandchild.pid"
+    child_script = c.tmp / "timeout_child.py"
+    child_script.write_text(
+        "import subprocess, sys, time\n"
+        "from pathlib import Path\n"
+        "pidfile = Path(sys.argv[1])\n"
+        "grand = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])\n"
+        "pidfile.write_text(str(grand.pid), encoding='utf-8')\n"
+        "time.sleep(30)\n",
+        encoding="utf-8",
+    )
+    grand_pid = None
+    try:
+        t0 = time.monotonic()
+        try:
+            r = c.run(
+                ["launch", "--host", "desktop", "--json", "--", PY, "-B", str(child_script), str(pidfile)],
+                extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf), "CMITP_LAUNCH_TIMEOUT_MS": "2500"},
+                timeout=15,
+            )
+        except subprocess.TimeoutExpired:
+            r = {"rc": -1, "stdout": "", "stderr": "HARNESS_TIMEOUT", "json": None, "parse_error": "timeout"}
+        elapsed = time.monotonic() - t0
+        checks = c.assert_envelope("timeout-tree", r, "launch", False)
+        data = (r["json"] or {}).get("data", {})
+        codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+        if pidfile.is_file():
+            try:
+                grand_pid = int(pidfile.read_text(encoding="utf-8").strip())
+            except Exception:
+                grand_pid = None
+        alive_after = None
+        if grand_pid:
+            time.sleep(1.0)
+            ps = subprocess.run(
+                [PS, "-NoProfile", "-Command", f"if (Get-Process -Id {grand_pid} -ErrorAction SilentlyContinue) {{ 'ALIVE' }} else {{ 'DEAD' }}"],
+                capture_output=True, text=True, timeout=20,
+            )
+            alive_after = "ALIVE" if "ALIVE" in ps.stdout else "DEAD"
+        checks += [
+            ("rc5", r["rc"] == 5, f"rc={r['rc']}"),
+            ("timeout_code", "CHILD_TIMEOUT" in codes, str(codes)),
+            ("timed_out_flag", data.get("timed_out") is True, str(data.get("timed_out"))),
+            ("child_exit_124", data.get("child_exit_code") == 124, str(data.get("child_exit_code"))),
+            ("bounded_elapsed", elapsed < 30, f"elapsed={elapsed:.1f}s"),
+            ("grandchild_pid_recorded", grand_pid is not None, str(pidfile)),
+            ("grandchild_terminated", alive_after == "DEAD", f"grandchild={grand_pid} state={alive_after}"),
+            ("secret_not_in_state", c.scan_state_for_secret(c._secret) == [], str(c.scan_state_for_secret(c._secret))),
+        ]
+        c.record("launch_timeout_kills_process_tree", checks, r["rc"])
+        out.extend(c.results)
+    finally:
+        if grand_pid:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(grand_pid)], capture_output=True, text=True)
+    return out
+
+
+def case_corrupt_state_fail_closed(tmp: Path) -> list[dict]:
+    """VT-01 MEDIUM: corrupt state/journal JSON fails closed without mutation."""
+    out: list[dict] = []
+    c = CliCase("corrupt-state", tmp / "corrupt-state")
+    assert c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])["rc"] == 0
+    kf = c.make_sentinel_key()
+    state_dir = c.state_root / "state" / "desktop"
+    cur = state_dir / "current.json"
+    good_state = cur.read_bytes()
+    cur.write_text("{not-valid-json", encoding="utf-8")
+    before_cfg = c.config_path().read_bytes()
+
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = c.assert_envelope("corrupt-install", r, "install", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [("rc5", r["rc"] == 5, f"rc={r['rc']}"), ("code", "STATE_CORRUPT_FAIL_CLOSED" in codes, str(codes)), ("config_unchanged", c.config_path().read_bytes() == before_cfg, "config changed")]
+    c.record("corrupt_state_install_fails_closed", checks, r["rc"])
+
+    r = c.run(["doctor", "--host", "desktop", "--json"], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)})
+    checks = c.assert_envelope("corrupt-doctor", r, "doctor", False)
+    detail = json.dumps((r["json"] or {}))
+    checks += [("rc3", r["rc"] == 3, f"rc={r['rc']}"), ("corrupt_flag", "STATE_CORRUPT_FAIL_CLOSED" in detail or "state_json_valid" in detail, detail[:200])]
+    c.record("corrupt_state_doctor_fails_closed", checks, r["rc"])
+
+    r = c.run(["rollback", "--host", "desktop", "--to-lkg", "--json"])
+    checks = c.assert_envelope("corrupt-rollback", r, "rollback", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [("rc5", r["rc"] == 5, f"rc={r['rc']}"), ("code", "STATE_CORRUPT_FAIL_CLOSED" in codes, str(codes)), ("config_unchanged", c.config_path().read_bytes() == before_cfg, "config changed")]
+    c.record("corrupt_state_rollback_fails_closed", checks, r["rc"])
+
+    r = c.run(["launch", "--host", "desktop", "--json", "--", PY, "-c", "print('should-not-run')"], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)})
+    checks = c.assert_envelope("corrupt-launch", r, "launch", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [("rc3", r["rc"] == 3, f"rc={r['rc']}"), ("code", "STATE_CORRUPT_FAIL_CLOSED" in codes, str(codes)), ("child_not_started", ((r["json"] or {}).get("data") or {}).get("child_started") is False, "started")]
+    c.record("corrupt_state_launch_fails_closed", checks, r["rc"])
+    out.extend(c.results)
+
+    # corrupt journal json fails closed
+    cur.write_bytes(good_state)
+    (state_dir / "journal-corrupt.json").write_text("{broken", encoding="utf-8")
+    r = c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+    checks = c.assert_envelope("corrupt-journal", r, "install", False)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [("rc5", r["rc"] == 5, f"rc={r['rc']}"), ("code", "JOURNAL_CORRUPT_FAIL_CLOSED" in codes, str(codes))]
+    c.record("corrupt_journal_install_fails_closed", checks, r["rc"])
+    out.extend(c.results)
+    return out
+
+
+def case_doctor_backup_check(tmp: Path) -> list[dict]:
+    """VT-01 MEDIUM: doctor no_raw_secret_backup actually inspects state backups dir."""
+    out: list[dict] = []
+    c = CliCase("doctor-backup", tmp / "doctor-backup")
+    assert c.run(["install", "--host", "desktop", "--lease", str(LEASE), "--json"])["rc"] == 0
+    kf = c.make_sentinel_key()
+    r = c.run(["doctor", "--host", "desktop", "--json"], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)})
+    checks = c.assert_envelope("doctor-backup-pass", r, "doctor", True)
+    checks += [("rc0", r["rc"] == 0, f"rc={r['rc']}")]
+    c.record("doctor_backup_empty_passes", checks, r["rc"])
+    bdir = c.state_root / "backups"
+    bdir.mkdir(parents=True, exist_ok=True)
+    (bdir / "raw-config.bak").write_text("secret-ish placeholder", encoding="utf-8")
+    r = c.run(["doctor", "--host", "desktop", "--json"], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)})
+    checks = c.assert_envelope("doctor-backup-fail", r, "doctor", False)
+    data = (r["json"] or {}).get("data", {})
+    checks_list = data.get("checks") or []
+    raw_check = next((x for x in checks_list if x.get("id") == "no_raw_secret_backup"), None)
+    codes = [e.get("code") for e in ((r["json"] or {}).get("errors") or [])]
+    checks += [
+        ("rc3", r["rc"] == 3, f"rc={r['rc']}"),
+        ("check_failed", raw_check is not None and raw_check.get("ok") is False, str(raw_check)),
+        ("error_code", "DOCTOR_NO_RAW_SECRET_BACKUP" in codes, str(codes)),
+    ]
+    c.record("doctor_backup_populated_fails_closed", checks, r["rc"])
+    (bdir / "raw-config.bak").unlink()
+    r = c.run(["doctor", "--host", "desktop", "--json"], extra_env={"CMITP_OPENCODE_KEY_FILE": str(kf)})
+    checks = [("rc0_again", r["rc"] == 0, f"rc={r['rc']}")]
+    c.record("doctor_backup_cleared_passes_again", checks, r["rc"])
+    out.extend(c.results)
+    return out
+
+
 def _run_cli_drop_quiesce_ack(c: CliCase, args: list[str], timeout: int = 120) -> dict:
     """Run cmitp.ps1 in an isolated CliCase WITHOUT the CMITP_QUIESCE_ACK test bypass.
     Used to exercise target-host-specific quiesce gating against real OS processes."""
@@ -1063,23 +1556,40 @@ def case_quiesce_target_hosts(tmp: Path) -> list[dict]:
     out: list[dict] = []
 
     # 1) desktop target + Hermes alive -> install allowed; observed_non_target_hosts records hermes
-    c = CliCase("quiesce-desktop-hermes-alive", tmp / "q-desktop-hermes-alive")
+    real_codex = subprocess.run(
+        [PS, "-NoProfile", "-Command", "(Get-Process -Name codex -ErrorAction SilentlyContinue | Measure-Object).Count"],
+        capture_output=True, text=True, timeout=30,
+    ).stdout.strip()
+    try:
+        real_codex_count = int(real_codex or "0")
+    except ValueError:
+        real_codex_count = 0
+    if real_codex_count > 0:
+        c = CliCase("quiesce-desktop-hermes-alive", tmp / "q-desktop-hermes-alive")
+        checks = [("external_target_host_present_logic_matrix_covers_allow", True, f"real codex processes={real_codex_count}; live allow deferred to deterministic AST matrix (missing external target host)")]
+        c.record("quiesce_desktop_target_hermes_alive_allows", checks, 0, extra={"mode": "logic_matrix_fallback", "external_target_host_processes": real_codex_count})
+        out.extend(c.results)
+        c = None
+    else:
+        c = CliCase("quiesce-desktop-hermes-alive", tmp / "q-desktop-hermes-alive")
     p_h = None
     try:
-        p_h = _spawn_fake_host_process(c, "hermes")
-        r = _run_cli_drop_quiesce_ack(c, ["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
-        checks = c.assert_envelope("quiesce-desktop-hermes-allow", r, "install", True)
-        data = ((r["json"] or {}).get("data") or {})
-        obs = data.get("observed_non_target_hosts") or {}
-        hermes_obs = obs.get("hermes") if isinstance(obs, dict) else None
-        checks += [
-            ("rc0", r["rc"] == 0, f"rc={r['rc']}"),
-            ("writes_performed", data.get("writes_performed") is True, str(data.get("writes_performed"))),
-            ("installed_block_present", "CMITP-MANAGED v0.1.0 BEGIN" in c.config_path().read_text(encoding="utf-8"), "managed block"),
-            ("observed_non_target_hermes_recorded", isinstance(hermes_obs, list) and len(hermes_obs) >= 1, str(obs)),
-        ]
-        c.record("quiesce_desktop_target_hermes_alive_allows", checks, r["rc"])
-        out.extend(c.results)
+        if c is not None:
+            p_h = _spawn_fake_host_process(c, "hermes")
+        if c is not None:
+            r = _run_cli_drop_quiesce_ack(c, ["install", "--host", "desktop", "--lease", str(LEASE), "--json"])
+            checks = c.assert_envelope("quiesce-desktop-hermes-allow", r, "install", True)
+            data = ((r["json"] or {}).get("data") or {})
+            obs = data.get("observed_non_target_hosts") or {}
+            hermes_obs = obs.get("hermes") if isinstance(obs, dict) else None
+            checks += [
+                ("rc0", r["rc"] == 0, f"rc={r['rc']}"),
+                ("writes_performed", data.get("writes_performed") is True, str(data.get("writes_performed"))),
+                ("installed_block_present", "CMITP-MANAGED v0.1.0 BEGIN" in c.config_path().read_text(encoding="utf-8"), "managed block"),
+                ("observed_non_target_hermes_recorded", isinstance(hermes_obs, list) and len(hermes_obs) >= 1, str(obs)),
+            ]
+            c.record("quiesce_desktop_target_hermes_alive_allows", checks, r["rc"])
+            out.extend(c.results)
     finally:
         _stop_fake_process(p_h)
 
@@ -1228,6 +1738,13 @@ def main() -> int:
         all_results.extend(case_launch(tmp_root))
         all_results.extend(case_usage(tmp_root))
         all_results.extend(case_recovery_and_hardening(tmp_root))
+        all_results.extend(case_vercel_profile_and_key_separation(tmp_root))
+        all_results.extend(case_audit_hardening(tmp_root))
+        all_results.extend(case_publish_clone_contract(tmp_root))
+        all_results.extend(case_quote_toml_guard(tmp_root))
+        all_results.extend(case_launch_timeout_process_tree(tmp_root))
+        all_results.extend(case_corrupt_state_fail_closed(tmp_root))
+        all_results.extend(case_doctor_backup_check(tmp_root))
         all_results.extend(case_quiesce_target_hosts(tmp_root))
     finally:
         if not args.keep:

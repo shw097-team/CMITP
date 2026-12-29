@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPVT02AclEvidence",
+  "captured_at": "2026-12-29T05:43:08Z",
+  "scope": "owner key directory and all descendants incl Go key file and Vercel key store + archive dir",
+  "directory_label": "$API_KEY_DIR",
+  "item_count": 19,
+  "all_items_user_only": true,
+  "all_items_inheritance_protected": true,
+  "items": [
+    {
+      "path_label": "<key-dir>",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "archive-superseded-20261229",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "quarantine",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "<go-key-file>",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "cmitp-keys.env",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "<github-cred-file>",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "glm-5-3_Nvidia NIM_API KEY.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "NVIDIA NIM API Keys_shw097-2.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "NVIDIA_API_KEY_7776004.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "NVIDIA_API_KEY_DEEPSEEK V4.1 FLASH.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "NVIDIA_API_KEY_GLM 5.3 FLASH.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "OpenRouter_API.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "PA-ASES Maker (restricted).txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "<go-key-file>",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "<go-key-file>",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "<go-key-file>",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "archive-superseded-20261229/cmitp-monitor-readonly.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "archive-superseded-20261229/vercel_API KEY_shw097.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    },
+    {
+      "path_label": "quarantine/PIPD-fine-grained-token-20261101.txt",
+      "are_access_rules_protected": true,
+      "owner": "DESKTOP-57EO414\\user",
+      "identities": [
+        "DESKTOP-57EO414\\user"
+      ],
+      "rules": [
+        {
+          "identity": "DESKTOP-57EO414\\user",
+          "rights": "FullControl",
+          "type": "Allow",
+          "inherited": false
+        }
+      ],
+      "user_only": true
+    }
+  ]
+}

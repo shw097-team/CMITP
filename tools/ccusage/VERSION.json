@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCcusageSidecarPin",
+  "name": "ccusage",
+  "version": "20.1.5",
+  "license": "MIT",
+  "source": "npm registry (https://registry.npmjs.org/ccusage)",
+  "registry_integrity": {
+    "ccusage-20.1.5.tgz": "sha512-Y+hkwWjC9iXdB8fYBDWVU/wCuyDMgJBIouYPCmtGeRZvU0Qtty6Q+5bQpmnZW48fI9Bk1dzbpGzVkUxplQvG3w==",
+    "@ccusage/ccusage-win32-x64@20.1.5": "sha512-7yvr482GzzYJKDP6LrEY8utRiZACooxJAHG2CE65dFl/CtFL0XixXcbt+CuKKwnlP3SbrJSBcVMbM/vUHGYv3Q=="
+  },
+  "files": {
+    "ccusage-20.1.5.tgz": {
+      "sha256": "1d428b80d1b1dac379b9dc6fbe77b0bf4745910fef2ad02bb0eb5e895484e89f",
+      "bytes": 37075
+    },
+    "ccusage-ccusage-win32-x64-20.1.5.tgz": {
+      "sha256": "0c8577c8672184ecf83aa3981452505ac4cb45d6e54b6e660b7e95584a5c25b9",
+      "bytes": 4330582
+    },
+    "package/src/cli.js": {
+      "sha256": "2610267b607b446f211eddf24aa10ee7dba3113369dbe185cdc30c206fb529da",
+      "bytes": 7194
+    },
+    "package/package.json": {
+      "sha256": "2a7f673399462bcd6507fb7208506d49b10666689e338e0c69b8e45c3a3249f6",
+      "bytes": 1024
+    },
+    "package/LICENSE": {
+      "sha256": "ffa4dd2d15c2e9f87d21367a007593002366c308d90b4a666d5bd43f57df7563",
+      "bytes": 1066
+    },
+    "package/README.md": {
+      "sha256": "b2bf4e51637b1bab30811657443b8d465e710be4fed46d7fa0f847978e1ab2e3",
+      "bytes": 14536
+    },
+    "node_modules/@ccusage/ccusage-win32-x64/package.json": {
+      "sha256": "a0975e436383ff0adba274e43df020a321da6b362968d38b5aa7a10ef7bc7ad2",
+      "bytes": 469
+    }
+  },
+  "native_win32_x64_files": [
+    {
+      "path": "node_modules/@ccusage/ccusage-win32-x64/bin/ccusage.exe",
+      "sha256": "05026e2e86a09bbc38c5f59f8a513b195a1f68fe12ebe0bdbec0cde1194a1f47",
+      "bytes": 8691712
+    },
+    {
+      "path": "node_modules/@ccusage/ccusage-win32-x64/LICENSE",
+      "sha256": "ffa4dd2d15c2e9f87d21367a007593002366c308d90b4a666d5bd43f57df7563",
+      "bytes": 1066
+    },
+    {
+      "path": "node_modules/@ccusage/ccusage-win32-x64/package.json",
+      "sha256": "a0975e436383ff0adba274e43df020a321da6b362968d38b5aa7a10ef7bc7ad2",
+      "bytes": 469
+    }
+  ],
+  "run": {
+    "node_min": "v20",
+    "entry": "package/src/cli.js",
+    "command": "DO_NOT_TRACK=1 node package/src/cli.js codex daily --json --offline",
+    "env": [
+      "DO_NOT_TRACK=1",
+      "CODEX_HOME=<isolated or host codex home>"
+    ]
+  },
+  "telemetry": {
+    "disabled_by_env": "DO_NOT_TRACK=1",
+    "pricing_offline_flag": "--offline",
+    "network_required_for_usage_report": false
+  },
+  "claim_scope": "read-only local session log analyzer; cost is Estimated from local logs, not vendor balance; quota truth comes from vendor APIs",
+  "pinned_at": "2026-12-29"
+}

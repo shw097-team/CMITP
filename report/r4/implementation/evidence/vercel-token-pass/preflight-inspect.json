@@ -1,0 +1,172 @@
+{
+    "schema_version":  1,
+    "kind":  "CMITPCLIEnvelope",
+    "ok":  true,
+    "command":  "inspect",
+    "host":  "auto",
+    "subject_ref":  "CMITP:v0.1.0/tree:3445e466db84f2c8",
+    "receipt_path":  null,
+    "data":  {
+                 "hosts":  {
+                               "desktop":  {
+                                               "host":  "desktop",
+                                               "kind":  "GPT Desktop local Codex (shared user CODEX_HOME)",
+                                               "available":  true,
+                                               "availability_code":  "",
+                                               "codex_home":  "$USER_HOME\\.codex",
+                                               "config_path":  "$USER_HOME\\.codex\\config.toml",
+                                               "config_present":  true,
+                                               "binary_path":  "$USER_HOME\\AppData\\Roaming\\npm\\codex.cmd",
+                                               "binary_sha256":  "c54db6755e710c39703f7c37512f9e35ed41042d8080558d2b84b8d2694323c3",
+                                               "version_text":  "codex-cli 0.180.0",
+                                               "version_ok":  true,
+                                               "version_floor":  "0.164.0",
+                                               "version_meets_floor":  true,
+                                               "launch_method":  "codex CLI / Desktop native config root",
+                                               "env_presence":  {
+                                                                    "OPENCODE_API_KEY":  false
+                                                                },
+                                               "notes":  [
+
+                                                         ],
+                                               "config":  {
+                                                              "bytes":  19364,
+                                                              "sha256":  "1ea3e87bac9fe5ad5c15ba799e21dbddb5a90217488f80c6a465832920ea9e19",
+                                                              "line_endings":  "LF",
+                                                              "managed_block_present":  true,
+                                                              "managed_block_sha256":  "196ad0032a532c66f16ade5276cbdf960ccd2b7eaf4af4fe8fe4b51f43fa48bb",
+                                                              "root":  {
+                                                                           "model_reasoning_effort":  "high",
+                                                                           "model":  "deepseek-v4.1-flash",
+                                                                           "model_catalog_json":  "$PRODUCT_ROOT\\config\\models.json",
+                                                                           "model_provider":  "opencode-go"
+                                                                       },
+                                                              "provider":  {
+                                                                               "base_url":  "https://opencode.ai/inference/go/openai/v1",
+                                                                               "wire_api":  "responses",
+                                                                               "env_key":  "OPENCODE_API_KEY",
+                                                                               "name":  "OpenCode Go Official Direct"
+                                                                           },
+                                                              "profile":  {
+                                                                              "model_reasoning_effort":  "high",
+                                                                              "model":  "deepseek-v4.1-flash",
+                                                                              "model_catalog_json":  "C:\\\\Projects\\\\Agent_Workspace\\\\CMITP_Workspace\\\\CMITP\\\\config\\\\models.json",
+                                                                              "model_provider":  "opencode-go"
+                                                                          },
+                                                              "provider_ids":  [
+                                                                                   "opencode_go",
+                                                                                   "desktop_router",
+                                                                                   "opencode-go"
+                                                                               ],
+                                                              "legacy_provider_blocks_present":  true,
+                                                              "effective_route":  "official_direct",
+                                                              "route_ok":  true,
+                                                              "route_issues":  [
+
+                                                                               ],
+                                                              "preserved_surface_digest":  "95a3f09c251134b513e83f3ab1656a00cdf2d8765a57eca53206d3a81f1f6655"
+                                                          },
+                                               "product":  {
+                                                               "root":  "$PRODUCT_ROOT",
+                                                               "lock_ok":  true,
+                                                               "lock_errors":  [
+
+                                                                               ],
+                                                               "catalog_digest":  "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+                                                           },
+                                               "writes_performed":  false,
+                                               "auth_file":  {
+                                                                 "present":  true,
+                                                                 "content_read":  false
+                                                             }
+                                           },
+                               "hermes":  {
+                                              "host":  "hermes",
+                                              "kind":  "Hermes connected Codex CLI / App Server",
+                                              "available":  true,
+                                              "availability_code":  "",
+                                              "codex_home":  "$USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\codex-home",
+                                              "config_path":  "$USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\codex-home\\config.toml",
+                                              "config_present":  true,
+                                              "binary_path":  "$USER_HOME\\AppData\\Roaming\\npm\\codex.cmd",
+                                              "binary_sha256":  "c54db6755e710c39703f7c37512f9e35ed41042d8080558d2b84b8d2694323c3",
+                                              "version_text":  "codex-cli 0.180.0",
+                                              "version_ok":  true,
+                                              "version_floor":  "0.164.0",
+                                              "version_meets_floor":  true,
+                                              "launch_method":  "Hermes-managed Codex App Server/CLI with CODEX_HOME binding",
+                                              "env_presence":  {
+                                                                   "OPENCODE_API_KEY":  false,
+                                                                   "HERMES_HOME":  true
+                                                               },
+                                              "notes":  [
+
+                                                        ],
+                                              "config":  {
+                                                             "bytes":  781,
+                                                             "sha256":  "a7a768e5108e5ccc34feb468ed227b3d4445cec423edcdeaa16b04d69cdfebdb",
+                                                             "line_endings":  "CRLF",
+                                                             "managed_block_present":  true,
+                                                             "managed_block_sha256":  "196ad0032a532c66f16ade5276cbdf960ccd2b7eaf4af4fe8fe4b51f43fa48bb",
+                                                             "root":  {
+                                                                          "model_reasoning_effort":  "high",
+                                                                          "model":  "deepseek-v4.1-flash",
+                                                                          "model_catalog_json":  "$PRODUCT_ROOT\\config\\models.json",
+                                                                          "model_provider":  "opencode-go"
+                                                                      },
+                                                             "provider":  {
+                                                                              "base_url":  "https://opencode.ai/inference/go/openai/v1",
+                                                                              "wire_api":  "responses",
+                                                                              "env_key":  "OPENCODE_API_KEY",
+                                                                              "name":  "OpenCode Go Official Direct"
+                                                                          },
+                                                             "profile":  {
+                                                                             "model_reasoning_effort":  "high",
+                                                                             "model":  "deepseek-v4.1-flash",
+                                                                             "model_catalog_json":  "C:\\\\Projects\\\\Agent_Workspace\\\\CMITP_Workspace\\\\CMITP\\\\config\\\\models.json",
+                                                                             "model_provider":  "opencode-go"
+                                                                         },
+                                                             "provider_ids":  [
+                                                                                  "opencode-go"
+                                                                              ],
+                                                             "legacy_provider_blocks_present":  false,
+                                                             "effective_route":  "official_direct",
+                                                             "route_ok":  true,
+                                                             "route_issues":  [
+
+                                                                              ],
+                                                             "preserved_surface_digest":  "73e2fd2f627d67e6082a3bc7bfbc51ec7aa3b2c3ca34acae0a1ae29334ac7d6f"
+                                                         },
+                                              "product":  {
+                                                              "root":  "$PRODUCT_ROOT",
+                                                              "lock_ok":  true,
+                                                              "lock_errors":  [
+
+                                                                              ],
+                                                              "catalog_digest":  "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+                                                          },
+                                              "writes_performed":  false,
+                                              "auth_file":  {
+                                                                "present":  false,
+                                                                "content_read":  false
+                                                            }
+                                          }
+                           },
+                 "writes_performed":  false,
+                 "product":  {
+                                 "version":  "0.1.0",
+                                 "root":  "$PRODUCT_ROOT",
+                                 "lock_ok":  true,
+                                 "lock_errors":  [
+
+                                                 ],
+                                 "catalog_digest":  "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+                             }
+             },
+    "warnings":  [
+
+                 ],
+    "errors":  [
+
+               ]
+}

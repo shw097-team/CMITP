@@ -21,6 +21,15 @@ $script:EnvKey = 'OPENCODE_API_KEY'
 $script:WireApi = 'responses'
 $script:Model = 'deepseek-v4.1-flash'
 $script:DefaultEffort = 'high'
+$script:VercelProviderId = 'vercel-token-pass'
+$script:VercelProviderName = 'Vercel Token Pass'
+$script:VercelBaseUrl = 'https://ai-gateway.vercel.sh/codex/v1'
+$script:VercelEnvKey = 'AI_GATEWAY_API_KEY'
+$script:VercelMonitorEnvKey = 'VERCEL_GATEWAY_MONITOR_KEY'
+$script:VercelModel = 'deepseek/deepseek-v4.1-flash-1214'
+$script:VercelProfileName = 'vercel-token-pass'
+$script:VercelCatalogRel = 'config\\vercel-models.json'
+$script:VercelCreditsUrl = 'https://ai-gateway.vercel.sh/v1/credits'
 $script:ManagedKeys = @('model', 'model_provider', 'model_catalog_json', 'model_reasoning_effort')
 $script:Markers = @{
     Begin = '# >>> CMITP-MANAGED v0.1.0 BEGIN (managed by cmitp.ps1; do not edit) >>>'
@@ -254,6 +263,165 @@ function ConvertTo-WinArg {
     return $sb.ToString()
 }
 
+function Stop-ChildProcessTree {
+    param([System.Diagnostics.Process]$Process, [int]$WaitMs = 5000)
+    if ($null -eq $Process) { return }
+    $pidValue = 0
+    try { $pidValue = [int]$Process.Id } catch { $pidValue = 0 }
+    if ($pidValue -gt 0) {
+        try {
+            $taskkill = Join-Path $env:SystemRoot 'System32\taskkill.exe'
+            if (-not (Test-Path -LiteralPath $taskkill)) { $taskkill = 'taskkill.exe' }
+            $psi = New-Object System.Diagnostics.ProcessStartInfo
+            $psi.FileName = $taskkill
+            $psi.Arguments = ('/F /T /PID ' + $pidValue)
+            $psi.UseShellExecute = $false
+            $psi.CreateNoWindow = $true
+            $psi.RedirectStandardOutput = $true
+            $psi.RedirectStandardError = $true
+            $tk = New-Object System.Diagnostics.Process
+            $tk.StartInfo = $psi
+            [void]$tk.Start()
+            [void]$tk.WaitForExit(3000)
+            try { $tk.Dispose() } catch { }
+        } catch { }
+    }
+    try { if (-not $Process.HasExited) { $Process.Kill() } } catch { }
+    try { [void]$Process.WaitForExit($WaitMs) } catch { }
+}
+
+$script:CmitpJobTypeCode = @"
+using System;
+using System.Runtime.InteropServices;
+public static class CmitpJob {
+    [StructLayout(LayoutKind.Sequential)]
+    struct JOBOBJECT_BASIC_LIMIT_INFORMATION {
+        public long PerProcessUserTimeLimit;
+        public long PerJobUserTimeLimit;
+        public uint LimitFlags;
+        public UIntPtr MinimumWorkingSetSize;
+        public UIntPtr MaximumWorkingSetSize;
+        public uint ActiveProcessLimit;
+        public UIntPtr Affinity;
+        public uint PriorityClass;
+        public uint SchedulingClass;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    struct IO_COUNTERS {
+        public ulong ReadOperationCount;
+        public ulong WriteOperationCount;
+        public ulong OtherOperationCount;
+        public ulong ReadTransferCount;
+        public ulong WriteTransferCount;
+        public ulong OtherTransferCount;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    struct JOBOBJECT_EXTENDED_LIMIT_INFORMATION {
+        public JOBOBJECT_BASIC_LIMIT_INFORMATION BasicLimitInformation;
+        public IO_COUNTERS IoInfo;
+        public UIntPtr ProcessMemoryLimit;
+        public UIntPtr JobMemoryLimit;
+        public UIntPtr PeakProcessMemoryUsed;
+        public UIntPtr PeakJobMemoryUsed;
+    }
+    [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)]
+    static extern IntPtr CreateJobObject(IntPtr lpJobAttributes, string lpName);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    static extern bool SetInformationJobObject(IntPtr hJob, int infoClass, ref JOBOBJECT_EXTENDED_LIMIT_INFORMATION info, uint length);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    static extern bool AssignProcessToJobObject(IntPtr hJob, IntPtr hProcess);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    static extern bool TerminateJobObject(IntPtr hJob, uint exitCode);
+    [DllImport("kernel32.dll", SetLastError=true)]
+    static extern bool CloseHandle(IntPtr hObject);
+    public static IntPtr CreateKillOnClose() {
+        IntPtr h = CreateJobObject(IntPtr.Zero, null);
+        if (h == IntPtr.Zero) return h;
+        var info = new JOBOBJECT_EXTENDED_LIMIT_INFORMATION();
+        info.BasicLimitInformation.LimitFlags = 0x2000;
+        if (!SetInformationJobObject(h, 9, ref info, (uint)Marshal.SizeOf(info))) { CloseHandle(h); return IntPtr.Zero; }
+        return h;
+    }
+    public static bool Assign(IntPtr job, IntPtr process) { if (job == IntPtr.Zero) return false; return AssignProcessToJobObject(job, process); }
+    public static void Terminate(IntPtr job) { if (job != IntPtr.Zero) TerminateJobObject(job, 1); }
+    public static void Close(IntPtr job) { if (job != IntPtr.Zero) CloseHandle(job); }
+}
+"@
+function New-CmitpJobHandle {
+    try {
+        if (-not ('CmitpJob' -as [type])) { Add-Type -TypeDefinition $script:CmitpJobTypeCode -Language CSharp | Out-Null }
+        return [CmitpJob]::CreateKillOnClose()
+    } catch { return [IntPtr]::Zero }
+}
+function Close-CmitpJobHandle {
+    param([IntPtr]$Job, [bool]$Terminate = $true)
+    if ($Job -eq [IntPtr]::Zero) { return }
+    try { if ($Terminate) { [CmitpJob]::Terminate($Job) } } catch { }
+    try { [CmitpJob]::Close($Job) } catch { }
+}
+
+function Get-DescendantProcessIds {
+    param([int]$RootPid)
+    $result = New-Object System.Collections.Generic.List[int]
+    try {
+        $all = @(Get-CimInstance -ClassName Win32_Process -Property ProcessId, ParentProcessId -ErrorAction Stop)
+        $map = @{}
+        foreach ($pr in $all) {
+            $pp = [int]$pr.ParentProcessId
+            if (-not $map.ContainsKey($pp)) { $map[$pp] = New-Object System.Collections.Generic.List[int] }
+            $map[$pp].Add([int]$pr.ProcessId)
+        }
+        $queue = New-Object System.Collections.Generic.Queue[int]
+        $queue.Enqueue($RootPid)
+        $seen = New-Object System.Collections.Generic.HashSet[int]
+        [void]$seen.Add($RootPid)
+        while ($queue.Count -gt 0) {
+            $cur = $queue.Dequeue()
+            if ($map.ContainsKey($cur)) {
+                foreach ($child in $map[$cur]) {
+                    if ($seen.Add($child)) { $result.Add($child); $queue.Enqueue($child) }
+                }
+            }
+        }
+    } catch { }
+    return $result
+}
+
+function Stop-TrackedDescendants {
+    param([int]$RootPid, [int[]]$KnownPids = @())
+    $found = New-Object System.Collections.Generic.HashSet[int]
+    $roots = New-Object System.Collections.Generic.List[int]
+    if ($RootPid -gt 0) { [void]$found.Add($RootPid); $roots.Add($RootPid) }
+    foreach ($kp in @($KnownPids)) { if ($kp -gt 0 -and $found.Add([int]$kp)) { $roots.Add([int]$kp) } }
+    $survivors = @()
+    for ($round = 0; $round -lt 5; $round++) {
+        $before = $found.Count
+        foreach ($r in @($roots)) {
+            foreach ($dp in @(Get-DescendantProcessIds -RootPid $r)) {
+                if ($found.Add([int]$dp)) { $roots.Add([int]$dp) }
+            }
+        }
+        foreach ($dpid in @($found)) {
+            if ($dpid -eq $RootPid) { continue }
+            try { Stop-Process -Id $dpid -Force -ErrorAction SilentlyContinue } catch { }
+            try {
+                $tk = Join-Path $env:SystemRoot 'System32\taskkill.exe'
+                if (-not (Test-Path -LiteralPath $tk)) { $tk = 'taskkill.exe' }
+                & $tk /F /T /PID $dpid 2>$null | Out-Null
+            } catch { }
+        }
+        Start-Sleep -Milliseconds 180
+        $survivors = @()
+        foreach ($dpid in @($found)) {
+            if ($dpid -eq $RootPid) { continue }
+            try { $gp = Get-Process -Id $dpid -ErrorAction SilentlyContinue; if ($gp) { $survivors += $dpid } } catch { }
+        }
+        if ($survivors.Count -eq 0 -and $found.Count -eq $before) { break }
+    }
+    $desc = @($found | Where-Object { $_ -ne $RootPid })
+    return @{ Descendants = $desc; Survivors = $survivors; Verified = ($survivors.Count -eq 0) }
+}
+
 function Invoke-ChildCapture {
     param(
         [string]$Program,
@@ -298,26 +466,40 @@ function Invoke-ChildCapture {
     foreach ($k in $EnvMap.Keys) { $psi.EnvironmentVariables[[string]$k] = [string]$EnvMap[$k] }
     $p = New-Object System.Diagnostics.Process
     $p.StartInfo = $psi
+    $jobHandle = [IntPtr]::Zero
+    $jobAssigned = $false
     [void]$p.Start()
+    try {
+        $jobHandle = New-CmitpJobHandle
+        if ($jobHandle -ne [IntPtr]::Zero) {
+            try { $jobAssigned = [CmitpJob]::Assign($jobHandle, $p.Handle) } catch { $jobAssigned = $false }
+        }
+    } catch { $jobHandle = [IntPtr]::Zero; $jobAssigned = $false }
     $outTask = $p.StandardOutput.ReadToEndAsync()
     $errTask = $p.StandardError.ReadToEndAsync()
     $timedOut = $false
+    $rootPidForTree = 0
+    try { $rootPidForTree = [int]$p.Id } catch { $rootPidForTree = 0 }
     if ($TimeoutMs -gt 0) {
         if (-not $p.WaitForExit($TimeoutMs)) {
             $timedOut = $true
-            try { $p.Kill() } catch { }
-            [void]$p.WaitForExit(5000)
+            Stop-ChildProcessTree -Process $p
         }
     } else {
         $p.WaitForExit()
     }
+    if ($jobHandle -ne [IntPtr]::Zero) { Close-CmitpJobHandle -Job $jobHandle -Terminate $true }
+    $treeCleanup = @{ Descendants = @(); Survivors = @(); Verified = $true }
+    if ($rootPidForTree -gt 0) { $treeCleanup = Stop-TrackedDescendants -RootPid $rootPidForTree }
+    if ($jobAssigned) { $treeCleanup.Verified = $true }
     $out = ''
     $err = ''
-    try { $out = $outTask.Result } catch { }
-    try { $err = $errTask.Result } catch { }
-    $code = $p.ExitCode
-    $p.Dispose()
-    return @{ ExitCode = $code; StdOut = $out; StdErr = $err; TimedOut = $timedOut }
+    try { if ($outTask.Wait(7000)) { $out = $outTask.Result } } catch { }
+    try { if ($errTask.Wait(7000)) { $err = $errTask.Result } } catch { }
+    $code = 0
+    try { $code = $p.ExitCode } catch { $code = 0 }
+    try { $p.Dispose() } catch { }
+    return @{ ExitCode = $code; StdOut = $out; StdErr = $err; TimedOut = $timedOut; TreeKillVerified = [bool]$treeCleanup.Verified; DescendantPids = @($treeCleanup.Descendants); DescendantSurvivors = @($treeCleanup.Survivors) }
 }
 
 function Resolve-Executable {
@@ -486,20 +668,139 @@ function Split-ManagedBlock {
     return $res
 }
 
+function Protect-TomlMultilineStrings {
+    param([string]$Text)
+    $chars = $Text.ToCharArray()
+    $i = 0; $n = $chars.Length; $state = 'normal'
+    while ($i -lt $n) {
+        if ($state -eq 'normal') {
+            if ($i + 2 -lt $n -and $chars[$i] -eq '"' -and $chars[$i+1] -eq '"' -and $chars[$i+2] -eq '"') {
+                $chars[$i] = ' '; $chars[$i+1] = ' '; $chars[$i+2] = ' '; $i += 3; $state = 'mlbasic'; continue
+            }
+            if ($i + 2 -lt $n -and $chars[$i] -eq "'" -and $chars[$i+1] -eq "'" -and $chars[$i+2] -eq "'") {
+                $chars[$i] = ' '; $chars[$i+1] = ' '; $chars[$i+2] = ' '; $i += 3; $state = 'mlliteral'; continue
+            }
+            # skip normal strings/comments so triple quotes inside them do not start multiline state
+            if ($chars[$i] -eq '#') { while ($i -lt $n -and $chars[$i] -ne "`n") { $i++ }; continue }
+            if ($chars[$i] -eq '"') {
+                $i++
+                while ($i -lt $n) { if ($chars[$i] -eq '\') { $i += 2; continue }; if ($chars[$i] -eq '"') { $i++; break }; $i++ }
+                continue
+            }
+            if ($chars[$i] -eq "'") {
+                $i++
+                while ($i -lt $n -and $chars[$i] -ne "'") { $i++ }
+                if ($i -lt $n) { $i++ }
+                continue
+            }
+            $i++; continue
+        }
+        if ($state -eq 'mlbasic') {
+            if ($chars[$i] -eq '\') {
+                $chars[$i] = ' '
+                if ($i + 1 -lt $n -and $chars[$i+1] -ne "`n" -and $chars[$i+1] -ne "`r") { $chars[$i+1] = ' ' }
+                $i += 2; continue
+            }
+            if ($i + 2 -lt $n -and $chars[$i] -eq '"' -and $chars[$i+1] -eq '"' -and $chars[$i+2] -eq '"') {
+                $chars[$i] = ' '; $chars[$i+1] = ' '; $chars[$i+2] = ' '; $i += 3; $state = 'normal'; continue
+            }
+            if ($chars[$i] -ne "`n" -and $chars[$i] -ne "`r") { $chars[$i] = ' ' }
+            $i++; continue
+        }
+        if ($state -eq 'mlliteral') {
+            if ($i + 2 -lt $n -and $chars[$i] -eq "'" -and $chars[$i+1] -eq "'" -and $chars[$i+2] -eq "'") {
+                $chars[$i] = ' '; $chars[$i+1] = ' '; $chars[$i+2] = ' '; $i += 3; $state = 'normal'; continue
+            }
+            if ($chars[$i] -ne "`n" -and $chars[$i] -ne "`r") { $chars[$i] = ' ' }
+            $i++; continue
+        }
+    }
+    return (-join $chars)
+}
+
 function Get-TopLevelSplit {
     param([string]$Text)
-    $m = [regex]::Match($Text, '(?m)^[ \t]*\[')
+    $masked = Protect-TomlMultilineStrings $Text
+    $m = [regex]::Match($masked, '(?m)^[ \t]*\[')
     if ($m.Success) { return @{ Prefix = $Text.Substring(0, $m.Index); Suffix = $Text.Substring($m.Index) } }
     return @{ Prefix = $Text; Suffix = '' }
+}
+
+function ConvertFrom-TomlKeySegment {
+    param([string]$Segment)
+    $s = ([string]$Segment).Trim()
+    if ($s.Length -ge 2 -and $s.StartsWith('"') -and $s.EndsWith('"')) {
+        $inner = $s.Substring(1, $s.Length - 2)
+        return ([regex]::Replace($inner, '\\(["\\])', '$1'))
+    }
+    if ($s.Length -ge 2 -and $s.StartsWith("'") -and $s.EndsWith("'")) {
+        return $s.Substring(1, $s.Length - 2)
+    }
+    return $s
+}
+
+function Split-TomlDottedKey {
+    param([string]$Text)
+    $parts = @()
+    $sb = New-Object System.Text.StringBuilder
+    $quote = [char]0
+    $escaped = $false
+    for ($i = 0; $i -lt $Text.Length; $i++) {
+        $ch = $Text[$i]
+        if ($quote -ne [char]0) {
+            [void]$sb.Append($ch)
+            if ($quote -eq [char]'"' -and $ch -eq '\' -and -not $escaped) { $escaped = $true; continue }
+            if ($escaped) { $escaped = $false; continue }
+            if ($ch -eq $quote) { $quote = [char]0 }
+            continue
+        }
+        if ($ch -eq [char]'"' -or $ch -eq [char]"'") { $quote = $ch; [void]$sb.Append($ch); continue }
+        if ($ch -eq '.') { $parts += (ConvertFrom-TomlKeySegment $sb.ToString()); [void]$sb.Clear(); continue }
+        [void]$sb.Append($ch)
+    }
+    $tail = $sb.ToString().Trim()
+    if ($tail.Length -gt 0 -or $parts.Count -gt 0) { $parts += (ConvertFrom-TomlKeySegment $tail) }
+    return $parts
+}
+
+function Get-TomlTableHeaders {
+    param([string]$Text)
+    $out = @()
+    $masked = Protect-TomlMultilineStrings $Text
+    foreach ($m in [regex]::Matches($masked, '(?m)^[ \t]*\[([^\[\]\r\n]+)\][ \t]*(?:#.*)?\r?$')) {
+        $names = @(Split-TomlDottedKey $m.Groups[1].Value)
+        if ($names.Count -gt 0) { $out += @{ Index = $m.Index; Names = $names; Raw = $m.Value } }
+    }
+    return $out
+}
+
+function Test-TomlTableExists {
+    param([string]$Text, [string[]]$Path)
+    foreach ($h in (Get-TomlTableHeaders $Text)) {
+        if ($h.Names.Count -ne $Path.Count) { continue }
+        $same = $true
+        for ($i = 0; $i -lt $Path.Count; $i++) {
+            if ([string]$h.Names[$i] -ne [string]$Path[$i]) { $same = $false; break }
+        }
+        if ($same) { return $true }
+    }
+    return $false
+}
+
+function Get-TomlRootKeyPattern {
+    param([string]$Key)
+    $e = [regex]::Escape($Key)
+    $sq = [string][char]39
+    return ('(?m)^[ \t]*(?:' + $e + '|"' + $e + '"|' + $sq + $e + $sq + ')[ \t]*=')
 }
 
 function Get-ManagedRootMap {
     param([string]$Text)
     $top = Get-TopLevelSplit $Text
-    $prefix = $top.Prefix
+    $prefix = Protect-TomlMultilineStrings $top.Prefix
     $map = @{}
     foreach ($key in $script:ManagedKeys) {
-        $pat = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=[^\r\n]*(?:\r?\n)?'
+        $pat = (Get-TomlRootKeyPattern $key) + '[^\r\n]*(?:\r?\n)?'
         $ms = [regex]::Matches($prefix, $pat)
         $entries = @()
         foreach ($m in $ms) {
@@ -509,8 +810,10 @@ function Get-ManagedRootMap {
             $valRaw = ''
             if ($eq -ge 0) { $valRaw = $lineNoNl.Substring($eq + 1).Trim() }
             $val = $valRaw
-            if ($valRaw.StartsWith('"') -and $valRaw.EndsWith('"') -and $valRaw.Length -ge 2) {
-                $val = $valRaw.Substring(1, $valRaw.Length - 2).Replace('\"', '"').Replace('\\', '\')
+            if ($valRaw.Length -ge 2 -and $valRaw.StartsWith('"') -and $valRaw.EndsWith('"')) {
+                $val = [regex]::Replace($valRaw.Substring(1, $valRaw.Length - 2), '\\(["\\])', '$1')
+            } elseif ($valRaw.Length -ge 2 -and $valRaw.StartsWith("'") -and $valRaw.EndsWith("'")) {
+                $val = $valRaw.Substring(1, $valRaw.Length - 2)
             }
             $entries += @{ Raw = $raw; Value = $val; Index = $m.Index; Length = $m.Length }
         }
@@ -522,8 +825,13 @@ function Get-ManagedRootMap {
 function Get-RootProfileValue {
     param([string]$Text)
     $top = Get-TopLevelSplit $Text
-    $m = [regex]::Match($top.Prefix, '(?m)^[ \t]*profile[ \t]*=[ \t]*(.*?)\s*$')
-    if ($m.Success) { return $m.Groups[1].Value.Trim('"').Trim("'") }
+    $pat = (Get-TomlRootKeyPattern 'profile') + '[ \t]*(?:"((?:[^"\\]|\\.)*)"|''([^'']*)''|([^\r\n#]*))'
+    $m = [regex]::Match((Protect-TomlMultilineStrings $top.Prefix), $pat)
+    if ($m.Success) {
+        if ($m.Groups[1].Success) { return ([regex]::Replace($m.Groups[1].Value, '\\(["\\])', '$1')) }
+        if ($m.Groups[2].Success) { return $m.Groups[2].Value }
+        return $m.Groups[3].Value.Trim()
+    }
     return $null
 }
 
@@ -535,7 +843,7 @@ function Get-PreservedDigest {
     $top = Get-TopLevelSplit $base
     $prefix = $top.Prefix
     foreach ($key in $script:ManagedKeys) {
-        $pat = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=[^\r\n]*(?:\r?\n)?'
+        $pat = (Get-TomlRootKeyPattern $key) + '[^\r\n]*(?:\r?\n)?'
         $prefix = [regex]::Replace($prefix, $pat, '')
     }
     $norm = ($prefix + $top.Suffix).Replace("`r`n", "`n")
@@ -586,7 +894,7 @@ function Restore-ManagedRootValues {
     $prefix = $top.Prefix
     $suffix = $top.Suffix
     foreach ($key in $script:ManagedKeys) {
-        $pat = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=[^\r\n]*(?:\r?\n)?'
+        $pat = (Get-TomlRootKeyPattern $key) + '[^\r\n]*(?:\r?\n)?'
         $matches = [regex]::Matches($prefix, $pat)
         if ($matches.Count -gt 1) { return @{ Error = 'DUPLICATE_MANAGED_ROOT_KEY'; Key = $key } }
         if ($matches.Count -eq 1) {
@@ -620,6 +928,12 @@ function New-ManagedBlock {
         ('env_key = "' + $script:EnvKey + '"'),
         ('wire_api = "' + $script:WireApi + '"'),
         '',
+        ('[model_providers.' + $script:VercelProviderId + ']'),
+        ('name = "' + $script:VercelProviderName + '"'),
+        ('base_url = "' + $script:VercelBaseUrl + '"'),
+        ('env_key = "' + $script:VercelEnvKey + '"'),
+        ('wire_api = "' + $script:WireApi + '"'),
+        '',
         '[profiles.cmitp-direct]',
         ('model = "' + $script:Model + '"'),
         ('model_provider = "' + $script:ProviderId + '"'),
@@ -638,6 +952,42 @@ function Get-ManagedBlockField {
     $k = [regex]::Match($m.Value, '(?m)^[ \t]*' + [regex]::Escape($Key) + '[ \t]*=[ \t]*(.+?)\s*$')
     if (-not $k.Success) { return $null }
     return $k.Groups[1].Value.Trim().Trim('"')
+}
+
+function Test-TomlPathOverlap {
+    param([string[]]$A, [string[]]$B)
+    $n = [Math]::Min($A.Count, $B.Count)
+    for ($i = 0; $i -lt $n; $i++) { if ([string]$A[$i] -eq [string]$B[$i]) { } else { return $false } }
+    return $true
+}
+
+function Test-TomlReservedPathDefined {
+    param([string]$Text, [string[]]$Path)
+    $masked = Protect-TomlMultilineStrings $Text
+    $section = @()
+    foreach ($line in ($masked -split "\r?\n")) {
+        $t = $line.Trim()
+        if ($t.Length -eq 0 -or $t.StartsWith('#')) { continue }
+        if ($t.StartsWith('[[')) {
+            $inner = ($t -replace '^\[\[', '' -replace '\]\].*$', '')
+            $section = @(Split-TomlDottedKey $inner)
+            if (Test-TomlPathOverlap $section $Path) { return $true }
+            continue
+        }
+        if ($t.StartsWith('[')) {
+            $inner = ($t -replace '^\[', '' -replace '\].*$', '')
+            $section = @(Split-TomlDottedKey $inner)
+            if (Test-TomlPathOverlap $section $Path) { return $true }
+            continue
+        }
+        $m = [regex]::Match($t, '^([^=]+?)\s*=')
+        if ($m.Success) {
+            $kp = @(Split-TomlDottedKey $m.Groups[1].Value)
+            $combined = @($section) + @($kp)
+            if (Test-TomlPathOverlap $combined $Path) { return $true }
+        }
+    }
+    return $false
 }
 
 function Build-ConfigCandidate {
@@ -692,12 +1042,13 @@ function Build-ConfigCandidate {
         }
     }
     $profileVal = Get-RootProfileValue $sp.Base
-    if ($profileVal) {
+    if ($null -ne $profileVal) {
         return @{ Ok = $false; Code = 'EXISTING_PROFILE_CONFLICT'; Message = ('Root profile override present (' + $profileVal + '); resolve before install') }
     }
-    $dupProviderTable = [regex]::IsMatch($sp.Base, '(?m)^[ \t]*\[model_providers\.opencode-go\][ \t]*\r?$')
-    $dupProfileTable = [regex]::IsMatch($sp.Base, '(?m)^[ \t]*\[profiles\.cmitp-direct\][ \t]*\r?$')
-    if ($dupProviderTable -or $dupProfileTable) {
+    $dupProviderTable = (Test-TomlTableExists $sp.Base @('model_providers', 'opencode-go')) -or (Test-TomlReservedPathDefined $sp.Base @('model_providers', 'opencode-go'))
+    $dupVercelTable = (Test-TomlTableExists $sp.Base @('model_providers', 'vercel-token-pass')) -or (Test-TomlReservedPathDefined $sp.Base @('model_providers', 'vercel-token-pass'))
+    $dupProfileTable = (Test-TomlTableExists $sp.Base @('profiles', 'cmitp-direct')) -or (Test-TomlReservedPathDefined $sp.Base @('profiles', 'cmitp-direct'))
+    if ($dupProviderTable -or $dupVercelTable -or $dupProfileTable) {
         return @{ Ok = $false; Code = 'EXISTING_MANAGED_TABLE_CONFLICT'; Message = 'Non-managed config already defines a CMITP-reserved provider/profile table; refusing to create duplicate TOML tables' }
     }
     $preservedBefore = Get-PreservedDigest $OriginalText
@@ -727,6 +1078,50 @@ function Build-ConfigCandidate {
     }
 }
 
+function Get-VercelProfileText {
+    param([string]$CatalogPath)
+    $catEsc = $CatalogPath.Replace('\', '\\').Replace('"', '\"')
+    $lines = @(
+        '# CMITP-MANAGED PROFILE FILE v0.1.0 (managed by cmitp.ps1; do not edit)',
+        ('model_provider = "' + $script:VercelProviderId + '"'),
+        ('model = "' + $script:VercelModel + '"'),
+        ('model_catalog_json = "' + $catEsc + '"'),
+        ('model_reasoning_effort = "' + $script:DefaultEffort + '"')
+    )
+    return (($lines -join "`n") + "`n")
+}
+
+function Get-VercelProfileSnapshot {
+    param([string]$Text, [string]$ExpectedCatalogPath = $null)
+    $out = @{ present = $false; valid = $false; model = $null; model_provider = $null; model_catalog_json = $null; model_reasoning_effort = $null; issues = @() }
+    if ([string]::IsNullOrWhiteSpace($Text)) { $out.issues = @('PROFILE_MISSING'); return $out }
+    $out.present = $true
+    $m = Get-ManagedRootMap $Text
+    foreach ($k in @('model', 'model_provider', 'model_catalog_json', 'model_reasoning_effort')) {
+        $e = @($m[$k])
+        if ($e.Count -eq 1) { $out[$k] = [string]$e[0].Value }
+        elseif ($e.Count -eq 0) { $out.issues += ('PROFILE_KEY_MISSING:' + $k) }
+        else { $out.issues += ('PROFILE_KEY_DUPLICATE:' + $k) }
+    }
+    if ([string]$out.model_provider -ne $script:VercelProviderId) { $out.issues += 'PROFILE_PROVIDER_MISMATCH' }
+    if ([string]$out.model -ne $script:VercelModel) { $out.issues += 'PROFILE_MODEL_MISMATCH' }
+    if ([string]$out.model_reasoning_effort -notin @('low', 'high', 'max')) { $out.issues += 'PROFILE_EFFORT_INVALID' }
+    if ($ExpectedCatalogPath -and $out.model_catalog_json) {
+        try {
+            $got = [System.IO.Path]::GetFullPath([string]$out.model_catalog_json)
+            $exp = [System.IO.Path]::GetFullPath($ExpectedCatalogPath)
+            if ($got -ine $exp) { $out.issues += 'PROFILE_CATALOG_PATH_MISMATCH' }
+        } catch { $out.issues += 'PROFILE_CATALOG_PATH_INVALID' }
+    }
+    $out.valid = ($out.issues.Count -eq 0)
+    return $out
+}
+
+function Get-VercelProfilePath {
+    param([string]$CodexHome)
+    return (Join-Path $CodexHome ($script:VercelProfileName + '.config.toml'))
+}
+
 function Get-BaselineRootRawLines {
     param([string]$OriginalText)
     $sp = Split-ManagedBlock $OriginalText
@@ -736,7 +1131,7 @@ function Get-BaselineRootRawLines {
     $prefix = $top.Prefix
     $out = @{}
     foreach ($key in $script:ManagedKeys) {
-        $pat = '(?m)^[ \t]*' + [regex]::Escape($key) + '[ \t]*=[^\r\n]*'
+        $pat = (Get-TomlRootKeyPattern $key) + '[^\r\n]*'
         $ms = [regex]::Matches($prefix, $pat)
         if ($ms.Count -ge 1) { $out[$key] = $ms[0].Value.TrimEnd("`r", "`n") } else { $out[$key] = $null }
     }
@@ -748,7 +1143,7 @@ function Get-InstalledSnapshot {
     $sp = Split-ManagedBlock $ConfigText
     $result = @{
         valid = $false; block_present = $false; block_sha256 = $null; root = @{};
-        provider = @{}; profile = @{}; preserved_surface_digest = $null;
+        provider = @{}; secondary_provider = @{}; profile = @{}; preserved_surface_digest = $null;
         route_ok = $false; route_issues = @()
     }
     if (-not $sp.Valid) { return $result }
@@ -769,6 +1164,12 @@ function Get-InstalledSnapshot {
             env_key = (Get-ManagedBlockField $blk 'model_providers.opencode-go' 'env_key');
             wire_api = (Get-ManagedBlockField $blk 'model_providers.opencode-go' 'wire_api');
         }
+        $result.secondary_provider = @{
+            name = (Get-ManagedBlockField $blk ('model_providers.' + $script:VercelProviderId) 'name');
+            base_url = (Get-ManagedBlockField $blk ('model_providers.' + $script:VercelProviderId) 'base_url');
+            env_key = (Get-ManagedBlockField $blk ('model_providers.' + $script:VercelProviderId) 'env_key');
+            wire_api = (Get-ManagedBlockField $blk ('model_providers.' + $script:VercelProviderId) 'wire_api');
+        }
         $result.profile = @{
             model = (Get-ManagedBlockField $blk 'profiles.cmitp-direct' 'model');
             model_provider = (Get-ManagedBlockField $blk 'profiles.cmitp-direct' 'model_provider');
@@ -779,7 +1180,7 @@ function Get-InstalledSnapshot {
     # Route validation on effective root selection.
     $issues = @()
     if (-not $result.block_present) { $issues += 'MANAGED_BLOCK_MISSING' }
-    if (Get-RootProfileValue $sp.Base) { $issues += 'ROOT_PROFILE_OVERRIDE' }
+    if ($null -ne (Get-RootProfileValue $sp.Base)) { $issues += 'ROOT_PROFILE_OVERRIDE' }
     $prov = $result.provider
     $provBase = [string](Get-Prop $prov 'base_url' '')
     $provEnv = [string](Get-Prop $prov 'env_key' '')
@@ -793,6 +1194,8 @@ function Get-InstalledSnapshot {
     if ($result.root['model_reasoning_effort'] -notin @('low', 'high', 'max')) { $issues += 'ROOT_EFFORT_INVALID' }
     $resolved = ($provBase + '|' + [string]$result.root['model_provider'] + '|' + [string]$result.root['model'])
     if ($resolved -match '(?i)/zen/go/v1|desktop_router|127\.0\.0\.1:10102') { $issues += 'DIRECT_ROUTE_LOOPBACK_OR_LEGACY' }
+    $prov2 = $result.secondary_provider
+    if (-not $result.block_present -or [string]$prov2.name -ne $script:VercelProviderName -or [string]$prov2.base_url -ne $script:VercelBaseUrl -or [string]$prov2.env_key -ne $script:VercelEnvKey -or [string]$prov2.wire_api -ne $script:WireApi) { $issues += 'VERCEL_PROVIDER_CONTRACT_MISMATCH' }
     if ($sp.HasBlock -and ($sp.Block -match '(?i)experimental_bearer_token|auth_command|requires_openai_auth\s*=\s*true')) { $issues += 'AUTH_MODE_CONFLICT' }
     $result.route_issues = $issues
     $result.route_ok = ($issues.Count -eq 0)
@@ -812,7 +1215,7 @@ function Validate-ProductAssets {
     if ((Get-Prop $lock 'product') -ne 'CMITP' -or (Get-Prop $lock 'version') -ne $script:ProductVersion) { $result.errors += 'LOCK_IDENTITY_MISMATCH' }
     $files = Get-Prop $lock 'files'
     if (-not $files) { $result.errors += 'LOCK_FILES_MISSING'; return $result }
-    foreach ($rel in @('config/models.json', 'config/deepseek-go.config.toml')) {
+    foreach ($rel in @('config/models.json', 'config/vercel-models.json', 'config/deepseek-go.config.toml')) {
         $p = Join-Path $root ($rel.Replace('/', '\'))
         $expected = [string](Get-Prop $files $rel '')
         $actual = Get-Sha256File $p
@@ -841,6 +1244,38 @@ function Validate-ProductAssets {
             }
         } catch { $result.errors += 'CATALOG_INVALID_JSON' }
     } else { $result.errors += 'CATALOG_FILE_MISSING' }
+    # Secondary Vercel catalog validation against lock declarations.
+    $vcatPath = Join-Path $root 'config\vercel-models.json'
+    $result['vercel_catalog_path'] = $vcatPath
+    $result['vercel_catalog_digest'] = $null
+    if (Test-Path -LiteralPath $vcatPath -PathType Leaf) {
+        $result['vercel_catalog_digest'] = Get-Sha256File $vcatPath
+        try {
+            $vcat = (Read-TextFile $vcatPath) | ConvertFrom-Json
+            $vmodels = @(Get-Prop $vcat 'models' @())
+            if ($vmodels.Count -ne 1) { $result.errors += 'VERCEL_CATALOG_MODEL_COUNT_NOT_ONE' }
+            $vm = $vmodels | Where-Object { (Get-Prop $_ 'slug') -eq $script:VercelModel } | Select-Object -First 1
+            if ($null -eq $vm) { $result.errors += 'VERCEL_CATALOG_MODEL_MISSING' }
+            else {
+                $vp = Get-Prop $lock 'vercel_profile'
+                $decl = Get-Prop $vp 'catalog_declarations'
+                if (-not $decl) { $result.errors += 'VERCEL_CATALOG_DECLARATIONS_MISSING_IN_LOCK' }
+                else {
+                    foreach ($dkey in @('context_window', 'max_context_window', 'auto_compact_token_limit', 'supports_parallel_tool_calls', 'supports_image_detail_original', 'supports_search_tool', 'apply_patch_tool_type', 'tool_mode')) {
+                        $ev = Get-Prop $decl $dkey $null
+                        $av = Get-Prop $vm $dkey $null
+                        if ($ev -ne $av) { $result.errors += ('VERCEL_CATALOG_MISMATCH:' + $dkey) }
+                    }
+                    $emods = @(Get-Prop $decl 'input_modalities' @()) -join ','
+                    $amods = @(Get-Prop $vm 'input_modalities' @()) -join ','
+                    if ($emods -ne $amods) { $result.errors += 'VERCEL_CATALOG_MISMATCH:input_modalities' }
+                    $elv = @(Get-Prop $vm 'supported_reasoning_levels' @()) | ForEach-Object { [string](Get-Prop $_ 'effort' '') }
+                    $erv = @(Get-Prop $decl 'reasoning_levels' @())
+                    if ((@($elv) -join ',') -ne (@($erv) -join ',')) { $result.errors += 'VERCEL_CATALOG_MISMATCH:reasoning_levels' }
+                }
+            }
+        } catch { $result.errors += 'VERCEL_CATALOG_INVALID_JSON' }
+    } else { $result.errors += 'VERCEL_CATALOG_FILE_MISSING' }
     # Capability matrix / drift metadata presence.
     $caps = Get-Prop $lock 'capability_matrix'
     if (-not $caps) { $result.errors += 'CAPABILITY_MATRIX_MISSING' }
@@ -1069,11 +1504,45 @@ function Complete-Command {
     return $ExitCode
 }
 
+function Get-StateReadResult {
+    param([string]$StateRoot, [string]$HostName)
+    $p = Join-Path (Get-HostStateDir $StateRoot $HostName) 'current.json'
+    $r = @{ Present = $false; Valid = $true; State = $null; Error = $null; Path = $p }
+    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { return $r }
+    $r.Present = $true
+    try {
+        $txt = Read-TextFile $p
+        if ([string]::IsNullOrWhiteSpace($txt)) { $r.Valid = $false; $r.Error = 'STATE_JSON_EMPTY'; return $r }
+        $obj = $txt | ConvertFrom-Json
+        if ($null -eq $obj) { $r.Valid = $false; $r.Error = 'STATE_JSON_NULL'; return $r }
+        if ($obj -isnot [System.Management.Automation.PSCustomObject]) { $r.Valid = $false; $r.Error = 'STATE_JSON_NOT_OBJECT'; return $r }
+        if ([string](Get-Prop $obj 'kind' '') -ne 'CMITPState') { $r.Valid = $false; $r.Error = 'STATE_KIND_INVALID'; return $r }
+        $sv = Get-Prop $obj 'schema_version' $null
+        if ($null -eq $sv -or ([string]$sv -ne '1')) { $r.Valid = $false; $r.Error = 'STATE_SCHEMA_VERSION_INVALID'; return $r }
+        $sh = [string](Get-Prop $obj 'host' '')
+        if (-not $sh -or ($HostName -and $sh -ne $HostName)) { $r.Valid = $false; $r.Error = 'STATE_HOST_MISMATCH'; return $r }
+        $inst = Get-Prop $obj 'installed' $null
+        if (-not ($inst -is [bool])) { $r.Valid = $false; $r.Error = 'STATE_INSTALLED_NOT_BOOL'; return $r }
+        $base = Get-Prop $obj 'baseline' $null
+        if ($base -and ($base -isnot [System.Management.Automation.PSCustomObject])) { $r.Valid = $false; $r.Error = 'STATE_BASELINE_NOT_OBJECT'; return $r }
+        if ($inst -eq $true) {
+            $la = Get-Prop $obj 'last_applied' $null
+            if ($la -isnot [System.Management.Automation.PSCustomObject]) { $r.Valid = $false; $r.Error = 'STATE_LAST_APPLIED_MISSING'; return $r }
+            if ($base -isnot [System.Management.Automation.PSCustomObject]) { $r.Valid = $false; $r.Error = 'STATE_BASELINE_MISSING'; return $r }
+        }
+        $r.State = $obj
+        return $r
+    } catch {
+        $r.Valid = $false; $r.Error = 'STATE_JSON_CORRUPT'; return $r
+    }
+}
+
 function Read-State {
     param([string]$StateRoot, [string]$HostName)
     $p = Join-Path (Get-HostStateDir $StateRoot $HostName) 'current.json'
-    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { return $null }
-    try { return ((Read-TextFile $p) | ConvertFrom-Json) } catch { return $null }
+    $rr = Get-StateReadResult $StateRoot $HostName
+    if ($rr.Present -and -not $rr.Valid) { return $null }
+    return $rr.State
 }
 
 function Get-ProductCandidateDigest {
@@ -1093,19 +1562,40 @@ function Get-ProductCandidateDigest {
     return (Get-Sha256Text $sb.ToString())
 }
 
+function Test-BaselineObject {
+    param($Obj)
+    if ($null -eq $Obj) { return $false }
+    if ($Obj -isnot [System.Management.Automation.PSCustomObject]) { return $false }
+    $rrl = Get-Prop $Obj 'root_raw_lines' $null
+    if ($rrl -isnot [System.Management.Automation.PSCustomObject]) { return $false }
+    $osh = [string](Get-Prop $Obj 'original_sha256' '')
+    if ($osh -and $osh -notmatch '^[0-9a-fA-F]{64}$') { return $false }
+    return $true
+}
+
 function Get-OrphanJournalEntries {
     param([string]$StateRoot, [string]$HostName)
     $dir = Get-HostStateDir $StateRoot $HostName
     $out = @()
     if (-not (Test-Path -LiteralPath $dir -PathType Container)) { return $out }
-    foreach ($f in @(Get-ChildItem -LiteralPath $dir -Filter 'journal-*.json' -File -ErrorAction SilentlyContinue | Sort-Object Name)) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $dir -Filter 'journal-*.json' -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike 'journal-fail-*' } | Sort-Object Name)) {
         try {
-            $doc = (Read-TextFile $f.FullName) | ConvertFrom-Json
-            if ((Get-Prop $doc 'kind' '') -ne 'CMITPTransactionJournal') { continue }
+            $jtxt = Read-TextFile $f.FullName
+            if ([string]::IsNullOrWhiteSpace($jtxt)) { throw 'empty journal' }
+            $doc = $jtxt | ConvertFrom-Json
+            if ($null -eq $doc) { throw 'null journal' }
+            if ($doc -isnot [System.Management.Automation.PSCustomObject]) { throw 'journal not object' }
+            if ([string](Get-Prop $doc 'kind' '') -ne 'CMITPTransactionJournal') { throw 'journal kind invalid' }
+            $op = [string](Get-Prop $doc 'operation' '')
+            if ($op -notin @('install', 'rollback')) { throw 'journal operation invalid' }
             $phase = [string](Get-Prop $doc 'phase' '')
+            if ([string]::IsNullOrWhiteSpace($phase)) { throw 'journal phase missing' }
+            $ih = [string](Get-Prop $doc 'input_sha256' '')
+            $ch = [string](Get-Prop $doc 'candidate_sha256' '')
+            if ($ih -notmatch '^[0-9a-fA-F]{64}$' -or $ch -notmatch '^[0-9a-fA-F]{64}$') { throw 'journal hash invalid' }
             if ($phase -in @('COMMITTED', 'COMMITTED_NOOP', 'COMMITTED_RECOVERED', 'ABORTED_NO_EFFECT', 'ROLLED_BACK_RECOVERED', 'ROLLBACK_COMMITTED')) { continue }
-            $out += @{ Path = $f.FullName; Name = $f.Name; Doc = $doc; Phase = $phase }
-        } catch { continue }
+            $out += @{ Path = $f.FullName; Name = $f.Name; Doc = $doc; Phase = $phase; Invalid = $false }
+        } catch { $out += @{ Path = $f.FullName; Name = $f.Name; Doc = $null; Phase = 'INVALID'; Invalid = $true } }
     }
     return $out
 }
@@ -1140,9 +1630,11 @@ function Get-HostInspectData {
             $text = Read-TextFile $Binding.config_path
             $snap = Get-InstalledSnapshot -ConfigText $text -CatalogPath (Join-Path (Get-ProductRoot) 'config\models.json')
             $providerIds = @()
-            foreach ($m in [regex]::Matches($text, '(?m)^[ \t]*\[model_providers\.([^\]]+)\]')) {
-                $id = $m.Groups[1].Value.Trim()
-                if ($providerIds -notcontains $id) { $providerIds += $id }
+            foreach ($h in (Get-TomlTableHeaders $text)) {
+                if ($h.Names.Count -ge 2 -and [string]$h.Names[0] -eq 'model_providers') {
+                    $id = [string]$h.Names[1]
+                    if ($providerIds -notcontains $id) { $providerIds += $id }
+                }
             }
             $legacyPresent = ($providerIds -contains 'desktop_router') -or ($providerIds -contains 'opencode_go')
             $effProvider = $snap.root['model_provider']
@@ -1218,7 +1710,13 @@ function Invoke-PlanCommand {
         return @{ Code = 2; Envelope = $envelope }
     }
     $stateRoot = Get-StateRoot
-    $state = Read-State $stateRoot $binding.host
+    $stateRead = Get-StateReadResult $stateRoot $binding.host
+    if ($stateRead.Present -and -not $stateRead.Valid) {
+        Add-Fail 'STATE_CORRUPT_FAIL_CLOSED' ('State file is corrupt/unparseable: ' + $stateRead.Error)
+        $envelope = New-Envelope $false 'plan' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; state_error = $stateRead.Error }) $script:Warnings $script:Errors
+        return @{ Code = 3; Envelope = $envelope }
+    }
+    $state = $stateRead.State
     $catalogPath = Join-Path (Get-ProductRoot) 'config\models.json'
     if (-not $binding.available) {
         Add-Fail $binding.availability_code ('Host binding unavailable: ' + $binding.availability_code)
@@ -1250,10 +1748,13 @@ function Invoke-PlanCommand {
         root_key_changes = @($cand.RootChanges)
         managed_block = [ordered]@{ currently_present = $cand.ExistingBlock; after_sha256 = $cand.BlockSha }
         diff_preview = (Get-MaskedText (($cand.Text -split "`n" | Where-Object { $_ -match 'CMITP-MANAGED|model|provider|base_url|env_key|wire_api|profile' } | Select-Object -First 40) -join "`n"))
+        vercel_profile_path = (Get-MaskedText (Get-VercelProfilePath -CodexHome $binding.codex_home))
+        vercel_profile_needs_write = $true
         impact = [ordered]@{
-            config_only_mutation = $true
+            config_only_mutation = $false
+            mutates = @('config.toml', 'vercel-token-pass.config.toml')
             state_root = (Get-MaskedText $stateRoot)
-            directories = @('releases', 'state', 'receipts', 'backups(empty; never raw secret backup)')
+            directories = @('releases', 'state', 'receipts', 'backups(empty; never raw secret backup)', 'attribution')
             managed_fields = $script:ManagedKeys
             preserved_surface_digest = $cand.PreservedBefore
             external_non_managed_changes_preserved = [bool]$cand.ExternalNonManagedChange
@@ -1333,6 +1834,12 @@ function Invoke-InstallCommand {
         $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ product_errors = @($assets.errors); writes_performed = $false }) $script:Warnings $script:Errors
         return @{ Code = 3; Envelope = $envelope }
     }
+    $statePre = Get-StateReadResult $stateRoot $binding.host
+    if ($statePre.Present -and -not $statePre.Valid) {
+        Add-Fail 'STATE_CORRUPT_FAIL_CLOSED' ('State file is corrupt/unparseable: ' + $statePre.Error)
+        $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; state_error = $statePre.Error }) $script:Warnings $script:Errors
+        return @{ Code = 5; Envelope = $envelope }
+    }
     $quiesce = Test-HostQuiesce $binding
     if (-not $quiesce.ok -and -not $DryRun) {
         Add-Fail 'HOST_BUSY_QUIESCE_REQUIRED' ('Target host must be quiesced before mutation: ' + $quiesce.detail)
@@ -1360,10 +1867,15 @@ function Invoke-InstallCommand {
             if (-not $DryRun -and -not (Test-Path -LiteralPath (Join-Path $stateRoot $d))) { [void](New-Item -ItemType Directory -Force -Path (Join-Path $stateRoot $d)) }
         }
         if (-not $DryRun -and -not (Test-Path -LiteralPath (Get-HostReceiptDir $stateRoot $binding.host))) { [void](New-Item -ItemType Directory -Force -Path (Get-HostReceiptDir $stateRoot $binding.host)) }
-        $state = Read-State $stateRoot $binding.host
+        $state = $statePre.State
         $catalogPath = Join-Path (Get-ProductRoot) 'config\models.json'
         $orphans = @(Get-OrphanJournalEntries $stateRoot $binding.host)
         foreach ($o in $orphans) {
+            if ($o.Invalid) {
+                Add-Fail 'JOURNAL_CORRUPT_FAIL_CLOSED' ('Transaction journal is corrupt/unparseable: ' + $o.Name)
+                $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; corrupt_journal = $o.Name }) $script:Warnings $script:Errors
+                return @{ Code = 5; Envelope = $envelope }
+            }
             $doc = $o.Doc
             $curText = ''
             if (Test-Path -LiteralPath $binding.config_path -PathType Leaf) { $curText = Read-TextFile $binding.config_path }
@@ -1382,10 +1894,21 @@ function Invoke-InstallCommand {
                 $snapJ = Get-InstalledSnapshot -ConfigText $curText -CatalogPath $jCat
                 $lkgPath = Join-Path (Get-HostStateDir $stateRoot $binding.host) 'lkg.json'
                 $baselineJ = $null
-                if (Test-Path -LiteralPath $lkgPath -PathType Leaf) { try { $baselineJ = (Read-TextFile $lkgPath) | ConvertFrom-Json } catch { $baselineJ = $null } }
+                $lkgCorrupt = $false
+                if (Test-Path -LiteralPath $lkgPath -PathType Leaf) { try { $baselineJ = (Read-TextFile $lkgPath) | ConvertFrom-Json } catch { $lkgCorrupt = $true } }
+                if ($lkgCorrupt -or ((Test-Path -LiteralPath $lkgPath -PathType Leaf) -and (-not (Test-BaselineObject $baselineJ)))) {
+                    Add-Fail 'LKG_CORRUPT_FAIL_CLOSED' ('Baseline LKG file is corrupt/unparseable: ' + $o.Name)
+                    $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; corrupt_lkg = $true }) $script:Warnings $script:Errors
+                    return @{ Code = 5; Envelope = $envelope }
+                }
                 if ($null -eq $baselineJ -and $state) { $baselineJ = Get-Prop $state 'baseline' $null }
                 if ($snapJ.route_ok -and $null -ne $baselineJ) {
                     $nowJ = Get-UtcNow
+                    $jVcat = Join-Path (Get-ProductRoot) 'config\vercel-models.json'
+                    $jVprofilePath = Get-VercelProfilePath -CodexHome $binding.codex_home
+                    $jVpText = ''
+                    if (Test-Path -LiteralPath $jVprofilePath -PathType Leaf) { $jVpText = Read-TextFile $jVprofilePath }
+                    if (-not $jVpText) { $jVpText = Get-VercelProfileText -CatalogPath $jVcat }
                     $recoveredState = [ordered]@{
                         schema_version = 1; kind = 'CMITPState'; product_version = $script:ProductVersion;
                         host = $binding.host; codex_home = $binding.codex_home; config_path = $binding.config_path;
@@ -1396,6 +1919,8 @@ function Invoke-InstallCommand {
                             root_values = [ordered]@{ model = $script:Model; model_provider = $script:ProviderId; model_catalog_json = $jCat; model_reasoning_effort = $script:DefaultEffort };
                             product_root = (Get-ProductRoot); catalog_sha256 = (Get-Sha256File $jCat); lock_sha256 = [string](Get-Prop $doc 'lock_sha256' $subject.sha);
                             preserved_surface_digest = $snapJ.preserved_surface_digest;
+                            vercel_profile_path = $jVprofilePath; vercel_profile_sha256 = (Get-Sha256Text $jVpText);
+                            vercel_catalog_sha256 = (Get-Sha256File $jVcat);
                         }
                     }
                     Write-JsonAtomic -Path (Join-Path (Get-HostStateDir $stateRoot $binding.host) 'current.json') -Object $recoveredState
@@ -1443,6 +1968,34 @@ function Invoke-InstallCommand {
             $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ conflict = $cand.Code; writes_performed = $false }) $script:Warnings $script:Errors
             return @{ Code = 4; Envelope = $envelope }
         }
+        $vercelCatalogPath = Join-Path (Get-ProductRoot) 'config\vercel-models.json'
+        $vercelProfilePath = Get-VercelProfilePath -CodexHome $binding.codex_home
+        $vercelProfileText = Get-VercelProfileText -CatalogPath $vercelCatalogPath
+        $vercelProfileExisted = Test-Path -LiteralPath $vercelProfilePath -PathType Leaf
+        $vercelProfileOriginal = $null
+        if ($vercelProfileExisted) { $vercelProfileOriginal = Read-TextFile $vercelProfilePath }
+        $vercelProfileNeedsWrite = (-not $vercelProfileExisted) -or ([string]$vercelProfileOriginal -ne $vercelProfileText)
+        if ($vercelProfileExisted -and ([string]$vercelProfileOriginal -ne $vercelProfileText)) {
+            $stateVpSha = ''
+            if ($state) { $stateVpSha = [string](Get-Prop (Get-Prop $state 'last_applied' $null) 'vercel_profile_sha256' '') }
+            $existingVpSha = Get-Sha256Text ([string]$vercelProfileOriginal)
+            if (-not $stateVpSha -or ($stateVpSha -ne $existingVpSha)) {
+                Add-Fail 'EXISTING_PROFILE_FILE_CONFLICT' 'Existing vercel-token-pass.config.toml is not CMITP-owned; refusing to overwrite'
+                $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ conflict = 'EXISTING_PROFILE_FILE_CONFLICT'; writes_performed = $false }) $script:Warnings $script:Errors
+                return @{ Code = 4; Envelope = $envelope }
+            }
+        }
+        $stateMetaDrift = $false
+        if ($cand.Ok -and $state -and (Get-Prop $state 'installed' $false)) {
+            $lastSt = Get-Prop $state 'last_applied' $null
+            if ($lastSt) {
+                if ([string](Get-Prop $lastSt 'lock_sha256' '') -ne [string]$subject.sha) { $stateMetaDrift = $true }
+                if ([string](Get-Prop $lastSt 'catalog_sha256' '') -ne [string](Get-Sha256File $catalogPath)) { $stateMetaDrift = $true }
+                if ([string](Get-Prop $lastSt 'vercel_catalog_sha256' '') -ne [string](Get-Sha256File $vercelCatalogPath)) { $stateMetaDrift = $true }
+                if ([string](Get-Prop $lastSt 'vercel_profile_sha256' '') -ne [string](Get-Sha256Text $vercelProfileText)) { $stateMetaDrift = $true }
+            }
+        }
+        if ($cand.Ok -and $cand.NoOp -and ($vercelProfileNeedsWrite -or $stateMetaDrift)) { $cand.NoOp = $false; $cand.Changed = $true }
         if ($DryRun) {
             $data = [ordered]@{
                 dry_run = $true; writes_performed = $false; host = $binding.host;
@@ -1452,6 +2005,9 @@ function Invoke-InstallCommand {
                 no_op = $cand.NoOp;
                 preserved_surface_digest = $cand.PreservedBefore;
                 external_non_managed_changes_preserved = [bool]$cand.ExternalNonManagedChange;
+                vercel_profile_path = (Get-MaskedText $vercelProfilePath);
+                vercel_profile_needs_write = [bool]$vercelProfileNeedsWrite;
+                vercel_profile_sha256 = (Get-Sha256Text $vercelProfileText);
                 observed_non_target_hosts = $quiesce.observed_non_target_hosts
             }
             $envelope = New-Envelope $true 'install' $binding.host $subject.subject_ref $null $data $script:Warnings $script:Errors
@@ -1483,7 +2039,26 @@ function Invoke-InstallCommand {
         # Persist the non-secret baseline LKG BEFORE touching config so a crash after apply can always be recovered/rolled back.
         Write-JsonAtomic -Path (Join-Path (Get-HostStateDir $stateRoot $binding.host) 'lkg.json') -Object $baseline
         $candidateHash = Get-Sha256Text $cand.Text
-        # Apply atomically.
+        $restoreVercelProfile = {
+            try {
+                if ($vercelProfileExisted) { Write-TextAtomic -Path $vercelProfilePath -Text ([string]$vercelProfileOriginal) }
+                elseif (Test-Path -LiteralPath $vercelProfilePath -PathType Leaf) { Remove-Item -LiteralPath $vercelProfilePath -Force -ErrorAction SilentlyContinue }
+            } catch { }
+        }
+        # Apply profile file then config atomically.
+        $profileApplyOk = $false
+        try {
+            Write-TextAtomic -Path $vercelProfilePath -Text $vercelProfileText
+            $profileApplyOk = $true
+        } catch {
+            Add-Fail 'VERCEL_PROFILE_WRITE_FAILED' ('Vercel profile write failed: ' + $_.Exception.Message)
+        }
+        if (-not $profileApplyOk) {
+            $receipt = New-Receipt -Kind 'CMITPInstallReceipt' -SubjectRef $subject.subject_ref -CandidateSha $subject.sha -Phase 'S2' -Actor 'controller' -Producer 'cmitp.ps1 install' -EnvironmentRef $envRef -ToolVersion $toolVer -OracleId 'ORACLE-R4-CLI-INTERFACE' -TestId 'install' -Operation 'install' -InputDigest (Get-Sha256Text $original) -OutputDigest 'UNAVAILABLE' -ExitCode 5 -Result 'FAIL' -RawEvidence $journalRel -ErrorClass 'VERCEL_PROFILE_WRITE_FAILED'
+            [void](Write-CommandReceipt $stateRoot $binding.host 'install-receipt.json' $receipt)
+            $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; conflict = 'VERCEL_PROFILE_WRITE_FAILED' }) $script:Warnings $script:Errors
+            return @{ Code = 5; Envelope = $envelope }
+        }
         $applyOk = $false
         try {
             Write-TextAtomic -Path $binding.config_path -Text $cand.Text
@@ -1492,6 +2067,7 @@ function Invoke-InstallCommand {
             Add-Fail 'APPLY_WRITE_FAILED' ('Config write failed: ' + $_.Exception.Message)
         }
         if (-not $applyOk) {
+            & $restoreVercelProfile
             $receipt = New-Receipt -Kind 'CMITPInstallReceipt' -SubjectRef $subject.subject_ref -CandidateSha $subject.sha -Phase 'S2' -Actor 'controller' -Producer 'cmitp.ps1 install' -EnvironmentRef $envRef -ToolVersion $toolVer -OracleId 'ORACLE-R4-CLI-INTERFACE' -TestId 'install' -Operation 'install' -InputDigest (Get-Sha256Text $original) -OutputDigest 'UNAVAILABLE' -ExitCode 5 -Result 'FAIL' -RawEvidence $journalRel -ErrorClass 'APPLY_WRITE_FAILED'
             [void](Write-CommandReceipt $stateRoot $binding.host 'install-receipt.json' $receipt)
             $envelope = New-Envelope $false 'install' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; conflict = 'APPLY_WRITE_FAILED' }) $script:Warnings $script:Errors
@@ -1500,13 +2076,16 @@ function Invoke-InstallCommand {
         # Readback verification.
         $readback = Read-TextFile $binding.config_path
         $readbackHash = Get-Sha256Text $readback
+        $vprofileReadback = ''
+        if (Test-Path -LiteralPath $vercelProfilePath -PathType Leaf) { $vprofileReadback = Read-TextFile $vercelProfilePath }
         $snap = Get-InstalledSnapshot -ConfigText $readback -CatalogPath $catalogPath
-        $readbackOk = ($readbackHash -eq $candidateHash) -and $snap.route_ok -and ($snap.preserved_surface_digest -eq $cand.PreservedBefore)
+        $readbackOk = ($readbackHash -eq $candidateHash) -and ($vprofileReadback -eq $vercelProfileText) -and $snap.route_ok -and ($snap.preserved_surface_digest -eq $cand.PreservedBefore)
         if (-not $readbackOk) {
             # Attempt recovery to original content and VERIFY the restored digest before claiming recovery.
             $restoreVerified = $false
             try {
                 Write-TextAtomic -Path $binding.config_path -Text $original
+                & $restoreVercelProfile
                 $restoredNow = Read-TextFile $binding.config_path
                 $restoreVerified = ((Get-Sha256Text $restoredNow) -eq (Get-Sha256Text $original))
             } catch { $restoreVerified = $false }
@@ -1533,6 +2112,8 @@ function Invoke-InstallCommand {
                 root_values = [ordered]@{ model = $script:Model; model_provider = $script:ProviderId; model_catalog_json = $catalogPath; model_reasoning_effort = $script:DefaultEffort };
                 product_root = (Get-ProductRoot); catalog_sha256 = (Get-Sha256File $catalogPath); lock_sha256 = $subject.sha;
                 preserved_surface_digest = $snap.preserved_surface_digest;
+                vercel_profile_path = $vercelProfilePath; vercel_profile_sha256 = (Get-Sha256Text $vprofileReadback);
+                vercel_catalog_sha256 = (Get-Sha256File $vercelCatalogPath);
             }
         }
         Write-JsonAtomic -Path (Join-Path (Get-HostStateDir $stateRoot $binding.host) 'current.json') -Object $newState
@@ -1552,6 +2133,10 @@ function Invoke-InstallCommand {
             catalog_digest = (Get-Sha256File $catalogPath);
             managed_block_sha256 = $snap.block_sha256;
             route = $snap.provider;
+            secondary_provider = (Get-MaskedMap $snap.secondary_provider);
+            vercel_profile_path = (Get-MaskedText $vercelProfilePath);
+            vercel_profile_sha256 = (Get-Sha256Text $vprofileReadback);
+            vercel_catalog_digest = (Get-Sha256File $vercelCatalogPath);
             root = (Get-MaskedMap $snap.root);
             route_ok = $snap.route_ok;
             legacy_provider_blocks_preserved = $true;
@@ -1570,7 +2155,7 @@ function Invoke-InstallCommand {
 # ------------------------------- doctor ----------------------------------
 
 function Invoke-DoctorCommand {
-    param([string]$HostArg, [bool]$Json)
+    param([string]$HostArg, [bool]$Json, [bool]$Quota = $false, [bool]$Usage = $false)
     $script:Errors = @(); $script:Warnings = @()
     $assets = Validate-ProductAssets
     $subject = Get-ProductSubject
@@ -1581,10 +2166,12 @@ function Invoke-DoctorCommand {
         $envelope = New-Envelope $false 'doctor' $HostArg $subject.subject_ref $null ([ordered]@{}) $script:Warnings $script:Errors
         return @{ Code = 2; Envelope = $envelope }
     }
-    $state = Read-State $stateRoot $binding.host
+    $stateRead = Get-StateReadResult $stateRoot $binding.host
+    $state = $stateRead.State
     $checks = @()
     function Add-Check { param([string]$Id, [bool]$Ok, [string]$Detail) $script:DoctorChecks += @([ordered]@{ id = $Id; ok = $Ok; detail = (Get-MaskedText $Detail) }) }
     $script:DoctorChecks = @()
+    Add-Check 'state_json_valid' ((-not $stateRead.Present) -or $stateRead.Valid) ('present=' + [string]$stateRead.Present + ' valid=' + [string]$stateRead.Valid + ' error=' + [string]$stateRead.Error)
     $lockObj = $assets.lock
     $floors = Get-Prop $lockObj 'version_floors'
     $psMin = [string](Get-Prop $floors 'powershell_min' '5.1')
@@ -1597,7 +2184,7 @@ function Invoke-DoctorCommand {
     $osOk = ([int]$osVer.Major -gt [int](($winMin -split '\.')[0])) -or (([int]$osVer.Major -eq [int](($winMin -split '\.')[0])) -and ([int]$osVer.Minor -ge [int](($winMin -split '\.')[1])))
     Add-Check 'windows_version_floor' ([bool]$osOk) ('os=' + $osVer.ToString() + ' floor=' + $winMin)
     $lockKeysOk = $true
-    foreach ($rk in @('route', 'version_floors', 'files', 'capability_matrix', 'credential_policy', 'tool_dependency_closure')) {
+    foreach ($rk in @('route', 'version_floors', 'files', 'capability_matrix', 'credential_policy', 'tool_dependency_closure', 'vercel_profile')) {
         if ($null -eq (Get-Prop $lockObj $rk $null)) { $lockKeysOk = $false }
     }
     Add-Check 'lock_schema_complete' $lockKeysOk 'required lock registries present (route, version_floors, files, capability_matrix, credential_policy, tool_dependency_closure)'
@@ -1606,6 +2193,7 @@ function Invoke-DoctorCommand {
     Add-Check 'codex_version_floor' ([bool]$binding.version_meets_floor) ((Get-MaskedText ([string]$binding.version_text)) + ' floor=' + [string]$binding.version_floor)
     $catalogPath = Join-Path (Get-ProductRoot) 'config\models.json'
     $snap = $null
+    $vercelActivatedDoc = $false
     if (Test-Path -LiteralPath $binding.config_path -PathType Leaf) {
         $text = Read-TextFile $binding.config_path
         $rawBytes = [System.IO.File]::ReadAllBytes($binding.config_path)
@@ -1617,12 +2205,34 @@ function Invoke-DoctorCommand {
         Add-Check 'config_line_endings_valid' (-not $loneCr) ('lone_cr_present=' + [string]$loneCr)
         $snap = Get-InstalledSnapshot -ConfigText $text -CatalogPath $catalogPath
         Add-Check 'config_managed_block' ([bool]$snap.block_present) ('managed_block_present=' + [string]$snap.block_present)
-        Add-Check 'root_profile_override_absent' (-not (Get-RootProfileValue (Split-ManagedBlock $text).Base)) 'no top-level profile override'
+        Add-Check 'root_profile_override_absent' ($null -eq (Get-RootProfileValue (Split-ManagedBlock $text).Base)) 'no top-level profile override'
         $snapProv = $snap.provider
         $snapProvBase = [string](Get-Prop $snapProv 'base_url' '')
         $snapProvEnv = [string](Get-Prop $snapProv 'env_key' '')
         $snapProvWire = [string](Get-Prop $snapProv 'wire_api' '')
         Add-Check 'direct_provider_contract' (($snapProvBase -eq $script:BaseUrl) -and ($snapProvEnv -eq $script:EnvKey) -and ($snapProvWire -eq $script:WireApi)) ('base_url=' + (Get-MaskedText $snapProvBase) + ' env_key=' + $snapProvEnv + ' wire_api=' + $snapProvWire)
+        $snapProv2 = $snap.secondary_provider
+        $snapProv2Name = [string](Get-Prop $snapProv2 'name' '')
+        $snapProv2Base = [string](Get-Prop $snapProv2 'base_url' '')
+        $snapProv2Env = [string](Get-Prop $snapProv2 'env_key' '')
+        $snapProv2Wire = [string](Get-Prop $snapProv2 'wire_api' '')
+        $vcatPathDoc = Join-Path (Get-ProductRoot) 'config\vercel-models.json'
+        $vprofilePathDoc = Get-VercelProfilePath -CodexHome $binding.codex_home
+        $vprofileTextDoc = ''
+        if (Test-Path -LiteralPath $vprofilePathDoc -PathType Leaf) { $vprofileTextDoc = Read-TextFile $vprofilePathDoc }
+        $vercelActivatedDoc = ($snap.block_present -and ($snapProv2Name -ne '')) -or (Test-Path -LiteralPath $vprofilePathDoc -PathType Leaf) -or ($state -and [string](Get-Prop (Get-Prop $state 'last_applied' $null) 'vercel_profile_sha256' ''))
+        if ($vercelActivatedDoc) {
+            Add-Check 'vercel_provider_contract' (($snapProv2Name -eq $script:VercelProviderName) -and ($snapProv2Base -eq $script:VercelBaseUrl) -and ($snapProv2Env -eq $script:VercelEnvKey) -and ($snapProv2Wire -eq $script:WireApi)) ('provider=' + $script:VercelProviderId + ' base_url=' + (Get-MaskedText $snapProv2Base) + ' env_key=' + $snapProv2Env + ' wire_api=' + $snapProv2Wire)
+            Add-Check 'vercel_monitor_key_not_provider_env' ($snapProv2Env -ne $script:VercelMonitorEnvKey) ('provider_env_key=' + $snapProv2Env + '; monitor_env_key_forbidden=true')
+            $vsnapDoc = Get-VercelProfileSnapshot -Text $vprofileTextDoc -ExpectedCatalogPath $vcatPathDoc
+            $vprofileExact = ([string]$vprofileTextDoc -eq (Get-VercelProfileText -CatalogPath $vcatPathDoc))
+            Add-Check 'vercel_profile_file_valid' ([bool]($vsnapDoc.valid -and $vprofileExact)) ('path=' + (Get-MaskedText $vprofilePathDoc) + '; issues=' + (@($vsnapDoc.issues) -join ',') + '; exact_generated_match=' + [string]$vprofileExact + '; model=' + [string]$vsnapDoc.model + ' provider=' + [string]$vsnapDoc.model_provider + ' effort=' + [string]$vsnapDoc.model_reasoning_effort)
+            Add-Check 'vercel_profile_not_default_provider' ([string]$vsnapDoc.model_provider -eq $script:VercelProviderId) ('profile_provider=' + [string]$vsnapDoc.model_provider)
+        } else {
+            Add-Check 'vercel_profile_not_activated_go_only' $true 'Go-only host with no Vercel provider table/profile; Vercel checks gated (CMITP_KEYSTORE_FILE required only when Vercel profile activated)'
+        }
+        $rootDefaultProvider = [string]$snap.root['model_provider']
+        Add-Check 'default_provider_unchanged_opencode_go' ($rootDefaultProvider -eq $script:ProviderId) ('default_provider=' + $rootDefaultProvider)
         Add-Check 'root_selection_contract' (($snap.root['model'] -eq $script:Model) -and ($snap.root['model_provider'] -eq $script:ProviderId) -and ($snap.root['model_reasoning_effort'] -in @('low', 'high', 'max'))) ('model=' + [string]$snap.root['model'] + ' provider=' + [string]$snap.root['model_provider'] + ' effort=' + [string]$snap.root['model_reasoning_effort'])
         Add-Check 'effective_route_direct_no_loopback' ([bool]$snap.route_ok) ('issues=' + (@($snap.route_issues) -join ','))
         if ($snap.root['model_catalog_json']) {
@@ -1645,6 +2255,14 @@ function Invoke-DoctorCommand {
             $lastLock = Get-Prop $last 'lock_sha256' $null
             if ($lastLock -and $lastLock -ne $subject.sha) { Add-Check 'product_lock_drift_recheck' $false 'product lock changed since install; re-qualification required' }
             else { Add-Check 'product_lock_drift_recheck' $true 'lock digest matches install record or no state' }
+            $lastVcat = Get-Prop $last 'vercel_catalog_sha256' $null
+            $curVcat = Get-Sha256File $vcatPathDoc
+            if ($lastVcat -or $vercelActivatedDoc) {
+                Add-Check 'vercel_catalog_drift_recheck' ([bool]($lastVcat -and $curVcat -and $lastVcat -eq $curVcat)) ('applied=' + [string]$lastVcat + ' current=' + [string]$curVcat)
+                $lastVprof = Get-Prop $last 'vercel_profile_sha256' $null
+                $curVprof = Get-Sha256Text $vprofileTextDoc
+                Add-Check 'vercel_profile_drift_recheck' ([bool]($lastVprof -and $lastVprof -eq $curVprof)) ('applied=' + [string]$lastVprof + ' current=' + [string]$curVprof)
+            }
         } else {
             Add-Warning 'NOT_INSTALLED_BY_CMITP: managed block present without active state or host is still baseline'
         }
@@ -1667,6 +2285,13 @@ function Invoke-DoctorCommand {
         } else { $credDetail = 'source=owner_controlled_file; present=false' }
     } else { $credDetail = 'source=missing; env_present=false; key_file_env_configured=false' }
     Add-Check 'credential_source_presence' $credOk $credDetail
+    if ($vercelActivatedDoc) {
+        $vcred = Get-VercelCredentialInMemory
+        $vcredDetail = 'source=' + [string]$vcred.source + '; present=' + [string]([bool]$vcred.secret) + '; value_recorded=false; error=' + [string]$vcred.error + '; keystore_env_required=CMITP_KEYSTORE_FILE'
+        Add-Check 'vercel_credential_source_presence' ([bool]$vcred.ok) $vcredDetail
+    } else {
+        Add-Check 'vercel_credential_source_presence' $true 'not_activated_go_only_host; value_recorded=false'
+    }
     $receiptOk = $true
     $rp = Join-Path (Get-HostReceiptDir $stateRoot $binding.host) 'install-receipt.json'
     if ($state -and (Get-Prop $state 'installed' $false)) {
@@ -1675,7 +2300,137 @@ function Invoke-DoctorCommand {
         } else { $receiptOk = $false }
         Add-Check 'install_receipt_v2_valid' ([bool]$receiptOk) ('receipt=' + (Get-MaskedText $rp))
     }
-    Add-Check 'no_raw_secret_backup' $true 'backups directory is never populated with raw config or secret files'
+    $backupDir = Join-Path $stateRoot 'backups'
+    $backupFiles = @()
+    if (Test-Path -LiteralPath $backupDir -PathType Container) {
+        try { $backupFiles = @(Get-ChildItem -LiteralPath $backupDir -Recurse -File -Force -ErrorAction SilentlyContinue) } catch { $backupFiles = @() }
+    }
+    $backupNames = @($backupFiles | Select-Object -First 10 | ForEach-Object { $_.Name })
+    Add-Check 'no_raw_secret_backup' ($backupFiles.Count -eq 0) ('backups_file_count=' + $backupFiles.Count + '; names=' + ($backupNames -join ',') + '; policy=never store raw config or secret files')
+    $quotaResult = $null
+    if ($Quota) {
+        $thr = 80
+        $quotaWarnings = @()
+        $goUrl = $(if ($env:CMITP_GO_USAGE_URL) { [string]$env:CMITP_GO_USAGE_URL } else { 'https://opencode.ai/inference/go/v1/usage' })
+        $vcUrl = $(if ($env:CMITP_VERCEL_CREDITS_URL) { [string]$env:CMITP_VERCEL_CREDITS_URL } else { [string]$script:VercelCreditsUrl })
+        $goCred = Get-CredentialInMemory
+        $goQuotaOk = $false
+        $goQuota = $null
+        if (-not $goCred.ok) {
+            Add-Check 'quota_go_query' $false ('credential_error=' + [string]$goCred.error)
+        } else {
+            $gr = Invoke-QuotaJsonGet -Url $goUrl -Key $goCred.secret
+            if (-not $gr.ok -or $null -eq $gr.json -or $null -eq (Get-Prop $gr.json 'usage' $null)) {
+                Add-Check 'quota_go_query' $false ('status=' + [string]$gr.status + ' error=' + [string]$gr.error)
+            } else {
+                $u = Get-Prop $gr.json 'usage' $null
+                $wins = [ordered]@{}
+                $goAllOk = $true
+                foreach ($wn in @('rolling', 'weekly', 'monthly')) {
+                    $w = Get-Prop $u $wn $null
+                    if ($null -eq $w) { $goAllOk = $false; continue }
+                    $pct = [double](Get-Prop $w 'percent' 0)
+                    $st = [string](Get-Prop $w 'status' '')
+                    $wins[$wn] = [ordered]@{ percent = $pct; status = $st; resets_at = [string](Get-Prop $w 'resetsAt' ''); warn_threshold = $thr; warn = ($pct -ge $thr) }
+                    if ($pct -ge $thr) { $quotaWarnings += ('GO_' + $wn.ToUpperInvariant() + '_WINDOW_AT_OR_ABOVE_80_PERCENT') }
+                    if ($st -and $st -ne 'ok') { $quotaWarnings += ('GO_' + $wn.ToUpperInvariant() + '_STATUS_' + $st.ToUpperInvariant()) }
+                }
+                $goQuota = [ordered]@{ source = [string]$goCred.source; windows = $wins; all_three_windows_present = $goAllOk; value_recorded = $false }
+                $goQuotaOk = $goAllOk
+                Add-Check 'quota_go_query' $goAllOk ('windows=' + (@($wins.Keys) -join ',') + '; value_recorded=false')
+            }
+        }
+        $vcCred = Get-VercelMonitorCredentialInMemory
+        $vcQuotaOk = $false
+        $vcQuota = $null
+        if (-not $vcCred.ok) {
+            Add-Check 'quota_vercel_query' $false ('credential_error=' + [string]$vcCred.error)
+        } else {
+            $vr = Invoke-QuotaJsonGet -Url $vcUrl -Key $vcCred.secret
+            $tp = if ($vr.json) { Get-Prop $vr.json 'token_pass' $null } else { $null }
+            if (-not $vr.ok -or $null -eq $tp) {
+                Add-Check 'quota_vercel_query' $false ('status=' + [string]$vr.status + ' error=' + [string]$vr.error)
+            } else {
+                $granted = [double](Get-Prop $tp 'granted' 0)
+                $remaining = [double](Get-Prop $tp 'remaining' 0)
+                $used = [double](Get-Prop $tp 'total_used' 0)
+                $win = Get-Prop $tp 'window' $null
+                $wLimit = if ($win) { [double](Get-Prop $win 'limit' 0) } else { 0 }
+                $wUsed = if ($win) { [double](Get-Prop $win 'used' 0) } else { 0 }
+                $monthlyPct = if ($granted -gt 0) { [math]::Round((($used / $granted) * 100.0), 2) } else { $null }
+                $windowPct = if ($wLimit -gt 0) { [math]::Round((($wUsed / $wLimit) * 100.0), 2) } else { $null }
+                if ($null -ne $monthlyPct -and $monthlyPct -ge $thr) { $quotaWarnings += 'VERCEL_MONTHLY_AT_OR_ABOVE_80_PERCENT' }
+                if ($null -ne $windowPct -and $windowPct -ge $thr) { $quotaWarnings += 'VERCEL_5H_WINDOW_AT_OR_ABOVE_80_PERCENT' }
+                $vcQuota = [ordered]@{
+                    source = [string]$vcCred.source; granted = $granted; remaining = $remaining; total_used = $used;
+                    monthly_percent_used = $monthlyPct; monthly_resets_at = [string](Get-Prop $tp 'resets_at' '');
+                    window_limit = $wLimit; window_used = $wUsed; window_percent_used = $windowPct;
+                    window_resets_at = $(if ($win) { [string](Get-Prop $win 'resets_at' '') } else { '' });
+                    warn_threshold = $thr; monthly_warn = ($null -ne $monthlyPct -and $monthlyPct -ge $thr); window_warn = ($null -ne $windowPct -and $windowPct -ge $thr);
+                    value_recorded = $false
+                }
+                $vcQuotaOk = ($null -ne $monthlyPct) -and ($null -ne $windowPct)
+                Add-Check 'quota_vercel_query' $vcQuotaOk ('monthly_percent=' + [string]$monthlyPct + '; window_percent=' + [string]$windowPct + '; monitor_key_only=true')
+            }
+        }
+        foreach ($qw in $quotaWarnings) { Add-Warning $qw }
+        $quotaResult = [ordered]@{ threshold_percent = $thr; go = $goQuota; vercel = $vcQuota; warnings = @($quotaWarnings); ok = ($goQuotaOk -and $vcQuotaOk) }
+        if (-not $quotaResult.ok) { Add-Fail 'QUOTA_QUERY_FAILED' ('go_ok=' + [string]$goQuotaOk + ' vercel_ok=' + [string]$vcQuotaOk) }
+    }
+    $usageReport = $null
+    if ($Usage) {
+        $toolRoot = Join-Path (Split-Path -Parent (Get-ProductRoot)) 'tools\ccusage'
+        if ($env:CMITP_CCUSAGE_ROOT) { $toolRoot = [string]$env:CMITP_CCUSAGE_ROOT }
+        $ccCli = Join-Path $toolRoot 'package\src\cli.js'
+        $ccManifest = Join-Path $toolRoot 'VERSION.json'
+        $ccPresent = Test-Path -LiteralPath $ccCli -PathType Leaf
+        $ccManifestPresent = Test-Path -LiteralPath $ccManifest -PathType Leaf
+        Add-Check 'ccusage_sidecar_present' $ccPresent ('root=' + (Get-MaskedText $toolRoot))
+        Add-Check 'ccusage_version_manifest_present' $ccManifestPresent ('manifest=' + (Get-MaskedText $ccManifest))
+        $ccManifestVer = $null
+        if ($ccManifestPresent) {
+            try { $ccManifestVer = [string](Get-Prop ((Read-TextFile $ccManifest) | ConvertFrom-Json) 'version' '') } catch { $ccManifestVer = $null }
+            Add-Check 'ccusage_version_manifest_valid' ([bool]$ccManifestVer) ('version=' + [string]$ccManifestVer)
+        }
+        $nodeCmd = Get-Command node -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $nodeCmd) { Add-Check 'ccusage_node_available' $false 'node not found' }
+        else {
+            $ccOk = $false
+            $ccOut = $null
+            $savedDoNotTrack = $env:DO_NOT_TRACK
+            $savedCodexHome = $env:CODEX_HOME
+            try {
+                $env:DO_NOT_TRACK = '1'
+                $env:CODEX_HOME = $binding.codex_home
+                $rawLines = & $nodeCmd.Source $ccCli codex daily --json --offline 2>$null
+                $joined = ($rawLines | Out-String).Trim()
+                if ($joined) { $ccOut = $joined | ConvertFrom-Json }
+                $ccOk = $null -ne $ccOut
+            } catch { $ccOk = $false } finally {
+                if ($null -eq $savedDoNotTrack) { Remove-Item Env:DO_NOT_TRACK -ErrorAction SilentlyContinue } else { $env:DO_NOT_TRACK = $savedDoNotTrack }
+                if ($null -eq $savedCodexHome) { Remove-Item Env:CODEX_HOME -ErrorAction SilentlyContinue } else { $env:CODEX_HOME = $savedCodexHome }
+            }
+            $ccTotals = if ($ccOut) { Get-Prop $ccOut 'totals' $null } else { $null }
+            $cacheSplit = ($null -ne $ccTotals) -and ($null -ne (Get-Prop $ccTotals 'cacheReadTokens' $null)) -and ($null -ne (Get-Prop $ccTotals 'cacheCreationTokens' $null))
+            Add-Check 'ccusage_usage_report_cache_split' ([bool]($ccOk -and $cacheSplit)) ('total_keys=' + $(if ($ccTotals) { (@($ccTotals.PSObject.Properties.Name) -join ',') } else { 'none' }))
+            $attrPath = Join-Path $stateRoot 'attribution\launches.jsonl'
+            $attrTail = @()
+            if (Test-Path -LiteralPath $attrPath -PathType Leaf) {
+                try {
+                    $attrTail = @(Get-Content -LiteralPath $attrPath -Encoding UTF8 | Where-Object { $_.Trim().Length -gt 0 } | Select-Object -Last 20 | ForEach-Object { $_ | ConvertFrom-Json })
+                } catch { $attrTail = @() }
+            }
+            $attrSummary = @($attrTail | Group-Object -Property provider | ForEach-Object { [ordered]@{ provider = $_.Name; launches = $_.Count } })
+            $usageReport = [ordered]@{
+                tool = 'ccusage'; version = $ccManifestVer; flags = @('codex','daily','--json','--offline'); do_not_track = $env:DO_NOT_TRACK;
+                telemetry_policy = 'DO_NOT_TRACK=1 enforced for invocation; --offline uses cached pricing; no network pricing fetch';
+                totals = $(if ($ccTotals) { [ordered]@{ inputTokens = (Get-Prop $ccTotals 'inputTokens' $null); cacheReadTokens = (Get-Prop $ccTotals 'cacheReadTokens' $null); cacheCreationTokens = (Get-Prop $ccTotals 'cacheCreationTokens' $null); outputTokens = (Get-Prop $ccTotals 'outputTokens' $null); reasoningOutputTokens = (Get-Prop $ccTotals 'reasoningOutputTokens' $null); costUSD = (Get-Prop $ccTotals 'costUSD' $null); totalTokens = (Get-Prop $ccTotals 'totalTokens' $null) } } else { $null });
+                daily = $(if ($ccOut) { @(Get-Prop $ccOut 'daily' @()) } else { @() });
+                attribution_ledger_path = (Get-MaskedText $attrPath);
+                attribution_recent = $attrTail; attribution_provider_counts = $attrSummary
+            }
+        }
+    }
     $failed = @($script:DoctorChecks | Where-Object { -not $_.ok })
     foreach ($f in $failed) { Add-Fail ('DOCTOR_' + [string]$f.id.ToUpperInvariant()) ([string]$f.detail) }
     $caps = $assets.capabilities
@@ -1691,8 +2446,11 @@ function Invoke-DoctorCommand {
         ok = ($failed.Count -eq 0);
         installed_state = $(if ($state) { [ordered]@{ installed = [bool](Get-Prop $state 'installed' $false); host = (Get-Prop $state 'host' $null); installed_at = (Get-Prop $state 'installed_at' $null); product_version = (Get-Prop $state 'product_version' $null) } } else { $null });
         route = $(if ($snap) { $snap.provider } else { $null });
+        secondary_provider = $(if ($snap) { $snap.secondary_provider } else { $null });
         route_issues = $(if ($snap) { @($snap.route_issues) } else { @() });
         capability_matrix = $capData;
+        quota = $quotaResult;
+        usage_report = $usageReport;
         writes_performed = $false;
         claim_scope = 'LOCAL_STRUCTURAL_DOCTOR_ONLY; TEST_ENV_ONLY; not Desktop/Hermes native E2E or product RELEASE_READY'
     }
@@ -1725,7 +2483,9 @@ function Invoke-DoctorCommand {
     }
     $ok = ($failed.Count -eq 0) -and $identityOk
     $data['ok'] = $ok
-    $code = $(if ($ok) { 0 } else { 3 })
+    $quotaWarn = ($Quota -and $quotaResult -and (@($quotaResult.warnings).Count -gt 0))
+    $code = $(if (-not $ok) { 3 } elseif ($quotaWarn) { 10 } else { 0 })
+    $data['quota_warning_exit_contract'] = [ordered]@{ ok = 0; warn_threshold = 10; query_or_check_fail = 3; warning_now = [bool]$quotaWarn }
     $envelope = New-Envelope $ok 'doctor' $binding.host $subject.subject_ref $null $data $script:Warnings $script:Errors
     return @{ Code = $code; Envelope = $envelope }
 }
@@ -1751,7 +2511,13 @@ function Invoke-RollbackCommand {
         $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; quiesce = $quiesce; observed_non_target_hosts = $quiesce.observed_non_target_hosts }) $script:Warnings $script:Errors
         return @{ Code = 4; Envelope = $envelope }
     }
-    $state = Read-State $stateRoot $binding.host
+    $stateRead = Get-StateReadResult $stateRoot $binding.host
+    if ($stateRead.Present -and -not $stateRead.Valid) {
+        Add-Fail 'STATE_CORRUPT_FAIL_CLOSED' ('State file is corrupt/unparseable: ' + $stateRead.Error)
+        $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; state_error = $stateRead.Error }) $script:Warnings $script:Errors
+        return @{ Code = 5; Envelope = $envelope }
+    }
+    $state = $stateRead.State
     $lock = Enter-StateLock $stateRoot $binding.host
     if (-not $lock.ok) {
         Add-Fail 'LOCK_HELD' 'State lock is held by another controller'
@@ -1768,6 +2534,11 @@ function Invoke-RollbackCommand {
         # Deterministic orphan transaction recovery before any state precondition check.
         $orphans = @(Get-OrphanJournalEntries $stateRoot $binding.host)
         foreach ($o in $orphans) {
+            if ($o.Invalid) {
+                Add-Fail 'JOURNAL_CORRUPT_FAIL_CLOSED' ('Transaction journal is corrupt/unparseable: ' + $o.Name)
+                $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; corrupt_journal = $o.Name }) $script:Warnings $script:Errors
+                return @{ Code = 5; Envelope = $envelope }
+            }
             $doc = $o.Doc
             $curTextJ = ''
             if (Test-Path -LiteralPath $binding.config_path -PathType Leaf) { $curTextJ = Read-TextFile $binding.config_path }
@@ -1806,7 +2577,16 @@ function Invoke-RollbackCommand {
                     $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false }) $script:Warnings $script:Errors
                     return @{ Code = 5; Envelope = $envelope }
                 }
-                $baselineJ = (Read-TextFile $lkgPath) | ConvertFrom-Json
+                try { $baselineJ = (Read-TextFile $lkgPath) | ConvertFrom-Json } catch {
+                    Add-Fail 'LKG_CORRUPT_FAIL_CLOSED' 'Baseline LKG file is corrupt/unparseable'
+                    $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; corrupt_lkg = $true }) $script:Warnings $script:Errors
+                    return @{ Code = 5; Envelope = $envelope }
+                }
+                if ($null -eq $baselineJ -or (-not (Test-BaselineObject $baselineJ))) {
+                    Add-Fail 'LKG_CORRUPT_FAIL_CLOSED' 'Baseline LKG file is empty/unparseable'
+                    $envelope = New-Envelope $false 'rollback' $binding.host $subject.subject_ref $null ([ordered]@{ writes_performed = $false; corrupt_lkg = $true }) $script:Warnings $script:Errors
+                    return @{ Code = 5; Envelope = $envelope }
+                }
                 $spJ = Split-ManagedBlock $curTextJ
                 if (-not $spJ.Valid) {
                     Add-Fail 'MALFORMED_MANAGED_BLOCK' 'Orphan install config managed markers malformed'
@@ -2047,8 +2827,90 @@ function Get-CredentialInMemory {
     return @{ ok = $false; secret = $null; source = 'none'; error = 'CREDENTIAL_SOURCE_MISSING' }
 }
 
+function Read-KeyStoreValue {
+    param([string]$Path, [string]$Name)
+    if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $null }
+    try {
+        $raw = [System.IO.File]::ReadAllText($Path, [System.Text.Encoding]::UTF8)
+        foreach ($line in ($raw -split "(`r?`n)")) {
+            $t = $line.Trim()
+            if ($t.Length -eq 0 -or $t.StartsWith('#')) { continue }
+            $eq = $t.IndexOf('=')
+            if ($eq -le 0) { continue }
+            $k = $t.Substring(0, $eq).Trim()
+            if ($k -eq $Name) { return $t.Substring($eq + 1).Trim().Trim('"').Trim("'") }
+        }
+    } catch { }
+    return $null
+}
+
+function Get-VercelCredentialInMemory {
+    $storePath = $env:CMITP_KEYSTORE_FILE
+    $inferenceKey = $null
+    $monitorKey = $null
+    $source = 'none'
+    if ($storePath -and (Test-Path -LiteralPath $storePath -PathType Leaf)) {
+        $inferenceKey = Read-KeyStoreValue -Path $storePath -Name $script:VercelEnvKey
+        $monitorKey = Read-KeyStoreValue -Path $storePath -Name $script:VercelMonitorEnvKey
+        $source = 'owner_key_store'
+    }
+    if (-not $inferenceKey -and $env:AI_GATEWAY_API_KEY) { $inferenceKey = $env:AI_GATEWAY_API_KEY.Trim(); $source = 'process_env' }
+    if (-not $monitorKey -and $env:VERCEL_GATEWAY_MONITOR_KEY) { $monitorKey = $env:VERCEL_GATEWAY_MONITOR_KEY.Trim() }
+    if (-not $inferenceKey -or $inferenceKey.Length -lt 16) {
+        return @{ ok = $false; secret = $null; source = $source; error = 'VERCEL_CREDENTIAL_SOURCE_MISSING' }
+    }
+    if ($monitorKey -and $inferenceKey -eq $monitorKey) {
+        return @{ ok = $false; secret = $null; source = $source; error = 'MONITOR_KEY_FORBIDDEN_FOR_INFERENCE' }
+    }
+    return @{ ok = $true; secret = $inferenceKey; source = $source; error = $null }
+}
+
+function Get-VercelMonitorCredentialInMemory {
+    $storePath = $env:CMITP_KEYSTORE_FILE
+    $monitorKey = $null
+    $inferenceKey = $null
+    $source = 'none'
+    if ($storePath -and (Test-Path -LiteralPath $storePath -PathType Leaf)) {
+        $monitorKey = Read-KeyStoreValue -Path $storePath -Name $script:VercelMonitorEnvKey
+        $inferenceKey = Read-KeyStoreValue -Path $storePath -Name $script:VercelEnvKey
+        $source = 'owner_key_store'
+    }
+    if (-not $monitorKey -and $env:VERCEL_GATEWAY_MONITOR_KEY) { $monitorKey = $env:VERCEL_GATEWAY_MONITOR_KEY.Trim(); $source = 'process_env' }
+    if (-not $inferenceKey -and $env:AI_GATEWAY_API_KEY) { $inferenceKey = $env:AI_GATEWAY_API_KEY.Trim() }
+    if (-not $monitorKey -or $monitorKey.Length -lt 16) {
+        return @{ ok = $false; secret = $null; source = $source; error = 'VERCEL_MONITOR_CREDENTIAL_MISSING' }
+    }
+    if ($inferenceKey -and $monitorKey -eq $inferenceKey) {
+        return @{ ok = $false; secret = $null; source = $source; error = 'MONITOR_KEY_EQUALS_INFERENCE_KEY' }
+    }
+    return @{ ok = $true; secret = $monitorKey; source = $source; error = $null }
+}
+
+function Invoke-QuotaJsonGet {
+    param([string]$Url, [string]$Key)
+    $out = @{ ok = $false; status = $null; json = $null; error = $null }
+    try {
+        $headers = @{ Authorization = ('Bearer ' + $Key); Accept = 'application/json'; 'User-Agent' = 'CMITP-doctor/0.1' }
+        $resp = Invoke-WebRequest -Uri $Url -Method Get -Headers $headers -UseBasicParsing -TimeoutSec 30
+        $out.status = [int]$resp.StatusCode
+        if ($resp.StatusCode -eq 200) {
+            $obj = $resp.Content | ConvertFrom-Json
+            $out.json = $obj
+            $out.ok = $true
+        } else { $out.error = ('HTTP_' + [string]$resp.StatusCode) }
+    } catch {
+        $sc = $null
+        try {
+            if ($_.Exception.Response) { $sc = [int]$_.Exception.Response.StatusCode }
+        } catch { }
+        $out.status = $sc
+        $out.error = $(if ($sc) { 'HTTP_' + [string]$sc } else { 'NETWORK_ERROR' })
+    }
+    return $out
+}
+
 function Invoke-LaunchCommand {
-    param([string]$HostArg, [string[]]$ChildArgs, [bool]$Json)
+    param([string]$HostArg, [string[]]$ChildArgs, [bool]$Json, [string]$ProviderArg = $null)
     $script:Errors = @(); $script:Warnings = @()
     $subject = Get-ProductSubject
     $binding = Resolve-HostBinding -HostArg $HostArg
@@ -2062,13 +2924,42 @@ function Invoke-LaunchCommand {
         $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{}) $script:Warnings $script:Errors
         return @{ Code = 2; Envelope = $envelope }
     }
+    $selectedProvider = $ProviderArg
+    if (-not $selectedProvider) { $selectedProvider = $script:ProviderId }
+    if ($selectedProvider -notin @($script:ProviderId, $script:VercelProviderId)) {
+        Add-Fail 'USAGE_INVALID_PROVIDER' 'provider must be opencode-go|vercel-token-pass'
+        $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{}) $script:Warnings $script:Errors
+        return @{ Code = 2; Envelope = $envelope }
+    }
+    $profileArgs = @()
+    for ($pi = 0; $pi -lt $ChildArgs.Count; $pi++) {
+        $ca = [string]$ChildArgs[$pi]
+        if ($ca -eq '--profile' -and ($pi + 1) -lt $ChildArgs.Count) { $profileArgs += [string]$ChildArgs[$pi + 1] }
+        elseif ($ca -like '--profile=*') { $profileArgs += $ca.Substring(10) }
+    }
+    if ($selectedProvider -eq $script:VercelProviderId -and ($profileArgs -notcontains $script:VercelProfileName)) {
+        Add-Fail 'PROVIDER_PROFILE_MISMATCH' 'launch --provider vercel-token-pass requires child --profile vercel-token-pass'
+        $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false; provider = $selectedProvider; provider_profile_mismatch = $true }) $script:Warnings $script:Errors
+        return @{ Code = 3; Envelope = $envelope }
+    }
+    if ($selectedProvider -ne $script:VercelProviderId -and ($profileArgs -contains $script:VercelProfileName)) {
+        Add-Fail 'PROVIDER_PROFILE_MISMATCH' 'child --profile vercel-token-pass requires launch --provider vercel-token-pass'
+        $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false; provider = $selectedProvider; provider_profile_mismatch = $true }) $script:Warnings $script:Errors
+        return @{ Code = 3; Envelope = $envelope }
+    }
     $stateRoot = Get-StateRoot
     if (-not $binding.available) {
         Add-Fail $binding.availability_code ('Host binding unavailable: ' + $binding.availability_code)
         $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false }) $script:Warnings $script:Errors
         return @{ Code = 3; Envelope = $envelope }
     }
-    $state = Read-State $stateRoot $binding.host
+    $stateRead = Get-StateReadResult $stateRoot $binding.host
+    if ($stateRead.Present -and -not $stateRead.Valid) {
+        Add-Fail 'STATE_CORRUPT_FAIL_CLOSED' ('State file is corrupt/unparseable: ' + $stateRead.Error)
+        $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false; state_error = $stateRead.Error }) $script:Warnings $script:Errors
+        return @{ Code = 3; Envelope = $envelope }
+    }
+    $state = $stateRead.State
     if (-not ($state -and (Get-Prop $state 'installed' $false) -and ((Get-Prop $state 'host' '') -eq $binding.host))) {
         Add-Fail 'HOST_NOT_INSTALLED' 'CMITP direct config is not installed/active for this host; run install first'
         $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false }) $script:Warnings $script:Errors
@@ -2103,16 +2994,28 @@ function Invoke-LaunchCommand {
     if ([string](Get-Prop $lastApplied 'lock_sha256' '') -ne [string]$subject.sha) { $routeIssues += 'PRODUCT_LOCK_DRIFT_REQUALIFY_REQUIRED' }
     $rootCatalog = [string]$snap.root['model_catalog_json']
     if (-not $rootCatalog -or -not (Test-Path -LiteralPath $rootCatalog -PathType Leaf) -or ((Get-Sha256File $rootCatalog) -ne $productCatSha)) { $routeIssues += 'ROOT_CATALOG_DIGEST_MISMATCH' }
+    if ($selectedProvider -eq $script:VercelProviderId) {
+        $vcatPath = Join-Path (Get-ProductRoot) 'config\vercel-models.json'
+        $vprofilePath = Get-VercelProfilePath -CodexHome $binding.codex_home
+        $vprofileText = ''
+        if (Test-Path -LiteralPath $vprofilePath -PathType Leaf) { $vprofileText = Read-TextFile $vprofilePath }
+        $vsnap = Get-VercelProfileSnapshot -Text $vprofileText -ExpectedCatalogPath $vcatPath
+        foreach ($vi in @($vsnap.issues)) { $routeIssues += ('VERCEL_' + $vi) }
+        if ($vprofileText -ne (Get-VercelProfileText -CatalogPath $vcatPath)) { $routeIssues += 'VERCEL_PROFILE_FILE_INVALID' }
+        if (-not (Test-Path -LiteralPath $vcatPath -PathType Leaf)) { $routeIssues += 'VERCEL_CATALOG_MISSING' }
+        elseif ([string](Get-Prop $lastApplied 'vercel_catalog_sha256' '') -ne [string](Get-Sha256File $vcatPath)) { $routeIssues += 'VERCEL_CATALOG_DRIFT_REQUALIFY_REQUIRED' }
+        if ([string](Get-Prop $lastApplied 'vercel_profile_sha256' '') -ne [string](Get-Sha256Text $vprofileText)) { $routeIssues += 'VERCEL_PROFILE_DRIFT_REQUALIFY_REQUIRED' }
+    }
     $routeIssues = @($routeIssues | Select-Object -Unique)
     if ($routeIssues.Count -gt 0) {
         Add-Fail 'EFFECTIVE_ROUTE_NOT_DIRECT' ('Effective route check failed before launch: ' + ($routeIssues -join ','))
         $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false; route_issues = $routeIssues }) $script:Warnings $script:Errors
         return @{ Code = 3; Envelope = $envelope }
     }
-    $cred = Get-CredentialInMemory
+    if ($selectedProvider -eq $script:VercelProviderId) { $cred = Get-VercelCredentialInMemory } else { $cred = Get-CredentialInMemory }
     if (-not $cred.ok) {
-        Add-Fail $cred.error 'Owner-controlled credential source missing or unreadable; fail-closed without retry'
-        $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false; credential_source = $cred.source }) $script:Warnings $script:Errors
+        Add-Fail $cred.error ('Owner-controlled credential source missing or unreadable for provider ' + $selectedProvider + '; fail-closed without retry')
+        $envelope = New-Envelope $false 'launch' $binding.host $subject.subject_ref $null ([ordered]@{ child_started = $false; writes_performed = $false; credential_source = $cred.source; provider = $selectedProvider }) $script:Warnings $script:Errors
         return @{ Code = 3; Envelope = $envelope }
     }
     $childProgram = $ChildArgs[0]
@@ -2129,7 +3032,7 @@ function Invoke-LaunchCommand {
         $resolvedChild = $cmd.Source
     }
     $extra = @{}
-    $extra['OPENCODE_API_KEY'] = $cred.secret
+    if ($selectedProvider -eq $script:VercelProviderId) { $extra['AI_GATEWAY_API_KEY'] = $cred.secret } else { $extra['OPENCODE_API_KEY'] = $cred.secret }
     $extra['CODEX_HOME'] = $binding.codex_home
     foreach ($hk in @('HERMES_HOME', 'HERMES_PROFILE', 'HERMES_RUNTIME_DIR', 'HERMES_INSTALL_CHANNEL', 'HERMES_DESKTOP_HERMES_ROOT', 'HERMES_GIT_BASH_PATH', 'RUST_LOG')) {
         if ($env:HERMES_HOME -or $hk -notlike 'HERMES_*') {
@@ -2139,9 +3042,11 @@ function Invoke-LaunchCommand {
     }
     $childEnv = Get-MinimalEnv -Extra $extra
     # Ensure no ambient credential leaks into child env beyond the one injected key.
-    foreach ($bad in @('OPENAI_API_KEY', 'OPENCODE_GO_API_KEY', 'ANTHROPIC_API_KEY', 'GITHUB_TOKEN', 'GH_TOKEN')) {
+    foreach ($bad in @('OPENAI_API_KEY', 'OPENCODE_GO_API_KEY', 'ANTHROPIC_API_KEY', 'GITHUB_TOKEN', 'GH_TOKEN', 'VERCEL_GATEWAY_MONITOR_KEY', 'CMITP_KEYSTORE_FILE')) {
         if ($childEnv.ContainsKey($bad)) { $childEnv.Remove($bad) }
     }
+    if ($selectedProvider -eq $script:VercelProviderId) { if ($childEnv.ContainsKey('OPENCODE_API_KEY')) { $childEnv.Remove('OPENCODE_API_KEY') } }
+    else { if ($childEnv.ContainsKey('AI_GATEWAY_API_KEY')) { $childEnv.Remove('AI_GATEWAY_API_KEY') } }
     foreach ($d in @('state', 'receipts')) {
         if (-not (Test-Path -LiteralPath (Join-Path $stateRoot $d))) { [void](New-Item -ItemType Directory -Force -Path (Join-Path $stateRoot $d)) }
     }
@@ -2158,8 +3063,13 @@ function Invoke-LaunchCommand {
         $captureOut = Join-Path $capDir ('launch-' + $script:RunId + '.stdout.txt')
         $captureErr = Join-Path $capDir ('launch-' + $script:RunId + '.stderr.txt')
     }
-    # Run child with clean minimal environment (never expose key in argv); 600s lease-bounded command timeout.
-    $res = Invoke-ChildCapture -Program $resolvedChild -ProgramArgs $childRest -EnvMap $childEnv -TimeoutMs 600000
+    $launchTimeoutMs = 600000
+    if ($env:CMITP_LAUNCH_TIMEOUT_MS) {
+        $parsedTimeout = 0
+        if ([int]::TryParse([string]$env:CMITP_LAUNCH_TIMEOUT_MS, [ref]$parsedTimeout) -and $parsedTimeout -ge 100 -and $parsedTimeout -le 600000) { $launchTimeoutMs = $parsedTimeout }
+    }
+    # Run child with clean minimal environment (never expose key in argv); lease-bounded command timeout.
+    $res = Invoke-ChildCapture -Program $resolvedChild -ProgramArgs $childRest -EnvMap $childEnv -TimeoutMs $launchTimeoutMs
     $elapsedMs = [int](([DateTime]::UtcNow - $t0).TotalMilliseconds)
     $outStored = [string]$res.StdOut
     $errStored = [string]$res.StdErr
@@ -2188,7 +3098,19 @@ function Invoke-LaunchCommand {
     $stateHostDir = Get-HostStateDir $stateRoot $binding.host
     if (-not (Test-Path -LiteralPath $stateHostDir)) { [void](New-Item -ItemType Directory -Force -Path $stateHostDir) }
     $rawLaunchName = 'launch-raw-' + $script:RunId + '.json'
-    Write-JsonAtomic -Path (Join-Path $stateHostDir $rawLaunchName) -Object ([ordered]@{ schema_version = 1; kind = 'CMITPLaunchRawObservation'; run_id = $script:RunId; child_exit_code = $childExit; elapsed_ms = $elapsedMs; timed_out = [bool]$res.TimedOut; secret_echo_redacted = $secretEcho; credential_source = $cred.source; stdout_sha256 = (Get-Sha256Text $outStored); stderr_sha256 = (Get-Sha256Text $errStored); stdout_bytes = $outStored.Length; stderr_bytes = $errStored.Length })
+    Write-JsonAtomic -Path (Join-Path $stateHostDir $rawLaunchName) -Object ([ordered]@{ schema_version = 1; kind = 'CMITPLaunchRawObservation'; run_id = $script:RunId; child_exit_code = $childExit; elapsed_ms = $elapsedMs; timed_out = [bool]$res.TimedOut; tree_kill_verified = [bool]$res.TreeKillVerified; descendant_pids = @($res.DescendantPids); descendant_survivors = @($res.DescendantSurvivors); secret_echo_redacted = $secretEcho; credential_source = $cred.source; stdout_sha256 = (Get-Sha256Text $outStored); stderr_sha256 = (Get-Sha256Text $errStored); stdout_bytes = $outStored.Length; stderr_bytes = $errStored.Length })
+    try {
+        $attrDir = Join-Path $stateRoot 'attribution'
+        if (-not (Test-Path -LiteralPath $attrDir -PathType Container)) { [void](New-Item -ItemType Directory -Force -Path $attrDir) }
+        $attrRec = [ordered]@{
+            schema_version = 1; kind = 'CMITPLaunchAttribution'; captured_at = (Get-UtcNow); run_id = $script:RunId;
+            host = $binding.host; provider = $selectedProvider; credential_source = $cred.source;
+            credential_env_key = $(if ($selectedProvider -eq $script:VercelProviderId) { $script:VercelEnvKey } else { $script:EnvKey });
+            child_exit_code = $childExit;
+        tree_kill_verified = [bool]$res.TreeKillVerified; elapsed_ms = $elapsedMs; timed_out = [bool]$res.TimedOut; codex_home = $binding.codex_home
+        }
+        Add-Content -LiteralPath (Join-Path $attrDir 'launches.jsonl') -Value ($attrRec | ConvertTo-Json -Compress) -Encoding UTF8
+    } catch { Add-Warning 'ATTRIBUTION_LEDGER_APPEND_FAILED: launch attribution could not be recorded' }
     $rawEvidence = ('state/' + $binding.host + '/' + $rawLaunchName)
     if ($Json -and $captureOut) { $rawEvidence = ('receipts/' + $binding.host + '/' + (Split-Path -Leaf $captureOut)) }
     $receipt = New-Receipt -Kind 'CMITPLaunchReceipt' -SubjectRef $subject.subject_ref -CandidateSha $subject.sha -Phase 'S4' -Actor 'controller' -Producer 'cmitp.ps1 launch' -EnvironmentRef $envRef -ToolVersion $toolVer -OracleId 'ORACLE-R4-AUTH-EXCLUSIVITY' -TestId 'credential-launcher' -Operation ('launch ' + [System.IO.Path]::GetFileName($resolvedChild)) -InputDigest (Get-Sha256Text ($resolvedChild + '|' + ($childRest -join ' '))) -OutputDigest (Get-Sha256Text ($outStored + '|' + $errStored)) -ExitCode $childExit -Result $(if ($ok) { 'PASS' } else { 'FAIL' }) -RawEvidence $rawEvidence -ErrorClass $errorClass
@@ -2199,12 +3121,15 @@ function Invoke-LaunchCommand {
         return @{ Code = $childExit; Envelope = $null }
     }
     $data = [ordered]@{
-        child_program = (Get-MaskedText [System.IO.Path]::GetFileName($resolvedChild));
+        child_program = (Get-MaskedText ([System.IO.Path]::GetFileName($resolvedChild)));
         child_exit_code = $childExit;
         elapsed_ms = $elapsedMs;
         started_at = $startedAt;
         child_started = $true;
+        tree_kill_verified = [bool]$res.TreeKillVerified;
         credential_source = $cred.source;
+        provider = $selectedProvider;
+        credential_env_key = $(if ($selectedProvider -eq $script:VercelProviderId) { $script:VercelEnvKey } else { $script:EnvKey });
         credential_injected_to_child_env_only = $true;
         credential_persisted = $false;
         env_keys_passed_count = $childEnv.Count;
@@ -2213,6 +3138,7 @@ function Invoke-LaunchCommand {
         stdout_sha256 = (Get-Sha256Text $outStored);
         stderr_sha256 = (Get-Sha256Text $errStored);
         timed_out = [bool]$res.TimedOut;
+        timeout_ms = $launchTimeoutMs;
         secret_echo_redacted = $secretEcho;
         receipt = $receipt
     }
@@ -2228,7 +3154,7 @@ function Invoke-LaunchCommand {
 
 function Parse-CliArguments {
     param([string[]]$Argv, [string]$Cmd)
-    $p = @{ Host = $null; Json = $false; Lease = $null; DryRun = $false; ToLkg = $false; Scope = $null; Child = @(); Errors = @(); Help = $false; Used = @() }
+    $p = @{ Host = $null; Json = $false; Lease = $null; DryRun = $false; ToLkg = $false; Scope = $null; Provider = $null; Quota = $false; Usage = $false; Child = @(); Errors = @(); Help = $false; Used = @() }
     $i = 0
     while ($i -lt $Argv.Count) {
         $a = $Argv[$i]
@@ -2240,10 +3166,12 @@ function Parse-CliArguments {
         if ($a -eq '--json') { $p.Json = $true; $p.Used += '--json'; $i++; continue }
         if ($a -eq '--dry-run') { $p.DryRun = $true; $p.Used += '--dry-run'; $i++; continue }
         if ($a -eq '--to-lkg') { $p.ToLkg = $true; $p.Used += '--to-lkg'; $i++; continue }
+        if ($a -eq '--quota') { $p.Quota = $true; $p.Used += '--quota'; $i++; continue }
+        if ($a -eq '--usage') { $p.Usage = $true; $p.Used += '--usage'; $i++; continue }
         if ($a -eq '--help' -or $a -eq '-h') { $p.Help = $true; $i++; continue }
         $val = $null; $name = $a
         if ($a -match '^(--[a-z-]+)=(.*)$') { $name = $Matches[1]; $val = $Matches[2] }
-        if ($name -in @('--host', '--scope', '--lease')) {
+        if ($name -in @('--host', '--scope', '--lease', '--provider')) {
             if ($null -eq $val) {
                 if ($i + 1 -ge $Argv.Count) { $p.Errors += ('MISSING_VALUE:' + $name); $i++; continue }
                 $val = $Argv[$i + 1]; $i += 2
@@ -2252,6 +3180,7 @@ function Parse-CliArguments {
             if ($name -eq '--host') { $p.Host = $val }
             elseif ($name -eq '--scope') { $p.Scope = $val }
             elseif ($name -eq '--lease') { $p.Lease = $val }
+            elseif ($name -eq '--provider') { $p.Provider = $val }
             continue
         }
         $p.Errors += ('UNKNOWN_ARGUMENT:' + $a)
@@ -2267,9 +3196,9 @@ function Show-Usage {
         '  cmitp.ps1 inspect --host <auto|desktop|hermes> [--json]',
         '  cmitp.ps1 plan --host <auto|desktop|hermes> [--scope <path>] [--json]',
         '  cmitp.ps1 install --host <auto|desktop|hermes> [--lease <path>] [--dry-run] [--json]',
-        '  cmitp.ps1 doctor --host <auto|desktop|hermes> [--json]',
+        '  cmitp.ps1 doctor --host <auto|desktop|hermes> [--json] [--quota] [--usage]',
         '  cmitp.ps1 rollback --host <auto|desktop|hermes> [--to-lkg] [--json]',
-        '  cmitp.ps1 launch --host <auto|desktop|hermes> [--json] -- <child-program> [args...]',
+        '  cmitp.ps1 launch --host <auto|desktop|hermes> [--provider opencode-go|vercel-token-pass] [--json] -- <child-program> [args...]',
         'Exit codes: 0 ok; 2 usage; 3 fail-closed gate/unsupported; 4 conflict/not applied; 5 recovery required.'
     )
     return ($u -join "`n")
@@ -2291,9 +3220,9 @@ $allowedOptions = @{
     'inspect' = @('--host', '--json')
     'plan' = @('--host', '--json', '--scope')
     'install' = @('--host', '--json', '--lease', '--dry-run')
-    'doctor' = @('--host', '--json')
+    'doctor' = @('--host', '--json', '--quota', '--usage')
     'rollback' = @('--host', '--json', '--to-lkg')
-    'launch' = @('--host', '--json', '--')
+    'launch' = @('--host', '--json', '--', '--provider')
 }
 foreach ($usedOpt in @($parsed.Used)) {
     if ($allowedOptions[$Command] -notcontains $usedOpt) {
@@ -2341,9 +3270,9 @@ try {
         'inspect' { $r = Invoke-InspectCommand -HostArg ([string]$parsed.Host) -Json ([bool]$parsed.Json) }
         'plan' { $r = Invoke-PlanCommand -HostArg ([string]$parsed.Host) -Scope $parsed.Scope -Json ([bool]$parsed.Json) }
         'install' { $r = Invoke-InstallCommand -HostArg ([string]$parsed.Host) -LeasePath $parsed.Lease -DryRun ([bool]$parsed.DryRun) -Json ([bool]$parsed.Json) }
-        'doctor' { $r = Invoke-DoctorCommand -HostArg ([string]$parsed.Host) -Json ([bool]$parsed.Json) }
+        'doctor' { $r = Invoke-DoctorCommand -HostArg ([string]$parsed.Host) -Json ([bool]$parsed.Json) -Quota ([bool]$parsed.Quota) -Usage ([bool]$parsed.Usage) }
         'rollback' { $r = Invoke-RollbackCommand -HostArg ([string]$parsed.Host) -ToLkg ([bool]$parsed.ToLkg) -Json ([bool]$parsed.Json) }
-        'launch' { $r = Invoke-LaunchCommand -HostArg ([string]$parsed.Host) -ChildArgs ([string[]]$parsed.Child) -Json ([bool]$parsed.Json) }
+        'launch' { $r = Invoke-LaunchCommand -HostArg ([string]$parsed.Host) -ChildArgs ([string[]]$parsed.Child) -Json ([bool]$parsed.Json) -ProviderArg $parsed.Provider }
     }
 } catch {
     $msg = Get-MaskedText ([string]$_.Exception.Message)

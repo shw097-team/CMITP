@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPVT09ACRelabel91",
+  "captured_at": "2026-12-29T05:17:00Z",
+  "total_ac": 91,
+  "changed_count": 10,
+  "changed": [
+    {
+      "id": "AC-012",
+      "old_status": "PARTIAL_HOLD",
+      "new_status": "PASS_ISO",
+      "evidence": "capability-probes.json;capability-matrix.json;vercel-token-pass/qualification-report.json",
+      "note": "2026-12-29 VT-04 Q5: low/high/max reasoning tokens 21/22/58 and latency distinguishable on vercel-token-pass; declaration low/high/max retained; Go prior evidence retained."
+    },
+    {
+      "id": "AC-015",
+      "old_status": "NOT_RUN_HOLD",
+      "new_status": "PASS_ISO",
+      "evidence": "capability-probes.json;capability-matrix.json;vercel-token-pass/qualification-report.json",
+      "note": "2026-12-29 label corrected: Go route --enable code_mode exec PASS (C-02; capability_matrix VERIFIED_REAL_HOST_NATIVE_PROBE); Vercel profile Q4 FAIL (no exec custom tool exposed; tool_mode declaration null). Product can still use Go route for Code Mode."
+    },
+    {
+      "id": "AC-016",
+      "old_status": "NOT_RUN_HOLD",
+      "new_status": "PASS_ISO",
+      "evidence": "capability-probes.json;capability-matrix.json;vercel-token-pass/qualification-report.json",
+      "note": "2026-12-29 VT-04 Q2 PASS: 5 parallel exec_command tool calls in one turn, outputs complete and exact; Vercel catalog supports_parallel_tool_calls=true; Go prior C-01 max concurrent=2 retained."
+    },
+    {
+      "id": "AC-019",
+      "old_status": "NOT_RUN_HOLD",
+      "new_status": "PASS_ISO",
+      "evidence": "capability-probes.json;capability-matrix.json",
+      "note": "2026-12-29 label corrected (prior note belonged to subagents): C-04 resume same thread ORBIT-731 retains context; capability_matrix context_compaction_resume VERIFIED_REAL_HOST_NATIVE_PROBE. Vercel resume not separately tested; residual recorded."
+    },
+    {
+      "id": "AC-020",
+      "old_status": "NOT_RUN_HOLD",
+      "new_status": "PASS_ISO",
+      "evidence": "capability-probes.json;vercel-token-pass/qualification-report.json",
+      "note": "2026-12-29 label corrected: C-04 compaction (threshold=4000 compacted items + continued) PASS; VT-04 Q6 auto-compaction triggered near 900k declared limit (observed 904,664 max input) and session continued to DONE-Q6-55."
+    },
+    {
+      "id": "AC-021",
+      "old_status": "NOT_RUN_HOLD",
+      "new_status": "PASS_ISO",
+      "evidence": "capability-probes.json;vercel-token-pass/qualification-report.json",
+      "note": "2026-12-29 label corrected (prior note image-input belonged elsewhere): C-03 native subagents spawn_agent+wait 17*23=391 PASS; VT-04 Q7 4 parallel spawn_agent + wait_agent read-only subagents, 4 tokens returned, 0 429."
+    },
+    {
+      "id": "AC-024",
+      "old_status": "NOT_RUN_HOLD",
+      "new_status": "PARTIAL_HOLD",
+      "evidence": "host-binding-readonly.json;vercel-token-pass/key-inventory.json",
+      "note": "2026-12-29 Hermes real-host config remains prior installed profile; new Vercel profile/provider write requires watchdog self-restart path and was not executed in this session (residual); isolated Hermes binding checks unchanged."
+    },
+    {
+      "id": "AC-030",
+      "old_status": "PARTIAL_HOLD",
+      "new_status": "PARTIAL_HOLD",
+      "evidence": "capability-matrix.json;release-gate.json;cli-qualification-final.json;vt06-quota-readback.json;vt07-ccusage-evidence.json",
+      "note": "2026-12-29 doctor extended: state schema fail-closed, real backups scan, multiline TOML guard, reserved dotted keys, Vercel provider/profile exact check, --quota dual-pool 80% warn/exit10, --usage ccusage cache split; full sandbox/loopback/permission matrix still partial."
+    },
+    {
+      "id": "AC-044",
+      "old_status": "NOT_RUN_HOLD",
+      "new_status": "PARTIAL_HOLD",
+      "evidence": "capability-probes.json;vercel-token-pass/qualification-report.json;vt07-ccusage-evidence.json",
+      "note": "2026-12-29 VT-04 Q8 256k/512k needle recall PASS (286,251 -> 537,421 input tokens exact) and Q6 compaction near 900k continued; declared context 1,048,576 per plan §4.4 proviso; 1M saturation/truncation oracle not run -> HOLD residual."
+    },
+    {
+      "id": "R4-AC-30",
+      "old_status": "PARTIAL_HOLD",
+      "new_status": "PARTIAL_HOLD",
+      "evidence": "orca-lanes/vt-audit/AUDIT-REPORT.md;vercel-token-pass/cli-qualification-final.json",
+      "note": "2026-12-29 independent Orca read-only audit on preliminary bytes found VT-A-01/VT-B-01 HIGH plus medium residuals; Hermes repaired HIGH + key MEDIUMs (multiline TOML, orphan grandchild kill, state schema, journal kind, profile conflict, provider/profile mismatch, publish dirty gate, plan surface) and added red->green tests (82/82); fresh-context re-review of final committed bytes still required for full PASS -> HOLD."
+    }
+  ],
+  "all_91": [
+    {
+      "id": "AC-001",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-002",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-003",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-004",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-005",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-006",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-007",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-008",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-009",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-010",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-011",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-012",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-013",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-014",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-015",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-016",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-017",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-018",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-019",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-020",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-021",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-022",
+      "status": "NOT_RUN_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-023",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-024",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-025",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-026",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-027",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-028",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-029",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-030",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-031",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-032",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-033",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-034",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-035",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-036",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-037",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-038",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-039",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-040",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-041",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-042",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-043",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-044",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-045",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "AC-046",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-047",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-048",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "AC-049",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-01",
+      "status": "NOT_RUN_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-02",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-03",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-04",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-05",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "D-AC-06",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-07",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-08",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-09",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "D-AC-10",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "D-AC-11",
+      "status": "NOT_RUN_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "D-AC-12",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-01",
+      "status": "PASS_AUDIT",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-02",
+      "status": "PASS_AUDIT",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-03",
+      "status": "PASS_AUDIT",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-04",
+      "status": "PASS_AUDIT",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-05",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-06",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-07",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-08",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-09",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-10",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-11",
+      "status": "NOT_RUN_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-12",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-13",
+      "status": "NOT_RUN_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-14",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-15",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-16",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-17",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-18",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-19",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-20",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-21",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-22",
+      "status": "PASS_ISO",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-23",
+      "status": "NOT_RUN_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-24",
+      "status": "PASS_AUDIT",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-25",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-26",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-27",
+      "status": "PASS_AUDIT",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-28",
+      "status": "PASS_AUDIT",
+      "release_pass": "yes"
+    },
+    {
+      "id": "R4-AC-29",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    },
+    {
+      "id": "R4-AC-30",
+      "status": "PARTIAL_HOLD",
+      "release_pass": "no"
+    }
+  ],
+  "summary_statuses": {
+    "NOT_RUN_HOLD": 6,
+    "PARTIAL_HOLD": 35,
+    "PASS_AUDIT": 7,
+    "PASS_ISO": 43
+  },
+  "note": "Statuses relabeled only where a real receipt exists; all remaining HOLD/partial items stay HOLD. Product remains NOT_RELEASED/CANDIDATE_HOLD; no AMBP/REQ/AC/WO added."
+}

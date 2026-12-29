@@ -1,0 +1,16 @@
+{
+  "allowed_sources": [
+    {
+      "root_id": "mission-kb",
+      "family": "knowledge"
+    }
+  ],
+  "authorized_sources": [
+    {
+      "root_id": "mission-kb",
+      "family": "knowledge"
+    }
+  ],
+  "scope_id": "cmitp-vercel-token-pass-2026-12-29",
+  "status": "RESOLVED"
+}

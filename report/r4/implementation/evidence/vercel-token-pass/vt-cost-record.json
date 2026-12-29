@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPVTCostRecord",
+  "captured_at": "2026-12-29T05:42:16Z",
+  "subscriptions": "Owner-paid plan active 2026-12-28..2027-01-28 (no purchase/top-up by this ticket)",
+  "vercel_token_pass": {
+    "granted_usd": 5.0,
+    "remaining_usd": 4.936290062,
+    "used_usd_total": 0.063709938,
+    "resets_at": "2027-01-28T08:00:00.000Z",
+    "window_limit_usd": 1.0,
+    "window_used_usd": 0.063709938,
+    "note": "Actual Token Pass credit consumption after all qualification traffic and probes (Q2/Q3/Q4 failures, Q5/Q6/Q7/Q8 PASS attempts) including aborted arms; exact vendor ledger."
+  },
+  "ccusage_q6_estimate_usd": 0.27455364,
+  "ccusage_q6_tokens": {
+    "inputTokens": 1796647,
+    "cacheReadTokens": 23865600,
+    "outputTokens": 3497,
+    "reasoningOutputTokens": 814,
+    "totalTokens": 25665744
+  },
+  "go_usage_snapshot": {
+    "rolling_percent": 15,
+    "rolling_resets_at": "2026-12-29T08:49:47.000Z",
+    "weekly_percent": 6,
+    "weekly_resets_at": "2027-01-04T00:00:00.000Z",
+    "monthly_percent": 53,
+    "monthly_resets_at": "2027-01-23T12:01:04.000Z"
+  },
+  "billing_note": "Go usage % is plan-relative share, not invoiced dollars; ccusage estimate is list-price estimate for Token-Pass usage; actual Token Pass credit used $0.063709938. No paid top-up. Tool calls during this ticket consumed inference beyond qualification (agent turns); cost recorded only, no quota stop per Owner instruction.",
+  "value_recorded": false
+}

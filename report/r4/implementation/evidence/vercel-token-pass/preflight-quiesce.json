@@ -1,0 +1,5 @@
+{
+  "desktop_target_process": "codex.exe WindowsApps app-server PID 18948 observed running since 2026-12-27T10:20:19 (Owner Desktop Codex app active); do not interrupt; real desktop host config write deferred until quiescent or recorded residual",
+  "hermes_target_process": "Hermes.exe running (this supervisor session); real Hermes install/rollback deferred to watchdog self-restart path or recorded residual",
+  "policy": "quiesce blocks target host only; Hermes supervisor alive does not block desktop target; isolated CODEX_HOME used for qualification"
+}

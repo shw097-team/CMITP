@@ -1,0 +1,106 @@
+{
+  "plan_id": "P-CMITP-VTP-1",
+  "plan_version": 1,
+  "goal_id": "G-CMITP-VTP-20261229",
+  "status": "ACTIVE",
+  "change_reason": "initial plan for VT-01..VT-10 with two read-only lanes (Orca Codex audit + independent verification)",
+  "tasks": [
+    {
+      "id": "VT-01",
+      "depends_on": [],
+      "lane": "L1",
+      "write_scope": "scratch/orca-lanes/vt-01",
+      "expected": "Independent audit of 3 HIGH + 2 MEDIUM defects and negative test plan"
+    },
+    {
+      "id": "VT-02",
+      "depends_on": [
+        "VT-01"
+      ],
+      "lane": "L1",
+      "write_scope": "scratch/orca-lanes/vt-02",
+      "expected": "Key source inventory cross-check and ACL readback review"
+    },
+    {
+      "id": "VT-03",
+      "depends_on": [
+        "VT-01",
+        "VT-02"
+      ],
+      "lane": "L1",
+      "write_scope": "scratch/orca-lanes/vt-03",
+      "expected": "Provider/profile/catalog/dual-key design review"
+    },
+    {
+      "id": "VT-04",
+      "depends_on": [
+        "VT-03"
+      ],
+      "lane": "L2",
+      "write_scope": "scratch/verify-lane/vt-04",
+      "expected": "Independent verification of Q1-Q8 raw data and threshold math"
+    },
+    {
+      "id": "VT-05",
+      "depends_on": [
+        "VT-04"
+      ],
+      "lane": "L2",
+      "write_scope": "scratch/verify-lane/vt-05",
+      "expected": "Catalog declaration vs evidence cross-check and Desktop branch evidence review"
+    },
+    {
+      "id": "VT-06",
+      "depends_on": [
+        "VT-03"
+      ],
+      "lane": "L2",
+      "write_scope": "scratch/verify-lane/vt-06",
+      "expected": "Dual-pool quota readback verification"
+    },
+    {
+      "id": "VT-07",
+      "depends_on": [
+        "VT-03"
+      ],
+      "lane": "L2",
+      "write_scope": "scratch/verify-lane/vt-07",
+      "expected": "ccusage sidecar version and offline JSON cross-check"
+    },
+    {
+      "id": "VT-08",
+      "depends_on": [
+        "VT-05",
+        "VT-06"
+      ],
+      "lane": "L2",
+      "write_scope": "scratch/verify-lane/vt-08",
+      "expected": "Wall-hit drill report and credits-before-after check"
+    },
+    {
+      "id": "VT-09",
+      "depends_on": [
+        "VT-01",
+        "VT-02",
+        "VT-03",
+        "VT-04",
+        "VT-05",
+        "VT-06",
+        "VT-07",
+        "VT-08"
+      ],
+      "lane": "L2",
+      "write_scope": "scratch/verify-lane/vt-09",
+      "expected": "AC disposition relabel and residual table independent check"
+    },
+    {
+      "id": "VT-10",
+      "depends_on": [
+        "VT-09"
+      ],
+      "lane": "L1",
+      "write_scope": "scratch/orca-lanes/vt-10",
+      "expected": "Fresh-context independent review of final diff and closeout report"
+    }
+  ]
+}

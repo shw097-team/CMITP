@@ -93,8 +93,9 @@
   },
   "files": {
     "config/models.json": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93",
+    "config/vercel-models.json": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579",
     "config/deepseek-go.config.toml": "ba7c149446448380b8417bd7d1540ce7fd2b1ad0b8a43bf6ed6cede5dc38e2cb",
-    "scripts/cmitp.ps1": "c0625d8e1026dd49fbee532401867017dcb6bf7867b2af00603f5601c86369d5"
+    "scripts/cmitp.ps1": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3"
   },
   "config_template_policy": {
     "managed_block_markers": [
@@ -108,7 +109,9 @@
       "model_reasoning_effort"
     ],
     "managed_provider_table": "model_providers.opencode-go",
+    "managed_secondary_provider_table": "model_providers.vercel-token-pass",
     "managed_profile_table": "profiles.cmitp-direct",
+    "managed_profile_file": "vercel-token-pass.config.toml",
     "unmanaged_surfaces_preserved": [
       "mcp_servers",
       "plugins",
@@ -308,6 +311,11 @@
     "source": "owner_controlled_credential_file_or_injected_process_env",
     "source_env": "CMITP_OPENCODE_KEY_FILE",
     "injected_env_key": "OPENCODE_API_KEY",
+    "vercel_keystore_env": "CMITP_KEYSTORE_FILE",
+    "vercel_inference_env_key": "AI_GATEWAY_API_KEY",
+    "vercel_monitor_env_key": "VERCEL_GATEWAY_MONITOR_KEY",
+    "vercel_monitor_key_never_inference": true,
+    "vercel_keystore_single_file": "cmitp-keys.env",
     "scope": "minimal_child_process_environment_only",
     "persisted_anywhere": false,
     "forbidden_locations": [
@@ -330,6 +338,69 @@
     "retry_on_auth_or_rate_limit": false,
     "console_api_readonly_only": true
   },
+  "vercel_profile": {
+    "provider_id": "vercel-token-pass",
+    "provider_name": "Vercel Token Pass",
+    "base_url": "https://ai-gateway.vercel.sh/codex/v1",
+    "responses_endpoint": "https://ai-gateway.vercel.sh/codex/v1/responses",
+    "wire_api": "responses",
+    "env_key": "AI_GATEWAY_API_KEY",
+    "keystore_env": "CMITP_KEYSTORE_FILE",
+    "monitor_env_key": "VERCEL_GATEWAY_MONITOR_KEY",
+    "monitor_forbidden_for_inference": true,
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "profile_name": "vercel-token-pass",
+    "profile_file": "vercel-token-pass.config.toml",
+    "catalog_file": "config/vercel-models.json",
+    "default_provider_unchanged": "opencode-go",
+    "credits_url": "https://ai-gateway.vercel.sh/v1/credits",
+    "credits_method": "GET",
+    "credits_monitor_key_only": true,
+    "catalog_declarations": {
+      "slug": "deepseek/deepseek-v4.1-flash-1214",
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "auto_compact_token_limit": 900000,
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": false,
+      "input_modalities": [
+        "text"
+      ],
+      "supports_search_tool": false,
+      "apply_patch_tool_type": null,
+      "tool_mode": null,
+      "reasoning_levels": [
+        "low",
+        "high",
+        "max"
+      ]
+    },
+    "qualification_status": "QUALIFIED_VT04_Q1_Q2_Q5_Q6_Q7_Q8_PASS_Q3_Q4_FAIL_DEGRADED",
+    "qualification_verdict": {
+      "Q1_basic_connectivity_provider_pin": "PASS (isolated CODEX_HOME, CMITP launcher, real shell loop, session_meta model_provider=vercel-token-pass)",
+      "Q2_parallel_tool_calls": "PASS (5 parallel exec_command calls in one turn, final tokens exact; shipped catalog declares supports_parallel_tool_calls=true)",
+      "Q3_freeform_apply_patch": "FAIL -> DEGRADED (no native apply_patch custom tool exposed for vercel-token-pass; shell edit via exec_command works; catalog apply_patch_tool_type stays null; Codex 0.180 schema rejects function variant)",
+      "Q4_code_mode_exec": "FAIL -> DEGRADED (tool_mode=code_mode_only exposed no exec tool; no code_mode_only declaration; tool_mode stays null)",
+      "Q5_reasoning_levels": "PASS (low/high/max all returned; reasoning tokens 21/22/58 and latency distinguishable; declare low/high/max)",
+      "Q6_cache_hit_miss": "PASS (59 requests, max input 904664 tokens, second-half cached/input 93.15% >=85%, miss requests 2/59, compaction near 900k recorded)",
+      "Q7_subagents": "PASS (4 spawn_agent parallel + wait_agent, 0 mentions of 429, usage recorded)",
+      "Q8_long_context_wall": "PASS_CONTEXT_WITH_WALL_DEGRADED (286251 -> 537421 input tokens needle recall exact; 429 window wall NOT_EXERCISED -> wall handling manual confirm; dedicated-key 403 scoped refusal clean with credits unchanged in VT-08 drill)"
+    },
+    "desktop_branch": {
+      "branch": "B",
+      "decision": "Desktop remains opencode-go (default unchanged); Vercel Token Pass is exposed via CLI profile for new CLI/Hermes-lane sessions only; no Desktop session-list/provider-switch gamble.",
+      "evidence": "Desktop Codex host running/non-quiescent; Codex CLI 0.180 documents --profile only for runtime CLI commands (codex exec etc.) and no Desktop session-list switch API verified; CMITP doctor enforces default_provider_unchanged_opencode_go.",
+      "residual": "Desktop real-host install deferred by quiesce rule; no Desktop config mutation performed in this ticket."
+    },
+    "catalog_finalization_rules_applied": {
+      "parallel_tool_calls": "Q2 PASS -> true",
+      "apply_patch_tool_type": "Q3 FAIL -> null (no freeform; shell edit available; schema rejects function)",
+      "tool_mode": "Q4 FAIL -> null (no code_mode_only)",
+      "reasoning_levels": "Q5 PASS -> low/high/max",
+      "context_window": "Q8 context PASS at 256k/512k -> keep declared 1048576; auto_compact_token_limit 900000 observed trigger near 900k",
+      "partially_declared": "catalog claims only verified capabilities; Q3/Q4 custom tools explicitly not declared"
+    }
+  },
   "model_catalog": {
     "source": "OpenCode Go official /inference/go/v1/models metadata (2026-12-26 snapshot)",
     "donor_reference": "DeepSeek Codex Setup v1.7.0 schema reference only; not executed and not a dependency",
@@ -348,7 +419,9 @@
         "text"
       ],
       "supports_search_tool": false
-    }
+    },
+    "vercel_catalog_file": "config/vercel-models.json",
+    "vercel_catalog_source": "derived from CMITP DeepSeek baseline; Vercel /codex/v1/models live metadata 2026-12-29 as reference only (declarations gated by VT-04 Q1-Q8)"
   },
   "tool_dependency_closure": {
     "ledger": "report/r4/acceptance/tools-technologies.tsv",
@@ -357,7 +430,8 @@
       "Windows 10+",
       "PowerShell 5.1+",
       "Codex native config/profile/catalog",
-      "OpenCode Go official Responses direct endpoint"
+      "OpenCode Go official Responses direct endpoint",
+      "Vercel Token Pass official Responses endpoint (secondary profile; qualification gate)"
     ],
     "excluded_classes": [
       "DONOR_REFERENCE_ONLY",

@@ -13,7 +13,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO_URL = "https://github.com/shw097-team/CMITP.git"
+REPO_URL = os.environ.get("CMITP_PUBLISH_REPO_URL", "https://github.com/shw097-team/CMITP.git")
+
+
+def sanitize_json(obj, token: str):
+    raw = json.dumps(obj, ensure_ascii=False)
+    if token:
+        raw = raw.replace(token, "<REDACTED>")
+    return json.loads(raw)
 
 
 def sanitize(text: str, token: str) -> str:
@@ -61,6 +68,13 @@ def main() -> int:
     }
     push_exit = 0
     push_err = ""
+    if not args.skip_push and not clean:
+        readback["push"] = {"exit_code": None, "ok": False, "skipped": True, "error": "WORKING_TREE_DIRTY_BEFORE_PUSH"}
+        readback["ok"] = False
+        args.report_out.parent.mkdir(parents=True, exist_ok=True)
+        args.report_out.write_text(json.dumps(sanitize_json(readback, token), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({"out": str(args.report_out), "ok": False, "error": "WORKING_TREE_DIRTY_BEFORE_PUSH"}))
+        return 1
     if not args.skip_push:
         push = run_git([*git_auth, "push", "origin", branch], env, ROOT, timeout=240)
         push_exit = push["exit_code"]
@@ -93,7 +107,7 @@ def main() -> int:
             readback["fresh_clone"]["lock_reproduces"] = lock_build.returncode == 0 and lock_diff["exit_code"] == 0
             # Verify manifest in clone.
             manifest = subprocess.run(
-                [sys.executable, "-B", str(ROOT / "scripts" / "build_release_manifest.py"), "verify"],
+                [sys.executable, "-B", str(clone_dir / "scripts" / "build_release_manifest.py"), "verify"],
                 cwd=str(clone_dir), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, shell=False,
             )
             manifest_ok = manifest.returncode == 0
@@ -105,32 +119,39 @@ def main() -> int:
             readback["fresh_clone"]["manifest_verify"] = {
                 "ok": manifest_ok,
                 "summary": manifest_summary,
-                "note": "Verification used the repository script path from the original workspace against clone cwd; clone contains the same script.",
+                "note": "Verification executed the clone's own scripts/build_release_manifest.py with cwd=clone_dir (VT-01 fix).",
             }
             # Run full CLI qualification inside the fresh clone.
             out_file = tmp / "clone-cli-qualification.json"
-            test_proc = subprocess.run(
-                [sys.executable, "-B", str(clone_dir / "CMITP" / "tests" / "qualification" / "test_cmitp_cli.py"), "--out", str(out_file)],
-                cwd=str(clone_dir), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180, shell=False,
-            )
+            test_rc = None
+            test_timeout_error = None
+            try:
+                test_proc = subprocess.run(
+                    [sys.executable, "-B", str(clone_dir / "CMITP" / "tests" / "qualification" / "test_cmitp_cli.py"), "--out", str(out_file)],
+                    cwd=str(clone_dir), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600, shell=False,
+                )
+                test_rc = test_proc.returncode
+            except subprocess.TimeoutExpired:
+                test_timeout_error = "CLONE_CLI_QUALIFICATION_TIMEOUT_600S"
             test_summary = None
             if out_file.is_file():
                 tj = json.loads(out_file.read_text(encoding="utf-8"))
                 test_summary = {"ok": tj.get("ok"), "passed": tj.get("passed"), "failed": tj.get("failed"), "case_count": tj.get("case_count")}
-            readback["fresh_clone"]["cli_qualification_in_clone"] = {"exit_code": test_proc.returncode, "summary": test_summary}
+            readback["fresh_clone"]["cli_qualification_in_clone"] = {"exit_code": test_rc, "timeout_error": test_timeout_error, "summary": test_summary}
             readback["fresh_clone"]["ok"] = bool(
                 clone_head == local_head
                 and readback["fresh_clone"]["clean"]
                 and readback["fresh_clone"]["lock_reproduces"]
                 and manifest_ok
-                and test_proc.returncode == 0
+                and test_rc == 0
                 and test_summary and test_summary.get("ok") is True and test_summary.get("passed") == test_summary.get("case_count") and test_summary.get("failed") == 0
             )
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
     readback["ok"] = bool(
-        readback.get("fresh_clone", {}).get("ok") is True
+        readback.get("working_tree_clean_before") is True
+        and readback.get("fresh_clone", {}).get("ok") is True
         and readback.get("local_equals_remote") is True
         and (readback.get("push", {}).get("ok") is True if not args.skip_push else True)
     )

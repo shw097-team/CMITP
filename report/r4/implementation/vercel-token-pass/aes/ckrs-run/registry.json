@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope_id": "cmitp-vercel-token-pass-2026-12-29",
+  "allowed_base": ".",
+  "roots": [
+    {
+      "root_id": "mission-kb",
+      "family": "knowledge",
+      "owner": "aes-u5168-u68e7",
+      "scope": "governance corpus for CMITP Vercel Token Pass mission",
+      "enabled": true,
+      "authorized": true,
+      "evidence_ref": "owner-ticket-2026-12-29",
+      "path": "corpus/kb",
+      "kind": "directory"
+    }
+  ]
+}

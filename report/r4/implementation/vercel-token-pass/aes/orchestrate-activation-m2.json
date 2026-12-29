@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "AES_ACTIVATION_RECEIPT_V2",
+  "ok": true,
+  "status": "LOCAL_TEST_ENV_ONLY",
+  "activation_id": "act2-2f7ca8867d30b893",
+  "profile": "aes-joint",
+  "mission_id": "M-CMITP-VTP-20261229",
+  "mode": "M2",
+  "goal_binding_digest": "9d081a750320618745f69fd2a813dfbf7a96e774d7f47b57d7fcc500a0fa4e69",
+  "goal_digest": "690970e6391ad093b62d76dbea1350d796797210ef7c57bff326db530a4c5943",
+  "plan_id": "P-CMITP-VTP-1",
+  "plan_revision": 1,
+  "plan_digest": "ed88fa801db971505f52f3439edfe5dd00ee8a420710d9914182a384772444d6",
+  "lane_matrix_digest": "14364ed70f1fa3c54f064e8147680156ebe1a1320c5e8d42055bdafb37d8bfb3",
+  "host_capability_digest": "9b74a2ef2651a87aeca779556be96a067fa4937b60f791cbdf4360aa104be8ec",
+  "ckrs_binding_digest": "0c224a44e1323f31c4d1ed4ed17b57bef88d99b21e7d2b8588d0cf2ec70fdeca",
+  "lanes": [
+    {
+      "lane_id": "L1",
+      "role": "researcher",
+      "read_only": true,
+      "write_scope": [
+        "scratch/orca-lanes/"
+      ],
+      "worktree": "worktrees/L1",
+      "base_commit": "06e1f1d"
+    },
+    {
+      "lane_id": "L2",
+      "role": "verifier_readonly",
+      "read_only": true,
+      "write_scope": [
+        "scratch/verify-lane/"
+      ],
+      "worktree": "worktrees/L2",
+      "base_commit": "06e1f1d"
+    }
+  ],
+  "lane_waves": [
+    2
+  ],
+  "authorized_by": "main",
+  "host_authenticity_verified": false,
+  "claim_ceiling": "TEST_ENV_ONLY_NOT_ATTESTATION",
+  "created_at": "2026-12-29T03:33:01Z",
+  "digest": "5a8ca30be481b38480f47004fa0401f7e0ec0d6d990049702a798e71b7f49ebf"
+}

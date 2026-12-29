@@ -1,0 +1,30 @@
+{
+  "goal_id": "G-CMITP-VTP-20261229",
+  "mission_id": "M-CMITP-VTP-20261229",
+  "objective": "Execute CMITP Vercel Token Pass $5 second-provider profile tickets VT-01 through VT-10 end-to-end with real evidence, staged qualification in isolated CODEX_HOME, and honest private-running-edition closure.",
+  "acceptance_ref": "report/r4/implementation/vercel-token-pass/TASKS.tsv",
+  "scope_ref": "qualification/vercel-2026-12-29/",
+  "source": "PORTABLE_GOAL",
+  "constraints": [
+    "single canonical writer Hermes; Orca Codex worker read-only audit lane",
+    "no router/proxy in inference path; no CC Switch; no multi-account quota pooling",
+    "keys never echoed or written to repo/config/logs/receipts; monitor key never used for inference",
+    "default provider stays opencode-go until VT-05 finalization",
+    "qualification always uses isolated CODEX_HOME with frozen thresholds",
+    "no purchase/subscribe/recharge; do not modify AES core or R3/archive history"
+  ],
+  "verification": [
+    "CMITP CLI qualification suite green including new negative tests",
+    "doctor dual-provider green on both hosts or explicit honest residual",
+    "Q1-Q8 raw data and PASS/FAIL report on disk",
+    "catalog declarations match qualification evidence",
+    "dual-pool quota readback and ccusage sidecar evidence",
+    "fresh public clone readback with manifest verify and secret scan zero hits"
+  ],
+  "stop_conditions": [
+    "any secret value in tracked file/log/receipt",
+    "any R3/archive/source history byte changed",
+    "qualification threshold loosened without Owner authorization",
+    "core capability confirmed unsupported without HOLD"
+  ]
+}

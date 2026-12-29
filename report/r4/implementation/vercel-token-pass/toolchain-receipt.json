@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPToolchainReceipt",
+  "captured_at": "2026-12-29T03:33:18.793598+00:00",
+  "checks": [
+    {
+      "cmd": [
+        "git",
+        "--version"
+      ],
+      "rc": 0,
+      "out": "git version 2.56.1.windows.1"
+    },
+    {
+      "cmd": [
+        "powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "rc": 0,
+      "out": "5.1.26100.10248"
+    },
+    {
+      "cmd": [
+        "$USER_HOME\\AppData\\Roaming\\npm\\codex.cmd",
+        "--version"
+      ],
+      "rc": 0,
+      "out": "codex-cli 0.180.0"
+    },
+    {
+      "cmd": [
+        "python",
+        "--version"
+      ],
+      "rc": 0,
+      "out": "Python 3.14.9"
+    },
+    {
+      "cmd": [
+        "node",
+        "--version"
+      ],
+      "rc": 0,
+      "out": "v26.15.1"
+    },
+    {
+      "cmd": [
+        "python",
+        "-B",
+        "$USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\plugins\\aes\\scripts\\aes_cli.py",
+        "version"
+      ],
+      "rc": 0,
+      "out": "{\n  \"ok\": true,\n  \"product\": \"AES\",\n  \"version\": \"1.1.2\",\n  \"ambp_revision\": \"2026.12.26-r20-ckrs-0.9.0-fullstack-promotion\",\n  \"profile\": \"aes-joint\",\n  \"python\": \"3.14.9\"\n}"
+    },
+    {
+      "cmd": [
+        "python",
+        "-B",
+        "$USER_HOME\\AppData\\Local\\hermes\\profiles\\aes-u5168-u68e7\\plugins\\ckrs\\scripts\\ckrs.py",
+        "version"
+      ],
+      "rc": 0,
+      "out": "{\n  \"ok\": true,\n  \"schema_version\": 1,\n  \"name\": \"ckrs\",\n  \"version\": \"0.9.0\",\n  \"runtime_version\": \"0.9.0\",\n  \"manifest_version\": \"0.9.0\",\n  \"runtime_module_version\": \"0.9.0\",\n  \"runtime_module_sha256\": \"c9cb109121e72a29bab909f0048716bd79a0ca2d2ba6fe405480ce66c74b2311\",\n  \"plugin_root\": \"$USER_HOME\\\\AppData\\\\Local\\\\hermes\\\\profiles\\\\aes-u5168-u68e7\\\\plugins\\\\ckrs\",\n  \"plugin_manifest_sha256\""
+    },
+    {
+      "cmd": [
+        "$USER_HOME\\AppData\\Local\\Programs\\orca\\resources\\bin\\orca.exe",
+        "status",
+        "--json"
+      ],
+      "rc": 0,
+      "out": "{\n  \"id\": \"local-status\",\n  \"ok\": true,\n  \"result\": {\n    \"target\": {\n      \"kind\": \"local\"\n    },\n    \"app\": {\n      \"running\": true,\n      \"pid\": 38472,\n      \"desktopWindowStatus\": \"blocked\"\n    },\n    \"runtime\": {\n      \"state\": \"ready\",\n      \"reachable\": true,\n      \"connectionState\": \"connected\",\n      \"runtimeId\": \"88b866df-2eec-4522-9ddc-de8e9d3abd82\",\n      \"appVersion\": \"1.4.324\",\n     "
+    }
+  ],
+  "ok": true
+}

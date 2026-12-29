@@ -1,0 +1,63 @@
+{
+  "tag": "q8-512k",
+  "rc": 0,
+  "timed_out": false,
+  "elapsed_s": 8.0,
+  "rollout_present": true,
+  "parsed": {
+    "session_meta": {
+      "session_id": "01a2c01f-3f74-7f81-8255-0a4b12504e6f",
+      "model_provider": "vercel-token-pass",
+      "cli_version": "0.180.0",
+      "originator": "codex_exec",
+      "context_window": {
+        "window_id": "01a2c01f-3f77-7d93-81fe-37e9232d8e96"
+      },
+      "cwd": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\scratch\\qual\\w-q8c\\q8-512k-agent"
+    },
+    "assistant_texts": [
+      "NEEDLE-512-OK-9C2D"
+    ],
+    "final_text": "NEEDLE-512-OK-9C2D",
+    "tool_calls": [],
+    "tool_call_names": [],
+    "tool_outputs_count": 0,
+    "parallel_batches": [],
+    "max_parallel_batch": 0,
+    "request_count": 1,
+    "last_usages": [
+      {
+        "input_tokens": 537421,
+        "cached_input_tokens": 4608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 77,
+        "reasoning_output_tokens": 64,
+        "total_tokens": 537498
+      }
+    ],
+    "input_tokens": [
+      537421
+    ],
+    "cached_input_tokens": [
+      4608
+    ],
+    "reasoning_tokens": [
+      64
+    ],
+    "output_tokens": [
+      77
+    ],
+    "task_complete": [
+      {
+        "duration_ms": 7312,
+        "ttft_ms": 7201,
+        "error": null,
+        "last_agent_message": "NEEDLE-512-OK-9C2D"
+      }
+    ],
+    "errors": [],
+    "mentions_429": 0
+  },
+  "envelope_ok": null,
+  "envelope_error_codes": null
+}

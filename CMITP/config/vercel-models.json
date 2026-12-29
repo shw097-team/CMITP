@@ -1,0 +1,53 @@
+{
+  "models": [
+    {
+      "slug": "deepseek/deepseek-v4.1-flash-1214",
+      "display_name": "DeepSeek V4.1 Flash 1214 (Vercel Token Pass)",
+      "description": "DeepSeek V4.1 Flash 1214 via Vercel Token Pass Responses gateway. Declarations finalized by VT-04 qualification: Q1/Q2/Q5/Q6/Q7/Q8 PASS; Q3 freeform apply_patch and Q4 code_mode_only FAIL (custom tools not offered for this provider/Codex 0.180) so custom-tool declarations remain null; shell editing via exec_command remains available.",
+      "shell_type": "shell_command",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 10,
+      "base_instructions": "You are a coding assistant. Help the user with coding tasks. Use available tools when appropriate. Follow user instructions.",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Low reasoning effort"
+        },
+        {
+          "effort": "high",
+          "description": "High reasoning effort"
+        },
+        {
+          "effort": "max",
+          "description": "Maximum reasoning effort"
+        }
+      ],
+      "default_reasoning_level": "high",
+      "context_window": 1048576,
+      "max_context_window": 1048576,
+      "auto_compact_token_limit": 900000,
+      "effective_context_window_percent": 95,
+      "supports_reasoning_summaries": false,
+      "default_reasoning_summary": "none",
+      "support_verbosity": false,
+      "default_verbosity": "low",
+      "apply_patch_tool_type": null,
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "supports_parallel_tool_calls": true,
+      "supports_image_detail_original": false,
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text"
+      ],
+      "supports_search_tool": false,
+      "use_responses_lite": false,
+      "supports_websockets": false,
+      "supports_reasoning_effort_updates": false,
+      "comp_hash": null
+    }
+  ]
+}

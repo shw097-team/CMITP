@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "DeliveryManifest",
+  "created_at": "2026-12-29T03:32:01.212105+00:00",
+  "root_ref": ".",
+  "canonical_report": "research-report.md",
+  "file_count": 12,
+  "total_bytes": 35899,
+  "files": [
+    {
+      "path": "brief.json",
+      "role": "artifact",
+      "bytes": 11175,
+      "sha256": "4252051920047cfd549be256a05d2d07a311e3447cc39bb5695cc1048ca3fbde"
+    },
+    {
+      "path": "corpus/kb/key-and-route-rules.md",
+      "role": "artifact",
+      "bytes": 452,
+      "sha256": "3f0866d71f4d87a934dcb4ee0f72c8dfc0e0b8abdba28077c799d008a41893b0"
+    },
+    {
+      "path": "corpus/kb/mission-brief.md",
+      "role": "artifact",
+      "bytes": 937,
+      "sha256": "2c99eda9951bdced1ace4acc9ae9b6bf755d047d75bf21117e98ca0da49a9664"
+    },
+    {
+      "path": "corpus/kb/qualification-thresholds.md",
+      "role": "artifact",
+      "bytes": 704,
+      "sha256": "e743b14a8030b7e18870120dd1bc93e5451857d74a4d695fed4168032b575c7a"
+    },
+    {
+      "path": "jit-state.json",
+      "role": "artifact",
+      "bytes": 10800,
+      "sha256": "241cb77389e1162a15347dbe27991bcff66995318c6386da0f9d23f7d44cc443"
+    },
+    {
+      "path": "query-summary.json",
+      "role": "artifact",
+      "bytes": 751,
+      "sha256": "2ea9d105ab2583956d4511e2c0c266425ba5a7dbb33994982b02de7f146f6f84"
+    },
+    {
+      "path": "registry.json",
+      "role": "artifact",
+      "bytes": 466,
+      "sha256": "0dedea6b403791b25bec495202eef87641db2fa293f4f82b71445b7b5e4b3333"
+    },
+    {
+      "path": "report-audit.json",
+      "role": "artifact",
+      "bytes": 2305,
+      "sha256": "5b407fdfeb7aa7ff1d394a161d3d83d6c76b0e973f3278de9fec4830b5206a93"
+    },
+    {
+      "path": "research-report.md",
+      "role": "canonical_report",
+      "bytes": 3139,
+      "sha256": "dcd59835ca06c1b92aa4f347e2043734c079da11af3c3a8151bc2874492b6728"
+    },
+    {
+      "path": "scope.json",
+      "role": "artifact",
+      "bytes": 296,
+      "sha256": "1355bf2815c57520b6e48dd855cde7c4dd17724209255b6027f82c2305e46956"
+    },
+    {
+      "path": "searches/s1/query-ledger.json",
+      "role": "evidence",
+      "bytes": 3848,
+      "sha256": "685eb9fb592a7ae3aabb5b6a28caac9fb992e75a0e1845d5bb4f7b68644a0475"
+    },
+    {
+      "path": "searches/s1/roots-snapshot.json",
+      "role": "artifact",
+      "bytes": 1026,
+      "sha256": "e4b2564d883c4ed47caef93d800deaf7746154a9a0c46418735a513ca6babb6c"
+    }
+  ],
+  "issues": [],
+  "ok": true
+}

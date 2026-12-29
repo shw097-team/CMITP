@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "RootDiscoverySnapshot",
+  "at": "2026-12-29T03:31:19.546353+00:00",
+  "scope_id": "cmitp-vercel-token-pass-2026-12-29",
+  "query": "AI_GATEWAY_API_KEY",
+  "roots": [
+    {
+      "root_id": "mission-kb",
+      "family": "knowledge",
+      "owner": "aes-u5168-u68e7",
+      "scope": "governance corpus for CMITP Vercel Token Pass mission",
+      "evidence_ref": "owner-ticket-2026-12-29",
+      "kind": "directory",
+      "enabled": true,
+      "authorized": true,
+      "query": "AI_GATEWAY_API_KEY",
+      "attempted": true,
+      "outcome": "HIT",
+      "result_count": 1,
+      "locators": [
+        {
+          "kind": "directory",
+          "root_id": "mission-kb",
+          "family": "knowledge",
+          "path": "mission-brief.md",
+          "line": 3,
+          "column": 106
+        }
+      ],
+      "reason": null,
+      "blocked_reparse": [],
+      "blocked_reparse_total": 0,
+      "engine_errors": [],
+      "locators_total": 1,
+      "locators_truncated": false
+    }
+  ]
+}

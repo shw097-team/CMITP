@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPVT05CatalogFinalizationEvidence",
+  "captured_at": "2026-12-29T05:16:30Z",
+  "catalog_file": "CMITP/config/vercel-models.json",
+  "final_catalog_declarations": {
+    "slug": "deepseek/deepseek-v4.1-flash-1214",
+    "context_window": 1048576,
+    "max_context_window": 1048576,
+    "auto_compact_token_limit": 900000,
+    "supports_parallel_tool_calls": true,
+    "supports_image_detail_original": false,
+    "input_modalities": [
+      "text"
+    ],
+    "supports_search_tool": false,
+    "apply_patch_tool_type": null,
+    "tool_mode": null,
+    "supported_reasoning_levels": [
+      {
+        "effort": "low",
+        "description": "Low reasoning effort"
+      },
+      {
+        "effort": "high",
+        "description": "High reasoning effort"
+      },
+      {
+        "effort": "max",
+        "description": "Maximum reasoning effort"
+      }
+    ],
+    "default_reasoning_level": "high",
+    "use_responses_lite": false,
+    "supports_websockets": false,
+    "supports_reasoning_effort_updates": false
+  },
+  "lock_qualification_verdict": {
+    "Q1_basic_connectivity_provider_pin": "PASS (isolated CODEX_HOME, CMITP launcher, real shell loop, session_meta model_provider=vercel-token-pass)",
+    "Q2_parallel_tool_calls": "PASS (5 parallel exec_command calls in one turn, final tokens exact; shipped catalog declares supports_parallel_tool_calls=true)",
+    "Q3_freeform_apply_patch": "FAIL -> DEGRADED (no native apply_patch custom tool exposed for vercel-token-pass; shell edit via exec_command works; catalog apply_patch_tool_type stays null; Codex 0.180 schema rejects function variant)",
+    "Q4_code_mode_exec": "FAIL -> DEGRADED (tool_mode=code_mode_only exposed no exec tool; no code_mode_only declaration; tool_mode stays null)",
+    "Q5_reasoning_levels": "PASS (low/high/max all returned; reasoning tokens 21/22/58 and latency distinguishable; declare low/high/max)",
+    "Q6_cache_hit_miss": "PASS (59 requests, max input 904664 tokens, second-half cached/input 93.15% >=85%, miss requests 2/59, compaction near 900k recorded)",
+    "Q7_subagents": "PASS (4 spawn_agent parallel + wait_agent, 0 mentions of 429, usage recorded)",
+    "Q8_long_context_wall": "PASS_CONTEXT_WITH_WALL_DEGRADED (286251 -> 537421 input tokens needle recall exact; 429 window wall NOT_EXERCISED -> wall handling manual confirm; dedicated-key 403 scoped refusal clean with credits unchanged in VT-08 drill)"
+  },
+  "qualification_status": "QUALIFIED_VT04_Q1_Q2_Q5_Q6_Q7_Q8_PASS_Q3_Q4_FAIL_DEGRADED",
+  "evidence_bindings": {
+    "lock_sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "cmitp_ps1_sha256": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3",
+    "vercel_models_sha256": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579",
+    "test_cmitp_cli_sha256": "ad2ded7c848458bbcb55a0910deb0eb387d7e12b76db6716756b25f46bdf4f89",
+    "probe_harness_sha256": "a713be8f269e24a9fcea822fdf152b4cf6cb1d8ccb70c472288e8c1e22f2ec89",
+    "cli_qualification_final_sha256": "a7220aa56f75903e15acb7e063aab2bbb75f22e7f2207d76119f80482d4073e5",
+    "binding_time": "2026-12-29T05:43:44Z",
+    "note": "Q1-Q8 runs executed on 2026-12-29 with product code near-final; catalog declaration finalized afterward from Q2/Q5/Q6/Q7/Q8 PASS and Q3/Q4 FAIL; final lock/script hashes are bound here; CLI suite re-run green on final bytes (82/82)."
+  },
+  "desktop_branch_decision": {
+    "branch": "B",
+    "statement": "Desktop Codex remains default opencode-go (unchanged); Vercel Token Pass only for new CLI/Hermes-lane sessions using --profile vercel-token-pass + cmitp launch --provider vercel-token-pass; no Desktop session-list/provider switch gamble.",
+    "basis": [
+      "Plan §4/§九 branch B definition",
+      "Desktop Codex host process running; quiesce rule forbids interrupting Owner session",
+      "Codex CLI 0.180 --profile documented only for runtime CLI commands (codex exec/resume/etc.), no verified Desktop session-list switch API",
+      "CMITP doctor enforces default_provider_unchanged_opencode_go"
+    ],
+    "residual": "Real Desktop host config write deferred; see residual table"
+  },
+  "product_lock": {
+    "lock_sha256_after_rebuild": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166",
+    "vercel_catalog_sha256": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579"
+  },
+  "value_recorded": false
+}

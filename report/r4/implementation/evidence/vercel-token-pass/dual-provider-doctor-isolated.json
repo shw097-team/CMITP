@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPVT03DualProviderDoctorIsolatedEvidence",
+  "captured_at": "2026-12-29T05:43:27Z",
+  "scope": "ISOLATED_SCRATCH_HOST with SENTINEL dummy credentials (not real keys, not real host write); proves provider/profile/dual-provider contract checks + credential presence separation",
+  "install_rc": 0,
+  "install_ok": true,
+  "doctor_rc": 0,
+  "doctor_ok": true,
+  "doctor_error_codes": [],
+  "checks": {
+    "state_json_valid": {
+      "ok": true,
+      "detail": "present=True valid=True error="
+    },
+    "powershell_floor": {
+      "ok": true,
+      "detail": "powershell 5.1.26100.10248 floor=5.1"
+    },
+    "platform_windows": {
+      "ok": true,
+      "detail": "platform=Microsoft Windows NT 10.0.26200.0"
+    },
+    "windows_version_floor": {
+      "ok": true,
+      "detail": "os=10.0.26200.0 floor=10.0"
+    },
+    "lock_schema_complete": {
+      "ok": true,
+      "detail": "required lock registries present (route, version_floors, files, capability_matrix, credential_policy, tool_dependency_closure)"
+    },
+    "product_assets": {
+      "ok": true,
+      "detail": " lock_sha=d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166"
+    },
+    "host_binding_available": {
+      "ok": true,
+      "detail": ""
+    },
+    "codex_version_floor": {
+      "ok": true,
+      "detail": "codex-cli 0.180.0 floor=0.164.0"
+    },
+    "config_encoding_valid": {
+      "ok": true,
+      "detail": "utf8_no_bom=True"
+    },
+    "config_line_endings_valid": {
+      "ok": true,
+      "detail": "lone_cr_present=False"
+    },
+    "config_managed_block": {
+      "ok": true,
+      "detail": "managed_block_present=True"
+    },
+    "root_profile_override_absent": {
+      "ok": true,
+      "detail": "no top-level profile override"
+    },
+    "direct_provider_contract": {
+      "ok": true,
+      "detail": "base_url=https://opencode.ai/inference/go/openai/v1 env_key=OPENCODE_API_KEY wire_api=responses"
+    },
+    "vercel_provider_contract": {
+      "ok": true,
+      "detail": "provider=vercel-token-pass base_url=https://ai-gateway.vercel.sh/codex/v1 env_key=AI_GATEWAY_API_KEY wire_api=responses"
+    },
+    "vercel_monitor_key_not_provider_env": {
+      "ok": true,
+      "detail": "provider_env_key=AI_GATEWAY_API_KEY; monitor_env_key_forbidden=true"
+    },
+    "vercel_profile_file_valid": {
+      "ok": true,
+      "detail": "path=$WORKSPACE\\scratch\\tmpk190zggi\\home\\vercel-token-pass.config.toml; issues=; exact_generated_match=True; model=deepseek/deepseek-v4.1-flash-1214 provider=vercel-token-pass effort=high"
+    },
+    "vercel_profile_not_default_provider": {
+      "ok": true,
+      "detail": "profile_provider=vercel-token-pass"
+    },
+    "default_provider_unchanged_opencode_go": {
+      "ok": true,
+      "detail": "default_provider=opencode-go"
+    },
+    "root_selection_contract": {
+      "ok": true,
+      "detail": "model=deepseek-v4.1-flash provider=opencode-go effort=high"
+    },
+    "effective_route_direct_no_loopback": {
+      "ok": true,
+      "detail": "issues="
+    },
+    "root_catalog_matches_product": {
+      "ok": true,
+      "detail": "root_catalog_sha=2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93 product_catalog_sha=2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
+    },
+    "managed_region_untampered": {
+      "ok": true,
+      "detail": "applied=6f925153dc8a4e898071251633b4ce40282e3a0f89ceebc1517684f92ecb59c0 current=6f925153dc8a4e898071251633b4ce40282e3a0f89ceebc1517684f92ecb59c0"
+    },
+    "catalog_drift_recheck": {
+      "ok": true,
+      "detail": "catalog digest unchanged or no state"
+    },
+    "product_lock_drift_recheck": {
+      "ok": true,
+      "detail": "lock digest matches install record or no state"
+    },
+    "vercel_catalog_drift_recheck": {
+      "ok": true,
+      "detail": "applied=2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579 current=2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579"
+    },
+    "vercel_profile_drift_recheck": {
+      "ok": true,
+      "detail": "applied=77e096b88a6440b6d814fd0d922db5d14e24a185c3b951b2d5c8eaceaf6ff174 current=77e096b88a6440b6d814fd0d922db5d14e24a185c3b951b2d5c8eaceaf6ff174"
+    },
+    "auth_exclusivity": {
+      "ok": true,
+      "detail": "only env_key=OPENCODE_API_KEY permitted"
+    },
+    "credential_source_presence": {
+      "ok": true,
+      "detail": "source=owner_controlled_file; present=true; valid_length=true; value_recorded=false"
+    },
+    "vercel_credential_source_presence": {
+      "ok": true,
+      "detail": "source=owner_key_store; present=True; value_recorded=false; error=; keystore_env_required=CMITP_KEYSTORE_FILE"
+    },
+    "install_receipt_v2_valid": {
+      "ok": true,
+      "detail": "receipt=$WORKSPACE\\scratch\\tmpk190zggi\\state\\receipts\\desktop\\install-receipt.json"
+    },
+    "no_raw_secret_backup": {
+      "ok": true,
+      "detail": "backups_file_count=0; names=; policy=never store raw config or secret files"
+    },
+    "model_identity_receipt_complete": {
+      "ok": true,
+      "detail": "missing_fields="
+    }
+  },
+  "vercel_checks": {
+    "state_json_valid": true,
+    "vercel_provider_contract": true,
+    "vercel_monitor_key_not_provider_env": true,
+    "vercel_profile_file_valid": true,
+    "vercel_profile_not_default_provider": true,
+    "default_provider_unchanged_opencode_go": true,
+    "root_selection_contract": true,
+    "vercel_catalog_drift_recheck": true,
+    "vercel_profile_drift_recheck": true,
+    "vercel_credential_source_presence": true
+  },
+  "keyless_fail_closed_observation": "A separate keyless run returned rc3 with DOCTOR_CREDENTIAL_SOURCE_PRESENCE + DOCTOR_VERCEL_CREDENTIAL_SOURCE_PRESENCE false while all provider/profile/root contract checks remained true (fail-closed verified).",
+  "value_recorded": false
+}

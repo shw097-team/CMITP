@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "ReportAudit",
+  "at": "2026-12-29T03:31:44.921712+00:00",
+  "report_ref": "research-report.md",
+  "report_sha256": "dcd59835ca06c1b92aa4f347e2043734c079da11af3c3a8151bc2874492b6728",
+  "report_bytes": 3139,
+  "report_lines": 32,
+  "non_whitespace_chars": 2780,
+  "requested_dimensions": [
+    "findings",
+    "evidence",
+    "limitations"
+  ],
+  "covered_dimensions": [
+    "findings",
+    "evidence",
+    "limitations"
+  ],
+  "missing_dimensions": [],
+  "locator_count": 23,
+  "distinct_locator_count": 19,
+  "locator_pattern_counts": {
+    "file_ref": 23,
+    "bracket_ref": 0,
+    "L_ref": 0,
+    "line_cn": 0,
+    "filename_line": 0
+  },
+  "distinct_locator_sample": [
+    "file:key-and-route-rules.md:3",
+    "file:key-and-route-rules.md:4",
+    "file:key-and-route-rules.md:5",
+    "file:key-and-route-rules.md:7",
+    "file:mission-brief.md:3",
+    "file:mission-brief.md:5",
+    "file:mission-brief.md:6",
+    "file:mission-brief.md:7",
+    "file:mission-brief.md:8",
+    "file:mission-brief.md:9",
+    "file:qualification-thresholds.md:10",
+    "file:qualification-thresholds.md:11",
+    "file:qualification-thresholds.md:3",
+    "file:qualification-thresholds.md:4",
+    "file:qualification-thresholds.md:5",
+    "file:qualification-thresholds.md:6",
+    "file:qualification-thresholds.md:7",
+    "file:qualification-thresholds.md:8",
+    "file:qualification-thresholds.md:9"
+  ],
+  "explicit_file_locators": {
+    "checked": 23,
+    "valid": 23,
+    "invalid": [],
+    "unresolved": []
+  },
+  "source_inventory": {
+    "source_root_basename": "kb",
+    "inventory_file_count": 3,
+    "referenced_source_files": 3,
+    "source_coverage_ratio": 1.0,
+    "referenced_sample": [
+      "key-and-route-rules.md",
+      "mission-brief.md",
+      "qualification-thresholds.md"
+    ],
+    "unreferenced_sample": [],
+    "scan_errors": []
+  },
+  "thresholds": {
+    "min_locators": 12,
+    "min_distinct_source_files": 3,
+    "min_source_coverage_ratio": 0.25,
+    "strict_coverage": true
+  },
+  "errors": [],
+  "warnings": [],
+  "ok": true,
+  "limitations": [
+    "Deterministic coverage audit only; it does not prove semantic truth or completeness of every cited passage.",
+    "Source coverage detects filename mentions, not necessarily substantive reading."
+  ]
+}

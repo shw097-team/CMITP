@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPKeySourceInventory",
+  "captured_at": "2026-12-29T04:00:07.338053+00:00",
+  "baseline": "post switch-room state 2026-12-29 11:51 (Codex default opencode-go; Go credential source shw0968)",
+  "credential_values_recorded": false,
+  "hash_only_comparisons": {
+    "hkcu_opencode_api_key_present": true,
+    "hkcu_opencode_api_key_length": 51,
+    "hkcu_equals_shw0968_file": true,
+    "shw0968_sha256_equals_hkcu_sha256": true,
+    "canonical_store_inference_matches_archived_original": true,
+    "canonical_store_monitor_matches_archived_original": true,
+    "note": "Only boolean equality and lengths recorded; no secret value or secret-derived digest is written to the repository."
+  },
+  "entries": [
+    {
+      "path": "$API_KEY_DIR/cmitp-keys.env",
+      "role": "CANONICAL Vercel Token Pass key store (single file)",
+      "contents_env_names": [
+        "AI_GATEWAY_API_KEY",
+        "VERCEL_GATEWAY_MONITOR_KEY"
+      ],
+      "consumers": [
+        "CMITP credential launcher for AI_GATEWAY_API_KEY inference",
+        "CMITP doctor /v1/credits VERCEL_GATEWAY_MONITOR_KEY"
+      ],
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/archive-superseded-20261229/vercel_API KEY_shw097.txt",
+      "role": "ARCHIVED original inference key input",
+      "status": "superseded by cmitp-keys.env; moved not deleted",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/archive-superseded-20261229/cmitp-monitor-readonly.txt",
+      "role": "ARCHIVED original monitor key input",
+      "status": "superseded by cmitp-keys.env; moved not deleted",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/<owner-go-key-file>",
+      "role": "OPENCODE GO current credential source (HKCU OPENCODE_API_KEY matches, boolean true)",
+      "status": "canonical Go source per switch-room baseline",
+      "consumers": [
+        "Codex Desktop/CLI HKCU env OPENCODE_API_KEY",
+        "owner-verified working"
+      ],
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/<owner-go-key-file>",
+      "role": "legacy OpenCode Go key file referenced by legacy router wrapper",
+      "consumers": [
+        "$USER_HOME/.codex/desktop-model-router/start-router.ps1 (legacy desktop_router baseline; inactive for formal direct route)"
+      ],
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/<owner-go-key-file>",
+      "role": "legacy OpenCode Go key file (inactive)",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/<owner-go-key-file>",
+      "role": "legacy OpenCode Go key file (inactive)",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/<owner-github-cred-file>-4.txt",
+      "role": "GitHub publisher credential (used via env by publish_implementation.py)",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/OpenRouter_API.txt",
+      "role": "other provider (not used by CMITP)",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/NVIDIA_API_KEY_*.txt",
+      "role": "other provider keys (not used by CMITP)",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/glm-5-3_Nvidia NIM_API KEY.txt",
+      "role": "other provider key (not used by CMITP)",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/PA-ASES Maker (restricted).txt",
+      "role": "PA-ASES restricted key (not used by CMITP)",
+      "value_recorded": false
+    },
+    {
+      "path": "$API_KEY_DIR/quarantine/PIPD-fine-grained-token-20261101.txt",
+      "role": "quarantined old token",
+      "value_recorded": false
+    }
+  ],
+  "second_seat_scan": {
+    "searched": [
+      "C:/Projects/Agent_Workspace/** (rg text files)",
+      "$USER_HOME/.claude/settings.json (mtime 11:53; keys: hooks,statusLine; no env/key field)",
+      "$USER_HOME/AppData/Roaming/orca/codex-pane-accounts.json (no key value)",
+      "$USER_HOME user environment variable names"
+    ],
+    "user_env_key_names": [
+      "OPENCODE_API_KEY",
+      "HGK_APP_KEY",
+      "ASSEMBLYAI_API_KEY"
+    ],
+    "found_file_wrappers": [
+      "$USER_HOME/.codex/desktop-model-router/start-router.ps1 -><owner-go-key-file> (legacy baseline router)"
+    ],
+    "result": "No Claude Code / second-seat wrapper file carrying or reading a raw API key was found in scanned locations; second seat remains on Go via its own environment/provider path (not modified by this ticket).",
+    "limitation": "Filesystem scan bounded; Orca-managed accounts or interactive-only shells were not opened."
+  },
+  "acl": {
+    "target": "$API_KEY_DIR recursive (folder + all files + subfolders)",
+    "before": "inherited CodexSandboxUsers:(M), BUILTIN\\Users:(RX), Authenticated Users:(M), administrators/system; owner write; (exposed)",
+    "after": {
+      "all_entries_user_only": true,
+      "protected_no_inheritance": true,
+      "rows": [
+        {
+          "name": "<dir root>",
+          "is_dir": true,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "archive-superseded-20261229",
+          "is_dir": true,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "quarantine",
+          "is_dir": true,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "<owner-go-key-file>",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "cmitp-keys.env",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "<owner-github-cred-file>-4.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "glm-5-3_Nvidia NIM_API KEY.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA NIM API Keys_shw097-2.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA_API_KEY_7776004.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA_API_KEY_DEEPSEEK V4.1 FLASH.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "NVIDIA_API_KEY_GLM 5.3 FLASH.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "OpenRouter_API.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "PA-ASES Maker (restricted).txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "<owner-go-key-file>",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "<owner-go-key-file>",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "<owner-go-key-file>",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "archive-superseded-20261229\\cmitp-monitor-readonly.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "archive-superseded-20261229\\vercel_API KEY_shw097.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        },
+        {
+          "name": "quarantine\\PIPD-fine-grained-token-20261101.txt",
+          "is_dir": false,
+          "protected": true,
+          "aces": [
+            {
+              "principal": "$OWNER",
+              "rights": "FullControl",
+              "inherited": false,
+              "type": "Allow"
+            }
+          ]
+        }
+      ]
+    },
+    "note": "ACL applied with icacls /inheritance:r and /grant:r owner-only; readback via Get-Acl JSON"
+  },
+  "ok": true
+}

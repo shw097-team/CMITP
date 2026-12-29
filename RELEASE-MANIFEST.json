@@ -14,7 +14,8 @@
       "direct-revision",
       "run",
       "source",
-      "scripts"
+      "scripts",
+      "tools"
     ],
     "included_root_files": [
       "README.md",
@@ -36,8 +37,8 @@
     ],
     "note": "Technical admitted deliverables/evidence plus README/AGENTS. Governance status files and archived history are excluded so a final status-only commit does not invalidate this manifest."
   },
-  "file_count": 425,
-  "total_bytes": 25883907,
+  "file_count": 494,
+  "total_bytes": 40340469,
   "files": [
     {
       "path": ".gitattributes",
@@ -71,8 +72,13 @@
     },
     {
       "path": "CMITP/README.md",
-      "bytes": 12657,
-      "sha256": "51b3825f8c59e3434b1d5ac727982663eb70e76f3a5fd49f185446ca157cc6fc"
+      "bytes": 17128,
+      "sha256": "a1fc4d9bd3bf72b632acfef9116287de025a120100959e9560ae3459ea3da63d"
+    },
+    {
+      "path": "CMITP/ROUTING.md",
+      "bytes": 2470,
+      "sha256": "9160ce0ababf85eecfdc124d92eee2a17e530c30c39ef94a59a4572108aedf6b"
     },
     {
       "path": "CMITP/VERSION",
@@ -81,8 +87,8 @@
     },
     {
       "path": "CMITP/cmitp.lock.json",
-      "bytes": 11766,
-      "sha256": "d81c295b7ca4fc663bf1cce3f6eebc2b0856dad32de85145ec61ff155b772c39"
+      "bytes": 16652,
+      "sha256": "d2428ea4928f085fca64f075b634e497f2e3d54b45639dc96cbe6ff64f1c1166"
     },
     {
       "path": "CMITP/config/deepseek-go.config.toml",
@@ -95,9 +101,14 @@
       "sha256": "2b00c0061cb903d9d89da12edaf52d4bca97bafe76cda5ba73a36da5e9d61c93"
     },
     {
+      "path": "CMITP/config/vercel-models.json",
+      "bytes": 1975,
+      "sha256": "2a4824afa22b22310c92292b8407824b2b552b6ae79a947a2b2581ff8597d579"
+    },
+    {
       "path": "CMITP/scripts/cmitp.ps1",
-      "bytes": 142640,
-      "sha256": "c0625d8e1026dd49fbee532401867017dcb6bf7867b2af00603f5601c86369d5"
+      "bytes": 202232,
+      "sha256": "2595f640b836cbce713172360bef6a0a69d319a4728e7503fde043d587321eb3"
     },
     {
       "path": "CMITP/tests/qualification/ab_harness.py",
@@ -125,14 +136,19 @@
       "sha256": "4129351f809c430ee666687675a5f720d9155ffed0948aa64bdef5c008ea3b34"
     },
     {
+      "path": "CMITP/tests/qualification/probe_vercel_token_pass.py",
+      "bytes": 38234,
+      "sha256": "a713be8f269e24a9fcea822fdf152b4cf6cb1d8ccb70c472288e8c1e22f2ec89"
+    },
+    {
       "path": "CMITP/tests/qualification/release_gate.py",
       "bytes": 9135,
       "sha256": "a6879b235ac243e6f6552135f4481443921ab12701f38b31d362072f957b1f6a"
     },
     {
       "path": "CMITP/tests/qualification/test_cmitp_cli.py",
-      "bytes": 74205,
-      "sha256": "3a57f24736eb084799aac4b8ad1b5ad9684e8bd8e728a467a9d2f3e6d28dd2a3"
+      "bytes": 103726,
+      "sha256": "ad2ded7c848458bbcb55a0910deb0eb387d7e12b76db6716756b25f46bdf4f89"
     },
     {
       "path": "README.md",
@@ -905,9 +921,114 @@
       "sha256": "6a8c1cc1ddc55c16e36e2abe579bf2aa9e2b95ebfb96f360534fed9378980728"
     },
     {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/acl-evidence.json",
+      "bytes": 8590,
+      "sha256": "be61ba3a20ff515fe0cd3ca24a33f3c4bf0efb687e1e898053575bf40f764421"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/cli-qualification-final.json",
+      "bytes": 14889,
+      "sha256": "a7220aa56f75903e15acb7e063aab2bbb75f22e7f2207d76119f80482d4073e5"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/dual-provider-doctor-isolated.json",
+      "bytes": 5983,
+      "sha256": "92a76ae832079aa52cbba64df4a3d3c58006c65ff3a0dfce7d8f2ce33b8a6d52"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/key-inventory.json",
+      "bytes": 11638,
+      "sha256": "85e98af13a9fdfcde3df69a883f099109969a5ac246115aa9b52b54333055f08"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/preflight-inspect.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/preflight-inspect.json",
+      "bytes": 13587,
+      "sha256": "715a75761a1d9b733a32d5cfbb9d1d062197b5f57657a0d42241928eef369b09"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/preflight-quiesce.json",
+      "bytes": 565,
+      "sha256": "dc98f93151ece5c5f3680361a2876d0f3d5b0a7eb32832c473699229e570a098"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/qualification-report.json",
+      "bytes": 11864,
+      "sha256": "3cbccf6925a1839c7ba53a37981b5a86e0e9ef21a88a418d51cfe2745887865a"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/secret-pii-scan.json",
+      "bytes": 1826,
+      "sha256": "24819f5b343474802fdece1d401bbd19d7d141f03572ab2fd67ff803693322d7"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt-cost-record.json",
+      "bytes": 1509,
+      "sha256": "b0ce47d4479dc57b302525f81d95d6c103a166ec4589b2d7936109ee25079eee"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt01-03-06-07-cli-qualification.json",
+      "bytes": 13741,
+      "sha256": "961598d6bb5ecc8b893de99dc7475e9772a22632821eceb8400669150fc78faa"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt01-green-cli-qualification.json",
+      "bytes": 12916,
+      "sha256": "62132ed35a9d7aa6504f379b4f08279d6af55df2666c147118614e5842df27d6"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt01-red-cli-qualification.json",
+      "bytes": 19770,
+      "sha256": "a221e0788e9bd9a811d9a98108db1fdff1b0c707ed3f1e0e66220d7b3078d0fc"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt02-key-rotation-interface.md",
+      "bytes": 2828,
+      "sha256": "e0e90bc76efed1fd21649122d49564fd15e9b952a2c78d22be6312e16e742a8c"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt03-cli-qualification.json",
+      "bytes": 13741,
+      "sha256": "37ac50e4a9f28e8ebbd1e701c367737d62dce2abfeacf2749fb161c95ba12079"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt05-catalog-finalization.json",
+      "bytes": 4522,
+      "sha256": "1cf13ee24657a7c77bbce96eb7bc73fb99ef99f1dbd484aad7c7e18a5ad0a197"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt06-quota-readback.json",
+      "bytes": 3224,
+      "sha256": "a5249c938ab472dc12fb86b3d657aa90baaadfe4545c2ab4710308da2e9ab244"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt07-ccusage-evidence.json",
+      "bytes": 4068,
+      "sha256": "4c136e7f0b9f4cbfa9dd72693a309f5e29b510fa52332f99d6e675a4b967557f"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt08-wall-drill.json",
+      "bytes": 2272,
+      "sha256": "6da7e13e18f2113eba0e161765a4876e361fe89e0be8498d9f205576ae7553d0"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt09-ac-relabel-91.json",
+      "bytes": 14205,
+      "sha256": "ab25fda78c18a57a01be372eb0b47182c7b7e45918385c6773a425c22e5ac768"
+    },
+    {
+      "path": "report/r4/implementation/evidence/vercel-token-pass/vt09-residual-table.tsv",
+      "bytes": 4734,
+      "sha256": "4d113058d7a97a8533e6c272527864b49e1f161c45b2a07ab80791dc217d4a4b"
+    },
+    {
       "path": "report/r4/implementation/implementation-disposition.tsv",
-      "bytes": 18211,
-      "sha256": "42b312db3ac8e01e2c5061776921ce0722dc1ad5e903e020c4d76174ebf0b231"
+      "bytes": 17629,
+      "sha256": "8b1a3823da56bc26ed697243a3e194b037852a022073aa67740237b648826147"
     },
     {
       "path": "report/r4/implementation/implementation-report.md",
@@ -918,6 +1039,171 @@
       "path": "report/r4/implementation/independent-review.md",
       "bytes": 9425,
       "sha256": "3857f8caa50ffab6cce59f7afd04406ab8c077168b3f79369dae0189cc0a2cf0"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/GOAL.md",
+      "bytes": 2996,
+      "sha256": "851b48f83d388f715ee7f5a125c508916ff0a0e36cabd06e958f6cf11b73671c"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/PLAN.md",
+      "bytes": 3266,
+      "sha256": "a2fbeba98d074770fc5e0bfd48f645a43850b654378b5b780b743f04610c7ebd"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/TASK-LIST.md",
+      "bytes": 2862,
+      "sha256": "e763b9303b9a99897ae567b787cc2c75c703196a3c9110b99aaae8c525c26ac5"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/TASKS.tsv",
+      "bytes": 6209,
+      "sha256": "ddd6a3dacf7eaa27ca9647f0f0441ba20a421f528b6d8c0af9e19af38cd6faeb"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/activation-m2-final.json",
+      "bytes": 821,
+      "sha256": "ad575aacec2db6d117c05e52ad94b10e564bf8fe7d567f5fce46b3f88d935fe8"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/activation-m2-prebind.json",
+      "bytes": 759,
+      "sha256": "23457da076c03215d07f87cd798ecc00bf64b01de5d47f298f26d8f1e9f58fe0"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/aes-state.db",
+      "bytes": 192512,
+      "sha256": "d02a4b5d0345b9c901c4ebc6f61add6e53d0d512252de2875fb942e39f4cf362"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-binding.json",
+      "bytes": 2123,
+      "sha256": "d5eba0614cee6fb2a91c5910e67b8a12e7fd59f68dae0e4a019e3ffacb6e5a64"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/brief.json",
+      "bytes": 11175,
+      "sha256": "4252051920047cfd549be256a05d2d07a311e3447cc39bb5695cc1048ca3fbde"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/corpus/kb/key-and-route-rules.md",
+      "bytes": 452,
+      "sha256": "3f0866d71f4d87a934dcb4ee0f72c8dfc0e0b8abdba28077c799d008a41893b0"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/corpus/kb/mission-brief.md",
+      "bytes": 937,
+      "sha256": "2c99eda9951bdced1ace4acc9ae9b6bf755d047d75bf21117e98ca0da49a9664"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/corpus/kb/qualification-thresholds.md",
+      "bytes": 704,
+      "sha256": "e743b14a8030b7e18870120dd1bc93e5451857d74a4d695fed4168032b575c7a"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/delivery-manifest.json",
+      "bytes": 2453,
+      "sha256": "4c5bc88b89af1d94f907dfdc8cc4b94f92bd1259614548b710794532c3779b32"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/jit-state.json",
+      "bytes": 10800,
+      "sha256": "241cb77389e1162a15347dbe27991bcff66995318c6386da0f9d23f7d44cc443"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/query-summary.json",
+      "bytes": 751,
+      "sha256": "2ea9d105ab2583956d4511e2c0c266425ba5a7dbb33994982b02de7f146f6f84"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/registry.json",
+      "bytes": 466,
+      "sha256": "0dedea6b403791b25bec495202eef87641db2fa293f4f82b71445b7b5e4b3333"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/report-audit.json",
+      "bytes": 2305,
+      "sha256": "5b407fdfeb7aa7ff1d394a161d3d83d6c76b0e973f3278de9fec4830b5206a93"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/research-report.md",
+      "bytes": 3139,
+      "sha256": "dcd59835ca06c1b92aa4f347e2043734c079da11af3c3a8151bc2874492b6728"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/scope.json",
+      "bytes": 296,
+      "sha256": "1355bf2815c57520b6e48dd855cde7c4dd17724209255b6027f82c2305e46956"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/searches/s1/query-ledger.json",
+      "bytes": 3848,
+      "sha256": "685eb9fb592a7ae3aabb5b6a28caac9fb992e75a0e1845d5bb4f7b68644a0475"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/ckrs-run/searches/s1/roots-snapshot.json",
+      "bytes": 1026,
+      "sha256": "e4b2564d883c4ed47caef93d800deaf7746154a9a0c46418735a513ca6babb6c"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/execplan.json",
+      "bytes": 2782,
+      "sha256": "592afaed1e5c733a13e97989acef8e9844f15b4907c3e51385c6a30321218d15"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/goal-binding.json",
+      "bytes": 824,
+      "sha256": "329701265f5ab2096119e7ec6dc085dc04c88c91045ac75850c9c4294a9d8823"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/goal-card.json",
+      "bytes": 1687,
+      "sha256": "0c16d2c5cd4155735d3168a90dc8c57b1c5e8c8f944c528406334c9a3eae0566"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/host-probe-bridged.json",
+      "bytes": 5838,
+      "sha256": "597b38d649e56ff29f3e979d99381aed8eaf6b94e67191544c089c403739a5f3"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/host-probe-bridged.sidecar.json",
+      "bytes": 4847,
+      "sha256": "acfb39af2667faa9581227dbbe363873ac9c2dab48840c34b0a5ae18c48a997f"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/lanes-m2.json",
+      "bytes": 484,
+      "sha256": "5eef702e9e67b163390f04cf10a8406739409e9a1f5208f9193e42d2ae71fa0a"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/orchestrate-activation-m2.json",
+      "bytes": 1608,
+      "sha256": "7b58734f42718e5af31f3cd35f7a956498bf4d5c8448a3149cf8cfc630a4204f"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/plan-active.json",
+      "bytes": 5804,
+      "sha256": "94730eb2f1e6fd9e2979f6fc9007e6f7d48b3bf297e448539eecaf214be8d888"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/plan-input.json",
+      "bytes": 5452,
+      "sha256": "3d8839855331cc4454d088ab15793de0245437a911d67c33056c6729767f377a"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/aes/plan-revision.json",
+      "bytes": 7070,
+      "sha256": "8e5e8204d46fbc8a57e9e63a2efe8150f02d4bd1bccc73e6aba19e7af1511529"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/closeout-report.md",
+      "bytes": 15992,
+      "sha256": "82afcff3f225cb1f3243bf0a810347d7f3b66dea18ff90ff58cbd19e3b47852a"
+    },
+    {
+      "path": "report/r4/implementation/vercel-token-pass/toolchain-receipt.json",
+      "bytes": 2697,
+      "sha256": "a16c018b518617a808f8024e9927889307d39cca1f8b2574018808761e25d44c"
     },
     {
       "path": "report/r4/report-audit.json",
@@ -2086,8 +2372,8 @@
     },
     {
       "path": "scripts/build_cmitp_lock.py",
-      "bytes": 13544,
-      "sha256": "b2ab743e5eb79193ca28a222c15774b0affb00d9395b53090c6405b4f7c9e70f"
+      "bytes": 18698,
+      "sha256": "ea1c2c189537a06e2d346b02c2af4f238959ab940838d789e9543b0ffe313da1"
     },
     {
       "path": "scripts/build_r4_bundle.py",
@@ -2096,8 +2382,8 @@
     },
     {
       "path": "scripts/build_release_manifest.py",
-      "bytes": 4769,
-      "sha256": "dd2dc5a69f37a6eb2e802b4d8736fc05e6a56232f20f408a34a8addcd0ac004d"
+      "bytes": 4905,
+      "sha256": "89f3542db9b217681569e40d2e235d36d6e55aaaf3fc8287680a6ed6c4e726ee"
     },
     {
       "path": "scripts/finalize_r4_self_audit.py",
@@ -2116,8 +2402,8 @@
     },
     {
       "path": "scripts/publish_implementation.py",
-      "bytes": 7532,
-      "sha256": "de2c71dbcca207acf37163a3f8f3d108385a6edd6d68dade6058b81d27bfe9b7"
+      "bytes": 8593,
+      "sha256": "3c1431c2769f10a04cbf367d27018ed35aba3ca70066a4996300bca84125ef93"
     },
     {
       "path": "scripts/r4_direct_probe.py",
@@ -2163,6 +2449,66 @@
       "path": "source/CMITP v0.1.0_討論.md",
       "bytes": 233938,
       "sha256": "550730a166f9ffa54a984aeba17cd3c21ce39b6e86e03f86722d8fb57163552b"
+    },
+    {
+      "path": "tools/ccusage/README.md",
+      "bytes": 782,
+      "sha256": "d58193aab486be6e7dbf3ff17bfabc8d5c5e643970703951c2d27d700522ffe8"
+    },
+    {
+      "path": "tools/ccusage/VERSION.json",
+      "bytes": 2780,
+      "sha256": "942a4b47d82b9a03339aec32ac7648306d674cfbf49d9c89b77d9b40cbf73cd5"
+    },
+    {
+      "path": "tools/ccusage/ccusage-20.1.5.tgz",
+      "bytes": 37075,
+      "sha256": "1d428b80d1b1dac379b9dc6fbe77b0bf4745910fef2ad02bb0eb5e895484e89f"
+    },
+    {
+      "path": "tools/ccusage/ccusage-ccusage-win32-x64-20.1.5.tgz",
+      "bytes": 4330582,
+      "sha256": "0c8577c8672184ecf83aa3981452505ac4cb45d6e54b6e660b7e95584a5c25b9"
+    },
+    {
+      "path": "tools/ccusage/node_modules/@ccusage/ccusage-win32-x64/LICENSE",
+      "bytes": 1066,
+      "sha256": "ffa4dd2d15c2e9f87d21367a007593002366c308d90b4a666d5bd43f57df7563"
+    },
+    {
+      "path": "tools/ccusage/node_modules/@ccusage/ccusage-win32-x64/bin/ccusage.exe",
+      "bytes": 8691712,
+      "sha256": "05026e2e86a09bbc38c5f59f8a513b195a1f68fe12ebe0bdbec0cde1194a1f47"
+    },
+    {
+      "path": "tools/ccusage/node_modules/@ccusage/ccusage-win32-x64/package.json",
+      "bytes": 469,
+      "sha256": "a0975e436383ff0adba274e43df020a321da6b362968d38b5aa7a10ef7bc7ad2"
+    },
+    {
+      "path": "tools/ccusage/package/LICENSE",
+      "bytes": 1066,
+      "sha256": "ffa4dd2d15c2e9f87d21367a007593002366c308d90b4a666d5bd43f57df7563"
+    },
+    {
+      "path": "tools/ccusage/package/README.md",
+      "bytes": 14536,
+      "sha256": "b2bf4e51637b1bab30811657443b8d465e710be4fed46d7fa0f847978e1ab2e3"
+    },
+    {
+      "path": "tools/ccusage/package/config-schema.json",
+      "bytes": 749901,
+      "sha256": "f0d92900547e464bb6aa6e36ebdc53bf53ed0b0ca4ab915a1141fd22de809f88"
+    },
+    {
+      "path": "tools/ccusage/package/package.json",
+      "bytes": 1024,
+      "sha256": "2a7f673399462bcd6507fb7208506d49b10666689e338e0c69b8e45c3a3249f6"
+    },
+    {
+      "path": "tools/ccusage/package/src/cli.js",
+      "bytes": 7194,
+      "sha256": "2610267b607b446f211eddf24aa10ee7dba3113369dbe185cdc30c206fb529da"
     }
   ],
   "ok": true

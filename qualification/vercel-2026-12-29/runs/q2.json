@@ -1,0 +1,120 @@
+{
+  "tag": "q2",
+  "rc": 0,
+  "timed_out": false,
+  "elapsed_s": 5.8,
+  "rollout_present": true,
+  "parsed": {
+    "session_meta": {
+      "session_id": "01a2c01c-996b-77c2-97c9-18ff3bd93a22",
+      "model_provider": "vercel-token-pass",
+      "cli_version": "0.180.0",
+      "originator": "codex_exec",
+      "context_window": {
+        "window_id": "01a2c01c-996f-7482-9288-82525e11eb22"
+      },
+      "cwd": "C:\\Projects\\Agent_Workspace\\CMITP_Workspace\\scratch\\qual\\w-c\\q2-agent"
+    },
+    "assistant_texts": [
+      "\n\n",
+      "Q2TOKEN-1-a,Q2TOKEN-2-b,Q2TOKEN-3-c,Q2TOKEN-4-d,Q2TOKEN-5-e"
+    ],
+    "final_text": "Q2TOKEN-1-a,Q2TOKEN-2-b,Q2TOKEN-3-c,Q2TOKEN-4-d,Q2TOKEN-5-e",
+    "tool_calls": [
+      {
+        "type": "function_call",
+        "name": "exec_command",
+        "call_id": "call_af7d8db0de24497491a8fb12f2db5b05",
+        "ts": "2026-12-29T04:43:51.658Z",
+        "seq": 14
+      },
+      {
+        "type": "function_call",
+        "name": "exec_command",
+        "call_id": "call_b39e6728e42049b49640b6099be235a2",
+        "ts": "2026-12-29T04:43:51.696Z",
+        "seq": 15
+      },
+      {
+        "type": "function_call",
+        "name": "exec_command",
+        "call_id": "call_2e12f188b54e49368c12ed3fd6214c13",
+        "ts": "2026-12-29T04:43:51.733Z",
+        "seq": 16
+      },
+      {
+        "type": "function_call",
+        "name": "exec_command",
+        "call_id": "call_ddfe49f469464176bd1b3f482d6434e8",
+        "ts": "2026-12-29T04:43:51.768Z",
+        "seq": 17
+      },
+      {
+        "type": "function_call",
+        "name": "exec_command",
+        "call_id": "call_4fe718b8c9bb41178d7d65f49c0043e0",
+        "ts": "2026-12-29T04:43:51.811Z",
+        "seq": 18
+      }
+    ],
+    "tool_call_names": [
+      "exec_command",
+      "exec_command",
+      "exec_command",
+      "exec_command",
+      "exec_command"
+    ],
+    "tool_outputs_count": 5,
+    "parallel_batches": [
+      5
+    ],
+    "max_parallel_batch": 5,
+    "request_count": 2,
+    "last_usages": [
+      {
+        "input_tokens": 6872,
+        "cached_input_tokens": 4352,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 219,
+        "reasoning_output_tokens": 39,
+        "total_tokens": 7091
+      },
+      {
+        "input_tokens": 7364,
+        "cached_input_tokens": 6784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 37,
+        "reasoning_output_tokens": 1,
+        "total_tokens": 7401
+      }
+    ],
+    "input_tokens": [
+      6872,
+      7364
+    ],
+    "cached_input_tokens": [
+      4352,
+      6784
+    ],
+    "reasoning_tokens": [
+      39,
+      1
+    ],
+    "output_tokens": [
+      219,
+      37
+    ],
+    "task_complete": [
+      {
+        "duration_ms": 4963,
+        "ttft_ms": 1587,
+        "error": null,
+        "last_agent_message": "Q2TOKEN-1-a,Q2TOKEN-2-b,Q2TOKEN-3-c,Q2TOKEN-4-d,Q2TOKEN-5-e"
+      }
+    ],
+    "errors": [],
+    "mentions_429": 0
+  },
+  "envelope_ok": null,
+  "envelope_error_codes": null
+}

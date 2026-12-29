@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "kind": "PLAN_REVISION",
+  "plan_id": "P-CMITP-VTP-1",
+  "revision": 1,
+  "mission_id": "M-CMITP-VTP-20261229",
+  "base_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "goal_id": "G-CMITP-VTP-20261229",
+  "status": "ACTIVE",
+  "tasks": [
+    {
+      "task_id": "VT-01",
+      "depends_on": [],
+      "lane_id": "L1",
+      "write_scope": [
+        "scratch/orca-lanes/vt-01"
+      ],
+      "expected": "Independent audit of 3 HIGH + 2 MEDIUM defects and negative test plan",
+      "input_digest": "2705b2b6776a29137c53201fdd2a888627020d2ca1b93db0298b18a8fb510148",
+      "acceptance_ref": "scratch/orca-lanes/vt-audit/AUDIT-REPORT.md",
+      "rollback_ref": "delete scratch/orca-lanes/vt-01/"
+    },
+    {
+      "task_id": "VT-02",
+      "depends_on": [
+        "VT-01"
+      ],
+      "lane_id": "L1",
+      "write_scope": [
+        "scratch/orca-lanes/vt-02"
+      ],
+      "expected": "Key source inventory cross-check and ACL readback review",
+      "input_digest": "0b41846b7d53d2348d122e6bfe2475cc07a79586fcfa8679a2776d7f73060594",
+      "acceptance_ref": "report/r4/implementation/evidence/vercel-token-pass/key-inventory.json",
+      "rollback_ref": "delete scratch/orca-lanes/vt-02/"
+    },
+    {
+      "task_id": "VT-03",
+      "depends_on": [
+        "VT-01",
+        "VT-02"
+      ],
+      "lane_id": "L1",
+      "write_scope": [
+        "scratch/orca-lanes/vt-03"
+      ],
+      "expected": "Provider/profile/catalog/dual-key design review",
+      "input_digest": "9896ec0368d15a7be04f45da15c1787f92102b2fbf56bcf58a7359a0024b48aa",
+      "acceptance_ref": "report/r4/implementation/evidence/vercel-token-pass/doctor-readback.json",
+      "rollback_ref": "delete scratch/orca-lanes/vt-03/"
+    },
+    {
+      "task_id": "VT-04",
+      "depends_on": [
+        "VT-03"
+      ],
+      "lane_id": "L2",
+      "write_scope": [
+        "scratch/verify-lane/vt-04"
+      ],
+      "expected": "Independent verification of Q1-Q8 raw data and threshold math",
+      "input_digest": "04fe02738f5cf4b6d8b2e3abd6bd820c193668b22283061012a8847608044c57",
+      "acceptance_ref": "qualification/vercel-2026-12-29/qualification-report.md",
+      "rollback_ref": "delete scratch/verify-lane/vt-04/"
+    },
+    {
+      "task_id": "VT-05",
+      "depends_on": [
+        "VT-04"
+      ],
+      "lane_id": "L2",
+      "write_scope": [
+        "scratch/verify-lane/vt-05"
+      ],
+      "expected": "Catalog declaration vs evidence cross-check and Desktop branch evidence review",
+      "input_digest": "af634472987cd7e4033ad0bc1d1066585a8071d8c8b0194f372687f6dba71a56",
+      "acceptance_ref": "report/r4/implementation/evidence/vercel-token-pass/catalog-final.json",
+      "rollback_ref": "delete scratch/verify-lane/vt-05/"
+    },
+    {
+      "task_id": "VT-06",
+      "depends_on": [
+        "VT-03"
+      ],
+      "lane_id": "L2",
+      "write_scope": [
+        "scratch/verify-lane/vt-06"
+      ],
+      "expected": "Dual-pool quota readback verification",
+      "input_digest": "b8a22064fe16519f1edc432cccc603856bc0d8d814004b50a8f5adda62cc8df8",
+      "acceptance_ref": "report/r4/implementation/evidence/vercel-token-pass/quota-readback.json",
+      "rollback_ref": "delete scratch/verify-lane/vt-06/"
+    },
+    {
+      "task_id": "VT-07",
+      "depends_on": [
+        "VT-03"
+      ],
+      "lane_id": "L2",
+      "write_scope": [
+        "scratch/verify-lane/vt-07"
+      ],
+      "expected": "ccusage sidecar version and offline JSON cross-check",
+      "input_digest": "087fac23fdabef17bb71529d5385861fb2112a7d174c47f36c9c681661b198c3",
+      "acceptance_ref": "report/r4/implementation/evidence/vercel-token-pass/ccusage-sidecar.json",
+      "rollback_ref": "delete scratch/verify-lane/vt-07/"
+    },
+    {
+      "task_id": "VT-08",
+      "depends_on": [
+        "VT-05",
+        "VT-06"
+      ],
+      "lane_id": "L2",
+      "write_scope": [
+        "scratch/verify-lane/vt-08"
+      ],
+      "expected": "Wall-hit drill report and credits-before-after check",
+      "input_digest": "52737eb8a915980b7fbbe649240426fc81350a9b6dcbb855916d64a2486a1680",
+      "acceptance_ref": "report/r4/implementation/vercel-token-pass/wall-hit-drill.md",
+      "rollback_ref": "delete scratch/verify-lane/vt-08/"
+    },
+    {
+      "task_id": "VT-09",
+      "depends_on": [
+        "VT-01",
+        "VT-02",
+        "VT-03",
+        "VT-04",
+        "VT-05",
+        "VT-06",
+        "VT-07",
+        "VT-08"
+      ],
+      "lane_id": "L2",
+      "write_scope": [
+        "scratch/verify-lane/vt-09"
+      ],
+      "expected": "AC disposition relabel and residual table independent check",
+      "input_digest": "bd62a71024b590b9fb53e322199051083405df648371ea24c14b68eca27c1c74",
+      "acceptance_ref": "report/r4/implementation/implementation-disposition.tsv",
+      "rollback_ref": "delete scratch/verify-lane/vt-09/"
+    },
+    {
+      "task_id": "VT-10",
+      "depends_on": [
+        "VT-09"
+      ],
+      "lane_id": "L1",
+      "write_scope": [
+        "scratch/orca-lanes/vt-10"
+      ],
+      "expected": "Fresh-context independent review of final diff and closeout report",
+      "input_digest": "d134bda990d231076eadb51df81d79efd787e892a9071c3f5010fe3a7c43b94c",
+      "acceptance_ref": "report/r4/implementation/vercel-token-pass/closeout-report.md",
+      "rollback_ref": "delete scratch/orca-lanes/vt-10/"
+    }
+  ],
+  "change_reason": "initial plan for VT-01..VT-10 with two read-only lanes (Orca Codex audit + independent verification)",
+  "actor": "main",
+  "created_at": "2026-12-29T03:32:07Z",
+  "digest": "ed88fa801db971505f52f3439edfe5dd00ee8a420710d9914182a384772444d6"
+}

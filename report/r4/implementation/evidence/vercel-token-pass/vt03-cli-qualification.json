@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "kind": "CMITPCLIQualificationEvidence",
+  "captured_at": "2026-12-29T04:10:09.156959+00:00",
+  "started_at": "2026-12-29T04:08:01.762446+00:00",
+  "tool": "powershell.exe (Windows PowerShell 5.1 invocation, -NoProfile -ExecutionPolicy Bypass)",
+  "product_version": "0.1.0",
+  "claim_scope": "ISOLATED_TEMP_CODEX_HOME_AND_TEMP_STATE_ONLY; TEST_ENV_ONLY; not Desktop Store or Hermes real-host native E2E",
+  "ok": true,
+  "case_count": 75,
+  "passed": 75,
+  "failed": 0,
+  "failures": [],
+  "cases": [
+    {
+      "name": "inspect_initial_readonly",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 11,
+      "failures": []
+    },
+    {
+      "name": "plan_initial_readonly",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 9,
+      "failures": []
+    },
+    {
+      "name": "install_dry_run_readonly",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 9,
+      "failures": []
+    },
+    {
+      "name": "install_success_and_preservation",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 32,
+      "failures": []
+    },
+    {
+      "name": "install_idempotent_no_op",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "doctor_pass_after_install",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "doctor_external_nonmanaged_edit_warning",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "rollback_to_lkg_preserves_external",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 16,
+      "failures": []
+    },
+    {
+      "name": "rollback_idempotent_no_op",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "reinstall_after_rollback",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "conflict_lock_held",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "conflict_managed_block_external_edit_install",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "doctor_fails_on_tampered_managed_block",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "conflict_managed_block_external_edit_rollback",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "conflict_root_key_external_edit_install",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "conflict_root_key_external_edit_rollback",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "conflict_existing_root_profile",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "lease_closed_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "version_floor_unsupported_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "catalog_drift_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "hermes_unavailable_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "hermes_launch_requires_own_install_state",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "hermes_isolated_install_independent_binding",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 9,
+      "failures": []
+    },
+    {
+      "name": "hermes_isolated_doctor_pass",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "launch_missing_credential_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "launch_invalid_credential_file_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "launch_canary_credential_boundary",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 17,
+      "failures": []
+    },
+    {
+      "name": "launch_secret_echo_redacted_fail_closed",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 9,
+      "failures": []
+    },
+    {
+      "name": "launch_json_child_failure_maps_exit5",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "launch_passthrough_exit_and_stdio",
+      "ok": true,
+      "exit_code": 7,
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "launch_corrupt_route_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "usage_unknown_command_exit2",
+      "ok": true,
+      "exit_code": 2,
+      "assertions": 2,
+      "failures": []
+    },
+    {
+      "name": "usage_missing_host_exit2",
+      "ok": true,
+      "exit_code": 2,
+      "assertions": 2,
+      "failures": []
+    },
+    {
+      "name": "usage_invalid_host_exit2_envelope",
+      "ok": true,
+      "exit_code": 2,
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "usage_launch_missing_child_exit2",
+      "ok": true,
+      "exit_code": 2,
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "inspect_auto_reports_both_hosts_readonly",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "recovery_orphan_install_commit_install",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 8,
+      "failures": []
+    },
+    {
+      "name": "recovery_orphan_install_commit_rollback",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 10,
+      "failures": []
+    },
+    {
+      "name": "recovery_orphan_before_apply_aborted",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "recovery_orphan_rollback_commit_finalized",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "launch_root_profile_override_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "launch_root_catalog_override_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "launch_missing_config_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "doctor_missing_credential_source_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "doctor_invalid_credential_file_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "conflict_existing_reserved_table",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "usage_option_not_applicable_rejected",
+      "ok": true,
+      "exit_code": 2,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "vercel_profile_install_and_default_unchanged",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 13,
+      "failures": []
+    },
+    {
+      "name": "vercel_profile_doctor_dual_provider_green",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "vercel_launch_key_separation_direct_child",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 12,
+      "failures": []
+    },
+    {
+      "name": "vercel_monitor_key_misuse_negative_blocked",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "vercel_missing_credential_source_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "publish_clone_manifest_verification_contract",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "quote_aware_root_profile_key_blocked",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 7,
+      "failures": []
+    },
+    {
+      "name": "quote_aware_reserved_provider_table_blocked",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "quote_aware_reserved_profile_table_blocked",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "quote_aware_quoted_managed_root_key_parsed",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "quote_aware_root_profile_blocks_launch",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "launch_timeout_kills_process_tree",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 11,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_install_fails_closed",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_doctor_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_rollback_fails_closed",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_launch_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_install_fails_closed",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_doctor_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_rollback_fails_closed",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "corrupt_state_launch_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "corrupt_journal_install_fails_closed",
+      "ok": true,
+      "exit_code": 5,
+      "assertions": 5,
+      "failures": []
+    },
+    {
+      "name": "doctor_backup_empty_passes",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 4,
+      "failures": []
+    },
+    {
+      "name": "doctor_backup_populated_fails_closed",
+      "ok": true,
+      "exit_code": 3,
+      "assertions": 6,
+      "failures": []
+    },
+    {
+      "name": "doctor_backup_cleared_passes_again",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 1,
+      "failures": []
+    },
+    {
+      "name": "quiesce_desktop_target_hermes_alive_allows",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 1,
+      "failures": [],
+      "mode": "logic_matrix_fallback",
+      "external_target_host_processes": 2
+    },
+    {
+      "name": "quiesce_desktop_target_codex_alive_rejects",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 11,
+      "failures": []
+    },
+    {
+      "name": "quiesce_hermes_target_hermes_alive_rejects",
+      "ok": true,
+      "exit_code": 4,
+      "assertions": 10,
+      "failures": []
+    },
+    {
+      "name": "quiesce_target_host_logic_matrix",
+      "ok": true,
+      "exit_code": 0,
+      "assertions": 14,
+      "failures": []
+    }
+  ],
+  "secret_scan": {
+    "sentinel_key_values_emitted_to_evidence": false,
+    "sentinel_scanned_state_files_hits": 0,
+    "note": "Synthetic sentinel credential generated in memory per test harness; real Owner credentials are never used by this CLI suite."
+  },
+  "limitations": [
+    "All lifecycle/conflict/canary cases ran against isolated temporary CODEX_HOME and temporary state roots with CMITP_QUIESCE_ACK=1 test attestation; target-host quiesce cases ran WITHOUT CMITP_QUIESCE_ACK using copied PING.EXE processes named codex/hermes plus an AST-extracted logic matrix; the real user host config was not mutated by this suite.",
+    "Target-host-specific quiesce rule: --host desktop blocks only Codex processes (non-target Hermes recorded as observed_non_target_hosts); --host hermes blocks only Hermes processes (Codex recorded); target host alive still fails closed with HOST_BUSY_QUIESCE_REQUIRED and writes_performed=false.",
+    "A real-host install requires quiescing the target Codex Desktop/CLI host outside the reasoning process being modified, per R4 C-CONTROLLER-QUIESCE.",
+    "Hermes real-host binding remains UNAVAILABLE while its install-state lock is not owned by this user; the isolated Hermes case uses an explicit Owner-controlled CODEX_HOME mapping override."
+  ]
+}

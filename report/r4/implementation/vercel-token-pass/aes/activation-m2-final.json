@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "AES_ACTIVATION_RECEIPT",
+  "ok": true,
+  "status": "LOCAL_TEST_ENV_ONLY",
+  "activation_id": "act-a5cff6dd5718ccf3",
+  "mission_id": "M-CMITP-VTP-20261229",
+  "mode": "M2",
+  "profile": "aes-joint",
+  "goal_digest": "690970e6391ad093b62d76dbea1350d796797210ef7c57bff326db530a4c5943",
+  "plan_digest": "75278952bb5b26150e1e04e78ade98dd90d16208d704014ebac261d453dc112c",
+  "lane_matrix_digest": "eeda2a79698cc029f756cce5e8796e9af334f102dafc696b1cccdb34599d678a",
+  "host_capability_digest": "9b74a2ef2651a87aeca779556be96a067fa4937b60f791cbdf4360aa104be8ec",
+  "ckrs_binding_digest": "0c224a44e1323f31c4d1ed4ed17b57bef88d99b21e7d2b8588d0cf2ec70fdeca",
+  "host_authenticity_verified": false,
+  "strict_native_claim": "ELIGIBLE",
+  "created_at": "2026-12-29T03:33:01Z"
+}
