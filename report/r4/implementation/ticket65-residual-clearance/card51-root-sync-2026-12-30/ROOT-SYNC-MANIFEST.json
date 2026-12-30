@@ -1,0 +1,110 @@
+{
+  "schema": "T65_CMITP_CARD51_ROOT_SYNC_MANIFEST/1",
+  "repo": "shw097-team/CMITP",
+  "anchor_head": "994d7f78cba3af4a2716c542a78d5a3d61fa2f77",
+  "dated_namespace": "report/r4/implementation/ticket65-residual-clearance/card51-root-sync-2026-12-30",
+  "purpose": "Same-name 4 root files (CMITP card51 root sync) are DIFFERENT from repo root at anchor. Repo root is NOT overwritten; the whole 4-file root-sync snapshot is published under this dated namespace subdirectory with original-path -> repo-path mapping.",
+  "root_overwrite": false,
+  "root_paths_touched": [],
+  "mapping_note": "original_root_path is relative to CMITP workspace root (and repo root). repo_path is the additive location in shw097-team/CMITP.",
+  "files": [
+    {
+      "original_root_path": "README.md",
+      "repo_path": "report/r4/implementation/ticket65-residual-clearance/card51-root-sync-2026-12-30/root/README.md",
+      "anchor_remote_path": "README.md",
+      "same_as_remote_at_anchor": false,
+      "local_sha256": "221ebadbab268c46ea344ba753b904b415ab79564170cdea0daa6f34dc892365",
+      "local_bytes": 8131,
+      "remote_sha256": "a1a66bd7ec8ece6d868ff15680bdb7bf6de9db380c3cacdf0ce0a4bfe01f1810",
+      "remote_bytes": 5917,
+      "capture_utc": "2026-12-30T05:52:25Z",
+      "root_overwritten": false,
+      "remote_bytes_are_suffix_of_local": true,
+      "add_lines": 12,
+      "diff_class": "ADDITIVE_NEWER_SUPERSET_PREPENDED_STATUS_BLOCK"
+    },
+    {
+      "original_root_path": "HANDOFF.md",
+      "repo_path": "report/r4/implementation/ticket65-residual-clearance/card51-root-sync-2026-12-30/root/HANDOFF.md",
+      "anchor_remote_path": "HANDOFF.md",
+      "same_as_remote_at_anchor": false,
+      "local_sha256": "a8833da22aa3a4495f3bb304fa224d56c12d21d1493d0b3da408702c9a5585f9",
+      "local_bytes": 24330,
+      "remote_sha256": "b162cf52d2738b808c2c7386701ee280491c99d554a08b815ba3d4f65a2a444d",
+      "remote_bytes": 21805,
+      "capture_utc": "2026-12-30T05:52:26Z",
+      "root_overwritten": false,
+      "remote_bytes_are_suffix_of_local": true,
+      "add_lines": 36,
+      "diff_class": "ADDITIVE_NEWER_SUPERSET_PREPENDED_STATUS_BLOCK"
+    },
+    {
+      "original_root_path": "CLOSEOUT.md",
+      "repo_path": "report/r4/implementation/ticket65-residual-clearance/card51-root-sync-2026-12-30/root/CLOSEOUT.md",
+      "anchor_remote_path": "CLOSEOUT.md",
+      "same_as_remote_at_anchor": false,
+      "local_sha256": "5ac81d492c182c7bf02386112c8eeb3b2bd1712274fd5c2221fab7b1ff203a39",
+      "local_bytes": 21785,
+      "remote_sha256": "aba9e1e7133aac603017b3d93c8dc44cb4770bb4012277d9a0decaf4a129fdf7",
+      "remote_bytes": 20214,
+      "capture_utc": "2026-12-30T05:52:26Z",
+      "root_overwritten": false,
+      "remote_bytes_are_suffix_of_local": true,
+      "add_lines": 19,
+      "diff_class": "ADDITIVE_NEWER_SUPERSET_PREPENDED_STATUS_BLOCK"
+    },
+    {
+      "original_root_path": "RELEASE-MANIFEST.json",
+      "repo_path": "report/r4/implementation/ticket65-residual-clearance/card51-root-sync-2026-12-30/root/RELEASE-MANIFEST.json",
+      "anchor_remote_path": "RELEASE-MANIFEST.json",
+      "same_as_remote_at_anchor": false,
+      "local_sha256": "b4a8df390ab3c45dc7d2841eeb8c665e0b8a9a1caf24c176965883d9ad897332",
+      "local_bytes": 427092,
+      "remote_sha256": "cdb589e2a39baf25098d356597442c28c006733ea6ade4f27e7c0652d28105e2",
+      "remote_bytes": 106511,
+      "capture_utc": "2026-12-30T05:52:26Z",
+      "root_overwritten": false,
+      "diff_class": "STRUCTURAL_SUPERSET_BUT_STALE_SNAPSHOT",
+      "manifest_stats": {
+        "local_file_count": 1751,
+        "remote_file_count": 505,
+        "local_total_bytes": 82517853,
+        "remote_total_bytes": 40414470,
+        "generated_at_local": "2026-12-26",
+        "generated_at_remote": "2026-12-26",
+        "shared_paths": 505,
+        "shared_diff_paths": [
+          "README.md"
+        ],
+        "shared_diff_count": 1,
+        "local_only_paths": 1246,
+        "remote_only_paths": 0,
+        "local_manifest_missing_at_capture": 0,
+        "local_manifest_mismatch_at_capture": 47,
+        "local_manifest_mismatch_sample": [
+          "AGENTS.md",
+          "AMBP/README.md",
+          "report/r4/MASTER-BLUEPRINT.md",
+          "report/r4/OWNER-AUTHORIZATION.json",
+          "report/r4/README.md",
+          "report/r4/acceptance/acceptance-cases.tsv",
+          "report/r4/acceptance/contracts.tsv",
+          "report/r4/acceptance/intents.tsv",
+          "report/r4/acceptance/oracles.tsv",
+          "report/r4/acceptance/outcomes.tsv"
+        ]
+      }
+    }
+  ],
+  "caveats": [
+    "RELEASE-MANIFEST.json snapshot is NOT the sealed ticket51 readback-pinned manifest (readback reference sha256 1a2a0a73aa8d2fdb... exists only in local scratch zip per ticket51 readback); it is the current local root file captured at capture_utc and is published as a dated snapshot only, not as canonical root manifest.",
+    "At capture time the local RELEASE-MANIFEST.json snapshot had stale entries vs current workspace files because later non-card51 (ticket66) edits moved some files; see files[3].manifest_stats.",
+    "README.md / HANDOFF.md / CLOSEOUT.md local bytes are remote bytes verbatim with a prepended CURRENT STATUS block (no deletions).",
+    "No repo-root file is modified, replaced or deleted by this package; additive-only."
+  ],
+  "secret_pii_scan": {
+    "rules": "ticket65 full layered scanner (credentials, emails, TW mobile/national-id)",
+    "finding_counts_by_rule": {},
+    "note": "findings if any are documented in local receipt; push blocked only on true credential/PII hits per ticket rules."
+  }
+}
