@@ -1,0 +1,159 @@
+{
+  "schema": "T65_CMITP_CARD58_ERRATA_INDEX/1",
+  "errata_id": "T65-E-01",
+  "repo": "shw097-team/CMITP",
+  "anchor_head": "994d7f78cba3af4a2716c542a78d5a3d61fa2f77",
+  "capture_utc": "2026-12-30T05:53:30Z",
+  "card": "58",
+  "package": "report/r4/implementation/ticket58-next-stage-enablement/",
+  "classification": "RESIDUAL_DISCLOSURE",
+  "claim_discrepancy": false,
+  "disclosure_type": "documentation_provenance_inconsistency_plus_local_path_hygiene",
+  "summary": "Two card58 scripts embed a local absolute keystore path and call read_store(); evidence/secret-pii-scan.json records keystore_exact_value_check_performed=true (value_recorded=false, hit_count=0), while second-seat text says it did not read the keystore. No key/token/credential value is present in any involved file; secret regex hits = 0. The keystore path itself (local directory under user profile) is present in original bytes already published by ticket63; this errata masks it and does not reproduce it.",
+  "findings": [
+    {
+      "id": "F1",
+      "path": "report/r4/implementation/ticket58-next-stage-enablement/scripts/03_secretscan.py",
+      "lines": [
+        11,
+        25,
+        41,
+        74
+      ],
+      "detail": "module-level KEYSTORE = Path(<LOCAL_KEYSTORE_PATH_MASKED>); def read_store(path); store = read_store(KEYSTORE); keystore_exact_value_check_performed flag",
+      "contains_secret_value": false
+    },
+    {
+      "id": "F2",
+      "path": "report/r4/implementation/ticket58-next-stage-enablement/canary/run_canary.py",
+      "lines": [
+        37,
+        76,
+        335,
+        374
+      ],
+      "detail": "same local KEYSTORE path constant, def read_store, read_store(KEYSTORE), CMITP_KEYSTORE_FILE env passthrough",
+      "contains_secret_value": false
+    },
+    {
+      "id": "F3",
+      "path": "report/r4/implementation/ticket58-next-stage-enablement/evidence/secret-pii-scan.json",
+      "detail": "files_scanned=63, hit_count=0, hits=[], keystore_exact_value_check_performed=true, value_recorded=false; claim_ceiling=TEST_ENV_ONLY. Note: flag can be true without values compared (missing file returns empty store; true means no exception).",
+      "contains_secret_value": false
+    },
+    {
+      "id": "F4",
+      "path": "report/r4/implementation/ticket58-next-stage-enablement/review/second-seat/SECOND-SEAT-REVIEW.md",
+      "line": 8,
+      "detail": "states second seat did not read the keystore (accurate for second seat's own pass; inconsistent with the evidence wording implying the scan generator also did not).",
+      "contains_secret_value": false
+    },
+    {
+      "id": "F5",
+      "path": "report/r4/implementation/ticket58-next-stage-enablement/review/second-seat/SECOND-SEAT-REVIEW.json",
+      "lines": [
+        78,
+        80
+      ],
+      "detail": "same 'not reading keystore' claim in json evidence.",
+      "contains_secret_value": false
+    }
+  ],
+  "sensitive_content_register": {
+    "secret_values_present": false,
+    "credential_pattern_hits": 0,
+    "sensitive_items_present": [
+      "local absolute keystore path (masked in this errata; folder name 'API KEY', filename not reproduced here)",
+      "environment variable names only (no values)"
+    ],
+    "original_bytes_withheld": false,
+    "original_withheld_reason": "No key/credential values; originals already published in ticket63 commit 994d7f78. Ticket65 prohibits rewriting history/closeout text; this errata is additive and masks the path.",
+    "derivative_masking_applied": "path masked in this additive errata text; no masked derivative of original scripts published"
+  },
+  "disposition": {
+    "originals_modified": false,
+    "closeout_text_rewritten": false,
+    "additive_errata_only": true,
+    "owner_action_required": "Owner to decide whether a later ticket parameterizes the keystore path, rewords SECRET_SCAN evidence, and/or treats local-path hygiene as a follow-up (NOT done in ticket65)."
+  },
+  "claim_ceiling": {
+    "ticket58_original": "TEST_ENV_ONLY",
+    "owner_acceptance": "PENDING_OWNER",
+    "formal_qualification": false,
+    "production_release": false
+  },
+  "involved_files": [
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/scripts/03_secretscan.py",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/scripts/03_secretscan.py",
+      "bytes": 3128,
+      "sha256": "14eebc2094cbb36a179b91eafff38432ddfa9b7a4db1b9204f874909a067c780",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/canary/run_canary.py",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/canary/run_canary.py",
+      "bytes": 25892,
+      "sha256": "1dc65dcbff4c0a87d80264b22a2072cb69f7253b0c9deddbd6a55b306bfa7e8f",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/evidence/secret-pii-scan.json",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/evidence/secret-pii-scan.json",
+      "bytes": 504,
+      "sha256": "cdcf693ec00f9682d517e7a6f249dd02878281e3bb61a14f3c32e644eac2b3aa",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/review/second-seat/SECOND-SEAT-REVIEW.md",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/review/second-seat/SECOND-SEAT-REVIEW.md",
+      "bytes": 3898,
+      "sha256": "102195d2eacac0d2758c14ceb638ea1873feb4702b15e440cc7f7cccc7a8b7d3",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/review/second-seat/SECOND-SEAT-REVIEW.json",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/review/second-seat/SECOND-SEAT-REVIEW.json",
+      "bytes": 10002,
+      "sha256": "194ef2ecfcddd29d42caf5f66aefc77c3bb58d50bb9cf381ce8fbfc9cbdf3eeb",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/README.md",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/README.md",
+      "bytes": 799,
+      "sha256": "fff3345282bc4e6439dcf60b19e91490e9b377f943a47416d5eece3160ba894b",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/TICKET63-README.md",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/TICKET63-README.md",
+      "bytes": 1575,
+      "sha256": "65060d3951d8f5c66c7bccec12efb96d26be058c9951e51ddfdcff94d6f9d061",
+      "present_in_ticket63_push": false
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/seal/TICKET58-SEAL.zip",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/seal/TICKET58-SEAL.zip",
+      "bytes": 112917,
+      "sha256": "4301e337b4782793da85a3aa8f66942006750724141273140d7a7291c3273e00",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    },
+    {
+      "path_in_card58": "report/r4/implementation/ticket58-next-stage-enablement/seal/SEAL-MANIFEST.json",
+      "repo_path_from_repo_root": "report/r4/implementation/ticket58-next-stage-enablement/seal/SEAL-MANIFEST.json",
+      "bytes": 6802,
+      "sha256": "56f5899a7dfdec6ecb2a9e8ee2bca58a9d44d0c326bb7a992be3447e1cc09875",
+      "present_in_ticket63_push": true,
+      "local_equals_remote": true
+    }
+  ],
+  "status_after_errata": "CLASSIFIED_AND_DISCLOSED_ORIGINALS_UNTOUCHED_STOP_FOR_OWNER"
+}
